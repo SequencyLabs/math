@@ -1,0 +1,273 @@
+\section{Introduction and main results}\label{sec:intro}
+
+In density functional theory (DFT), the Levy--Lieb kinetic energy of non-interacting fermions with $q\ge1$ spin states
+and prescribed density $\rho\in L^1(\R^d;\R_+)$ is defined, in the grand-canonical ensemble, by
+\begin{equation}\label{eq:TGC}
+ T_{\mathrm{GC}}(\rho):=\inf\bigl\{\Tr(-\Delta\gamma):\ 0\le\gamma\le1\text{ on }L^2(\R^d;\C^q),\ \rho_\gamma=\rho\bigr\}.
+\end{equation}
+Here, the one-body density matrix $\gamma$ ranges over trace-class self-adjoint operators on $L^2(\R^d;\C^q)$ such
+that $0\le\gamma\le1$. Using the spectral theorem, we obtain that $\gamma$ has an orthonormal eigenbasis $(\psi_j)$ in
+$L^2(\R^d;\C^q)$ with eigenvalues $\lambda_j\in[0,1]$, which sum to $\Tr(\gamma)<\infty$. Its density is the function
+$\rho_\gamma\in L^1(\R^d;\R_+)$ given by
+\[
+ \rho_\gamma(x):=\sum_j\lambda_j\abs{\psi_j(x)}^2,
+\]
+where $\abs{\psi_j(x)}$ is the Euclidean norm in $\C^q$. It then follows that $\int_{\R^d}\rho_\gamma(x)\dd x=\Tr(\gamma)$.
+The kinetic energy of $\gamma$ is defined, in the quadratic-form sense, by
+\[
+ \Tr(-\Delta\gamma):=\sum_j\lambda_j\int_{\R^d}\abs{\nabla\psi_j(x)}^2\dd x\in[0,\infty],
+\]
+with the convention that $\int_{\R^d}\abs{\nabla\psi_j}^2=\infty$ if $\psi_j\notin H^1(\R^d;\C^q)$.
+
+By the Hoffmann--Ostenhof inequality \cite{HO}, every admissible $\gamma$ satisfies
+\begin{equation}\label{eq:HO}
+ \int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x\le\Tr(-\Delta\gamma),
+\end{equation}
+so $T_{\mathrm{GC}}(\rho)<\infty$ requires that $\sqrt\rho\in H^1(\R^d)$. We understand
+$\int_{\R^d}\rho=\Tr(\gamma)$ to be the total particle number. While \eqref{eq:TGC} allows any nonnegative density
+$\rho\in L^1(\R^d)$, whenever the total particle number $N=\int_{\R^d}\rho$ is an integer, Coleman's theorem implies
+that the operators $0\le\gamma\le1$ with $\Tr(\gamma)=N$ are exactly the one-body reduced density matrices of mixed
+$N$-fermion states \cite{LLS2}. In that case, $T_{\mathrm{GC}}(\rho)$ coincides with Lieb's canonical functional over
+mixed $N$-fermion states, and in particular, it provides a lower bound for the pure-state kinetic energy $T(\rho)$ over
+antisymmetric $N$-particle wave functions.
+
+For slowly varying densities with $\sqrt\rho\in H^1(\R^d)$, $T_{\mathrm{GC}}(\rho)$ is well-approximated by the
+semiclassical Thomas--Fermi energy
+\[
+ \cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x,\qquad
+ \cTF:=\frac{d}{d+2}\,\frac{(2\pi)^2}{\abs{B_1}^{2/d}},
+\]
+where $\abs{B_1}$ denotes the volume of the unit ball in $\R^d$. Thus far, the sharpest lower bound in prior work is due to Nam \cite{Nam}, who proved
+\begin{equation}\label{eq:nam}
+ T_{\mathrm{GC}}(\rho)\ge(1-\eps)\,\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x
+ -C_d\,\eps^{-3-4/d}\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x,
+\end{equation}
+whose gradient exponent was subsequently improved to $\eps^{-1}$ with explicit constants by Seiringer and Solovej
+\cite{SS}. For the upper bound, Lewin, Lieb, and Seiringer \cite{LLS} proved
+\begin{equation}\label{eq:lls}
+ T_{\mathrm{GC}}(\rho)\le(1+C_d\eps)\,\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x
+ +C_d\,\eps^{-1}\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x
+\end{equation}
+(see also \cite[Theorem~15]{LLS2} for a two-sided version in every dimension, \cite{Csirik} for a recent survey, and
+\cite{Peteranderl} for sharp Lieb--Thirring inequalities with an asymptotically optimal gradient correction in
+sufficiently large dimensions).
+Note that both of these bounds pay a $(1\pm\eps)$ loss on the Thomas--Fermi term and an $\eps^{-1}$ gradient error (in
+\eqref{eq:lls} and \cite{SS}). As a consequence, optimizing $\eps$ in \eqref{eq:lls} and in the Seiringer--Solovej
+lower bound only yields
+$\bigl(q^{-2/d}\int\rho^{1+2/d}\bigr)^{1/2}\bigl(\int\abs{\nabla\sqrt\rho}^2\bigr)^{1/2}$---a geometric-mean error,
+rather than a pure gradient error (which is undesirable in the semiclassical regime; see
+Remark~\ref{rem:semiclassical}).
+
+In the special case $d=1$, March and Young \cite{MarchYoung} (see \cite{LLS}) have already established an $\eps$-free
+upper bound $T_{\mathrm{GC}}(\rho)\le\cTF q^{-2}\int_{\R}\rho^3+\int_{\R}\abs{(\sqrt\rho)'}^2$ with the sharp constant
+of~$1$. Motivated by this, Lewin, Lieb, and Seiringer \cite[p.~10]{LLS} conjectured that removing $\eps$ from the upper
+bound \eqref{eq:lls} might be possible in dimensions $d=2$ and $d=3$ as well. For the gradient-corrected
+Lieb--Thirring lower bound \eqref{eq:nam}, Frank \cite[p.~7]{Frank} proposed removing the factor $1-\eps$ with a finite
+constant in front of the gradient term,\footnote{In \cite[p.~7]{Frank}, the square on $\abs{\nabla\sqrt\rho}$ is
+omitted in print; as in \cite{Nam}, the squared gradient is required by scaling.} and Nam \cite[p.~27]{Nam2} proposed
+removing $\eps$ in both directions.
+
+We resolve these questions in the affirmative, removing $\eps$ in both directions for every dimension $d\ge2$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$. There exists a finite constant $C_d$, depending only on $d$, such that for every integer $q\ge1$ and
+every nonnegative $\rho\in L^1(\R^d)$ with $\sqrt\rho\in H^1(\R^d)$:
+\begin{enumerate}[label=(\alph*)]
+\item Every density matrix $0\le\gamma\le1$ on $L^2(\R^d;\C^q)$ with density $\rho_\gamma=\rho$ satisfies
+\[
+ \Tr(-\Delta\gamma)\ge\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x
+ -C_d\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x.
+\]
+\item There exists a density matrix $0\le\gamma\le1$ on $L^2(\R^d;\C^q)$ with density $\rho_\gamma=\rho$ such that
+\[
+ \Tr(-\Delta\gamma)\le\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x
+ +C_d\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x.
+\]
+\end{enumerate}
+Consequently,
+\begin{equation}\label{eq:main}
+ \Bigabs{T_{\mathrm{GC}}(\rho)-\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x}
+ \le C_d\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Semiclassical scaling]\label{rem:semiclassical}
+In the semiclassical (large-particle) regime, where we have $N\int\rho$ particles spread over volume $N$, that is,
+$\rho_N(x)=\rho(N^{-1/d}x)$, the Thomas--Fermi energy scales as $N$, whereas the gradient energy
+$\int\abs{\nabla\sqrt{\rho_N}}^2$ scales as $N^{1-2/d}$. Thanks to this, a pure gradient error is $O(N^{1-2/d})$
+(relative error $O(N^{-2/d})$), which is the exact order of the true next term in the semiclassical gradient expansion
+$\frac{d-2}{3d}\int\abs{\nabla\sqrt\rho}^2$ \cite[(52)]{LLS2}; meanwhile, the geometric-mean error from optimizing
+$\eps$ in \eqref{eq:lls} and \cite{SS} is $O(N^{1-1/d})$---an entire factor of $N^{1/d}$ larger.
+\end{remark}
+
+\begin{remark}[Dimension one]
+Our proof does not rely on $d\ge2$, and \eqref{eq:main} holds for $d=1$ as well. However, Theorem~\ref{thm:main} is
+stated for $d\ge2$ since March and Young's constant \cite{MarchYoung} for $d=1$ is sharper ($C=1$) for the upper
+bound, and Carvalho Corso and Garrigue \cite{CG} also have a sharper constant ($C=3$) for the lower bound for $q=1$
+and integer $\int\rho$.
+\end{remark}
+
+\begin{remark}[Constants and open problems]
+Applying \eqref{eq:HO} and Theorem~\ref{thm:main}(b) to the dilute density $s\rho$ as $s\to0^+$ gives us $C_d\ge1$ in
+the upper bound. Unfortunately, our proof produces an unspecified, large constant $C_d$ and leaves several open
+questions:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Sharp upper constant.} It is conjectured \cite{GN,Nam2} that Theorem~\ref{thm:main}(b) holds with
+$C_d=1$, even for $N$-particle wave functions. We have additional (unpublished) proofs of $C_d=1$ for certain special
+cases, such as up to $4$ electrons and Gaussians in three dimensions. However, we were unable to obtain a general
+result.
+\item \emph{Pure states and Slater determinants.} The trial operator $\gamma$ constructed in part~(b) is (except in
+trivial cases like $\rho=0$) not a projection. Recall that $T_{\mathrm{GC}}(\rho)\le T(\rho)\le T_{\mathrm{S}}(\rho)$,
+where $T_{\mathrm{S}}(\rho)$ is the Kohn--Sham functional (minimized over orthogonal projections $\gamma^2=\gamma$). As
+a result, obtaining an $\eps$-free upper bound for $T(\rho)$ or $T_{\mathrm{S}}(\rho)$ remains open
+\cite[p.~21]{LLS2}; by contrast, Theorem~\ref{thm:main}(a) applies immediately to all $N$-fermion wave functions via
+their one-body density matrices.
+\item \emph{Lieb--Thirring conjecture.} For $d\ge3$, it is conjectured that part~(a) holds with $C_d=0$ \cite{Frank};
+very recently, Peteranderl \cite{Peteranderl} settled this conjecture in sufficiently large dimensions (and obtained
+sharp Lieb--Thirring inequalities in kinetic energy form with an asymptotically optimal gradient correction in that
+range), while low dimensions such as $d=3$ remain open. Our Theorem~\ref{thm:main}(a), when combined with \eqref{eq:HO},
+yields only the non-sharp Lieb--Thirring bound $\cTF q^{-2/d}\int\rho^{1+2/d}\le(1+C_d)\Tr(-\Delta\gamma)$. In the
+particular case $d=2$, the strict inequality $C_2>0$ is already necessary for a single particle.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Formal verification]\label{sec:found}
+This result was obtained with heavy assistance from GPT 6.3 Astra as part of an autonomous research swarm. The proof
+has been formally verified in Lean~4 \cite{Lean} on top of Mathlib \cite{Mathlib}. The Lean statements have been
+checked by the author, and the author wrote the proof outline in Section~\ref{sec:overview}. Please also see the
+Acknowledgements section. The Lean proof is available at
+\url{https://github.com/SequencyLabs/math/tree/main/lean/kinetic}. Appendix~\ref{app:lean} records the verified Lean
+statements and maps each step of the proof below to its Lean counterpart.
+\end{remark}
+
+\subsection{Proof outline}\label{sec:overview}
+
+By a standard spin reduction (Proposition~\ref{prop:reduction}), it suffices to prove the scalar ($q=1$) bounds.
+Recall from the spectral decomposition $\gamma=\sum_j\lambda_j\ket{\psi_j}\bra{\psi_j}$ that setting
+$g_j:=\sqrt{\lambda_j}\,\psi_j$ identifies density matrices $0\le\gamma\le1$ with countable Bessel families $(g_j)$
+in $\LL$---namely families satisfying $\sum_j\abs{\ip{g_j}{h}}^2\le\norm{h}^2$ for all $h\in\LL$---with density
+$\sum_j\abs{g_j}^2=\rho$ and kinetic energy $\sum_j\int_{\R^d}\abs{\nabla g_j}^2$.
+
+Prior work from Nam \cite{Nam}, Lewin--Lieb--Seiringer \cite{LLS}, and Seiringer--Solovej \cite{SS} obtains their
+semiclassical bounds by slicing $\R^d$ into spatial blocks of fixed width $a$. Then, within each block, they treat
+$\rho$ as roughly constant, and use the constant-density Fermi ball (the Fourier projection onto a ball
+$\{\abs{\xi}\le\Lambda\}$) locally. To see why
+fixed-scale localization forces an $\eps$-loss, consider the local chemical potential
+$\mu(x):=(\rho(x)/\abs{B_1})^{2/d}$ and define the Fermi-ball Legendre dual (semiclassical pressure)
+$\mathcal L(m):=\int_{\R^d}(m-\abs{\xi}^2)_+\dd\xi$ for $m\ge0$. Evaluating this integral gives the pointwise identity
+\[
+ \mu(x)\rho(x)-\mathcal L(\mu(x))=\Kz\,\rho(x)^{1+2/d},
+\]
+where $\cTF=4\pi^2\Kz$. Let us define
+$\kin{f}:=(4\pi^2)^{-1}\int_{\R^d}\abs{\nabla f}^2=\int_{\R^d}\abs{\xi}^2\abs{\ft f(\xi)}^2\dd\xi$ (under the Fourier
+convention $\ft f(\xi)=\int_{\R^d}e^{-2\pi\ii x\cdot\xi}f(x)\dd x$). Then, proving the scalar lower bound reduces to
+showing
+\begin{equation}\label{eq:overview:goal}
+ \sum_j\kin{g_j}-\int_{\R^d}\mu(x)\rho(x)\dd x\ge-\int_{\R^d}\mathcal L(\mu(x))\dd x-C\,\kin{\sqrt\rho}.
+\end{equation}
+With fixed-scale localization, we incur a localization cost of order $a^{-2}\rho$ (recall $a$ was the fixed width for
+the cutoff), and a potential-variation error of order $a\abs{\nabla\mu}\rho$ (since $\mu$ varies by $\sim a\abs{\nabla\mu}$
+across a block of width $a$). If we balance the two via Young's inequality, we obtain a bulk error $\eps\rho^{1+2/d}$.
+Therefore, we avoid localizing at a fixed spatial scale. Instead, we localize in the \emph{amplitude} of $\rho$ and in
+frequency. We first show that the cost of localizing in amplitude is controlled purely by $\int\abs{\nabla\sqrt\rho}^2$
+(with no $\eps$-loss). Inside each rescaled amplitude slice, we then localize in frequency and exploit a symmetry
+cancellation so that all errors linear in $\nabla\sqrt\rho$ vanish, yielding $\eps$-free local lower and upper bounds
+on the kinetic energy. Combining all localized bounds across slices then gives Theorem~\ref{thm:main}.
+
+\paragraph{Amplitude layers.}
+Fix $\eta>1$ close to $1$ and define the reference density
+$\rz=\abs{B_1}\Lambda^d$ (the density of a Fermi ball of large radius $\Lambda\gg1$, so the Fermi sphere has small
+curvature $1/\Lambda$). We partition $\R_+$ into overlapping dyadic strips
+$\eta^{\ell-1}<\sqrt{\rho(x)/\rz}<\eta^{\ell+1}$ ($\ell\in\Z$) using smooth functions $\chi_\ell$ of $\sqrt\rho$
+satisfying $\sum_\ell\chi_\ell^2=1$ (Figure~\ref{fig:layers}), so that $\rho$ stays within a narrow multiplicative
+factor of $\eta^{2\ell}\rz$ on layer~$\ell$. By the localization identity
+$\sum_\ell\abs{\nabla(\chi_\ell g)}^2=\abs{\nabla g}^2+\sum_\ell\abs{\nabla\chi_\ell}^2\abs{g}^2$, the cost of
+cutting into layers is $\sum_\ell\rho\abs{\nabla\chi_\ell}^2$. Because each $\chi_\ell$ is a smooth bump of $\eta^{-\ell}\sqrt{\rho/\rz}$, the chain rule gives
+$\abs{\nabla\chi_\ell}\le C(\eta^\ell\sqrt\rz)^{-1}\abs{\nabla\sqrt\rho}$. On the support of $\chi_\ell$ we have
+that $\sqrt\rho\approx\eta^\ell\sqrt\rz$, so the two factors end up cancelling and this cost satisfies
+$\sum_\ell\rho\abs{\nabla\chi_\ell}^2\le C\abs{\nabla\sqrt\rho}^2$ without any bulk term. Dilating space by
+$x\mapsto\eta^{-2\ell/d}x$ rescales $\eta^{2\ell}\rz$ to $\rz$ while scaling both the Thomas--Fermi and gradient terms
+by the same factor. In short, both splitting a Bessel family into layers $(\chi_\ell g_j)$ for the lower bound and gluing local families
+back together for the upper bound use this same localization cost and dilation, reducing both bounds---at a pure
+$\abs{\nabla\sqrt\rho}^2$ cost---to the local regime where $\rho$ is uniformly close to $\rz$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=0.9,yscale=1.35]
+ \fill[gray!20] (0,0.80) rectangle (10.5,1.80);
+ \draw[dashed] (0,0.80) -- (10.5,0.80);
+ \draw[dashed] (0,1.20) -- (10.5,1.20);
+ \draw[dashed] (0,1.80) -- (10.5,1.80);
+ \draw[->] (0,0) -- (10.8,0);
+ \draw[->] (0,0) -- (0,2.8);
+ \node[right] at (10.8,0) {$x$};
+ \node[above] at (0,2.8) {$\sqrt\rho$};
+ \node[left] at (0,0.80) {$\eta^{\ell-1}\sqrt{\rz}$};
+ \node[left] at (0,1.20) {$\eta^{\ell}\sqrt{\rz}$};
+ \node[left] at (0,1.80) {$\eta^{\ell+1}\sqrt{\rz}$};
+ \draw[thick] plot[smooth] coordinates {(0,0.01) (0.5,0.05) (1,0.20) (1.25,0.37) (1.5,0.62) (1.75,0.96) (2,1.37)
+  (2.25,1.81) (2.5,2.22) (2.75,2.50) (3,2.60) (3.25,2.50) (3.5,2.22) (3.75,1.83) (4,1.40) (4.25,1.01) (4.5,0.70)
+  (4.75,0.51) (5,0.43) (5.25,0.44) (5.5,0.53) (5.75,0.66) (6,0.81) (6.25,0.96) (6.5,1.07) (6.75,1.14) (7,1.14)
+  (7.25,1.09) (7.5,0.98) (7.75,0.83) (8,0.67) (8.25,0.51) (8.5,0.37) (8.75,0.25) (9,0.16) (9.5,0.06) (10,0.02) (10.5,0)};
+ \draw[line width=2.5pt] (1.65,0) -- (2.25,0);
+ \draw[line width=2.5pt] (3.77,0) -- (4.42,0);
+ \draw[line width=2.5pt] (5.99,0) -- (7.81,0);
+\end{tikzpicture}
+\caption{Amplitude layer $\ell$: the set of points $x$ where $\sqrt{\rho(x)}$ lies in the strip
+$(\eta^{\ell-1}\sqrt{\rz},\eta^{\ell+1}\sqrt{\rz})$.}\label{fig:layers}
+\end{figure}
+
+\paragraph{Local regime, transport, and symmetrization.}
+Having reduced to the local regime $\rho\approx\rz$ without incurring any $\eps$-loss, we now need to establish
+$\eps$-free lower and upper bounds on each rescaled slice (Sections~\ref{sec:patch}--\ref{sec:expansion}). In this
+regime, we write $\mu(x)=\Lambda^2+\Lambda u(x)$ with $\norm{u}_\infty\ll1$. Frequencies well inside or outside the
+Fermi sphere $\abs{\xi}=\Lambda$ are unaffected by the small potential $u$, so the main difficulty lies near the sphere
+itself. Near a point $\Lambda n$ ($\abs{n}=1$) on the Fermi sphere, writing $\xi=\Lambda n+\zeta$ with $\abs{\zeta}\le1$
+gives
+\[
+ \frac{\abs{\xi}^2-\mu(x)}{\Lambda}=2n\cdot\zeta+\frac{\abs{\zeta}^2}{\Lambda}-u(x).
+\]
+If we restrict to a smooth frequency patch around $\Lambda n$, we obtain a bounded self-adjoint patch operator $D_u$ whose
+leading term is the linear symbol $2n\cdot\zeta$ (which generates translation along the direction $n$ at speed~$2$). As
+a result, the unitary group $U_u(t)=\exp(-2\pi\ii t D_u)$ moves any frequency-localized wave packet $\varphi^x$ centered
+at $x$ away from $x$ along $n$ at speed $\approx2$, uniformly in $\norm{u}_\infty\ll1$ (Lemma~\ref{lem:transport}).
+
+Because $\varphi^x$ leaves a neighborhood of $x$ in time $O(1)$, the diagonal matrix element
+$\ip{\varphi^x}{U_u(t)\varphi^x}$ decays rapidly as $\abs{t}$ grows. Thanks to this fast decay, we can compare $U_u(t)$
+with the frozen-potential evolution $U_{u(x)}(t)$ using Duhamel's formula: $U_u(t)-U_{u(x)}(t)$ expands into a
+first-order convolution $\int k_t(z)\,[u(x+z)-u(x)]\dd z$ (times a scalar phase in $u(x)$), plus a remainder that is
+quadratic in finite differences of $u$ (Theorem~\ref{thm:expansion}). The key point is that the kernel $k_t$ is even
+($k_t(-z)=k_t(z)$). When we integrate this first-order term against a spatial weight $w(x)$, substituting
+$(x,z)\mapsto(x+z,-z)$ and averaging turns it into a bilinear form in $w(x+z)-w(x)$ and $u(x+z)-u(x)$
+(Lemma~\ref{lem:symm}). By Cauchy--Schwarz, this bilinear form is controlled by $\kin{\sqrt\rho}$. In other words, all of the errors linear in $\nabla\sqrt\rho$ end up cancelling, leaving just the quadratic $H^1$
+errors.
+
+\paragraph{Lower bound.}
+With this freezing tool in hand, we can obtain the lower bound (Section~\ref{sec:freezing}) in three steps. First, we split
+the layer-localized Bessel family $(\chi g_j)$ in frequency using a continuous partition of unity centered at
+$c\in\R^d$. On patches near the Fermi sphere, we bound $D_u\ge-(D_u)_-$, where $(D_u)_-$ is the negative part of $D_u$;
+the Bessel property then eliminates the individual functions $g_j$ and leaves an integral of
+$-\chi(x)^2\ip{\varphi_c^x}{(D_u)_-\varphi_c^x}$, where $\varphi_c^x$ is the patch wave packet centered at frequency $c$
+and position $x$. Second, we expand the scalar function $\lambda\mapsto\lambda_-$ as a cosine series so that $(D_u)_-$
+is written in terms of $U_u(t)$, and apply our Duhamel freezing theorem to replace $u$ by the constant $u(x)$ at a
+purely quadratic $H^1$ cost (Proposition~\ref{prop:freeze-low}). Integrating over $c$ recovers
+$-\int\chi^2\mathcal L(\mu)$. Finally, summing over all amplitude layers yields Theorem~\ref{thm:scalar-lower}.
+
+\paragraph{Upper bound.}
+For the upper bound (Sections~\ref{sec:projection}--\ref{sec:exactdensity}), the main challenge is that we must build a
+local Bessel family whose density equals $\rho=\rz+\dev$ \emph{exactly}, not just approximately. We handle low and high
+spatial frequencies of the perturbation $\dev$ separately. For the low frequencies of $\dev$, we take a finite cover of
+the Fermi sphere and fill the negative spectral subspace of $D_u$ on each patch. Expressing these spectral projections
+in terms of $U_u(t)$ and freezing $u$ gives a linear response in $u$, plus a small nonlinear remainder
+(Propositions~\ref{prop:response} and~\ref{prop:freeze-up}).
+
+However, we know that patch wave packets have bounded frequency width, and they cannot resolve rapid oscillations, so a
+second mechanism for the high frequencies of $\dev$ is required. To handle them, we perturb a small ball of deeply filled plane waves
+inside the Fermi ball, replacing each plane wave $e^{2\pi\ii k\cdot x}$ by $(1+v(x))e^{2\pi\ii k\cdot x}$. By
+restricting the Fourier support of $v$ to a half-space, we ensure that the perturbed frequencies land strictly outside
+the Fermi ball, so the Bessel property is preserved (Lemma~\ref{lem:exclusion}). We then mix the low-frequency patch
+family with a small weight of a thin-shell family carrying this high-frequency correction. The resulting density map is
+a contraction on a small $L^\infty$ ball (Proposition~\ref{prop:exact}), so the Banach fixed-point theorem gives a
+choice of parameters that hits the exact density $\rz+\dev$. Convexity of $y\mapsto\Kz y^{1+2/d}$ and our freezing
+estimate then bound the kinetic energy on each slice (Theorem~\ref{thm:local-upper}). Finally, we can glue the local families back together across all amplitude layers via $\chi_\ell$, giving us the
+desired result (Theorem~\ref{thm:scalar-upper}).

@@ -1,0 +1,523 @@
+\section{Exact density and proof of the upper bound}\label{sec:exactdensity}
+
+We now assemble the ingredients from the preceding sections to build a Bessel family with prescribed density and
+controlled kinetic energy. The argument proceeds in three steps. First, we use a contraction mapping to tune the
+low-frequency potential and the high-frequency correction so that our trial field has density $\rz+\dev$ exactly.
+Next, we bound the localized kinetic energy of this trial field (Theorem~\ref{thm:local-upper}) and rescale the
+construction to arbitrary density levels (Corollary~\ref{cor:upper-scaled}). Finally, we glue these local families
+across the dyadic amplitude layers of Section~\ref{sec:layers} to prove Theorem~\ref{thm:scalar-upper}, which
+completes the proof of Theorem~\ref{thm:main}.
+
+\subsection{Exact density via a fixed point}
+
+Throughout this subsection we use the constants fixed in Section~\ref{sec:constants-up}; in particular, $\wmax>0$ is
+chosen small enough that \eqref{eq:w1} and \eqref{eq:w2} hold. We work on the $L^\infty$ ball in $L^2(\R^d;\R)$ given by
+\[
+ \mathcal W=\{w\in L^2(\R^d;\R):\abs{w}\le\wmax\text{ a.e.}\}.
+\]
+Given an auxiliary function $w\in\mathcal W$, we split it into a slowly varying potential $u_w$ (carrying its low
+frequencies) and a high-frequency correction $v_w$ (carrying its complementary frequencies) by setting
+\begin{equation}\label{eq:uv}
+ u_w(x)=\nu^{-1}\int\Klow(x-y)\,w(y)\dd y
+ \qquad\text{and}\qquad
+ v_w=\frac{1}{\lambda\abs{\filled}}\,\Op(\mult)w.
+\end{equation}
+Recall that $\Klow=\iftb{\low}$, so $\nu u_w=\Op(\low)w$; meanwhile, $\ft{v_w}=0$ wherever $\mult=0$, and in
+particular on the ball $\{\abs{\xi}\le c_0\}$. Using \eqref{eq:w1} together with Lemma~\ref{lem:separation}(b), we
+obtain the uniform bounds
+\[
+ \abs{u_w}\le\nu^{-1}\norm{\Klow}_1\,\wmax=\nu^{-1}Z_0\wmax\le\vartheta_2\le\vartheta_1
+ \qquad\text{and}\qquad
+ \abs{v_w}\le Z:=\frac{\mu_{\mult}\wmax}{\lambda\abs{\filled}}\le\tfrac12.
+\]
+Notice that $u_w$ is continuous, so the first inequality holds everywhere. Replacing $v_w$ by $0$ on the null set where
+$\abs{v_w}>Z$ ensures that the second inequality holds everywhere as well; thanks to this, Setting~\ref{set:corrected}
+applies to the pair $(u_w,v_w)$.
+
+\begin{definition}[Trial field]\label{def:trial}
+For $w\in\mathcal W$, the \emph{trial field} consists of the field of the thick family $\vartheta_1$ at the potential
+$u_w$ (Lemma~\ref{lem:famfield}), multiplied by $\sqrt{1-\lambda}$, together with the corrected field $\fld^{u_w,v_w}$
+of the thin family $\vartheta_2$, multiplied by $\sqrt{\lambda}$. Its density is denoted by $\varrho_w$.
+\end{definition}
+
+By Lemmas~\ref{lem:famfield}, \ref{lem:exclusion}, and~\ref{lem:fieldrules}(b), the trial field is a Bessel field whose
+density is the convex combination
+\begin{equation}\label{eq:exact:mix}
+ \varrho_w=(1-\lambda)\,\dens{\vartheta_1}{u_w}+\lambda\,\bigabs{\fld^{u_w,v_w}}^2.
+\end{equation}
+Recall from \eqref{eq:densexp} that each family admits the expansion
+\[
+ \dens{\vartheta_i}{u_w}=\rz+\nu u_w+\Lin_i w+\NL{\vartheta_i}{u_w},
+ \qquad
+ \Lin_i w(x)=\int\resp^{\vartheta_i}(z)\,\dz{z}u_w(x)\dd z
+ \qquad(i=1,2),
+\]
+while by Lemma~\ref{lem:corrdens} the correction on the thin family adds $2\abs{\filled}\re v_w+\quadr{v_w}$. We want
+the two leading linear pieces $\nu u_w$ and $2\lambda\abs{\filled}\re v_w$ to sum back to $w$. To compute $\re v_w$, we
+first record how complex conjugation acts on real-valued Fourier multipliers.
+
+\begin{lemma}[Complex conjugation]\label{lem:conjmult}
+Let $m\in C_c^\infty(\R^d;\R)$ and $w\in L^2(\R^d;\R)$, and set $m^-(\xi)=m(-\xi)$. Then
+\[
+ \conj{\Op(m)w}=\Op(m^-)w\qquad\text{a.e.}
+\]
+In particular, $\Op(m)w$ is real a.e.\ if $m$ is even.
+\end{lemma}
+
+\begin{proof}
+Since $w$ is real-valued, its Fourier transform satisfies $\conj{\ft{w}(-\xi)}=\ft{w}(\xi)$. For any $f\in\LL$, the
+Fourier transform of $\conj{f}$ at $\xi$ is $\conj{\ft{f}(-\xi)}$. Applying this to $f=\Op(m)w$ gives
+$\conj{m(-\xi)\,\ft{w}(-\xi)}=m(-\xi)\,\ft{w}(\xi)$, which is the Fourier transform of $\Op(m^-)w$.
+\end{proof}
+
+Because $\mult-\frac12\in C_c^\infty(\R^d;\R)$ and $w$ is real-valued, applying Lemma~\ref{lem:conjmult} to
+$\mult-\frac12$ yields $\conj{\Op(\mult)w}=\Op(\mult^-)w$ a.e. Combined with the identity
+$\mult(\xi)+\mult(-\xi)=1-\low(\xi)$ from Lemma~\ref{lem:separation}(a), this gives
+\begin{equation}\label{eq:exact:real}
+ 2\lambda\abs{\filled}\re v_w=\Op(\mult)w+\conj{\Op(\mult)w}=\Op(\mult+\mult^-)w=\Op(1-\low)w.
+\end{equation}
+Adding this to $\nu u_w=\Op(\low)w$, we see that $\nu u_w+2\lambda\abs{\filled}\re v_w=w$. Substituting the expansions
+into \eqref{eq:exact:mix}, we obtain $\varrho_w=\rz+w+\mathcal N(w)$, where the remainder $\mathcal N(w)$ collects all
+small linear and nonlinear terms:
+\begin{equation}\label{eq:calN}
+ \mathcal N(w)=(1-\lambda)\bigl(\Lin_1 w+\NL{\vartheta_1}{u_w}\bigr)
+ +\lambda\bigl(\Lin_2 w+\NL{\vartheta_2}{u_w}+\quadr{v_w}\bigr).
+\end{equation}
+
+Our next lemma shows that $\mathcal N$ is a strict contraction on $\mathcal W$ in $L^2$ that maps $\mathcal W$ into
+the ball of radius $\frac12\wmax$ and commutes with translations.
+
+\begin{lemma}[The remainder of the density]\label{lem:remainder}\leavevmode
+\begin{enumerate}[label=(\alph*),beginpenalty=10000]
+\item For every $w\in\mathcal W$, the function $\mathcal N(w)$ is real and measurable.
+\item One has $\varrho_w=\rz+w+\mathcal N(w)$ a.e.
+\item For all $w,w'\in\mathcal W$, one has $\norm{\mathcal N(w)-\mathcal N(w')}\le\frac12\norm{w-w'}$.
+\item One has $\mathcal N(0)=0$ a.e.\ and $\abs{\mathcal N(w)}\le\frac12\wmax$ a.e.\ for all $w\in\mathcal W$; in
+particular, $\mathcal N(w)\in\mathcal W$.
+\item The map $\mathcal N$ commutes with translations: $\mathcal N(w(\cdot+y))=\mathcal N(w)(\cdot+y)$ a.e.\ for
+every $y\in\R^d$.
+\end{enumerate}
+\end{lemma}
+
+Before proving Lemma~\ref{lem:remainder}, we record an elementary $L^1$ difference estimate that will let us control
+the linear terms $\Lin_i w$ by moving the difference onto the smooth kernel $\Klow$.
+
+\begin{lemma}[Differences in $L^1$]\label{lem:diffL1}
+If $K\in C^1(\R^d;\C)$ and $z\in\R^d$, then $\int\abs{K(x+z)-K(x)}\dd x\le\abs{z}\int\abs{\nabla K}\dd x$ in
+$[0,\infty]$.
+\end{lemma}
+
+\begin{proof}
+By the fundamental theorem of calculus, $\abs{K(x+z)-K(x)}\le\abs{z}\int_0^1\abs{\nabla K(x+sz)}\dd s$. Integrating
+over $x\in\R^d$ and applying Tonelli's theorem gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:remainder}]
+Part~(a) follows directly from the definitions (using Lemma~\ref{lem:famprops}(e), \eqref{eq:densexp}, and
+Lemma~\ref{lem:corrdens}), and part~(b) was established just before the lemma. It remains to prove~(c)--(e). We bound
+the linear and nonlinear terms in \eqref{eq:calN} separately.
+
+\emph{Linear terms.} Moving the difference $\dz{z}$ onto the smooth kernel $\Klow$ and applying Lemma~\ref{lem:diffL1},
+we find that
+\[
+ \dz{z}u_w(x)=\nu^{-1}\int\dz{z}\Klow(y)\,w(x-y)\dd y,
+ \qquad
+ \int\abs{\dz{z}\Klow(y)}\dd y\le\abs{z}\norm{\nabla\Klow}_1=\abs{z}\,c_0Z_1.
+\]
+It follows that $\abs{\Lin_i w(x)}\le\int\mathsf k_i(y)\,\abs{w(x-y)}\dd y$, where the nonnegative kernel
+$\mathsf k_i(y):=\nu^{-1}\int\abs{\resp^{\vartheta_i}(z)}\,\abs{\dz{z}\Klow(y)}\dd z$ satisfies, by
+Lemma~\ref{lem:famprops}(b),
+\[
+ \norm{\mathsf k_i}_1\le\nu^{-1}\int\abs{\resp^{\vartheta_i}(z)}\,\abs{z}\,c_0Z_1\dd z\le\nu^{-1}M_ic_0Z_1.
+\]
+Using Young's inequality for the $L^2$ norm and the bound $\abs{w}\le\wmax$ for the $L^\infty$ norm, we obtain
+\[
+ \norm{\Lin_i w}\le\nu^{-1}M_ic_0Z_1\norm{w}
+ \qquad\text{and}\qquad
+ \abs{\Lin_i w}\le\nu^{-1}M_ic_0Z_1\,\wmax.
+\]
+By our choice of $c_0$ and $\lambda$ in Section~\ref{sec:constants-up}, we have $\nu^{-1}M_1c_0Z_1\le\frac18$ and
+$\lambda\nu^{-1}M_2c_0Z_1\le\frac18$. As a result, each of $(1-\lambda)\Lin_1 w$ and $\lambda\Lin_2 w$ has $L^2$ norm
+at most $\frac18\norm{w}$ and modulus at most $\frac18\wmax$; by linearity, the same $L^2$ bound holds for differences
+$w-w'$.
+
+\emph{Nonlinear terms.} Recall $I_x(h)=\int W(z)\abs{h(x+z)}\dd z$ from \eqref{eq:Ix} and $W_0=\int W$. By
+Lemma~\ref{lem:famprops}(c), we have
+\[
+ \bigabs{\NL{\vartheta_i}{u_w}(x)-\NL{\vartheta_i}{u_{w'}}(x)}
+ \le\Gamma_i\,\bigl[I_x(u_w)+I_x(u_{w'})\bigr]\,I_x(u_w-u_{w'}).
+\]
+Since both $\abs{u_w}$ and $\abs{u_{w'}}$ are bounded by $\nu^{-1}Z_0\wmax$, the bracketed factor is at most
+$2W_0\nu^{-1}Z_0\wmax$. Meanwhile, Young's inequality and $0\le\low\le1$ give
+\[
+ \norm{x\mapsto I_x(u_w-u_{w'})}\le W_0\norm{u_w-u_{w'}}\le W_0\nu^{-1}\norm{w-w'}.
+\]
+Combining these two estimates yields
+$\norm{\NL{\vartheta_i}{u_w}-\NL{\vartheta_i}{u_{w'}}}\le 2\Gamma_i W_0^2 Z_0\nu^{-2}\wmax\norm{w-w'}$. Taking $w'=0$
+in the pointwise estimate also gives $\abs{\NL{\vartheta_i}{u_w}}\le\Gamma_i(W_0\nu^{-1}Z_0\wmax)^2$.
+
+For the quadratic correction $\quadr{v_w}$, recall that $\abs{v_w}\le Z=\mu_{\mult}\wmax/(\lambda\abs{\filled})$, and
+since $0\le\mult\le1$, we have $\norm{v_w-v_{w'}}\le(\lambda\abs{\filled})^{-1}\norm{w-w'}$. By
+\eqref{eq:filled:quadbounds}, it follows that
+\[
+ \lambda\norm{\quadr{v_w}-\quadr{v_{w'}}}\le 8Z\norm{w-w'}
+ \qquad\text{and}\qquad
+ \lambda\abs{\quadr{v_w}}\le\tfrac{13}{4}\,\lambda\abs{\filled}Z^2.
+\]
+Summing the three nonlinear contributions in \eqref{eq:calN} and using $0<\lambda<1$ together with \eqref{eq:w2}, we
+see that the combined nonlinear part has $L^2$ Lipschitz constant at most $\frac14$ and modulus at most
+$\frac14\wmax$.
+
+\emph{Conclusion.} Adding the linear and nonlinear bounds gives $\frac18+\frac18+\frac14=\frac12$, which proves~(c)
+and the supremum bound in~(d). Since $w=0$ implies $u_w=0$ and $v_w=0$, we have $\mathcal N(0)=0$ a.e.; applying~(c)
+with $w'=0$ then shows that $\mathcal N(w)\in L^2(\R^d;\R)$, and hence $\mathcal N(w)\in\mathcal W$. Finally, Fourier
+multipliers commute with translations, so $u_{w(\cdot+y)}=u_w(\cdot+y)$ and $v_{w(\cdot+y)}=v_w(\cdot+y)$ a.e. Using
+Lemma~\ref{lem:famprops}(e), \eqref{eq:densexp}, and the definitions of $\Lin_i$ and $\quadr{\cdot}$, we see that
+every term in \eqref{eq:calN} commutes with translations, proving~(e).
+\end{proof}
+
+To solve $w+\mathcal N(w)=\dev$ on $\mathcal W$, we apply Banach's fixed-point theorem.
+
+\begin{lemma}[Fixed point]\label{lem:fixedpoint}
+Let $\mathcal F:\mathcal W\to\mathcal W$ satisfy $\norm{\mathcal F(w)-\mathcal F(w')}\le\frac12\norm{w-w'}$ for all
+$w,w'\in\mathcal W$. Then there exists $w\in\mathcal W$ such that $\mathcal F(w)=w$.
+\end{lemma}
+
+\begin{proof}
+Since $\mathcal W$ is a closed subset of the complete metric space $L^2(\R^d;\R)$, Banach's fixed-point theorem gives a
+unique fixed point $w\in\mathcal W$.
+\end{proof}
+
+We can now solve the exact-density equation for any small perturbation $\dev$ and transfer its gradient constant to
+$w$, $u_w$, and $v_w$.
+
+\begin{proposition}[Exact density]\label{prop:exact}
+Let $\dev:\R^d\to\R$ be measurable with $\dev\in L^2$ and $\abs{\dev}\le\frac12\wmax$, and let $A_1<\infty$ be a
+gradient constant of $\dev$. Then there exists $w\in\mathcal W$ such that
+\[
+ \varrho_w=\rz+\dev\qquad\text{a.e.}
+\]
+Moreover, with $u=u_w$ and $v=v_w$, the numbers
+\[
+ 4A_1\ \text{for}\ w,\qquad
+ A_u=\frac{4A_1}{\nu^2}\ \text{for}\ u,\qquad
+ A_v=\frac{4A_1}{(\lambda\abs{\filled})^2}\ \text{for}\ v
+\]
+are gradient constants, and $\norm{v}^2\le\dfrac{d}{4\pi^2c_0^2}\,A_v$.
+\end{proposition}
+
+\begin{proof}
+Define $\mathcal F(w):=\dev-\mathcal N(w)$ on $\mathcal W$. By Lemma~\ref{lem:remainder}(c)--(d), we have
+$\abs{\mathcal F(w)}\le\frac12\wmax+\frac12\wmax=\wmax$ a.e., so $\mathcal F$ maps $\mathcal W$ into itself with $L^2$
+Lipschitz constant $\frac12$. Lemma~\ref{lem:fixedpoint} therefore produces $w\in\mathcal W$ satisfying
+$w+\mathcal N(w)=\dev$, which by Lemma~\ref{lem:remainder}(b) means $\varrho_w=\rz+\dev$ a.e.
+
+To bound the gradient constants, fix $y\in\R^d$ and set $w_y:=w(\cdot+y)$. By translation equivariance of $\mathcal N$
+(Lemma~\ref{lem:remainder}(e)), we have $w_y=\dev(\cdot+y)-\mathcal N(w_y)$. Subtracting $w=\dev-\mathcal N(w)$ and
+applying Lemma~\ref{lem:remainder}(c) gives
+\[
+ \norm{w_y-w}\le\norm{\dz{y}\dev}+\norm{\mathcal N(w_y)-\mathcal N(w)}\le\norm{\dz{y}\dev}+\tfrac12\norm{w_y-w}.
+\]
+Rearranging yields $\norm{\dz{y}w}\le 2\norm{\dz{y}\dev}$, and hence $\norm{\dz{y}w}^2\le 4\abs{y}^2A_1$, so $4A_1$ is
+a gradient constant of $w$. Because $u=\nu^{-1}\Op(\low)w$ and $v=(\lambda\abs{\filled})^{-1}\Op(\mult)w$ commute with
+translations and satisfy $0\le\low\le1$ and $0\le\mult\le1$, we immediately get
+$\norm{\dz{y}u}\le\nu^{-1}\norm{\dz{y}w}$ and $\norm{\dz{y}v}\le(\lambda\abs{\filled})^{-1}\norm{\dz{y}w}$, which give
+the gradient constants $A_u$ and $A_v$. Finally, since $\ft{v}=0$ on $\{\abs{\xi}\le c_0\}$, Lemma~\ref{lem:highfreq}
+yields $\norm{v}^2\le c_0^{-2}\kin{v}\le\frac{d}{4\pi^2c_0^2}\,A_v$.
+\end{proof}
+
+\subsection{The local upper bound}\label{sec:upper-local}
+
+We next estimate the localized kinetic energy of the trial field produced by Proposition~\ref{prop:exact}.
+
+\begin{theorem}[Local upper bound]\label{thm:local-upper}
+There is a finite constant $C$, depending only on $d$, with the following property. Let $\dev:\R^d\to\R$ be measurable
+with $\dev\in L^2$ and $\abs{\dev}\le\frac12\wmax$, let $A_1<\infty$ be a gradient constant of $\dev$, and set
+$\target=\rz+\dev$. Then there exists a countable family $(\psi_k)$ of bounded measurable functions $\R^d\to\C$ such
+that:
+\begin{enumerate}[label=(\roman*)]
+\item For all $g\in L^1\cap L^2$, one has $\sum_k\bigabs{\int\conj{\psi_k}\,g\dd x}^2\le\norm{g}^2$.
+\item The density satisfies $\sum_k\abs{\psi_k}^2=\target$ a.e.
+\item For every measurable $\chi:\R^d\to[0,1]$ with $\chi\in L^2$ and a gradient constant $A_\chi<\infty$,
+\begin{equation}\label{eq:local-upper}
+ 4\pi^2\sum_k\kin{\chi\psi_k}\le 4\pi^2\Kz\int\chi^2(\target)^{1+2/d}\dd x+C(A_\chi+A_1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $w\in\mathcal W$ be the fixed point given by Proposition~\ref{prop:exact} for $\dev$, and put $u=u_w$ and $v=v_w$.
+Then $\ft{v}=0$ on $\{\abs{\xi}\le c_0\}$, and the gradient constants $A_u$ and $A_v$ satisfy
+\begin{equation}\label{eq:upper-local:small}
+ A_u+A_v+\norm{v}^2\le C A_1.
+\end{equation}
+Let $\fld=(\cmp_a)$ be the trial field associated with $w$ (Definition~\ref{def:trial}), so $\fld$ is a Bessel field
+with $\sum_a\norm{\cmp_a(x)}^2=\target(x)$ a.e. Fixing a countable orthonormal basis $(o_k)$ of $\LL$, we set
+$\psi_{a,k}(x):=\ip{o_k}{\cmp_a(x)}$. By Lemma~\ref{lem:fieldrules}(c), this countable family immediately satisfies
+(i) and (ii).
+
+To prove~(iii), we first establish two separate estimates: a localized kinetic-energy bound in terms of the ideal
+energy density $\Eid(u)$,
+\begin{equation}\label{eq:upper-local:energy}
+ 4\pi^2\sum_{a,k}\kin{\chi\psi_{a,k}}\le 4\pi^2\int\chi^2\,\Eid(u)\dd x+C(A_\chi+A_1),
+\end{equation}
+and a weighted comparison between the ideal density $\Nid(u)$ and the exact density $\target$,
+\begin{equation}\label{eq:upper-local:density}
+ \Bigabs{\int\chi^2(\Lambda^2+\Lambda u)\bigl(\Nid(u)-\target\bigr)\dd x}\le C(A_\chi+A_1).
+\end{equation}
+We then combine \eqref{eq:upper-local:energy} and \eqref{eq:upper-local:density} using the convexity of
+$y\mapsto\Kz y^{1+2/d}$.
+
+\emph{Separating the cutoff.} Fix a coordinate direction $e_i$ and a step $t\in(0,1]$. Write $x'=x+te_i$ and
+$\delta f(x)=f(x')-f(x)$. For any real numbers $c,c'\in\R$ and Hilbert-space vectors $p,p'$, expanding both sides
+verifies the algebraic identity
+\[
+ \norm{c'p'-cp}^2=cc'\,\norm{p'-p}^2+(c'-c)\bigl(c'\norm{p'}^2-c\norm{p}^2\bigr).
+\]
+Applying this identity with $c=\chi(x)$ and $c'=\chi(x')$, together with $p=\cmp_a(x)$ and $p'=\cmp_a(x')$, summing
+over $a$, and setting $\mathsf w_i(x):=\chi(x)\,\chi(x+te_i)$, we obtain a.e.\
+\begin{equation}\label{eq:upper-local:product}
+ \sum_a\norm{\delta(\chi\cmp_a)}^2=\mathsf w_i\sum_a\norm{\delta\cmp_a}^2+\delta\chi\cdot\delta(\chi\target).
+\end{equation}
+To control the second term on the right-hand side, note that
+$\delta(\chi\target)(x)=\chi(x')\,\delta\dev(x)+\target(x)\,\delta\chi(x)$ with $0\le\chi\le1$ and
+$0\le\target\le2\rz$. Applying the Cauchy--Schwarz inequality therefore gives
+\[
+ \int\abs{\delta\chi\cdot\delta(\chi\target)}\dd x
+ \le\norm{\delta\chi}\,\norm{\delta\dev}+2\rz\norm{\delta\chi}^2
+ \le t^2\bigl(A_\chi^{1/2}A_1^{1/2}+2\rz A_\chi\bigr)\le Ct^2(A_\chi+A_1).
+\]
+
+\emph{Energy of the field components.} The shifted weight $\mathsf w_i$ takes values in $[0,1]$, satisfies
+$\int\mathsf w_i\dd x\le\int\chi^2\dd x$ by Cauchy--Schwarz, and has gradient constant $4A_\chi$ by
+Lemma~\ref{lem:gradrules}(d). We now bound $\int\mathsf w_i\norm{\delta\cmp}^2\dd x$ for each of the three types of
+components appearing in $\fld$, before inserting the mixture weights $1-\lambda$ and $\lambda$.
+
+First, for the filled states of the thick family, we have $\ft{\cmp(x)}(\xi)=\ee(-x\cdot\xi)\,\omega_{\vartheta_1}(\xi)^{1/2}$.
+Using the elementary bound $\abs{\ee(-t\xi_i)-1}\le 2\pi t\abs{\xi_i}$, we obtain
+\[
+ \norm{\delta\cmp(x)}^2=\int\omega_{\vartheta_1}\abs{\ee(-t\xi_i)-1}^2\dd\xi\le 4\pi^2t^2\int\omega_{\vartheta_1}\xi_i^2\dd\xi.
+\]
+
+Second, consider a patch component $\cmp(x)=B_n\varphi^x$ of either family, where $\varphi=\varphi_n^{\vartheta}$ and
+$B_n^*B_n=\Proj_n(u)$. Expanding $\ee(-t\xi_i)=1-2\pi\ii t\xi_i+O(t^2)$ and applying Lemma~\ref{lem:fieldrules}(d)
+yields $\delta\cmp(x)=-2\pi\ii t\,B_n(\varphi_{n,i}^{\vartheta})^x+O(t^2)$ uniformly in $x$, where
+$\varphi_{n,i}^{\vartheta}$ has Fourier transform $\xi_i\phi_n^{\vartheta}$ (supported in $\{\abs{\xi}\le\Lambda+1\}$).
+By \eqref{eq:pd}, it follows that
+\[
+ t^{-2}\norm{\delta\cmp(x)}^2
+ =4\pi^2\,\bigip{(\varphi_{n,i}^{\vartheta})^x}{\Proj_n(u)(\varphi_{n,i}^{\vartheta})^x}+O(t)
+ =4\pi^2\,\pd{\varphi_{n,i}^{\vartheta}}{u}(x)+O(t)
+\]
+uniformly in $x$. Moreover, $\int\abs{\mathsf w_i-\chi^2}\dd x\le\int\chi\abs{\delta\chi}\dd x\le t\,\norm{\chi}A_\chi^{1/2}$,
+so when we integrate against $\mathsf w_i$ we may replace $\mathsf w_i$ by $\chi^2$ at an additional cost of $O(t^3)$
+(with an implicit constant depending on $\norm{\chi}$ and $A_\chi$, but not on $t$).
+
+Third, for the filled states $\cmp_0$ and $\cmp_*$ of the thin family in \eqref{eq:corrected},
+Lemma~\ref{lem:correnergy} with weight $\mathsf w_i$ gives
+\begin{align*}
+ \int\mathsf w_i\bigl(\norm{\delta\cmp_0}^2+\norm{\delta\cmp_*}^2\bigr)\dd x
+ &\le 4\pi^2t^2\int\mathsf w_i\dd x\int\omega_{\vartheta_2}\xi_i^2\dd\xi\\
+ &\quad+Ct^2\Bigl\{A_v+\Bigabs{\int\mathsf w_i v\dd x}+\norm{v}^2+\bigl(A_\chi^{1/2}+A_v^{1/2}\bigr)\norm{v}\Bigr\}.
+\end{align*}
+Because $\ft{v}=0$ on $\{\abs{\xi}\le c_0\}$, Lemma~\ref{lem:highfreq} bounds the linear integral by
+\[
+ \Bigabs{\int\mathsf w_i v\dd x}\le c_0^{-1}\,\kin{\mathsf w_i}^{1/2}\,\norm{v}\le CA_\chi^{1/2}\norm{v}\le C(A_\chi+A_1).
+\]
+Using \eqref{eq:upper-local:small}, every remaining term inside the braces is likewise bounded by $C(A_\chi+A_1)$.
+
+We now combine all components with weights $1-\lambda$ and $\lambda$ and sum over $i=1,\dots,d$. Recall from
+\eqref{eq:dens} that the energy density of a family of thickness $\vartheta$ is
+\[
+ \sum_{i=1}^d\Bigl(\int\omega_{\vartheta}\,\xi_i^2\dd\xi+\sum_{n\in\mathcal C}\pd{\varphi_{n,i}^{\vartheta}}{u}(x)\Bigr)=\ener{\vartheta}{u}(x).
+\]
+Setting $\epsilon_{\mathrm{mix}}:=(1-\lambda)\ener{\vartheta_1}{u}+\lambda\,\ener{\vartheta_2}{u}$, substituting our
+component bounds into \eqref{eq:upper-local:product}, and applying Lemma~\ref{lem:fieldrules}(c), we obtain
+\[
+ \sum_{i=1}^d\sum_{a,k}\norm{\delta(\chi\psi_{a,k})}^2
+ \le 4\pi^2t^2\int\chi^2\,\epsilon_{\mathrm{mix}}\dd x+Ct^2(A_\chi+A_1)+O(t^3).
+\]
+Dividing by $t^2$ and letting $t\to0$, Lemma~\ref{lem:diffquot}(b) yields
+\[
+ 4\pi^2\sum_{a,k}\kin{\chi\psi_{a,k}}\le 4\pi^2\int\chi^2\,\epsilon_{\mathrm{mix}}\dd x+C(A_\chi+A_1).
+\]
+Finally, applying Lemma~\ref{lem:famprops}(d) with the weight $\chi^2$ replaces both $\ener{\vartheta_1}{u}$ and
+$\ener{\vartheta_2}{u}$ by the ideal energy density $\Eid(u)$ at an error of at most
+$C(A_\chi+A_u)\le C(A_\chi+A_1)$, establishing \eqref{eq:upper-local:energy}.
+
+\emph{Comparison of the densities.} Define the weight $f:=\chi^2(\Lambda^2+\Lambda u)$. Since $\abs{u}\le\frac12$ and
+$\Lambda\ge1$, and since $\chi\in L^2$ takes values in $[0,1]$, we have $f\in L^1\cap L^2$ with $0\le f\le 2\Lambda^2$; by
+Lemma~\ref{lem:gradrules}, $f$ has a gradient constant $A_f\le C(A_\chi+A_u)\le C(A_\chi+A_1)$. By
+Definition~\ref{def:trial} and Lemma~\ref{lem:corrdens}, the difference between the exact and ideal densities splits as
+\[
+ \target-\Nid(u)=(1-\lambda)\bigl(\dens{\vartheta_1}{u}-\Nid(u)\bigr)
+ +\lambda\bigl(\dens{\vartheta_2}{u}-\Nid(u)\bigr)
+ +2\lambda\abs{\filled}\re v+\lambda\,\quadr{v}\qquad\text{a.e.}
+\]
+Integrating against $f$, we bound the three types of terms separately:
+\begin{itemize}
+\item By Lemma~\ref{lem:famprops}(d), we have $\bigabs{\int f\,\bigl(\dens{\vartheta_j}{u}-\Nid(u)\bigr)\dd x}\le C(A_f+A_u)$
+for $j=1,2$.
+\item Since $\ft{v}=0$ on $\{\abs{\xi}\le c_0\}$, Lemma~\ref{lem:highfreq} gives
+$\bigabs{\int f\re v\dd x}\le c_0^{-1}\kin{f}^{1/2}\norm{v}\le C(A_f+\norm{v}^2)$.
+\item Since $f$ is bounded and $\norm{\quadr{v}}_1\le C\norm{v}^2$ by Lemma~\ref{lem:corrdens}, we have
+$\bigabs{\int f\,\quadr{v}\dd x}\le C\norm{v}^2$.
+\end{itemize}
+By \eqref{eq:upper-local:small}, each of these bounds is at most $C(A_\chi+A_1)$, which proves
+\eqref{eq:upper-local:density}.
+
+\emph{Convexity.} Because the function $y\mapsto\Kz\,y^{1+2/d}$ is convex on $[0,\infty)$, its tangent line lies below
+its graph: for every $y\ge0$ and $y_0>0$,
+\[
+ \Kz\,y^{1+2/d}\ge\Kz\,y_0^{1+2/d}+\Kz\bigl(1+\tfrac2d\bigr)y_0^{2/d}\,(y-y_0).
+\]
+Evaluating at $y_0=\Nid(u(x))$ and $y=\target(x)$ and recalling from \eqref{eq:NE} that $\Kz y_0^{1+2/d}=\Eid(u)$ and
+$\Kz(1+\frac2d)y_0^{2/d}=\Lambda^2+\Lambda u$, we obtain the pointwise inequality
+\[
+ \Eid(u)\le\Kz(\target)^{1+2/d}+(\Lambda^2+\Lambda u)\bigl(\Nid(u)-\target\bigr).
+\]
+Multiplying by $\chi^2$, integrating over $\R^d$, and combining with \eqref{eq:upper-local:energy} and
+\eqref{eq:upper-local:density} yields \eqref{eq:local-upper}.
+\end{proof}
+
+By rescaling length units, Theorem~\ref{thm:local-upper} immediately extends to any reference density level $K^d\rz$.
+
+\begin{corollary}[Every scale]\label{cor:upper-scaled}
+Let $K>0$, and let $\dev$ and $\chi$ be as in Theorem~\ref{thm:local-upper}, with gradient constants $A_1<\infty$ and
+$A_\chi<\infty$. Then there exists a countable family $(\psi_k)$ of bounded measurable functions satisfying~(i) of
+Theorem~\ref{thm:local-upper}, with density $\sum_k\abs{\psi_k}^2=K^d(\rz+\dev)$ a.e., such that
+\begin{equation}\label{eq:upper-scaled}
+ 4\pi^2\sum_k\kin{\chi\psi_k}\le 4\pi^2\Kz\int\chi^2\bigl(K^d(\rz+\dev)\bigr)^{1+2/d}\dd x+CK^d(A_\chi+A_1).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Under the dilation $y=Kx$, the stretched functions $\dev(\cdot/K)$ and $\chi(\cdot/K)$ have gradient constants
+$K^{d-2}A_1$ and $K^{d-2}A_\chi$. Let $(\psi_k^K)$ be the family provided by Theorem~\ref{thm:local-upper} for
+$\dev(\cdot/K)$, and define $\psi_k(x):=K^{d/2}\,\psi_k^K(Kx)$. Because the unitary dilation $f\mapsto K^{d/2}f(K\,\cdot)$
+preserves the $L^2$ norm and multiplies $\kin{\cdot}$ by $K^2$, the rescaled family $(\psi_k)$ still satisfies~(i) and
+has density $K^d(\rz+\dev)$ a.e. Multiplying \eqref{eq:local-upper} for the stretched functions by $K^2$ turns the
+error into $CK^2\cdot K^{d-2}(A_\chi+A_1)=CK^d(A_\chi+A_1)$, while the change of variables $y=Kx$ in the main integral
+contributes an extra factor of $K^d$, giving $K^{d+2}=(K^d)^{1+2/d}$ and hence \eqref{eq:upper-scaled}.
+\end{proof}
+
+\subsection{Proof of the upper bound}\label{sec:upper-conclusion}
+
+We are now ready to prove Theorem~\ref{thm:scalar-upper} by gluing the scaled local families across all amplitude
+layers. Let $r:\R^d\to[0,\infty)$ be a Borel function with $r\in L^2$ and
+$P:=4\pi^2\kin{r}=\int\abs{\nabla r}^2\dd x<\infty$. Fix the layer ratio
+\[
+ \eta=\Bigl(1+\frac{\wmax}{2\rz}\Bigr)^{1/2}>1,
+\]
+chosen so that $\rz(\eta^2-1)=\frac12\wmax$. Following Section~\ref{sec:layers}, we define for each $\ell\in\Z$ the
+normalized amplitude, layer cutoff, and spatial scale by
+\begin{equation}\label{eq:upper-conclusion:layer}
+ y_\ell=\rz^{-1/2}\eta^{-\ell}\,r,\qquad
+ \chi_\ell=\Phi_1(y_\ell),\qquad
+ K_\ell=\eta^{2\ell/d}.
+\end{equation}
+By Lemma~\ref{lem:partition}, the cutoff $\chi_\ell(x)$ is nonzero only where $\eta^{-1}<y_\ell(x)<\eta$, and
+$\sum_{\ell\in\Z}\chi_\ell^2=\one{\{r>0\}}$. Since $K_\ell^d=\eta^{2\ell}$, we can write
+$r^2=K_\ell^d\bigl(\rz+\rz(y_\ell^2-1)\bigr)$. To apply Corollary~\ref{cor:upper-scaled} in layer~$\ell$, we need a
+perturbation that agrees with $\rz(y_\ell^2-1)$ on the layer $[\eta^{-1},\eta]$ while vanishing outside
+$[\eta^{-2},\eta^2]$ so that it stays globally bounded by $\frac12\wmax$ and square-integrable. To this end, we
+introduce the profile
+\begin{equation}\label{eq:Phi4}
+ \Phi_4(y)=\rz\bigl(\clip{y}^2-1\bigr)\,\ramp(\eta^2y)\,\bigl(1-\ramp(y/\eta)\bigr)\qquad(y\ge0),
+\end{equation}
+illustrated in Figure~\ref{fig:upper-conclusion:profile}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+ \fill[black!10] (2,-1) rectangle (4.5,1.9);
+ \draw[->] (0,0) -- (8,0) node[right] {$y$};
+ \draw[->] (0,-1) -- (0,2.3) node[left] {$\Phi_4(y)$};
+ \draw[thick] (0,0) -- (1.333,0) -- (2,-0.667) .. controls (2.833,-0.222) and (3.667,0.5) .. (4.5,1.5) -- (6.75,0) -- (7.7,0);
+ \draw[dashed] (0,1.5) -- (4.5,1.5);
+ \node[left] at (0,1.5) {$\frac12\wmax$};
+ \draw (1.333,0.08) -- (1.333,-0.08);
+ \node[above] at (1.2,0.05) {$\eta^{-2}$};
+ \draw (2,0.08) -- (2,-0.08);
+ \node[above] at (2.1,0.05) {$\eta^{-1}$};
+ \draw (3,0.08) -- (3,-0.08);
+ \node[below] at (3.05,-0.05) {$1$};
+ \draw (4.5,0.08) -- (4.5,-0.08);
+ \node[below] at (4.5,-0.05) {$\eta$};
+ \draw (6.75,0.08) -- (6.75,-0.08);
+ \node[below] at (6.75,-0.05) {$\eta^2$};
+ \node at (3.25,-0.8) {\small layer};
+\end{tikzpicture}
+\caption{The profile $\Phi_4$. On the shaded interval $[\eta^{-1},\eta]$, where $\Phi_1$ is supported,
+$\Phi_4(y)=\rz(y^2-1)$; outside, it returns linearly to $0$.}\label{fig:upper-conclusion:profile}
+\end{figure}
+
+\begin{lemma}[The profile $\Phi_4$]\label{lem:profile-up}\leavevmode
+\begin{enumerate}[label=(\alph*),beginpenalty=10000]
+\item One has $\Phi_4(y)=\rz(y^2-1)$ for $\eta^{-1}\le y\le\eta$, while $\Phi_4=0$ on $[0,\eta^{-2}]$ and on
+$[\eta^2,\infty)$.
+\item Everywhere on $[0,\infty)$, one has $\abs{\Phi_4}\le\rz(\eta^2-1)=\frac12\wmax$.
+\item The function $\Phi_4$ is Lipschitz with constant $L_4=\rz\bigl(2\eta+(\eta+1)(\eta^2+\eta^{-1})\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) follows immediately from \eqref{eq:Phi4}, since both ramp factors equal $1$ and $\clip{y}=y$ on
+$[\eta^{-1},\eta]$. For~(b), observe that $\eta^{-2}-1\le\clip{y}^2-1\le\eta^2-1$ and
+$1-\eta^{-2}=\eta^{-2}(\eta^2-1)\le\eta^2-1$. For~(c), the factor $\rz(\clip{y}^2-1)$ is bounded by $\rz(\eta^2-1)$
+with Lipschitz constant $2\eta\rz$, whereas the product of the two $[0,1]$-valued ramp factors has Lipschitz constant
+$(\eta^2+\eta^{-1})/(\eta-1)$. By the product rule for Lipschitz functions, this yields the total Lipschitz constant
+$2\eta\rz+\rz(\eta^2-1)(\eta^2+\eta^{-1})/(\eta-1)=L_4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar-upper}]
+For each $\ell\in\Z$, set $\varrho_{1,\ell}:=\Phi_4(y_\ell)$ and define
+\[
+ A_\ell:=4\pi^2\kin{\chi_\ell}
+ \qquad\text{and}\qquad
+ A'_\ell:=4\pi^2\kin{\varrho_{1,\ell}}.
+\]
+Applying Lemma~\ref{lem:layergrad} to $\Phi_1$ (with $m=1$) and to $\Phi_4$ (with $m=2$, using
+Lemma~\ref{lem:profile-up}(a) and~(c)), we deduce that $\chi_\ell$ and $\varrho_{1,\ell}$ belong to $L^2(\R^d)$ with
+gradient constants $A_\ell$ and $A'_\ell$, respectively, and satisfy
+\begin{equation}\label{eq:upper-conclusion:grad}
+ \sum_{\ell\in\Z}\eta^{2\ell}(A_\ell+A'_\ell)\le(2L_1^2+4L_4^2)\,\rz^{-1}P=CP.
+\end{equation}
+
+Thanks to Lemma~\ref{lem:profile-up}(b), we may apply Corollary~\ref{cor:upper-scaled} in each layer~$\ell$ with scale
+$K=K_\ell$, deviation $\dev=\varrho_{1,\ell}$, and cutoff $\chi=\chi_\ell$, obtaining a countable family
+$(\psi_{\ell,k})_k$. Define the localized functions $g_{\ell,k}:=\chi_\ell\,\psi_{\ell,k}\in\LL$. Wherever
+$\chi_\ell\ne0$, we have $\eta^{-1}<y_\ell<\eta$ and hence $\varrho_{1,\ell}=\rz(y_\ell^2-1)$, so
+\begin{equation}\label{eq:upper-conclusion:match}
+ \sum_k\abs{\psi_{\ell,k}}^2=K_\ell^d(\rz+\varrho_{1,\ell})=\eta^{2\ell}\rz y_\ell^2=r^2
+ \qquad\text{a.e.\ where }\chi_\ell\ne0.
+\end{equation}
+Replacing $K_\ell^d(\rz+\varrho_{1,\ell})$ by $r^2$ in the main integral of \eqref{eq:upper-scaled} and using
+$K_\ell^d=\eta^{2\ell}$ gives the single-layer energy bound
+\begin{equation}\label{eq:upper-conclusion:onelayer}
+ 4\pi^2\sum_k\kin{g_{\ell,k}}\le 4\pi^2\Kz\int\chi_\ell^2\,r^{2+4/d}\dd x+C\eta^{2\ell}(A_\ell+A'_\ell).
+\end{equation}
+
+It remains to verify the three required properties for the combined family $(g_{\ell,k})_{\ell,k}$. First, for any
+$g\in\LL$, we have $\chi_\ell g\in L^1\cap L^2$, so property~(i) of Theorem~\ref{thm:local-upper} together with
+$\sum_\ell\chi_\ell^2\le1$ yields the Bessel bound
+\[
+ \sum_{\ell,k}\abs{\ip{g_{\ell,k}}{g}}^2
+ =\sum_\ell\sum_k\Bigabs{\int\conj{\psi_{\ell,k}}\,\chi_\ell g\dd x}^2
+ \le\sum_\ell\norm{\chi_\ell g}^2
+ =\int\sum_\ell\chi_\ell^2\,\abs{g}^2\dd x\le\norm{g}^2.
+\]
+Second, using \eqref{eq:upper-conclusion:match} and $\sum_\ell\chi_\ell^2=\one{\{r>0\}}$, we recover the exact density:
+\[
+ \sum_{\ell,k}\abs{g_{\ell,k}}^2=\sum_\ell\chi_\ell^2\sum_k\abs{\psi_{\ell,k}}^2=\sum_\ell\chi_\ell^2\,r^2=r^2\qquad\text{a.e.}
+\]
+Third, summing \eqref{eq:upper-conclusion:onelayer} over $\ell\in\Z$ and applying \eqref{eq:upper-conclusion:grad}
+gives
+\[
+ 4\pi^2\sum_{\ell,k}\kin{g_{\ell,k}}\le 4\pi^2\Kz\int r^{2+4/d}\dd x+CP,
+\]
+which is \eqref{eq:scalar-upper} since $P=4\pi^2\kin{r}$.
+\end{proof}
+
+By Proposition~\ref{prop:reduction}, Theorem~\ref{thm:scalar-upper} establishes part~(b) of Theorem~\ref{thm:main}.
+Combined with part~(a) from Section~\ref{sec:lower-conclusion}, this completes the proof of Theorem~\ref{thm:main}.

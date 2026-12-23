@@ -1,0 +1,387 @@
+\section{Duhamel expansion, symmetrization, and amplitude layers}\label{sec:expansion}
+
+This section develops the two analytical tools that bridge the transport estimates of Section~\ref{sec:patch} and the
+global lower and upper bounds of Sections~\ref{sec:freezing}--\ref{sec:exactdensity}. First, in
+Subsections~\ref{sec:expansion-duhamel} and~\ref{sec:expansion-symm}, we compare the unitary evolution $U_u(t)$ for a
+spatially varying potential $u$ with the evolution $U_{u'}(t)$ for a simpler (typically constant) potential $u'$. Recall
+from Lemma~\ref{lem:patch}(c) that for a constant potential $s$, the evolution acts on patch functions simply as
+$U_s(t)=\ee(ts)\,U_0(t)$. Using Duhamel's formula twice, we expand the diagonal matrix element (the return amplitude)
+$\ip{\varphi^x}{U_u(t)\varphi^x}$ to first order in $u-u'$ with a quadratic remainder (Theorem~\ref{thm:expansion}).
+When we later integrate this expansion against a spatial weight $w(x)$ with $u'$ frozen at $u(x)$, the evenness of the
+first-order kernel lets us symmetrize the integral and convert the linear difference into a product of two differences
+(Lemma~\ref{lem:symm}), which is controlled purely by $H^1$ norms.
+
+Second, in Subsection~\ref{sec:layers}, we construct the dyadic amplitude-layer partition of unity that splits a general
+density into slices where the density stays uniformly close to $\rz$, and we bound the total gradient cost of these
+layers in terms of $\kin{\sqrt\rho}$ (Lemmas~\ref{lem:partition}--\ref{lem:layergrad}).
+
+\subsection{Free return kernel and Duhamel expansion}\label{sec:expansion-duhamel}
+
+Throughout Subsections~\ref{sec:expansion-duhamel} and~\ref{sec:expansion-symm}, fix a unit vector $n\in\R^d$ and a
+patch function $\varphi=\ift{\phi}\in\Pn$, so that $\phi$ is real, smooth, and supported in the unit ball around
+$\Lambda n$. Under the free evolution $U_0(t)$, Lemma~\ref{lem:patch}(c) tells us that $\varphi$ evolves with Fourier
+transform $\ee(-t\theta_n)\phi$ at time $t\in\R$. In physical space, its displacement amplitude is therefore
+\[
+ \alpha_t(z)=\int\ee\bigl(z\cdot\xi-t\,\theta_n(\xi)\bigr)\,\phi(\xi)\dd\xi.
+\]
+Now picture a round trip of total duration $t\ge0$ in which a wave packet starts at $x$, propagates freely to $x+z$ in
+time $r\in[0,t]$, interacts once with a potential there, and returns freely to $x$ in the remaining time $t-r$.
+Integrating the product of these two free amplitudes over all interaction times $r\in[0,t]$ gives the free return
+kernel
+\begin{equation}\label{eq:kt}
+ k_t(z)=\int_0^t\alpha_{t-r}(-z)\,\alpha_r(z)\dd r\qquad(t\ge0).
+\end{equation}
+The next lemma records the basic properties of $\alpha_t$ and $k_t$ that we will need.
+
+\begin{lemma}[Free waves]\label{lem:free}
+Let $x,z\in\R^d$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $t\in\R$, one has $\ip{\sigma_n^z}{U_0(t)\varphi^x}=\alpha_t(z-x)$ and
+ $\ip{\varphi^x}{U_0(t)\sigma_n^z}=\alpha_t(x-z)$. Moreover, $\alpha_t(z)$ is bounded, and both $\alpha_t(z)$ and
+ $k_t(z)$ are continuous in $(t,z)$.
+\item The kernel is even: $k_t(-z)=k_t(z)$ for all $t\ge0$.
+\item For all $0\le r\le t$,
+\[
+ \abs{\alpha_{t-r}(-z)\,\alpha_r(z)}\le C\,Q(\varphi)^2\,\frac{W(z)}{(1+t^2)^2}
+ \qquad\text{and}\qquad
+ \abs{k_t(z)}\le C\,Q(\varphi)^2\,\frac{t}{(1+t^2)^2}\,W(z).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~(a), recall that $\varphi^x$ and $\sigma_n^z$ have Fourier transforms $\ee(-x\cdot\xi)\phi(\xi)$ and
+$\ee(-z\cdot\xi)S_n(\xi)$, respectively. Because $S_n=1$ on $\supp\phi$ and $\phi$ is real, Plancherel's theorem gives
+$\ip{\sigma_n^z}{U_0(t)\varphi^x}=\alpha_t(z-x)$, and similarly
+$\ip{\varphi^x}{U_0(t)\sigma_n^z}=\ip{U_0(-t)\varphi^x}{\sigma_n^z}=\alpha_t(x-z)$. The uniform bound
+$\abs{\alpha_t(z)}\le\int\abs{\phi}$ is immediate, and continuity of $\alpha_t$ and $k_t$ follows from dominated
+convergence.
+
+For part~(b), substituting $r\mapsto t-r$ in \eqref{eq:kt} swaps the two factors in the integrand and yields
+$k_t(-z)=k_t(z)$.
+
+For part~(c), setting $x=0$ in part~(a) lets us write $\alpha_r(z)=\ip{\sigma_n^z}{U_0(r)\varphi}$ and
+$\alpha_{t-r}(-z)=\ip{\varphi}{U_0(t-r)\sigma_n^z}$. Estimating each factor with the one-step transport bound
+(Lemma~\ref{lem:onestep}) and combining them using Lemma~\ref{lem:chain} with displacements $(z,0,-z)$ and times
+$(r,0,t-r)$, we obtain
+\[
+ \abs{\alpha_{t-r}(-z)\,\alpha_r(z)}\le C\,Q(\sigma_n)^2\,Q(\varphi)^2\,\frac{W(z)\,W(-z)}{(1+t^2)^2}.
+\]
+Because $W(-z)\le1$ and $Q(\sigma_n)=Q(\ift{S})$ depends only on $d$, we absorb $Q(\sigma_n)^2$ into $C$. Integrating
+this estimate over $r\in[0,t]$ then gives the bound on $k_t(z)$.
+\end{proof}
+
+To measure the local size of a potential difference around a point $x\in\R^d$, we introduce the $W$-weighted average
+\begin{equation}\label{eq:Ix}
+ I_x(h)=\int W(z)\,\abs{h(x+z)}\dd z\le W_0\sup\abs{h}
+\end{equation}
+for any bounded measurable function $h:\R^d\to\C$, where $W_0=\int W$. With this notation in place, we can state the
+first-order Duhamel expansion of the return amplitude.
+
+\begin{theorem}[First-order Duhamel expansion]\label{thm:expansion}
+Let $u,u':\R^d\to[-b,b]$ be measurable and let $s\in[-b,b]$ be constant. For all $x\in\R^d$ and $t\ge0$,
+\begin{equation}\label{eq:expansion}
+ \bigip{\varphi^x}{(U_u(t)-U_{u'}(t))\varphi^x}=2\pi\ii\,\ee(ts)\int k_t(z)\,(u-u')(x+z)\dd z+\Rem,
+\end{equation}
+where
+\begin{equation}\label{eq:remainder}
+ \abs{\Rem}\le C\,Q(\varphi)^2\,\frac{t^2}{(1+t^2)^2}\,\bigl[I_x(u-s)+I_x(u'-s)\bigr]\,I_x(u-u').
+\end{equation}
+\end{theorem}
+
+Note that the reference value $s$ is allowed to depend on $x$; in practice we will set $s=u(x)$. Notice also that for
+large $t$, the linear term in \eqref{eq:expansion} decays as $t^{-3}$ by Lemma~\ref{lem:free}(c), whereas the remainder
+$\Rem$ decays as $t^{-2}$. In particular, both pieces are integrable over $t\ge0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=latex]
+ \fill (0,0) circle (2pt) node[below left] {$x$};
+ \fill (3.2,0.5) circle (2pt) node[right] {$x+z$};
+ \draw[->,thick] (0.08,0.12) .. controls (0.9,1.1) and (2.3,1.3) .. (3.1,0.62) node[midway,above] {time $r$};
+ \draw[->,thick] (3.1,0.4) .. controls (2.3,-0.4) and (0.9,-0.6) .. (0.12,-0.06) node[midway,below] {time $t-r$};
+ \draw[->] (4.6,-1.1) -- (5.6,-1.1) node[midway,above] {$n$};
+ \begin{scope}[shift={(7,0)}]
+  \fill (0,0) circle (2pt) node[below left] {$x$};
+  \fill (3.2,1.1) circle (2pt) node[right] {$z_1$, meets $u-u'$};
+  \fill (2.8,-0.9) circle (2pt) node[right] {$z_2$, meets $u-s$};
+  \draw[->,thick] (0.12,0.06) -- (3.08,1.06) node[midway,above left=-2pt] {time $r$};
+  \draw[->,thick] (3.18,0.98) -- (2.84,-0.78) node[midway,right] {time $r'$};
+  \draw[->,thick] (2.68,-0.87) -- (0.12,-0.06) node[midway,below] {time $t-r-r'$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Round trips in Theorem~\ref{thm:expansion}: the linear term $\mathrm{I}$ (left) and the quadratic remainder
+$\mathrm{II}$ (right).}
+\label{fig:chains}
+\end{figure}
+
+\begin{proof}
+For any bounded real function $f$, write $V_f=\Sn\,f\,\Sn$. Setting $g=u-u'$, we have $D_{u'}-D_u=V_g$, as well as
+$D_s-D_u=V_{u-s}$ and $D_s-D_{u'}=V_{u'-s}$. Applying Duhamel's formula to the unitary groups gives
+\begin{equation}\label{eq:expansion:first}
+ U_u(t)-U_{u'}(t)=2\pi\ii\int_0^tU_u(t-r)\,V_g\,U_{u'}(r)\dd r.
+\end{equation}
+Our goal is to replace both $U_u(t-r)$ and $U_{u'}(r)$ inside \eqref{eq:expansion:first} by the constant-potential
+evolution $U_s$, pushing the errors into second-order terms. To do this, we apply Duhamel's formula a second time:
+\begin{align}
+ U_u(t-r)-U_s(t-r)&=2\pi\ii\int_0^{t-r}U_s(t-r-r')\,V_{u-s}\,U_u(r')\dd r',\label{eq:expansion:second}\\
+ U_{u'}(r)-U_s(r)&=2\pi\ii\int_0^{r}U_{u'}(r-r')\,V_{u'-s}\,U_s(r')\dd r'.\label{eq:expansion:third}
+\end{align}
+Rewriting the integrand of \eqref{eq:expansion:first} as
+\begin{align*}
+ U_u(t-r)\,V_g\,U_{u'}(r)
+ &=U_s(t-r)\,V_g\,U_s(r)+\bigl(U_u(t-r)-U_s(t-r)\bigr)V_g\,U_{u'}(r)\\
+ &\quad+U_s(t-r)\,V_g\bigl(U_{u'}(r)-U_s(r)\bigr)
+\end{align*}
+and substituting \eqref{eq:expansion:second} and \eqref{eq:expansion:third}, we split
+$U_u(t)-U_{u'}(t)=\mathrm{I}+\mathrm{II}+\mathrm{III}$, where
+\begin{align*}
+ \mathrm{I}&=2\pi\ii\int_0^tU_s(t-r)\,V_g\,U_s(r)\dd r,\\
+ \mathrm{II}&=(2\pi\ii)^2\int_0^t\!\int_0^{t-r}U_s(t-r-r')\,V_{u-s}\,U_u(r')\,V_g\,U_{u'}(r)\dd r'\dd r,\\
+ \mathrm{III}&=(2\pi\ii)^2\int_0^t\!\int_0^{r}U_s(t-r)\,V_g\,U_{u'}(r-r')\,V_{u'-s}\,U_s(r')\dd r'\dd r.
+\end{align*}
+Because all three integrands are norm-continuous in $(r,r')$, we may take the expectation in $\varphi^x$ inside the
+integrals.
+
+Let us evaluate the linear term $\mathrm{I}$ first. For a fixed $r\in[0,t]$, Lemma~\ref{lem:patch}(c) and the identity
+$U_s(t-r)^*=U_s(-(t-r))$ give $U_s(r)\varphi^x=\ee(rs)\,U_0(r)\varphi^x$ and
+$U_s(t-r)^*\varphi^x=\ee(-(t-r)s)\,U_0(t-r)^*\varphi^x$. Conjugating the first phase combines the two factors into
+$\ee((t-r)s)\,\ee(rs)=\ee(ts)$. Using the sandwich formula \eqref{eq:sandwich}, Lemma~\ref{lem:free}(a), and the change
+of variable $z'=x+z$, we obtain
+\begin{align*}
+ \bigip{\varphi^x}{U_s(t-r)\,V_g\,U_s(r)\varphi^x}
+ &=\ee(ts)\int g(z')\,\ip{\varphi^x}{U_0(t-r)\sigma_n^{z'}}\,\ip{\sigma_n^{z'}}{U_0(r)\varphi^x}\dd z'\\
+ &=\ee(ts)\int g(x+z)\,\alpha_{t-r}(-z)\,\alpha_r(z)\dd z.
+\end{align*}
+Integrating over $r\in[0,t]$, exchanging the $r$- and $z$-integrals (justified by the absolute bound in
+Lemma~\ref{lem:free}(c)), and multiplying by $2\pi\ii$ produces the first term on the right-hand side of
+\eqref{eq:expansion}.
+
+It remains to bound $\Rem=\ip{\varphi^x}{(\mathrm{II}+\mathrm{III})\varphi^x}$. Fix $r,r'\ge0$ with $r+r'\le t$.
+Applying the sandwich formula \eqref{eq:sandwich} first to $V_{u-s}$ (with integration variable $z_2$) and then to $V_g$
+(with integration variable $z_1$) gives
+\[
+ \bigip{\varphi^x}{U_s(t-r-r')\,V_{u-s}\,U_u(r')\,V_g\,U_{u'}(r)\varphi^x}
+ =\iint(u-s)(z_2)\,g(z_1)\,m_3\,m_2\,m_1\dd z_1\dd z_2,
+\]
+where
+\[
+ m_1=\ip{\sigma_n^{z_1}}{U_{u'}(r)\varphi^x},\qquad
+ m_2=\ip{\sigma_n^{z_2}}{U_u(r')\sigma_n^{z_1}},\qquad
+ m_3=\ip{\varphi^x}{U_s(t-r-r')\sigma_n^{z_2}}
+\]
+(see Figure~\ref{fig:chains}). Because $\varphi^x$ and all $\sigma_n^z$
+lie in $\Ran\En$, Lemma~\ref{lem:onestep} applies uniformly to the potentials $u'$, $u$, and $s$. Since the three
+displacements sum to $0$ and the three times sum to $t$, Lemma~\ref{lem:chain} gives
+\[
+ \abs{m_1m_2m_3}\le C\,Q(\varphi)^2\,\frac{W(z_1-x)\,W(z_2-x)}{(1+t^2)^2}.
+\]
+As a result, the double integral over $(z_1,z_2)$ converges absolutely and factors into $I_x(g)\,I_x(u-s)$. Integrating
+over the triangle $\{r,r'\ge0 : r+r'\le t\}$ of area $t^2/2$ then gives
+\[
+ \abs{\ip{\varphi^x}{\mathrm{II}\,\varphi^x}}
+ \le C\,Q(\varphi)^2\,\frac{t^2}{(1+t^2)^2}\,I_x(u-s)\,I_x(u-u').
+\]
+The term $\mathrm{III}$ has the same structure: it corresponds to the round trip $x\to z_1\to z_2\to x$ in times
+$(r',r-r',t-r)$, meeting $u'-s$ at $z_1$ and $g$ at $z_2$. Repeating the same argument bounds
+$\abs{\ip{\varphi^x}{\mathrm{III}\,\varphi^x}}$ by the identical expression with $I_x(u'-s)$ in place of $I_x(u-s)$.
+Summing the two bounds proves \eqref{eq:remainder}.
+\end{proof}
+
+\subsection{Symmetrization of the linear term}\label{sec:expansion-symm}
+
+When we apply Theorem~\ref{thm:expansion} with $u'=s=u(x)$, the remainder $\Rem$ is already quadratic in the finite
+difference $\dz{z}u(x)=u(x+z)-u(x)$. By contrast, the first-order term is linear in $\dz{z}u(x)$, taking the form
+$\ee(t\,u(x))\int k_t(z)\,\dz{z}u(x)\dd z$. On its own, a linear difference would not be controlled by the $H^1$ norm of
+$u$. However, once we integrate against a spatial weight $w(x)$, the evenness $k_t(-z)=k_t(z)$ allows us to swap $x$
+and $x+z$ and average, turning the integral into a product of two differences.
+
+\begin{lemma}[Symmetrization]\label{lem:symm}
+Let $w:\R^d\to\R$ be measurable and integrable, and let $u:\R^d\to\R$ be measurable and bounded, with gradient
+constants $A_w$ and $A_u$. Let $k:\R^d\to\C$ be integrable with $k(-z)=k(z)$, and let $t,M\ge0$ satisfy
+$t\abs{w(x)}\le M$ for all $x\in\R^d$. Then the integral
+\[
+ J=\iint w(x)\,\ee(t\,u(x))\,k(z)\,\dz{z}u(x)\dd x\dd z
+\]
+converges absolutely and obeys
+\begin{equation}\label{eq:symm}
+ \abs{J}\le\frac12\int\abs{z}^2\abs{k(z)}\dd z\cdot\Bigl[\frac{A_w+A_u}2+2\pi M\,A_u\Bigr].
+\end{equation}
+For $t=0$ one may take $M=0$, in which case no pointwise bound on $w$ is required.
+\end{lemma}
+
+\begin{proof}
+Set $\widetilde w(x)=w(x)\,\ee(t\,u(x))$. Because the integrand is bounded in modulus by
+$2(\sup\abs{u})\,\abs{w(x)}\,\abs{k(z)}\in L^1(\R^d\times\R^d)$, the double integral $J$ converges absolutely. Now
+substitute $(x,z)\mapsto(x+z,-z)$: since $k$ is even, $k(z)$ is unchanged, while $\dz{z}u(x)$ changes sign to
+$u(x)-u(x+z)=-\dz{z}u(x)$, and $\widetilde w(x)$ becomes $\widetilde w(x+z)$. Averaging this transformed integral with
+the original one gives
+\[
+ J=-\frac12\iint k(z)\,\dz{z}\widetilde w(x)\,\dz{z}u(x)\dd x\dd z.
+\]
+Using the discrete product rule
+$\dz{z}\widetilde w(x)=\dz{z}w(x)\,\ee(t\,u(x+z))+w(x)\bigl[\ee(t\,u(x+z))-\ee(t\,u(x))\bigr]$, together with the
+Lipschitz bound $\abs{\ee(s)-\ee(s')}\le2\pi\abs{s-s'}$ and our hypothesis $t\abs{w}\le M$, we get
+\[
+ \abs{\dz{z}\widetilde w(x)}\le\abs{\dz{z}w(x)}+2\pi M\,\abs{\dz{z}u(x)}.
+\]
+Applying the elementary inequality $pq\le\frac12(p^2+q^2)$ to $\abs{\dz{z}w}\,\abs{\dz{z}u}$ and integrating over $x$
+gives
+\[
+ \int\abs{\dz{z}\widetilde w}\,\abs{\dz{z}u}\dd x
+ \le\frac12\int\abs{\dz{z}w}^2\dd x+\Bigl(\frac12+2\pi M\Bigr)\int\abs{\dz{z}u}^2\dd x
+ \le\abs{z}^2\Bigl[\frac{A_w+A_u}2+2\pi M\,A_u\Bigr].
+\]
+Finally, multiplying by $\frac12\abs{k(z)}$ and integrating over $z$ yields \eqref{eq:symm}.
+\end{proof}
+
+In our applications, we will take $k=k_t$, which is even by Lemma~\ref{lem:free}(b). Moreover, Lemma~\ref{lem:free}(c)
+bounds its second moment by $\int\abs{z}^2\abs{k_t(z)}\dd z\le C\,Q(\varphi)^2\,t\,(1+t^2)^{-2}\,W_2$, where
+$W_2=\int\abs{z}^2W(z)\dd z<\infty$.
+
+\subsection{Amplitude layers}\label{sec:layers}
+
+We now turn to the amplitude decomposition that reduces general densities to the local regime. Write a general density
+as $r^2$ with $r\in\LL$ nonnegative. Because the local theorems in Sections~\ref{sec:lower-local}
+and~\ref{sec:upper-local} require bounded potentials $\abs{u}\le b$---which corresponds to densities staying near
+$\rz=v_d\Lambda^d$---we decompose $r$ into overlapping dyadic amplitude layers with ratio $\eta>1$. (We will later
+choose $\eta$ close to $1$, independently for the lower and upper bounds; the estimates in this subsection hold for any
+$\eta>1$ and $\rz>0$.)
+
+For each $\ell\in\Z$, define the rescaled amplitude $y_\ell(x)=\rz^{-1/2}\eta^{-\ell}r(x)$, so that $r^2$ stays within
+a multiplicative factor $\eta^{\pm2}$ of $\rz\eta^{2\ell}$ on the $\ell$-th layer $\{\eta^{-1}<y_\ell<\eta\}$. To build
+a smooth-enough partition of unity on $(0,\infty)$, we define for $y\ge0$ the piecewise-linear ramp
+$\ramp(y)=\min\bigl(1,\max(0,(y-1)/(\eta-1))\bigr)$ and set
+\begin{equation}\label{eq:Phi1}
+ \Phi_1(y)=\sin\bigl(\tfrac\pi2\ramp(\eta y)\bigr)\cos\bigl(\tfrac\pi2\ramp(y)\bigr).
+\end{equation}
+Thus $\Phi_1$ vanishes outside $(\eta^{-1},\eta)$, rises as a sine on $[\eta^{-1},1]$, and falls as a cosine on
+$[1,\eta]$ (Figure~\ref{fig:profiles}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=latex,xscale=1.6]
+ \fill[gray!20] (1.3,0) rectangle (2.925,2);
+ \draw[->] (0.4,0) -- (7.2,0) node[below] {$y$};
+ \draw[dotted] (0.5,2) node[left] {$1$} -- (7,2);
+ \draw (0.867,0) sin (1.3,2) cos (1.95,0);
+ \draw[very thick] (1.3,0) sin (1.95,2) cos (2.925,0);
+ \draw (1.95,0) sin (2.925,2) cos (4.388,0);
+ \draw (2.925,0) sin (4.388,2) cos (6.581,0);
+ \foreach \x/\lab in {1.3/{\eta^{\ell-1}},1.95/{\eta^{\ell}},2.925/{\eta^{\ell+1}},4.388/{\eta^{\ell+2}}}
+  \node[below] at (\x,0) {$\lab$};
+\end{tikzpicture}
+\caption{The profiles $y\mapsto\Phi_1(\eta^{-k}y)$ for $k=\ell-1,\ell,\ell+1,\ell+2$, with $k=\ell$ thick on its
+support $(\eta^{\ell-1},\eta^{\ell+1})$.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{lemma}[Amplitude partition of unity]\label{lem:partition}
+The profile $\Phi_1$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item One has $0\le\Phi_1\le1$, with $\Phi_1(y)\ne0$ only if $\eta^{-1}<y<\eta$. For every $y>0$ we have
+ $\sum_{\ell\in\Z}\Phi_1(\eta^{-\ell}y)^2=1$, whereas all terms vanish at $y=0$.
+\item The profile $\Phi_1$ vanishes on $[0,\eta^{-1}]\cup[\eta,\infty)$ and is Lipschitz continuous with constant
+ $L_1=\frac\pi2\,\frac{\eta+1}{\eta-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~(a), let $y>0$ and choose the unique integer $j\in\Z$ with $\eta^j\le y<\eta^{j+1}$. Setting
+$v=\eta^{-j}y\in[1,\eta)$, we see that $\eta^{-\ell}y\in(\eta^{-1},\eta)$ holds only for $\ell=j$ and $\ell=j+1$. At
+these two indices, \eqref{eq:Phi1} gives $\Phi_1(v)=\cos(\frac\pi2\ramp(v))$ and
+$\Phi_1(v/\eta)=\sin(\frac\pi2\ramp(v))$, whose squares sum to $1$. The remaining claims in part~(a) follow directly
+from \eqref{eq:Phi1}.
+
+For part~(b), observe that $\Phi_1$ is the product of two $[0,1]$-valued functions with Lipschitz constants
+$\frac{\pi\eta}{2(\eta-1)}$ and $\frac{\pi}{2(\eta-1)}$, so their sum $L_1$ is a Lipschitz constant for $\Phi_1$.
+\end{proof}
+
+Setting $\chi_\ell=\Phi_1(y_\ell)$, Lemma~\ref{lem:partition} gives $r^2=\sum_\ell\chi_\ell^2r^2$ wherever $r>0$.
+Later we will also apply the same rescaling to other layer profiles, such as the clipped coordinate
+$\clip{y}=\min(\eta,\max(\eta^{-1},y))$ (which is constant outside $[\eta^{-1},\eta]$) and a wider cutoff constant
+outside $[\eta^{-2},\eta^2]$ in the upper bound. Because our kinetic-energy estimates work with finite differences
+$\dz{z}$ rather than pointwise derivatives, we need bounds that accommodate both the kinks of $\Phi$ and nonlocal jumps
+between distant layers (as in Lemma~\ref{lem:localise}). The next lemma controls these differences summed over all
+layers at once.
+
+\begin{lemma}[Multilayer difference bounds]\label{lem:layers}
+Let $m\in\{1,2\}$, and let $\Phi:[0,\infty)\to\R$ be $L$-Lipschitz and constant on $[0,\eta^{-m}]$ and on
+$[\eta^m,\infty)$. For $y,y'\ge0$, set $\Delta_\ell=\Phi(\eta^{-\ell}y')-\Phi(\eta^{-\ell}y)$. Then
+\begin{equation}\label{eq:layers1}
+ \sum_{\ell\in\Z}\eta^{2\ell}\Delta_\ell^2\le2mL^2(y'-y)^2,
+\end{equation}
+and, when $m=1$,
+\begin{equation}\label{eq:layers2}
+ y\,y'\sum_{\ell\in\Z}\Delta_\ell^2\le2L^2\eta^2(y'-y)^2.
+\end{equation}
+Both inequalities hold in $[0,\infty]$, with the left side of \eqref{eq:layers2} taken to be $0$ if $yy'=0$.
+\end{lemma}
+
+\begin{proof}
+By symmetry (and because both sides vanish when $y=y'$), we may assume $y<y'$. Set $\mathcal I=(y,y']$ and
+$\mathcal I_\ell=\mathcal I\cap(\eta^{\ell-m},\eta^{\ell+m}]$, with lengths $\abs{\mathcal I}$ and
+$\abs{\mathcal I_\ell}$. Because the map $s\mapsto\Phi(\eta^{-\ell}s)$ is $(L\eta^{-\ell})$-Lipschitz and constant
+outside $(\eta^{\ell-m},\eta^{\ell+m}]$, it can vary along $\mathcal I$ only on the subinterval $\mathcal I_\ell$. This
+gives
+\begin{equation}\label{eq:layers:one}
+ \abs{\Delta_\ell}\le L\,\eta^{-\ell}\,\abs{\mathcal I_\ell}.
+\end{equation}
+Now, a point $s>0$ belongs to $(\eta^{\ell-m},\eta^{\ell+m}]$ if and only if $\log_\eta s-m\le\ell<\log_\eta s+m$, an
+interval containing exactly $2m$ integers $\ell$. In other words, every point of $\mathcal I$ is covered by exactly $2m$
+of the intervals $\mathcal I_\ell$, so $\sum_{\ell\in\Z}\abs{\mathcal I_\ell}=2m\,\abs{\mathcal I}$. Combining this
+with \eqref{eq:layers:one} and the trivial bound $\abs{\mathcal I_\ell}\le\abs{\mathcal I}$, we obtain \eqref{eq:layers1}:
+\[
+ \sum_{\ell\in\Z}\eta^{2\ell}\Delta_\ell^2
+ \le L^2\sum_{\ell\in\Z}\abs{\mathcal I_\ell}^2
+ \le L^2\,\abs{\mathcal I}\sum_{\ell\in\Z}\abs{\mathcal I_\ell}
+ =2mL^2(y'-y)^2.
+\]
+
+To prove \eqref{eq:layers2}, let $m=1$ and assume $y>0$. On $\mathcal I_\ell$ we have $s\le\eta^{\ell+1}$, so
+$\eta^{-\ell}\le\eta/s$. Using \eqref{eq:layers:one} and Cauchy--Schwarz, we estimate
+\[
+ \Delta_\ell^2
+ \le L^2\eta^2\biggl(\int_{\mathcal I_\ell}s^{-1}\dd s\biggr)^2
+ \le L^2\eta^2\,\abs{\mathcal I}\int_{\mathcal I_\ell}s^{-2}\dd s.
+\]
+Summing over $\ell\in\Z$ covers every point of $\mathcal I$ twice, which gives
+\[
+ \sum_{\ell\in\Z}\Delta_\ell^2
+ \le 2L^2\eta^2(y'-y)\int_y^{y'}s^{-2}\dd s
+ =\frac{2L^2\eta^2(y'-y)^2}{y\,y'}.
+\]
+Multiplying both sides by $y\,y'$ yields \eqref{eq:layers2}.
+\end{proof}
+
+Integrating \eqref{eq:layers1} over $x\in\R^d$ and passing to difference quotients gives a uniform $H^1$ bound on all
+layer profiles simultaneously.
+
+\begin{lemma}[Gradient constants of the layers]\label{lem:layergrad}
+Let $r:\R^d\to[0,\infty)$ be a Borel function in $\LL$ with $P:=4\pi^2\kin{r}<\infty$, and set
+$y_\ell=\rz^{-1/2}\eta^{-\ell}r$. Let $\Phi,m,L$ be as in Lemma~\ref{lem:layers}, and define
+$h_\ell=\Phi(y_\ell)-\Phi(0)$. Then $h_\ell\in\LL$, and the numbers $A_\ell:=4\pi^2\kin{h_\ell}$ satisfy
+\begin{equation}\label{eq:layergrad}
+ \sum_{\ell\in\Z}\eta^{2\ell}A_\ell\le2mL^2\rz^{-1}P.
+\end{equation}
+In particular, each $A_\ell$ is finite and is a gradient constant of $\Phi(y_\ell)$.
+\end{lemma}
+
+\begin{proof}
+Because $\Phi$ is $L$-Lipschitz, we have $\abs{h_\ell}\le L\,y_\ell$, so $h_\ell\in\LL$. For fixed $x,z\in\R^d$,
+applying \eqref{eq:layers1} with $y=\rz^{-1/2}r(x)$ and $y'=\rz^{-1/2}r(x+z)$ gives $\Delta_\ell=\dz{z}h_\ell(x)$, and
+therefore
+\[
+ \sum_{\ell\in\Z}\eta^{2\ell}\abs{\dz{z}h_\ell(x)}^2\le2mL^2\rz^{-1}\abs{\dz{z}r(x)}^2.
+\]
+We integrate this inequality over $x$, set $z=\eps e_i$ for $\eps\in(0,1]$, and sum over $i=1,\dots,d$. By
+Lemma~\ref{lem:diffquot}(a), this gives
+\[
+ \sum_{\ell\in\Z}\sum_{i=1}^d\norm{\dz{\eps e_i}(\eta^\ell h_\ell)}^2
+ \le2mL^2\rz^{-1}\sum_{i=1}^d\norm{\dz{\eps e_i}r}^2
+ \le\eps^2\cdot2mL^2\rz^{-1}P.
+\]
+Applying Lemma~\ref{lem:diffquot}(b) to the sequence $(\eta^\ell h_\ell)_{\ell\in\Z}$ then yields
+$4\pi^2\sum_{\ell\in\Z}\kin{\eta^\ell h_\ell}\le2mL^2\rz^{-1}P$, which is \eqref{eq:layergrad}. Finally, $A_\ell$ is a
+gradient constant of $h_\ell$ by Lemma~\ref{lem:diffquot}(a), and hence also of $\Phi(y_\ell)=h_\ell+\Phi(0)$.
+\end{proof}

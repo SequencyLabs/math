@@ -1,0 +1,499 @@
+\section{Proof of the lower bound}\label{sec:freezing}
+
+We now prove Theorem~\ref{thm:scalar-lower}, and with it part~(a) of Theorem~\ref{thm:main}, in three stages. First, we
+express the negative part $(D_u)_-$ of the patch operator in terms of the unitary group $U_u(t)=\exp(-2\pi\ii tD_u)$ and
+use our Duhamel expansion and symmetrization lemmas to freeze $u$ at $x$ (Proposition~\ref{prop:freeze-low}). Second, we
+combine this freezing estimate with a continuous partition of unity in frequency space to establish a local lower bound
+near the reference density $\rz$, together with its rescaled version (Theorem~\ref{thm:local-lower} and
+Corollary~\ref{cor:local-scaled}). Finally, we decompose a general density into amplitude layers, bound the cost of
+localizing the kinetic energy across layers (Lemma~\ref{lem:localise}), and sum the rescaled local bounds to conclude.
+
+\subsection{The negative part of the patch operator}
+
+For a bounded self-adjoint operator $D$ on a complex Hilbert space, its negative part is defined via the continuous
+functional calculus by $D_-:=\frac12(\abs{D}-D)$. On frequency patches near the Fermi sphere, we will bound
+$D_u\ge-(D_u)_-$. To apply Theorem~\ref{thm:expansion}---which acts on the unitary group $U_u(t)$---we first expand
+$\lambda\mapsto\lambda_-$ as an absolutely convergent Fourier cosine series on a bounded interval containing the
+spectrum of $D_u$.
+
+Recall the standard Fourier cosine series $\sum_{m\ge1}m^{-2}(1-\cos(2\pi my))=\pi^2(y-y^2)$ for $y\in[0,1]$. For
+$\abs{x}\le\frac12$, evaluating this identity at $y=\abs{x}$ and $y=2\abs{x}$, subtracting one quarter of the second
+equation from the first to cancel the $y^2$ term, and multiplying by $2/\pi^2$ yields
+\begin{equation}\label{eq:freezing:abs}
+ \abs{x}=\sum_{m\ge1}a_m\Bigl[\tfrac34-\cos(2\pi mx)+\tfrac14\cos(4\pi mx)\Bigr]
+ \qquad\text{for }\abs{x}\le\tfrac12,\qquad a_m:=\frac{2}{\pi^2m^2}.
+\end{equation}
+Applying the continuous functional calculus to \eqref{eq:freezing:abs} translates this scalar identity into a series
+representation for $D_-$.
+
+\begin{lemma}[Negative part as a series]\label{lem:negpart}
+Let $D$ be a bounded self-adjoint operator on a complex Hilbert space with $\norm{D}\le M$ for some $M>0$, and set
+$\tau_*:=1/(2M)$. Then $D_-\ge0$ and $D_-+D\ge0$, and for every vector $v$, with $U_D(t)=\exp(-2\pi\ii tD)$,
+\begin{equation}\label{eq:negseries}
+\begin{aligned}
+ \ip{v}{D_-v}={}&M\sum_{m\ge1}a_m\Bigl[\tfrac34\norm{v}^2-\re\ip{v}{U_D(m\tau_*)v}
+ +\tfrac14\re\ip{v}{U_D(2m\tau_*)v}\Bigr]\\
+ &-\tfrac12\ip{v}{Dv}.
+\end{aligned}
+\end{equation}
+Moreover, $\sum_{m\ge1}a_m=\frac13$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda\in[-M,M]$, setting $x=\tau_*\lambda=\lambda/(2M)\in[-\frac12,\frac12]$ in \eqref{eq:freezing:abs} gives
+\begin{equation}\label{eq:freezing:number}
+ \lambda_-=\tfrac12\abs{\lambda}-\tfrac12\lambda
+ =M\sum_{m\ge1}a_m\Bigl[\tfrac34-\cos(2\pi m\tau_*\lambda)+\tfrac14\cos(4\pi m\tau_*\lambda)\Bigr]-\tfrac12\lambda.
+\end{equation}
+Because this series converges uniformly on $[-M,M]$, we may apply the continuous functional calculus to $D$ and take the
+quadratic form at $v$. Since $\ip{v}{\cos(2\pi tD)v}=\re\ip{v}{U_D(t)v}$, this gives \eqref{eq:negseries}. The operator
+inequalities $D_-\ge0$ and $D_-+D\ge0$ follow directly from $\lambda_-\ge0$ and
+$\lambda_-+\lambda=\frac12(\abs{\lambda}+\lambda)\ge0$, while $\sum_{m\ge1}m^{-2}=\pi^2/6$ gives
+$\sum_{m\ge1}a_m=\frac13$.
+\end{proof}
+
+Because $\norm{D_u}\le9$ by Lemma~\ref{lem:patch}(a), we can apply Lemma~\ref{lem:negpart} to $D_u$ with $M=9$ and
+$\tau_*=\frac1{18}$. Before comparing $D_u$ with the frozen operator $D_{u(x)}$, we record the exact diagonal matrix
+element of $(D_s)_-$ when the potential is a constant $s$.
+
+\begin{lemma}[Negative part for a constant potential]\label{lem:constinput}
+Let $s\in[-b,b]$ and $x\in\R^d$, and let $\varphi=\ift{\phi}\in\Pn$. Then
+\begin{equation}\label{eq:constinput}
+ \Lambda\,\ip{\varphi^x}{(D_s)_-\varphi^x}=\Lambda\int\phi^2(s-\theta_n)_+\dd\xi
+ =\int\phi^2\,(\Lambda^2+\Lambda s-\abs{\xi}^2)_+\dd\xi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:patch}(c), on $\supp\phi$ the operators $D_s$ and $U_s(t)$ act as Fourier multipliers with symbols
+$\theta_n-s$ and $\ee(-t(\theta_n-s))$, respectively. Because $\abs{\ft{\varphi^x}}^2=\phi^2$, Plancherel's theorem
+gives
+\[
+ \re\ip{\varphi^x}{U_s(t)\varphi^x}=\int\phi^2\cos\bigl(2\pi t(\theta_n-s)\bigr)\dd\xi
+ \quad\text{and}\quad
+ \ip{\varphi^x}{D_s\varphi^x}=\int\phi^2(\theta_n-s)\dd\xi.
+\]
+Substituting these two identities into \eqref{eq:negseries} with $M=9$ and applying \eqref{eq:freezing:number} pointwise
+to $\lambda=\theta_n(\xi)-s$ (which satisfies $\abs{\lambda}\le8+b\le9$), we obtain
+\[
+ \ip{\varphi^x}{(D_s)_-\varphi^x}
+ =\int\phi^2(\theta_n-s)_-\dd\xi
+ =\int\phi^2(s-\theta_n)_+\dd\xi.
+\]
+The second equality in \eqref{eq:constinput} follows from $\Lambda\theta_n(\xi)=\abs{\xi}^2-\Lambda^2$ on $\supp\phi$ by
+\eqref{eq:patch:linear}.
+\end{proof}
+
+We now combine the cosine series (Lemma~\ref{lem:negpart}), the Duhamel expansion (Theorem~\ref{thm:expansion}), and
+symmetrization (Lemma~\ref{lem:symm}) to replace the varying potential $u$ by its frozen value $u(x)$ inside
+$\ip{\varphi^x}{(D_u)_-\varphi^x}$, at a purely $H^1$ cost.
+
+\begin{proposition}[Freezing in the negative part]\label{prop:freeze-low}
+Let $\abs{n}=1$ and $\varphi=\ift{\phi}\in\Pn$. Let $u:\R^d\to[-b,b]$ be measurable with gradient constant $A_u$, and
+let $w:\R^d\to[0,1]$ be measurable and integrable with gradient constant $A_w$. Then
+\begin{equation}\label{eq:freeze-low}
+ \Bigabs{\int w(x)\Bigl[\ip{\varphi^x}{(D_u)_-\varphi^x}-\int\phi^2(u(x)-\theta_n)_+\dd\xi\Bigr]\dd x}
+ \le C\,Q(\varphi)^2\,(A_w+A_u).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $x\in\R^d$ and set $s:=u(x)$ and $\mathcal D_t(x):=\bigip{\varphi^x}{\bigl(U_u(t)-U_{u(x)}(t)\bigr)\varphi^x}$. By
+Lemma~\ref{lem:constinput}, the bracket in \eqref{eq:freeze-low} is simply $\ip{\varphi^x}{((D_u)_--(D_s)_-)\varphi^x}$.
+When we subtract \eqref{eq:negseries} for $D_s$ from that for $D_u$ (with $M=9$), the $\frac34\norm{\varphi^x}^2$ terms
+cancel. For the remaining linear term, recall from \eqref{eq:Du} that $D_u-D_s=-\Sn(u-s)\Sn$; since $\Sn\varphi^x=\varphi^x$,
+changing variables $y=x+z$ gives
+\[
+ -\tfrac12\ip{\varphi^x}{(D_u-D_s)\varphi^x}
+ =\tfrac12\int\bigl(u(y)-u(x)\bigr)\abs{\varphi(y-x)}^2\dd y
+ =\tfrac12\int\abs{\varphi(z)}^2\,\dz{z}u(x)\dd z.
+\]
+Hence the bracket in \eqref{eq:freeze-low} equals
+\[
+ 9\sum_{m\ge1}a_m\Bigl[-\re\mathcal D_{m\tau_*}(x)+\tfrac14\re\mathcal D_{2m\tau_*}(x)\Bigr]
+ +\tfrac12\int\abs{\varphi(z)}^2\,\dz{z}u(x)\dd z.
+\]
+Multiplying by $w(x)$, integrating over $x$, and using $\sum_{m\ge1}a_m<\infty$, we bound the left-hand side of
+\eqref{eq:freeze-low} by
+\begin{equation}\label{eq:freezing:two}
+ C\,\sup_{t>0}\Bigabs{\int w\,\mathcal D_t\dd x}
+ +\frac12\Bigabs{\iint w(x)\,\abs{\varphi(z)}^2\,\dz{z}u(x)\dd z\dd x}.
+\end{equation}
+
+To bound the first term of \eqref{eq:freezing:two}, fix any $t>0$ and apply Theorem~\ref{thm:expansion} with
+$u'=s=u(x)$, so that $(u-u')(x+z)=\dz{z}u(x)$. In the remainder bound \eqref{eq:remainder}, the factor $I_x(u'-s)$
+vanishes and the other two factors both equal $I(x):=\int W(z)\,\abs{\dz{z}u(x)}\dd z$. Thus
+\[
+ \mathcal D_t(x)=2\pi\ii\,\ee(tu(x))\int k_t(z)\,\dz{z}u(x)\dd z+\Rem_t(x),
+ \qquad
+ \abs{\Rem_t(x)}\le C\,Q(\varphi)^2\,\frac{t^2}{(1+t^2)^2}\,I(x)^2.
+\]
+With $W_0:=\int W$ and $W_2:=\int\abs{z}^2W(z)\dd z$, Cauchy--Schwarz and the definition of the gradient constant $A_u$
+give
+\[
+ \int I(x)^2\dd x\le W_0\int W(z)\int\abs{\dz{z}u(x)}^2\dd x\dd z\le W_0W_2A_u.
+\]
+Since $0\le w\le1$ and $t^2(1+t^2)^{-2}\le\frac14$, it follows that $\int w\,\abs{\Rem_t}\dd x\le C\,Q(\varphi)^2A_u$.
+
+The first-order Duhamel term contributes $2\pi\ii J$ to $\int w\,\mathcal D_t\dd x$, where
+\[
+ J:=\iint w(x)\,\ee(tu(x))\,k_t(z)\,\dz{z}u(x)\dd z\dd x.
+\]
+Because $k_t$ is even by Lemma~\ref{lem:free}(b) and $tw\le t$, applying Lemma~\ref{lem:symm} (with $M=t$) together with
+Lemma~\ref{lem:free}(c) gives
+\begin{align*}
+ \abs{J}&\le\frac12\int\abs{z}^2\abs{k_t(z)}\dd z\cdot\Bigl[\frac{A_w+A_u}2+2\pi t\,A_u\Bigr]\\
+ &\le C\,Q(\varphi)^2\,\frac{t}{(1+t^2)^2}\Bigl[\frac{A_w+A_u}2+2\pi t\,A_u\Bigr]
+ \le C\,Q(\varphi)^2\,(A_w+A_u),
+\end{align*}
+uniformly in $t>0$. This bounds the first term of \eqref{eq:freezing:two}.
+
+For the second term of \eqref{eq:freezing:two}, note that the kernel $k=\abs{\varphi}^2$ is even (since $\phi$ is real,
+so $\varphi(-z)=\conj{\varphi(z)}$) and satisfies $\int\abs{z}^2\abs{\varphi}^2\le Q(\varphi)^2$ by \eqref{eq:Q}.
+Applying Lemma~\ref{lem:symm} with $t=0$ therefore bounds this term by $\frac18 Q(\varphi)^2(A_w+A_u)$, completing the
+proof.
+\end{proof}
+
+\subsection{The local lower bound}\label{sec:lower-local}
+
+We next establish the lower bound in the local regime where the density stays close to $\rz=v_d\Lambda^d$---or
+equivalently, where the local chemical potential has the form $\Lambda^2+\Lambda u$ with $\abs{u}\le b$.
+
+\begin{setting}\label{set:local}
+Let $\chi:\R^d\to[0,1]$ be measurable with $\chi\in L^2$, and let $u:\R^d\to[-b,b]$ be measurable. Let $(g_j)$ be a
+Bessel family in $\LL$, set $f_j:=\chi g_j$, and let $F:\R^d\to[0,\infty)$ be integrable with $F=\sum_j\abs{f_j}^2$
+a.e. Assume that $\chi$, $u$, and $F$ have gradient constants $A_\chi$, $A_u$, and $A_F$, respectively.
+\end{setting}
+
+\begin{theorem}[Local lower bound]\label{thm:local-lower}
+In Setting~\ref{set:local}, with $\mathcal L(\mu)=\int(\mu-\abs{\xi}^2)_+\dd\xi$ from \eqref{eq:Lmu}, we have in
+$[0,\infty]$
+\begin{equation}\label{eq:local-lower}
+ \int(\Lambda^2+\Lambda u)F\dd x
+ \le\sum_j\kin{\chi g_j}+\int\chi^2\,\mathcal L(\Lambda^2+\Lambda u)\dd x+C\,(A_\chi+A_u+A_F).
+\end{equation}
+\end{theorem}
+
+To prove Theorem~\ref{thm:local-lower}, we decompose each localized function $f_j=\chi g_j$ into frequency patches. On
+each patch, the Bessel property of $(g_j)$ eliminates the individual functions $g_j$ and replaces the sum over $j$ by a
+phase-space integral of diagonal matrix elements.
+
+\begin{lemma}[Bessel's inequality on a patch]\label{lem:bessel-patch}
+Let $(g_j)$ be a Bessel family in $\LL$, let $\chi\in L^2$ be real, bounded, and measurable, let
+$\phi\in C_c^\infty(\R^d;\R)$ with $\varphi=\ift{\phi}$, and let $A\ge0$ be a bounded operator on $\LL$. Then in
+$[0,\infty]$,
+\begin{equation}\label{eq:bessel-patch}
+ \sum_j\bigip{\Op(\phi)\chi g_j}{A\Op(\phi)\chi g_j}\le\int\chi(x)^2\,\ip{\varphi^x}{A\varphi^x}\dd x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $A=B^*B$ with $B:=A^{1/2}$ and fix a countable orthonormal basis $(o_k)$ of $\LL$. Because $\Op(\phi)$ and $\chi$
+are self-adjoint and $(\Op(\phi)h)(x)=\ip{\varphi^x}{h}$, Parseval's identity and the Bessel property of $(g_j)$ give
+\begin{align*}
+ \sum_j\norm{B\Op(\phi)\chi g_j}^2
+ &=\sum_k\sum_j\abs{\ip{\chi\Op(\phi)B^*o_k}{g_j}}^2\le\sum_k\norm{\chi\Op(\phi)B^*o_k}^2\\
+ &=\sum_k\int\chi(x)^2\,\abs{\ip{\varphi^x}{B^*o_k}}^2\dd x
+ =\int\chi(x)^2\sum_k\abs{\ip{B\varphi^x}{o_k}}^2\dd x\\
+ &=\int\chi(x)^2\,\ip{\varphi^x}{A\varphi^x}\dd x.\qedhere
+\end{align*}
+\end{proof}
+
+Now let $R$ be the real, smooth frequency cutoff from Section~\ref{sec:patch}, supported in $\{\abs{\zeta}<\frac14\}$
+with $\int R^2=1$. For each center $c\in\R^d$, define
+\[
+ R_c(\xi):=R(\xi-c),\qquad\varphi_c:=\ift{R_c},\qquad\fjc:=\Op(R_c)f_j.
+\]
+Because $\varphi_c(z)=\ee(c\cdot z)\,\ift{R}(z)$, the norm $\Qo:=Q(\varphi_c)=Q(\ift{R})$ is independent of $c$.
+Moreover, the translates $R_c^2$ form a continuous partition of unity in frequency space:
+\begin{equation}\label{eq:local:unity}
+ \int R_c(\xi)^2\dd c=\int R(\xi-c)^2\dd c=1\qquad\text{for every }\xi\in\R^d.
+\end{equation}
+For each patch center $c\in\R^d$, we define the nonnegative quantities
+\begin{equation}\label{eq:Tjc}
+\begin{aligned}
+ \Tjc&:=\int\abs{\xi}^2R_c^2\,\abs{\ft{f_j}}^2\dd\xi+\Lambda\int(b-u)\abs{\fjc}^2\dd x,\\
+ \cl_c&:=\int\chi(x)^2\int R_c(\xi)^2\bigl(\Lambda^2+\Lambda u(x)-\abs{\xi}^2\bigr)_+\dd\xi\dd x.
+\end{aligned}
+\end{equation}
+Here $\cl_c$ is the contribution of patch $c$ to the semiclassical integral $\int\chi^2\mathcal L(\Lambda^2+\Lambda u)\dd x$,
+while shifting the potential by $\Lambda b$ makes $\Tjc$ manifestly nonnegative so that we can freely exchange sums and
+integrals in $c$.
+
+\begin{lemma}[Patch inequality]\label{lem:patchineq}
+For every $c\in\R^d$, in $[0,\infty]$,
+\begin{equation}\label{eq:patchineq}
+ (\Lambda^2+\Lambda b)\sum_j\norm{\fjc}^2
+ \le\sum_j\Tjc+\cl_c+C\,\one{\{\abs{c}\le\Lambda+3/4\}}(A_\chi+A_u).
+\end{equation}
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+ \fill[black!10,even odd rule] (0,0) circle (2.7) (0,0) circle (1.5);
+ \draw[dashed] (0,0) circle (2.7);
+ \draw[dashed] (0,0) circle (1.5);
+ \draw[thick] (0,0) circle (2.1);
+ \fill (0,0) circle (0.04);
+ \draw (0,0) -- (130:2.1);
+ \node[right] at (122:1.05) {$\Lambda$};
+ \draw[dotted,thick] (35:2.1) circle (0.8);
+ \fill (35:2.1) circle (0.04);
+ \fill[black!45] (35:2.4) circle (0.2);
+ \fill[black!45] (-25:3.3) circle (0.2);
+ \fill[black!45] (-60:0.8) circle (0.2);
+ \draw (2.2,1.38) -- (4.4,1.38);
+ \draw (3.23,-1.39) -- (4.4,-1.39);
+ \draw (0.6,-0.6) -- (4.4,0);
+ \node[right] at (4.4,1.38) {shell: negative part of $D_u$ decides};
+ \node[right] at (4.4,0) {inside: occupy everything};
+ \node[right] at (4.4,-1.39) {outside: occupy nothing};
+\end{tikzpicture}
+\caption{Frequency patches for $d=2$ (not to scale). The thick circle is $\{\abs{\xi}=\Lambda\}$, and each dark disk of
+radius $\frac14$ contains $\supp R_c$. Whenever $c$ lies in the shaded shell $\bigabs{\abs{c}-\Lambda}\le\frac34$, the
+disk lies in the dotted ball of radius $1$ around $\Lambda n$ with $n=c/\abs{c}$.}\label{fig:patches}
+\end{figure}
+
+\begin{proof}
+For each $j$, define the deficit
+\begin{equation}\label{eq:local:gain}
+ \mathcal G_{j,c}:=(\Lambda^2+\Lambda b)\norm{\fjc}^2-\Tjc
+ =\int(\Lambda^2-\abs{\xi}^2)\,\abs{\ft{\fjc}}^2\dd\xi+\Lambda\int u\,\abs{\fjc}^2\dd x.
+\end{equation}
+It suffices to find numbers $p_j\ge0$ such that $\mathcal G_{j,c}\le p_j$ for every $j$ and
+$\sum_jp_j\le\cl_c+C\,\one{\{\abs{c}\le\Lambda+3/4\}}(A_\chi+A_u)$. We split into three regions depending on the
+distance of $c$ from the Fermi sphere $\{\abs{\xi}=\Lambda\}$ (Figure~\ref{fig:patches}).
+
+\emph{Case 1: $\abs{c}>\Lambda+\frac34$ (outside).} On $\supp R_c$ we have $\abs{\xi}\ge\Lambda+\frac12$, and hence
+$\abs{\xi}^2\ge\Lambda^2+\Lambda\ge\Lambda^2+\Lambda b$. Because $u\le b$, this implies
+$\mathcal G_{j,c}\le\int(\Lambda^2+\Lambda b-\abs{\xi}^2)\,\abs{\ft{\fjc}}^2\dd\xi\le0$. Taking $p_j:=0$ therefore
+suffices, with no error term.
+
+\emph{Case 2: $\Lambda-\frac34\le\abs{c}\le\Lambda+\frac34$ (the Fermi shell).} Set $n:=c/\abs{c}$. For every
+$\xi\in\supp R_c$, the triangle inequality gives $\abs{\xi-\Lambda n}\le\abs{\xi-c}+\bigabs{\abs{c}-\Lambda}<1$, so
+$\varphi_c\in\Pn$. Using the quadratic-form identity \eqref{eq:quadform} and the inequality $D_u+(D_u)_-\ge0$ from
+Lemma~\ref{lem:negpart}, we obtain
+\[
+ \mathcal G_{j,c}=-\Lambda\ip{\fjc}{D_u\fjc}\le\Lambda\,\ip{\fjc}{(D_u)_-\fjc}=:p_j.
+\]
+We now apply Lemma~\ref{lem:bessel-patch} to $\fjc=\Op(R_c)\chi g_j$, freeze $u$ via Proposition~\ref{prop:freeze-low}
+with $w=\chi^2$ (whose gradient constant is $4A_\chi$ by Lemma~\ref{lem:gradrules}(b)), and evaluate the constant-potential
+term via Lemma~\ref{lem:constinput}. Absorbing $\Lambda\Qo^2$ into $C$, this yields
+\begin{align*}
+ \sum_jp_j
+ &\le\Lambda\int\chi(x)^2\,\ip{\varphi_c^x}{(D_u)_-\varphi_c^x}\dd x\\
+ &\le\Lambda\int\chi(x)^2\int R_c^2\,(u(x)-\theta_n)_+\dd\xi\dd x+C(A_\chi+A_u)
+ =\cl_c+C(A_\chi+A_u).
+\end{align*}
+
+\emph{Case 3: $\abs{c}<\Lambda-\frac34$ (inside).} On $\supp R_c$ we have $\abs{\xi}\le\Lambda-\frac12$. Because
+$\abs{u}\le b\le\frac12$ and $\Lambda\ge1$, every frequency in $\supp R_c$ lies strictly below the local chemical
+potential:
+\begin{equation}\label{eq:local:inside}
+ \Lambda^2+\Lambda u(x)-\abs{\xi}^2\ge\Lambda^2-\Lambda b-\abs{\xi}^2\ge\tfrac12\Lambda-\tfrac14>0.
+\end{equation}
+Define the bounded nonnegative operator $A:=\Op(m)+\Lambda(u+b)$, where
+$m(\xi):=(\Lambda^2-\Lambda b-\abs{\xi}^2)\,\one{\{\abs{\xi}\le\Lambda-1/2\}}$. By \eqref{eq:local:gain}, we have
+$\mathcal G_{j,c}=\ip{\fjc}{A\fjc}\ge0$, so we simply set $p_j:=\mathcal G_{j,c}$. Applying Lemma~\ref{lem:bessel-patch},
+writing $u(x+z)=u(x)+\dz{z}u(x)$, and using $\int\abs{\ift{R}}^2=\int R_c^2=1$, we find
+\begin{align*}
+ \sum_j\mathcal G_{j,c}
+ &\le\int\chi(x)^2\Bigl[\int mR_c^2\dd\xi+\Lambda\int\bigl(u(x+z)+b\bigr)\abs{\ift{R}(z)}^2\dd z\Bigr]\dd x\\
+ &=\int\chi(x)^2\int R_c^2\,\bigl(\Lambda^2+\Lambda u(x)-\abs{\xi}^2\bigr)\dd\xi\dd x
+ +\Lambda\iint\chi(x)^2\,\abs{\ift{R}(z)}^2\,\dz{z}u(x)\dd z\dd x.
+\end{align*}
+Thanks to \eqref{eq:local:inside}, the integrand in the first term is already positive, so that term equals $\cl_c$.
+Because $\abs{\ift{R}}^2$ is even, Lemma~\ref{lem:symm} with $t=0$ and $w=\chi^2$ bounds the second integral by
+$C(A_\chi+A_u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-lower}]
+We integrate the patch inequality \eqref{eq:patchineq} over $c\in\R^d$. Using the partition of unity
+\eqref{eq:local:unity} together with $\ft{\fjc}=R_c\ft{f_j}$, three of the four integrals evaluate immediately:
+\begin{gather*}
+ \int\sum_j\norm{\fjc}^2\dd c=\int F\dd x,\qquad
+ \int\sum_j\int\abs{\xi}^2R_c^2\,\abs{\ft{f_j}}^2\dd\xi\dd c=\sum_j\kin{f_j},\\
+ \int\cl_c\dd c=\int\chi^2\,\mathcal L(\Lambda^2+\Lambda u)\dd x,
+\end{gather*}
+while the error term in \eqref{eq:patchineq} integrates over the ball $\{\abs{c}\le\Lambda+\frac34\}$ to at most
+$C(A_\chi+A_u)$.
+
+It remains to evaluate the integral over $c$ of the potential term in $\Tjc$. Because
+$\varphi_c(z)=\ee(c\cdot z)\,\ift{R}(z)$, we can write
+\[
+ \fjc(x)=\ip{\varphi_c^x}{f_j}=\int\ee(-c\cdot z)\,\conj{\ift{R}(z)}\,f_j(x+z)\dd z,
+\]
+which is the Fourier transform in $z$ of $z\mapsto\conj{\ift{R}(z)}f_j(x+z)$, evaluated at $c$. Setting
+$k:=\abs{\ift{R}}^2$ (which is even with $\int k=1$), Plancherel's theorem in $c$ and summation over $j$ give
+$\int\sum_j\abs{\fjc(x)}^2\dd c=\int k(z)\,F(x+z)\dd z$. Substituting $(x,z)\mapsto(x+z,-z)$ and writing
+$u(x+z)=u(x)+\dz{z}u(x)$, we obtain
+\begin{align*}
+ \Lambda\iint\bigl(b-u(x)\bigr)k(z)F(x+z)\dd z\dd x
+ &=\Lambda\iint\bigl(b-u(x+z)\bigr)k(z)F(x)\dd z\dd x\\
+ &=\Lambda\int(b-u)F\dd x-\Lambda\iint F(x)\,k(z)\,\dz{z}u(x)\dd z\dd x.
+\end{align*}
+By Lemma~\ref{lem:symm} with $t=0$ and $w=F$, the last double integral is bounded in modulus by $C(A_F+A_u)$.
+
+Collecting all terms gives
+\[
+ (\Lambda^2+\Lambda b)\int F\dd x
+ \le\sum_j\kin{f_j}+\Lambda\int(b-u)F\dd x+\int\chi^2\,\mathcal L(\Lambda^2+\Lambda u)\dd x+C(A_\chi+A_u+A_F).
+\]
+Since $F$ is integrable and $b-u$ is bounded, the term $\Lambda\int(b-u)F\dd x$ is finite; subtracting it from both
+sides yields \eqref{eq:local-lower}.
+\end{proof}
+
+To apply this local estimate on each amplitude layer, we next rescale Theorem~\ref{thm:local-lower} to an arbitrary
+Fermi radius $K\Lambda$.
+
+\begin{corollary}[Rescaled local lower bound]\label{cor:local-scaled}
+In Setting~\ref{set:local}, let $K>0$. Then in $[0,\infty]$,
+\begin{equation}\label{eq:local-scaled}
+\begin{aligned}
+ \int K^2(\Lambda^2+\Lambda u)F\dd x
+ \le{}&\sum_j\kin{\chi g_j}+\int\chi^2\,\mathcal L\bigl(K^2(\Lambda^2+\Lambda u)\bigr)\dd x\\
+ &+C\bigl(K^dA_\chi+K^dA_u+K^{-d}A_F\bigr).
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For $h\in\LL$, the dilation $h_K(y):=K^{-d/2}h(y/K)$ is unitary on $\LL$, so $((g_j)_K)_j$ is again a Bessel family. We
+apply Theorem~\ref{thm:local-lower} to the dilated data
+\[
+ (g_j)_K,\qquad \chi(\cdot/K),\qquad u(\cdot/K),\qquad K^{-d}F(\cdot/K),
+\]
+and change variables back to $x=y/K$ (so that $\dd y=K^d\dd x$). Using the scaling identities $\kin{h_K}=K^{-2}\kin{h}$
+and $\mathcal L(K^2\mu)=K^{d+2}\mathcal L(\mu)$ (Lemma~\ref{lem:fermiball}), we find that the left-hand side of
+\eqref{eq:local-lower} is unchanged, the two main terms on the right acquire a factor $K^{-2}$, and the gradient
+constants become $K^{d-2}A_\chi$, $K^{d-2}A_u$, and $K^{-d-2}A_F$. Multiplying both sides by $K^2$ yields
+\eqref{eq:local-scaled}.
+\end{proof}
+
+\subsection{Layer decomposition and proof of Theorem~\ref{thm:scalar-lower}}\label{sec:lower-conclusion}
+
+We now assemble the amplitude layers from Subsection~\ref{sec:layers} to prove Theorem~\ref{thm:scalar-lower}. Let
+$(g_j)$ and $r$ be as in Theorem~\ref{thm:scalar-lower}. We may assume $P:=4\pi^2\kin{r}<\infty$, since otherwise there
+is nothing to prove. Throughout this subsection, set
+\[
+ \varrho:=r^2,\qquad\mu:=\Bigl(\frac\varrho{v_d}\Bigr)^{2/d},\qquad\rz:=v_d\Lambda^d.
+\]
+We choose the layer ratio
+\begin{equation}\label{eq:lowerend:eta}
+ \eta:=\Bigl(1+\frac b\Lambda\Bigr)^{d/4}>1,
+\end{equation}
+which depends only on $d$. As in Subsection~\ref{sec:layers}, set $y_\ell(x):=\rz^{-1/2}\eta^{-\ell}r(x)$ and
+$\chi_\ell:=\Phi_1(y_\ell)$ for each $\ell\in\Z$, so that $\chi_\ell$ is supported in $\{\eta^{-1}<y_\ell<\eta\}$ and
+$\sum_\ell\chi_\ell^2=1$ wherever $r>0$.
+
+On layer $\ell$ we pick the dilation scale $K_\ell:=\eta^{2\ell/d}$. With this choice,
+$\varrho=\rz\eta^{2\ell}y_\ell^2=v_d(\Lambda K_\ell)^dy_\ell^2$, and hence $\mu=K_\ell^2\Lambda^2y_\ell^{4/d}$. To keep
+the local potential bounded by $b$ everywhere on $\R^d$ while matching $\mu$ on the support of $\chi_\ell$, we use the
+clipped coordinate $\clip{y}=\min(\eta,\max(\eta^{-1},y))$ from Subsection~\ref{sec:layers} and define the profiles
+\begin{equation}\label{eq:Phi23}
+ \Phi_2(y):=\Lambda\bigl(\clip{y}^{4/d}-1\bigr),\qquad\Phi_3(y):=y^2\Phi_1(y)^2.
+\end{equation}
+Setting $u_\ell:=\Phi_2(y_\ell)$ and $F_\ell:=\chi_\ell^2\varrho=\rz\eta^{2\ell}\Phi_3(y_\ell)$, we see that $F_\ell$
+is the density of the localized family $(\chi_\ell g_j)_j$, and that
+\begin{equation}\label{eq:lowerend:mu}
+ K_\ell^2(\Lambda^2+\Lambda u_\ell)=\mu\qquad\text{wherever }\chi_\ell\ne0.
+\end{equation}
+
+\begin{lemma}[Layer profiles]\label{lem:profiles-low}
+The profile $\Phi_2$ satisfies $\abs{\Phi_2}\le b$. Both $\Phi_2$ and $\Phi_3$ are constant on $[0,\eta^{-1}]$ and on
+$[\eta,\infty)$, and they are Lipschitz with constants $L_2$ and $L_3$ depending only on $d$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:lowerend:eta}, we have $\clip{y}^{4/d}\in[(1+b/\Lambda)^{-1},1+b/\Lambda]$, which implies
+$\abs{\Phi_2}\le b$. Moreover, $\Phi_2$ is constant wherever $\clip{y}$ is constant, and $\Phi_3$ vanishes wherever
+$\Phi_1$ vanishes. On the compact interval $[\eta^{-1},\eta]$, the map $y\mapsto y^{4/d}$ is smooth while $y^2$ and
+$\Phi_1(y)^2$ are bounded and Lipschitz, so both $\Phi_2$ and $\Phi_3$ are Lipschitz.
+\end{proof}
+
+Thanks to Lemma~\ref{lem:profiles-low}, all three profiles $\Phi_1$, $\Phi_2$, and $\Phi_3$ satisfy the hypotheses of
+Lemma~\ref{lem:layergrad} with $m=1$. Setting $A_{i,\ell}:=4\pi^2\kin{\Phi_i(y_\ell)-\Phi_i(0)}$ for $i=1,2,3$,
+Lemma~\ref{lem:layergrad} tells us that $A_{i,\ell}$ is a gradient constant for $\Phi_i(y_\ell)$ and that
+\begin{equation}\label{eq:lowerend:grads}
+ \sum_{\ell\in\Z}\eta^{2\ell}A_{i,\ell}\le C\,P\qquad(i=1,2,3).
+\end{equation}
+Because a constant factor enters a gradient constant quadratically, the functions $\chi_\ell$, $u_\ell$, and $F_\ell$
+have gradient constants
+\begin{equation}\label{eq:lowerend:three}
+ A_{1,\ell},\qquad A_{2,\ell},\qquad \rz^2\,\eta^{4\ell}A_{3,\ell},
+\end{equation}
+respectively.
+
+The last ingredient we need is a discrete localization inequality (an IMS-type bound) controlling the kinetic energy
+cost of cutting $(g_j)$ into the layers $(\chi_\ell g_j)$ purely in terms of $P=4\pi^2\kin{r}$.
+
+\begin{lemma}[Localization of the kinetic energy]\label{lem:localise}
+Let $r$, $P$, $y_\ell$, and $\chi_\ell$ be as above, and let $(g_j)$ be a countable family in $\LL$ with
+$\sum_j\abs{g_j}^2=r^2$ a.e. Then in $[0,\infty]$, with the Lipschitz constant $L_1$ of $\Phi_1$ from
+Lemma~\ref{lem:partition},
+\begin{equation}\label{eq:localise}
+ 4\pi^2\sum_{\ell,j}\kin{\chi_\ell g_j}\le4\pi^2\sum_j\kin{g_j}+2L_1^2\eta^2P.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $z\in\R^d$ and write $x':=x+z$. We first check the pointwise identity
+\begin{equation}\label{eq:lowerend:ims}
+ \sum_\ell\abs{\chi_\ell(x')g(x')-\chi_\ell(x)g(x)}^2
+ =\abs{g(x')-g(x)}^2+\re\bigl(\conj{g(x)}g(x')\bigr)\sum_\ell\abs{\chi_\ell(x')-\chi_\ell(x)}^2
+\end{equation}
+for each $g=g_j$ and a.e.\ $x\in\R^d$. When $r(x)>0$ and $r(x')>0$, Lemma~\ref{lem:partition}(a) gives
+$\sum_\ell\chi_\ell(x)^2=\sum_\ell\chi_\ell(x')^2=1$. Expanding both squares yields
+\[
+ \sum_\ell\abs{\chi_\ell(x')g(x')-\chi_\ell(x)g(x)}^2
+ =\abs{g(x')}^2+\abs{g(x)}^2-2\re\bigl(\conj{g(x)}g(x')\bigr)\sum_\ell\chi_\ell(x)\chi_\ell(x')
+\]
+and $\sum_\ell\chi_\ell(x)\chi_\ell(x')=1-\frac12\sum_\ell\abs{\chi_\ell(x')-\chi_\ell(x)}^2$, which combine to give
+\eqref{eq:lowerend:ims}. On the other hand, if $r(x)=0$, then $g(x)=0$ (for a.e.\ such $x$) and $\chi_\ell(x)=0$, so
+both sides of \eqref{eq:lowerend:ims} reduce to $\abs{g(x')}^2$; the case $r(x')=0$ is identical.
+
+We now sum \eqref{eq:lowerend:ims} over $j$. By Cauchy--Schwarz, $\sum_j\abs{g_j(x)}\abs{g_j(x')}\le r(x)r(x')$.
+Applying the multilayer difference bound \eqref{eq:layers2} to $\Phi_1$ at $y=\rz^{-1/2}r(x)$ and
+$y'=\rz^{-1/2}r(x')$ then gives
+\[
+ \sum_{\ell,j}\abs{\dz{z}(\chi_\ell g_j)(x)}^2
+ \le\sum_j\abs{\dz{z}g_j(x)}^2+2L_1^2\eta^2\,\abs{\dz{z}r(x)}^2
+ \qquad\text{for a.e. }x.
+\]
+Integrating over $x$, setting $z=\eps e_i$ with $0<\eps\le1$, summing over $i=1,\dots,d$, and applying
+Lemma~\ref{lem:diffquot}(a), we obtain
+\[
+ \sum_{\ell,j}\sum_{i=1}^d\norm{\dz{\eps e_i}(\chi_\ell g_j)}^2
+ \le\eps^2\Bigl(4\pi^2\sum_j\kin{g_j}+2L_1^2\eta^2P\Bigr).
+\]
+Letting $\eps\to0$ via Lemma~\ref{lem:diffquot}(b) yields \eqref{eq:localise}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalar-lower}]
+For each $\ell\in\Z$, we apply the rescaled local bound (Corollary~\ref{cor:local-scaled}) to $\chi_\ell$, $u_\ell$,
+and $F_\ell$ with scale $K_\ell=\eta^{2\ell/d}$. Note that all hypotheses of Setting~\ref{set:local} are met:
+$\abs{u_\ell}\le b$ by Lemma~\ref{lem:profiles-low}, $\chi_\ell\le L_1y_\ell\in L^2$, and $F_\ell\le\varrho\in L^1$.
+Because $F_\ell=\chi_\ell^2\varrho$, both main integrals carry the factor $\chi_\ell^2$, so \eqref{eq:lowerend:mu}
+allows us to replace $K_\ell^2(\Lambda^2+\Lambda u_\ell)$ by $\mu$. Inserting the gradient constants
+\eqref{eq:lowerend:three} and using $K_\ell^d=\eta^{2\ell}$, we get
+\[
+ \int\chi_\ell^2\,\mu\varrho\dd x
+ \le\sum_j\kin{\chi_\ell g_j}+\int\chi_\ell^2\,\mathcal L(\mu)\dd x+C\,\eta^{2\ell}\bigl(A_{1,\ell}+A_{2,\ell}+A_{3,\ell}\bigr),
+\]
+where $\rz^2$ has been absorbed into $C$.
+
+Since $\mathcal L(\mu)=\frac2{d+2}\mu\varrho$ is integrable on $\supp\chi_\ell$, we may subtract
+$\int\chi_\ell^2\,\mathcal L(\mu)\dd x$ from both sides. By the Legendre identity \eqref{eq:legendre},
+$\mu\varrho-\mathcal L(\mu)=\Kz\varrho^{1+2/d}$, so each layer satisfies
+\begin{equation}\label{eq:lowerend:layer}
+ \Kz\int\chi_\ell^2\,\varrho^{1+2/d}\dd x
+ \le\sum_j\kin{\chi_\ell g_j}+C\,\eta^{2\ell}\bigl(A_{1,\ell}+A_{2,\ell}+A_{3,\ell}\bigr).
+\end{equation}
+Finally, we sum \eqref{eq:lowerend:layer} over $\ell\in\Z$. Using $\sum_\ell\chi_\ell^2=1$ on $\{\varrho>0\}$ on the
+left-hand side, Lemma~\ref{lem:localise} on the kinetic energy sum, and \eqref{eq:lowerend:grads} on the error sum, we
+obtain $\Kz\int\varrho^{1+2/d}\dd x\le\sum_j\kin{g_j}+C\,P$. Multiplying by $4\pi^2$ and recalling that $\varrho=r^2$
+and $P=4\pi^2\kin{r}$ yields \eqref{eq:scalar-lower}.
+\end{proof}
+
+By Proposition~\ref{prop:reduction} (Step~1 of its proof), this also establishes part~(a) of Theorem~\ref{thm:main}.

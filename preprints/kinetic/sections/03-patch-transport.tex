@@ -1,0 +1,438 @@
+\section{Patch operators and transport}\label{sec:patch}
+
+As sketched in Section~\ref{sec:overview}, our amplitude decomposition reduces both the lower and upper bounds to the
+local regime where the density is close to a constant reference value $\rz=v_d\Lambda^d$---the density of a Fermi ball
+$\{\abs{\xi}\le\Lambda\}$ of large fixed radius $\Lambda\ge1$ in frequency space. In this regime, the local chemical
+potential has the form $\mu(x)=\Lambda^2+\Lambda u(x)$ for a small measurable potential $u:\R^d\to[-b,b]$, which leads
+us to study the Schr\"odinger-type operator
+\begin{equation}\label{eq:patch:full}
+ \Op(\abs{\xi}^2)-\Lambda^2-\Lambda u,
+\end{equation}
+where $\Op(\abs{\xi}^2)=-\Delta/(4\pi^2)$.
+
+Frequencies well inside or well outside the Fermi sphere $\{\abs{\xi}=\Lambda\}$ are insensitive to the small
+perturbation $\Lambda u$, so the main analysis takes place near the sphere itself. Fix a unit vector $n\in\R^d$ and
+expand a frequency $\xi$ near the point $\Lambda n$ on the Fermi sphere as $\xi=\Lambda n+\zeta$. Then
+\begin{equation}\label{eq:patch:linear}
+ \frac1\Lambda\bigl(\abs{\xi}^2-\Lambda^2\bigr)=2n\cdot\zeta+\frac1\Lambda\abs{\zeta}^2.
+\end{equation}
+Dividing \eqref{eq:patch:full} by $\Lambda$ therefore produces the linear symbol $2n\cdot\zeta$, perturbed by the small
+curvature term $\Lambda^{-1}\abs{\zeta}^2$ and the small potential $-u$. Because the Fourier multiplier
+$\Op(2n\cdot\xi)$ is $-\ii/\pi$ times the directional derivative $n\cdot\nabla$, its unitary group translates functions
+rigidly along $n$ at velocity $2n$.
+
+In this section we localize \eqref{eq:patch:full} to the frequency patch $\abs{\zeta}\le 1$ around $\Lambda n$
+(Figure~\ref{fig:patch}) to define a bounded self-adjoint \emph{patch operator} $D_u$. We then establish ballistic
+propagation estimates for its unitary group $U_u(t)=\exp(-2\pi\ii tD_u)$, showing that frequency-localized wave packets
+still travel along $n$ at speed $\approx2$ uniformly in $u$. These transport estimates are the engine behind our
+Duhamel expansion in Section~\ref{sec:expansion}, and they will be used in both the lower and upper bounds (via
+Lemmas~\ref{lem:negpart} and~\ref{lem:time}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+ \fill[gray!15] (0,0) -- (-25:6) arc (-25:25:6) -- cycle;
+ \draw[thick] (-25:6) arc (-25:25:6);
+ \draw[dashed] (6,-2.4) -- (6,2.4);
+ \draw (6,0) circle (1);
+ \draw[dotted,thick] (6,0) circle (2);
+ \draw[->] (0,0) -- (5.92,0);
+ \fill (0,0) circle (0.05);
+ \fill (6,0) circle (0.06);
+ \draw[->] (6,0) -- (6.55,0.45);
+ \node[left] at (0,0) {$0$};
+ \node[above] at (3,0) {$\Lambda n$};
+ \node at (6.2,0.5) {$\zeta$};
+ \node at (2.9,-0.7) {$\abs{\xi}<\Lambda$};
+ \node[below] at (5.44,-2.54) {$\abs{\xi}=\Lambda$};
+ \node[right] at (6,2.3) {$n\cdot\zeta=0$};
+ \node[right] at (7.7,1.2) {$\abs{\zeta}=2$};
+ \draw (6.707,-0.707) -- (7.9,-1.7);
+ \node[right] at (7.9,-1.7) {$\abs{\zeta}=1$};
+\end{tikzpicture}
+\caption{The patch $\abs{\zeta}\le 1$ around $\Lambda n$ and the cutoff ball $\Bn=\{\abs{\zeta}\le 2\}$. Inside the patch the Fermi sphere is approximated by its tangent plane $n\cdot\zeta=0$.}
+\label{fig:patch}
+\end{figure}
+
+\subsection{Weights and constants}\label{sec:constants}
+
+To prove that $U_u(t)$ moves mass forward along $n$, we will monitor the $L^2$ mass of an evolving wave packet behind a
+moving hyperplane using a smooth, decreasing step function $G$, together with matching polynomial weights $\beta$,
+$\Hw$, $\Hwo$, and $W$. Fix the exponents
+\[
+ m_0=d+2,\qquad N=2m_0+2,\qquad \kappa=2N+1,
+\]
+and define the weights
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+ \beta(r)&=(1+r^2)^{-\kappa}, & G(r)&=\int_r^\infty\beta(s)\dd s && (r\in\R),\\
+ \Hw(z)&=2^\kappa(1+\abs{z}^2)^\kappa, & \Hwo(z)&=2^{\kappa+1}(1+\abs{z}^2)^{\kappa+1} && (z\in\R^d),\\
+ W(z)&=(1+\abs{z}^2)^{-m_0} &&&& (z\in\R^d).
+\end{aligned}
+\end{equation}
+Since $2(m_0-1)=2d+2>d$, both $W_0=\int_{\R^d}W(z)\dd z$ and $W_2=\int_{\R^d}\abs{z}^2W(z)\dd z$ are finite. For any
+measurable function $\varphi:\R^d\to\C$, we measure its spatial localization by the weighted $L^2$ norm
+\begin{equation}\label{eq:Q}
+\begin{gathered}
+ Q(\varphi)=\Bigl(\int_{\R^d}\Hw(z)\abs{\varphi(z)}^2\dd z\Bigr)^{1/2}\in[0,\infty],\\
+ \norm{\varphi}\le Q(\varphi),\qquad \int_{\R^d}\abs{z}^2\abs{\varphi(z)}^2\dd z\le Q(\varphi)^2,
+\end{gathered}
+\end{equation}
+where the two inequalities follow immediately from $\Hw(z)\ge 1$ and $\Hw(z)\ge\abs{z}^2$.
+
+The next lemma records the elementary comparison and decay properties of these weights.
+
+\begin{lemma}[Weights]\label{lem:weight}
+The weights in \eqref{eq:weights} satisfy the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item For all $r,s\in\R$, one has $\beta(r)\le 2^\kappa(1+(r-s)^2)^\kappa\beta(s)$ and $G(r)\le 2^\kappa(1+(r-s)^2)^\kappa G(s)$.
+\item The function $G$ is continuously differentiable and decreasing, with $G'=-\beta$ and $0<G\le\pi$.
+\item For all $r,s\in\R$, one has $\abs{G(r)-G(s)}\le\abs{r-s}\,2^\kappa(1+(r-s)^2)^\kappa\min(\beta(r),\beta(s))$.
+\item For all $r\ge 0$, one has $G(r)\le\pi(1+r^2)^{-(\kappa-1)}=\pi(1+r^2)^{-2N}$.
+\item The function $\beta$ is continuously differentiable with $\abs{\beta'}\le\kappa$, and hence $\abs{G(r-h)-G(r)-h\beta(r)}\le\frac\kappa2 h^2$ for all $r,h\in\R$.
+\item For all $z,y\in\R^d$, the growing weights satisfy $\Hwo(z+y)\le\Hwo(z)\Hwo(y)$ and $\Hw(-z)=\Hw(z)$, as well as $1\le\Hw(z)\le\Hwo(z)$ and $\abs{z}\Hw(z)\le\Hwo(z)$.
+\end{enumerate}
+\end{lemma}
+
+In particular, for any $e\in\R^d$ with $\abs{e}\le 1$, any $x,y\in\R^d$, and any $r\in\R$, part~(a) together with
+$\abs{e\cdot(x-y)}\le\abs{x-y}$ implies
+\begin{equation}\label{eq:patch:compare}
+ \beta(e\cdot x+r)\le\Hw(x-y)\,\beta(e\cdot y+r),\qquad G(e\cdot x+r)\le\Hw(x-y)\,G(e\cdot y+r).
+\end{equation}
+
+\begin{proof}
+For part~(a), using $s^2\le 2r^2+2(r-s)^2$ gives $1+s^2\le 2(1+r^2)(1+(r-s)^2)$. Raising this to the power $\kappa$
+yields the first bound, and integrating $\beta(r+t)\le 2^\kappa(1+(r-s)^2)^\kappa\beta(s+t)$ over $t\in(0,\infty)$
+yields the second. Part~(b) follows directly from the definition of $G$ and $\int_\R(1+t^2)^{-1}\dd t=\pi$.
+
+For part~(c), the mean value theorem gives $\abs{G(r)-G(s)}=\abs{r-s}\,\beta(q)$ for some $q$ between $r$ and $s$.
+Applying part~(a) to the pairs $(q,r)$ and $(q,s)$ and using $\abs{q-r},\abs{q-s}\le\abs{r-s}$ yields the claim. For
+part~(d), whenever $r,t\ge 0$ we have $1+(r+t)^2\ge 1+r^2$ and $1+(r+t)^2\ge 1+t^2$, so
+$\beta(r+t)\le(1+r^2)^{-(\kappa-1)}(1+t^2)^{-1}$; integrating over $t\ge 0$ gives the bound.
+
+For part~(e), we compute $\abs{\beta'(r)}=2\kappa\abs{r}(1+r^2)^{-\kappa-1}\le\kappa$ using $2\abs{r}\le 1+r^2$; the
+second inequality then follows from Taylor's theorem for $G$ since $G''=-\beta'$. Finally, part~(f) follows from
+$1+\abs{z+y}^2\le 2(1+\abs{z}^2)(1+\abs{y}^2)$ and $\abs{z}\le 1+\abs{z}^2$.
+\end{proof}
+
+We now fix the frequency cutoff and the smallness parameters $\Lambda$ and $b$ that govern the patch operator. Choose a
+smooth cutoff $S\in C_c^\infty(\R^d;\R)$ such that $0\le S\le 1$, with $S(\zeta)=1$ for $\abs{\zeta}\le 1$ and
+$S(\zeta)=0$ for $\abs{\zeta}\ge 2$. Define the finite constants
+\begin{equation}\label{eq:patch:C1C2}
+ C_1=\int_{\R^d}\bigabs{\iftb{\abs{\zeta}^2S}(z)}\,\Hwo(z)\dd z,\qquad
+ C_2=\Bigl(\int_{\R^d}\abs{\ift{S}(z)}\,\Hwo(z)\dd z\Bigr)^2,
+\end{equation}
+and set
+\[
+ \Lambda=1+4\pi C_1,\qquad b=\frac1{2+4\pi C_2}.
+\]
+Then $\Lambda\ge 1$ and $0<b\le\frac12$. More importantly, these choices guarantee the smallness condition
+\begin{equation}\label{eq:small}
+ 2\pi\Bigl(\frac{C_1}\Lambda+bC_2\Bigr)\le 1,
+\end{equation}
+which will ensure that the curvature term and the potential $u$ cannot overwhelm the linear drift $2n\cdot\zeta$. The
+choices of $S$, $\Lambda$, and $b$ depend only on $d$ and remain fixed throughout the paper; all constants $C$ may
+depend on them. We denote by $\rz=v_d\Lambda^d$ the density of the Fermi ball of radius $\Lambda$. For the lower bound
+in Section~\ref{sec:freezing}, we also fix a bump function $R\in C_c^\infty(\R^d;\R)$ supported in
+$\{\abs{\zeta}<\frac14\}$ with $\int_{\R^d}R^2=1$.
+
+\subsection{The patch operator}
+
+We are now ready to define the patch operator $D_u$ and the class $\Pn$ of wave packets associated with a unit
+direction $n$ on the Fermi sphere.
+
+\begin{definition}[Patch operator]\label{def:patch}
+Let $n\in\R^d$ be a unit vector and write $\zeta=\xi-\Lambda n$. Define
+\begin{align*}
+ S_n(\xi)&=S(\zeta), & \sigma_n&=\ift{S_n}, & \Sn&=\Op(S_n),\\
+ \Bn&=\{\xi\in\R^d:\abs{\zeta}\le 2\}, & \En&=\Op(\one{\Bn}),
+\end{align*}
+and the localized kinetic symbol
+\begin{equation}\label{eq:theta}
+ \theta_n(\xi)=\one{\Bn}(\xi)\Bigl[2n\cdot\zeta+\frac1\Lambda\abs{\zeta}^2S(\zeta)\Bigr].
+\end{equation}
+For any measurable potential $u:\R^d\to[-b,b]$, define the \emph{patch operator} and its unitary group by
+\begin{equation}\label{eq:Du}
+ D_u=D_u^{(n)}=\Op(\theta_n)-\Sn\,u\,\Sn,\qquad U_u(t)=\exp(-2\pi\ii tD_u)\qquad(t\in\R).
+\end{equation}
+A scalar $s\in[-b,b]$ is identified with the constant function $u\equiv s$, defining $D_s$ and $U_s(t)$. The class
+$\Pn$ of \emph{wave packets} of the patch consists of all $\varphi=\ift{\phi}$ with $\phi\in C_c^\infty(\R^d;\R)$
+vanishing for $\abs{\xi-\Lambda n}\ge 1$.
+\end{definition}
+
+Every wave packet $\varphi\in\Pn$ is a Schwartz function, so $Q(\varphi)<\infty$, and it satisfies
+$\varphi(-z)=\conj{\varphi(z)}$ because $\phi$ is real. Its translate $\varphi^x(y)=\varphi(y-x)$ is localized in
+physical space near $x$ and supported in frequency inside the patch $\{\abs{\xi-\Lambda n}<1\}$. Likewise,
+$\sigma_n(z)=\ee(\Lambda n\cdot z)\,\ift{S}(z)$, so $\abs{\sigma_n}=\abs{\ift{S}}$ is independent of $n$.
+
+The next lemma gathers the basic operator properties of $D_u$ and $U_u(t)$: boundedness, compatibility with the
+frequency support $\Bn$, exact agreement with \eqref{eq:patch:full} on functions supported in the patch, and a kernel
+representation for the sandwiched potential $\Sn a\Sn$.
+
+\begin{lemma}[Basic properties]\label{lem:patch}
+Let $n\in\R^d$ with $\abs{n}=1$ and let $u:\R^d\to[-b,b]$ be measurable.
+\begin{enumerate}[label=(\alph*)]
+\item The operator $D_u$ is bounded and self-adjoint, with $\abs{\theta_n}\le 8$ and $\norm{D_u}\le 9$. Moreover, $\En D_u=D_u\En=D_u$, and $U_u(t)$ maps $\Ran\En$ into itself for all $t\in\R$.
+\item For every $x\in\R^d$ and $\varphi\in\Pn$, both $\varphi^x$ and $\sigma_n^x$ belong to $\Ran\En$.
+\item If $f\in\LL$ satisfies $\ft{f}=0$ a.e.\ on $\{\abs{\xi-\Lambda n}>1\}$, then $\Sn f=f$ and
+ \begin{equation}\label{eq:quadform}
+  \Lambda\ip{f}{D_uf}=\int_{\R^d}(\abs{\xi}^2-\Lambda^2)\,\abs{\ft{f}(\xi)}^2\dd\xi-\Lambda\int_{\R^d}u(x)\,\abs{f(x)}^2\dd x.
+ \end{equation}
+ Furthermore, for any constant $s\in[-b,b]$, the Fourier transform of $U_s(t)f$ is $\ee(-t(\theta_n-s))\ft{f}$, so that $U_s(t)f=\ee(ts)\,U_0(t)f$.
+\item \textup{(Sandwich formula.)} For any bounded measurable $a:\R^d\to\R$ and any $f,h\in\LL$, the function $z\mapsto\ip{\sigma_n^z}{f}$ is continuous, the integrand below is integrable, and
+ \begin{equation}\label{eq:sandwich}
+  \ip{f}{\Sn\,a\,\Sn h}=\int_{\R^d}a(z)\,\conj{\ip{\sigma_n^z}{f}}\;\ip{\sigma_n^z}{h}\dd z.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~(a), the functions $\theta_n$, $S_n$, and $u$ are real-valued and bounded, so $D_u$ is bounded and
+self-adjoint. On $\Bn$ we have $\abs{\zeta}\le 2$ and $\Lambda\ge 1$, giving $\abs{\theta_n}\le 4+4/\Lambda\le 8$,
+while $\norm{\Sn\,u\,\Sn}\le b\le 1$, so $\norm{D_u}\le 9$. Since $\theta_n$ and $S_n$ both vanish outside $\Bn$, we
+have $\En D_u=D_u\En=D_u$. As a result, $\En$ commutes with $D_u$ and hence with $U_u(t)$, so $U_u(t)$ preserves
+$\Ran\En$. Part~(b) holds because both $\ft{\varphi}$ and $\ft{\sigma_n}=S_n$ are supported in $\Bn$, and translation
+only multiplies the Fourier transform by a phase.
+
+For part~(c), recall that $S_n=1$ on $\{\abs{\zeta}\le 1\}$, so $\Sn f=f$ and $\Lambda\theta_n(\xi)=\abs{\xi}^2-\Lambda^2$
+on $\supp\ft{f}$ by \eqref{eq:patch:linear}. Self-adjointness of $\Sn$ and Plancherel's theorem then yield
+\eqref{eq:quadform}. For a constant potential $u\equiv s$, the operator $D_s=\Op(\theta_n-sS_n^2)$ is a Fourier
+multiplier whose symbol equals $\theta_n-s$ on $\{\abs{\zeta}\le 1\}$. Therefore $U_s(t)f$ has Fourier transform
+$\ee(-t(\theta_n-s))\ft{f}=\ee(ts)\,\ee(-t\theta_n)\ft{f}$, which gives $U_s(t)f=\ee(ts)\,U_0(t)f$.
+
+For part~(d), since $\sigma_n(-y)=\conj{\sigma_n(y)}$, we have
+\[
+ (\Sn f)(z)=(\sigma_n*f)(z)=\int_{\R^d}\conj{\sigma_n(y-z)}f(y)\dd y=\ip{\sigma_n^z}{f}
+\]
+almost everywhere, and similarly for $h$.
+Substituting this into $\ip{f}{\Sn\,a\,\Sn h}=\ip{\Sn f}{a\,\Sn h}$ gives \eqref{eq:sandwich}. Integrability follows
+from $\Sn f,\Sn h\in\LL$ and the boundedness of $a$, while continuity of $z\mapsto\ip{\sigma_n^z}{f}$ follows from the
+strong continuity of translations in $\LL$.
+\end{proof}
+
+\subsection{Transport and propagation estimates}\label{sec:transport}
+
+To see what the evolution $U_u(t)$ does, consider first the idealized case where we keep only the linear symbol
+$2n\cdot\zeta=2n\cdot\xi-2\Lambda$ of $D_u$. For any $f\in\Ran\En$, this free evolution has Fourier transform
+$\ft{\psi_t}(\xi)=\ee(-t(2n\cdot\xi-2\Lambda))\ft{f}(\xi)$, which by Plancherel's theorem is a rigid translation at
+velocity $2n$:
+\begin{equation}\label{eq:transport:free}
+ \psi_t(x)=\ee(2\Lambda t)\,f(x-2tn),\qquad \abs{\psi_t(x)}=\abs{f(x-2tn)}.
+\end{equation}
+
+For the full interacting evolution $\psi_t=U_u(t)f$, we have no explicit formula. Instead, we track the $L^2$ mass of
+$\psi_t$ behind a moving hyperplane using the smooth decreasing step function $G$ from \eqref{eq:weights}. Given a
+direction $e\in\R^d$ with $\abs{e}\le 1$ and parameters $r,\nu\in\R$, define the weighted mass
+\begin{equation}\label{eq:transport:mass}
+ \mathcal G(t)=\int_{\R^d}G(e\cdot x+r-\nu t)\,\abs{\psi_t(x)}^2\dd x.
+\end{equation}
+In the free case \eqref{eq:transport:free}, changing variables gives
+$\mathcal G(t)=\int_{\R^d}G(e\cdot x+r+(2e\cdot n-\nu)t)\,\abs{f(x)}^2\dd x$. Since $G$ is decreasing, $\mathcal G(t)$
+is decreasing whenever $\nu\le 2e\cdot n$---that is, whenever the hyperplane moves no faster than the velocity $2n$
+projected onto $e$. We will show in Lemma~\ref{lem:transport} that under the full evolution $U_u(t)$, the perturbation
+can slow the wave packet by at most speed~$1$, so the same monotonicity holds once $\nu\le 2e\cdot n-1$.
+
+To isolate the linear drift from the perturbation, introduce the self-adjoint operators
+\[
+ P=\Op\bigl(n\cdot\xi\,\one{\Bn}\bigr),\qquad V=\Sn\,u\,\Sn-\frac1\Lambda\Op\bigl(\abs{\zeta}^2S_n\bigr).
+\]
+Since $2n\cdot\zeta=2n\cdot\xi-2\Lambda$ and $\En\psi=\psi$ for every $\psi\in\Ran\En$, we have the decomposition
+\begin{equation}\label{eq:transport:split}
+ D_u\psi=2P\psi-2\Lambda\psi-V\psi\qquad(\psi\in\Ran\En).
+\end{equation}
+Here $V$ is an integral operator with Hermitian kernel $\mathcal K$:
+\begin{equation}\label{eq:transport:kernel}
+\begin{aligned}
+ (V\psi)(x)&=\int_{\R^d}\mathcal K(x,y)\,\psi(y)\dd y,\\
+ \mathcal K(x,y)&=\int_{\R^d}\sigma_n(x-z)\,u(z)\,\sigma_n(z-y)\dd z-\frac1\Lambda\iftb{\abs{\zeta}^2S_n}(x-y).
+\end{aligned}
+\end{equation}
+When we differentiate $\mathcal G(t)$, the perturbation $V$ enters through the imaginary part of
+$\ip{\psi_t}{G_tV\psi_t}$ (equivalently, the commutator of $V$ with multiplication by $G_t(x)=G(e\cdot x+r-\nu t)$). We
+bound this commutator term first.
+
+\begin{lemma}[Commutator]\label{lem:commutator}
+Let $k:\R^d\to[0,\infty]$ be measurable with $M=\int_{\R^d}k\,\Hwo<\infty$, and let $\mathcal K:\R^d\times\R^d\to\C$ be
+measurable with $\abs{\mathcal K(x,y)}\le k(x-y)$ and $\mathcal K(y,x)=\conj{\mathcal K(x,y)}$. For any $e\in\R^d$ with
+$\abs{e}\le 1$, any $r\in\R$, and any $\psi\in\LL$, writing $G_e(x)=G(e\cdot x+r)$ and $\beta_e(x)=\beta(e\cdot x+r)$,
+the integral
+\[
+ Z=\iint_{\R^d\times\R^d}G_e(x)\,\conj{\psi(x)}\,\mathcal K(x,y)\,\psi(y)\dd x\dd y
+\]
+converges absolutely and satisfies $2\abs{\im Z}\le M\int_{\R^d}\beta_e\abs{\psi}^2$.
+\end{lemma}
+
+\begin{proof}
+Since $G_e\le\pi$ and $\Hwo\ge 1$ by Lemma~\ref{lem:weight}(b) and~(f), Young's inequality $ab\le\frac12(a^2+b^2)$
+gives
+\begin{align*}
+ \iint_{\R^d\times\R^d}\abs{G_e(x)\,\psi(x)\,\mathcal K(x,y)\,\psi(y)}\dd x\dd y
+ &\le\frac\pi2\iint_{\R^d\times\R^d}k(x-y)\bigl(\abs{\psi(x)}^2+\abs{\psi(y)}^2\bigr)\dd x\dd y\\
+ &\le\pi M\norm{\psi}^2,
+\end{align*}
+so $Z$ converges absolutely. Taking the complex conjugate of $Z$, swapping the variables $x$ and $y$, and using the
+Hermitian symmetry $\conj{\mathcal K(y,x)}=\mathcal K(x,y)$ gives
+\begin{align*}
+ 2\ii\im Z&=Z-\conj{Z}\\
+ &=\iint_{\R^d\times\R^d}\bigl(G_e(x)-G_e(y)\bigr)\,\conj{\psi(x)}\,\mathcal K(x,y)\,\psi(y)\dd x\dd y.
+\end{align*}
+Using Lemma~\ref{lem:weight}(c) and~(f) together with $\abs{e\cdot(x-y)}\le\abs{x-y}$, we estimate
+\[
+ \abs{G_e(x)-G_e(y)}
+ \le\abs{x-y}\,\Hw(x-y)\,\min\bigl(\beta_e(x),\beta_e(y)\bigr)
+ \le\Hwo(x-y)\,\beta_e(x)^{1/2}\,\beta_e(y)^{1/2}.
+\]
+Inserting this bound together with $\abs{\mathcal K(x,y)}\le k(x-y)$ and $pq\le\frac12(p^2+q^2)$ yields
+\[
+ 2\abs{\im Z}\le\frac12\iint_{\R^d\times\R^d}(k\Hwo)(x-y)\,\Bigl(\beta_e(x)\abs{\psi(x)}^2+\beta_e(y)\abs{\psi(y)}^2\Bigr)\dd x\dd y
+ =M\int_{\R^d}\beta_e\abs{\psi}^2,
+\]
+where integrating in $y$ for the first term and in $x$ for the second produces $\int_{\R^d}k\,\Hwo=M$ each time.
+\end{proof}
+
+We now combine Lemma~\ref{lem:commutator} with the smallness condition \eqref{eq:small} to prove that the moving
+hyperplane mass $\mathcal G(t)$ is non-increasing.
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $n,e\in\R^d$ satisfy $\abs{n}=1$ and $\abs{e}\le 1$, and let $r,\nu\in\R$ with $\nu\le 2e\cdot n-1$. For any
+measurable $u:\R^d\to[-b,b]$ and any $f\in\Ran\En$, one has for all $t\ge 0$
+\begin{equation}\label{eq:transport}
+ \int_{\R^d}G(e\cdot x+r-\nu t)\,\abs{(U_u(t)f)(x)}^2\dd x\le\int_{\R^d}G(e\cdot x+r)\,\abs{f(x)}^2\dd x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\psi_t=U_u(t)f$, which stays in $\Ran\En$ by Lemma~\ref{lem:patch}(a). Write $G_t(x)=G(e\cdot x+r-\nu t)$ and
+$\beta_t(x)=\beta(e\cdot x+r-\nu t)$, and set $B(t)=\int_{\R^d}\beta_t\abs{\psi_t}^2\dd x\ge 0$. We will show that
+$\mathcal G'(t)\le 0$ for $\mathcal G(t)=\int_{\R^d}G_t\abs{\psi_t}^2\dd x$.
+
+By Lemma~\ref{lem:weight}(e), the multiplication operators satisfy $\norm{G_{t+h}-G_t-h\nu\beta_t}\le\frac\kappa2\nu^2 h^2$,
+so $t\mapsto G_t$ is norm-differentiable with derivative $\nu\beta_t$. Since $D_u$ is bounded, $t\mapsto\psi_t$ is
+differentiable in $\LL$ with $\frac{d}{dt}\psi_t=-2\pi\ii D_u\psi_t$. Differentiating
+$\mathcal G(t)=\ip{\psi_t}{G_t\psi_t}$ and using $\re(-\ii w)=\im w$ gives
+\[
+ \mathcal G'(t)=\nu B(t)+4\pi\im\ip{\psi_t}{G_tD_u\psi_t}.
+\]
+Substituting the decomposition \eqref{eq:transport:split} and noting that $\ip{\psi_t}{G_t\psi_t}\in\R$, we obtain
+\begin{equation}\label{eq:transport:derivative}
+ \mathcal G'(t)=\nu B(t)+8\pi\im\ip{\psi_t}{G_tP\psi_t}-4\pi\im\ip{\psi_t}{G_tV\psi_t}.
+\end{equation}
+
+We claim that every $g\in\Ran\En$ satisfies
+\begin{equation}\label{eq:transport:main}
+ 4\pi\im\ip{g}{G_tPg}=-(e\cdot n)\int_{\R^d}\beta_t\abs{g}^2\dd x.
+\end{equation}
+To see this, consider the function
+\[
+ J(h)=\int_{\R^d}G_t(x)\,\abs{g(x-hn)}^2\dd x=\int_{\R^d}G_t(x+hn)\,\abs{g(x)}^2\dd x\qquad(h\in\R).
+\]
+Differentiating the second expression at $h=0$ using $G'=-\beta$ yields the right-hand side of
+\eqref{eq:transport:main}. On the other hand, on $\Bn$ we have $\abs{n\cdot\xi}\le\Lambda+2$, so the elementary bound
+$\abs{\ee(-s)-1+2\pi\ii s}\le 2\pi^2 s^2$ implies that $h\mapsto g^{hn}$ is differentiable in $\LL$ at $h=0$ with
+derivative $-2\pi\ii Pg$. Differentiating the first expression for $J(h)$ therefore gives
+$J'(0)=2\re\ip{g}{G_t(-2\pi\ii)Pg}=4\pi\im\ip{g}{G_tPg}$, proving \eqref{eq:transport:main}. Applying
+\eqref{eq:transport:main} to $g=\psi_t$ evaluates the second term in \eqref{eq:transport:derivative} as
+$-2(e\cdot n)B(t)$.
+
+For the perturbation term, the kernel $\mathcal K$ of $V$ in \eqref{eq:transport:kernel} satisfies
+$\mathcal K(y,x)=\conj{\mathcal K(x,y)}$ (because $\sigma_n(-z)=\conj{\sigma_n(z)}$ and $\iftb{\abs{\zeta}^2S_n}$ has
+the same symmetry) and $\abs{\mathcal K(x,y)}\le k(x-y)$, where
+\[
+ k(z)=b\int_{\R^d}\abs{\ift{S}(z-z')}\,\abs{\ift{S}(z')}\dd z'+\frac1\Lambda\bigabs{\iftb{\abs{\zeta}^2S}(z)}.
+\]
+By Lemma~\ref{lem:weight}(f), we have $\Hwo(z)\le\Hwo(z-z')\Hwo(z')$. Using the definition \eqref{eq:patch:C1C2} of
+$C_1$ and $C_2$ together with \eqref{eq:small}, we obtain
+\[
+ M=\int_{\R^d}k\,\Hwo\le b\Bigl(\int_{\R^d}\abs{\ift{S}}\,\Hwo\Bigr)^2+\frac{C_1}\Lambda=bC_2+\frac{C_1}\Lambda\le\frac1{2\pi}.
+\]
+Applying Lemma~\ref{lem:commutator} with $r-\nu t$ in place of $r$ then gives
+$4\pi\abs{\im\ip{\psi_t}{G_tV\psi_t}}\le 2\pi M B(t)\le B(t)$.
+
+Combining all three terms in \eqref{eq:transport:derivative}, we conclude that
+\[
+ \mathcal G'(t)\le(\nu-2e\cdot n+1)\,B(t)\le 0,
+\]
+and hence $\mathcal G(t)\le\mathcal G(0)$ for all $t\ge 0$.
+\end{proof}
+
+We now translate Lemma~\ref{lem:transport} into a decay estimate for matrix elements $\ip{\varphi_1^x}{U_u(t)\varphi_2^y}$.
+A wave packet starting near $y$ and evolving for time $t\ge0$ moves roughly along $n$ at speed~$2$, with an error of at
+most speed~$1$. After time $t$, its mass is therefore concentrated in the region where the displacement $x-y$ has
+component at least $t$ along $n$ and total length at most $3t$. To measure how far $x-y$ falls outside this region, we
+define for $x,y\in\R^d$ and $t\ge 0$ the \emph{propagation deficit}
+\begin{equation}\label{eq:transport:X}
+ X=\max\bigl(0,\ t-n\cdot(x-y),\ \abs{x-y}-3t\bigr).
+\end{equation}
+
+\begin{lemma}[One-step propagation]\label{lem:onestep}
+Let $n\in\R^d$ with $\abs{n}=1$ and let $u:\R^d\to[-b,b]$ be measurable. Let $\varphi_1\in\LL$ and $\varphi_2\in\Ran\En$
+satisfy $Q(\varphi_1)<\infty$ and $Q(\varphi_2)<\infty$. For all $x,y\in\R^d$ and $t\ge 0$, with $X$ as in
+\eqref{eq:transport:X}, we have
+\begin{equation}\label{eq:onestep}
+ \abs{\ip{\varphi_1^x}{U_u(t)\varphi_2^y}}\le C\,Q(\varphi_1)\,Q(\varphi_2)\,(1+X^2)^{-N},
+\end{equation}
+with a constant $C$ independent of $u$, $n$, $x$, $y$, and $t$.
+\end{lemma}
+
+\begin{proof}
+Let $e\in\R^d$ with $\abs{e}\le 1$ and $\nu\le 2e\cdot n-1$, and set $\psi=U_u(t)\varphi_2^y$. Writing
+$z-x=(z-y)-(x-y)$, we have
+\begin{equation}\label{eq:transport:back}
+ G\bigl(e\cdot(z-x)+\nu t\bigr)=G\bigl(e\cdot(z-y)+X_{e,\nu}\bigr),\qquad X_{e,\nu}=\nu t-e\cdot(x-y).
+\end{equation}
+By Cauchy--Schwarz and the comparison inequality $G(0)\le\Hw(z-x)\,G(e\cdot(z-x))$ from \eqref{eq:patch:compare},
+\[
+ \abs{\ip{\varphi_1^x}{\psi}}^2
+ \le\int_{\R^d}\Hw(z-x)\,\abs{\varphi_1(z-x)}^2\dd z\int_{\R^d}\frac{\abs{\psi(z)}^2}{\Hw(z-x)}\dd z
+ \le\frac{Q(\varphi_1)^2}{G(0)}\int_{\R^d}G\bigl(e\cdot(z-x)\bigr)\,\abs{\psi(z)}^2\dd z.
+\]
+Since $\varphi_2^y\in\Ran\En$, we may apply Lemma~\ref{lem:transport} with $r=\nu t-e\cdot x$. Using
+\eqref{eq:transport:back} and \eqref{eq:patch:compare} then gives
+\begin{align*}
+ \int_{\R^d}G\bigl(e\cdot(z-x)\bigr)\,\abs{\psi(z)}^2\dd z
+ &\le\int_{\R^d}G\bigl(e\cdot(z-y)+X_{e,\nu}\bigr)\,\abs{\varphi_2(z-y)}^2\dd z\\
+ &\le G(X_{e,\nu})\int_{\R^d}\Hw(z-y)\,\abs{\varphi_2(z-y)}^2\dd z
+ =G(X_{e,\nu})\,Q(\varphi_2)^2.
+\end{align*}
+Combining the last two displays yields
+\begin{equation}\label{eq:transport:claim}
+ \abs{\ip{\varphi_1^x}{U_u(t)\varphi_2^y}}\le G(0)^{-1/2}\,Q(\varphi_1)\,Q(\varphi_2)\,G(X_{e,\nu})^{1/2}.
+\end{equation}
+
+If $X=0$, then \eqref{eq:onestep} holds with $C=1$ because $U_u(t)$ is unitary and $\norm{\varphi_i}\le Q(\varphi_i)$.
+If $X>0$, we distinguish the two cases that can achieve the maximum in \eqref{eq:transport:X}:
+\begin{itemize}
+\item When $X=t-n\cdot(x-y)$, we choose $e=n$ and $\nu=1\le 2e\cdot n-1$, so that $X_{e,\nu}=X$.
+\item When $X=\abs{x-y}-3t>0$ (so in particular $x\neq y$), we choose $e=-(x-y)/\abs{x-y}$ and $\nu=-3\le 2e\cdot n-1$, so that $X_{e,\nu}=X$.
+\end{itemize}
+In either case, inserting $G(X)^{1/2}\le\pi^{1/2}(1+X^2)^{-N}$ from Lemma~\ref{lem:weight}(d) into
+\eqref{eq:transport:claim} establishes \eqref{eq:onestep} with $C=\max(1,(\pi/G(0))^{1/2})$.
+\end{proof}
+
+In Section~\ref{sec:expansion}, expanding $\ip{\varphi^x}{U_u(t)\varphi^x}$ to second order in $u$ via Duhamel's formula
+produces closed chains of three propagation steps whose displacements sum to zero. Because ballistic motion along $n$
+cannot return to its starting point, at least one of the three steps must incur a large deficit $X_i$.
+
+\begin{lemma}[Closed chains]\label{lem:chain}
+Let $n\in\R^d$ with $\abs{n}=1$, let $a_1,a_2,a_3\in\R^d$ satisfy $a_1+a_2+a_3=0$, and let $t_1,t_2,t_3\ge 0$ with
+$t=t_1+t_2+t_3$. Setting $X_i=\max(0,\ t_i-n\cdot a_i,\ \abs{a_i}-3t_i)$, we have
+\begin{equation}\label{eq:chain}
+ \prod_{i=1}^3(1+X_i^2)^{-N}\le 100^N\,(1+t^2)^{-2}\,W(a_1)\,W(a_3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X=\max(X_1,X_2,X_3)$. Summing the inequality $X\ge t_i-n\cdot a_i$ over $i=1,2,3$ and using $a_1+a_2+a_3=0$ gives
+$3X\ge t$. Moreover, $\abs{a_i}\le X_i+3t_i\le X+3t\le 10X$ for each $i$. Hence $1+t^2\le 100(1+X^2)$ and
+$1+\abs{a_i}^2\le 100(1+X^2)$. Since each factor on the left-hand side of \eqref{eq:chain} is at most $1$ and
+$N=2+m_0+m_0$, we obtain
+\[
+ \prod_{i=1}^3(1+X_i^2)^{-N}\le(1+X^2)^{-N}
+ \le 100^N\,(1+t^2)^{-2}\,(1+\abs{a_1}^2)^{-m_0}\,(1+\abs{a_3}^2)^{-m_0},
+\]
+which is \eqref{eq:chain}.
+\end{proof}
+
+Notice that the bound \eqref{eq:chain} decays like $t^{-4}$ in time and is integrable in the intermediate displacements
+$a_1$ and $a_3$. Setting $a_2=0$ and $t_2=0$ (so that $X_2=0$) immediately recovers the corresponding two-step closed
+chain bound.

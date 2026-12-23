@@ -1,0 +1,102 @@
+\section{Formal verification in Lean~4}\label{app:lean}
+
+Theorem~\ref{thm:main} and its proof have been formally verified in Lean~4 \cite{Lean} on top of Mathlib
+\cite{Mathlib}, which supplies the Lebesgue integral, Hilbert spaces, and the Fourier transform. This appendix records
+precisely what has been verified, what lies outside the formal check, and where each step of the proof appears in the
+Lean codebase.
+
+\subsection{Verified statements}
+
+The main result is stated in two separate specification files containing only definitions and theorem statements:
+\begin{enumerate}
+\item In \texttt{Kinetic/Statement.lean}, a density matrix is defined as a trace-class operator $\gamma$ with
+$0\le\gamma\le1$, and its density is the function $\rho$ satisfying $\Tr(\one{A}\gamma)=\int_A\rho\dd x$ for every
+measurable set $A$. This file states the lower bound, the upper bound, and the two-sided bound.
+\item In \texttt{Kinetic/Textbook/Statement.lean}, a density matrix is given explicitly as a spectral sum
+$\sum_i\lambda_i\ket{\psi_i}\bra{\psi_i}$ with density $\sum_i\lambda_i\abs{\psi_i(x)}^2$, matching
+Definition~\ref{def:dm}. This formulation is the closest to Theorem~\ref{thm:main}.
+\end{enumerate}
+Both formulations are proved without any unproved assumptions, relying only on the three standard axioms underlying
+Mathlib (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). A reader wishing to audit the verified statement needs to inspect only the second file
+(\path{Kinetic/Textbook/Statement.lean}), which is roughly 120 lines long and depends solely on Mathlib.
+
+To reproduce the verification locally (with \texttt{elan} and Python~3.9+ installed), run the following commands from
+the Lean project root:
+\begin{quote}
+\texttt{lake exe cache get}\\
+\texttt{LEAN="\$(lean -{}-print-prefix)/bin/lean" python3 -B gate.py -j 4}
+\end{quote}
+The first command downloads precompiled Mathlib binaries; the second builds the project from source, re-checks every
+proof in the Lean kernel, and verifies that only the three standard axioms occur. Verification succeeds when
+\texttt{PROVED} is reported for each of the three bounds and the final line prints \texttt{PASS}.
+
+\subsection{Scope of verification}
+
+\begin{enumerate}
+\item \emph{Fidelity of the formal statements.} Lean verifies logical deductions, not whether a definition captures the
+intended mathematical concept. Comparing the formal definitions against the standard ones requires human inspection
+(see Remark~\ref{sec:found}; the author has checked the Lean statements). As an additional consistency check, we also
+formally prove that the two formulations define the same infimal energy $T_{\mathrm{GC}}(\rho)$, together with basic
+consequences such as \eqref{eq:HO} and the lower bound $C_d\ge1$.
+\item \emph{Alignment with the prose.} Lean does not check the text of this paper. The exposition here was written
+after the Lean proof and follows the same overall structure, while simplifying some constants and shortening several
+arguments. In the event of any discrepancy between a formula here and the formal development, the Lean theorem listed
+in the table below is authoritative.
+\end{enumerate}
+
+\subsection{Proof-to-Lean mapping}
+
+The table below maps each main step of the paper to its Lean counterpart. All Lean declarations live in the
+\texttt{Kinetic.} namespace, which is omitted for brevity; searching the \texttt{Kinetic} directory for the identifier
+after the last dot locates the declaration. The rightmost column gives the corresponding step number in the working
+notes, where \texttt{L} refers to \texttt{notes/proof/LOWER.md} and \texttt{U} refers to \texttt{notes/proof/UPPER.md}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.465\textwidth}l@{}}
+\toprule
+In this text & In Lean & In the notes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:main} & \texttt{Textbook.mainTheorem} & L 24, U 22\\
+the same, first version & \texttt{lowerHeadline}, \texttt{upperHeadline}, \texttt{twoSidedHeadline} & L 24, U 22\\
+Definition~\ref{def:dm}, density matrix & \texttt{Textbook.DensityMatrix} & \\
+Lemma~\ref{lem:dm-bessel}, Bessel families & \texttt{Admissible.exists\_bessel}, \texttt{exists\_admissible\_of\_bessel} & L F12, U G6\\
+Theorem~\ref{thm:scalar-lower}, scalar lower bound & \texttt{scalar\_lower\_bound} & L 23\\
+Theorem~\ref{thm:scalar-upper}, scalar upper bound & \texttt{scalar\_upper\_bound} & U 21\\
+Proposition~\ref{prop:reduction}, removing the spin & \texttt{LowerBound.of\_scalar\_sqrt}, \texttt{UpperBound.of\_scalar} & L 24, U 22\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Sections~\ref{sec:patch}--\ref{sec:expansion} (shared tools)}}\\*
+Definition~\ref{def:patch}, patch operator & \texttt{patchD} & L 2\\
+Lemma~\ref{lem:transport}, transport & \texttt{transport} & L 5\\
+Lemma~\ref{lem:onestep}, one step & \texttt{one\_step} & L 6\\
+Lemma~\ref{lem:chain}, closed chains & \texttt{linkW\_chain} & L 7\\
+Theorem~\ref{thm:expansion}, expansion & \texttt{expansion} & L 9\\
+Lemma~\ref{lem:symm}, symmetrisation & \texttt{symmetrise}, \texttt{symmetrise\_zero} & L 12\\
+Lemma~\ref{lem:layers}, many layers at once & \texttt{IsLayerProfile.tsum\_le}, \texttt{IsLayerProfile.tsum\_mul\_le} & L 20, U 20\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:freezing} (lower bound)}}\\*
+Lemma~\ref{lem:negpart}, negative part & \texttt{hasSum\_opNeg} & L 10\\
+Proposition~\ref{prop:freeze-low}, freezing (negative part) & \texttt{freezing} & L 13\\
+Theorem~\ref{thm:local-lower}, local lower bound & \texttt{local\_lower\_bound} & L 16\\
+Lemma~\ref{lem:patchineq}, patch inequality & \texttt{patch\_inequality} & L 15\\
+Corollary~\ref{cor:local-scaled}, every scale & \texttt{local\_lower\_bound\_scaled} & L 17\\
+Lemma~\ref{lem:localise}, localisation & \texttt{tsum\_dirichlet\_layers\_le} & L 22\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Sections~\ref{sec:projection}--\ref{sec:exactdensity} (upper bound)}}\\*
+Lemma~\ref{lem:proj}, projection as a limit & \texttt{exists\_negProj}, \texttt{tendsto\_negProj} & U G1\\
+Proposition~\ref{prop:response}, response & \texttt{abs\_kerL\_le}, \texttt{abs\_respF\_sub\_le} & U 4\\
+Proposition~\ref{prop:freeze-up}, freezing (density) & \texttt{enorm\_integral\_freeze\_le} & U 5\\
+Lemma~\ref{lem:famprops}, families & \texttt{famD\_const}, \texttt{integral\_famL}, \texttt{abs\_famN\_sub\_le}, \texttt{enorm\_integral\_famD\_sub\_le} & U 8\\
+Lemma~\ref{lem:exclusion}, exclusion principle & \texttt{isBesselField\_corrField} & U 13\\
+Lemma~\ref{lem:corrdens}, density of the corrected field & \texttt{fieldDens\_corrField} & U 14\\
+Lemma~\ref{lem:correnergy}, energy of the corrected states & \texttt{lintegral\_filled\_energy\_le} & U 15\\
+Lemma~\ref{lem:remainder}, remainder of the density & \texttt{eLpNorm\_nonlinN\_sub\_le}, \texttt{abs\_nonlinN\_le} & U 16\\
+Proposition~\ref{prop:exact}, exact density & \texttt{exists\_trial\_exact} & U 17\\
+Theorem~\ref{thm:local-upper}, local upper bound & \texttt{local\_upper\_bound} & U 18\\
+Corollary~\ref{cor:upper-scaled}, every scale & \texttt{local\_upper\_bound\_scaled} & U 19\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:intro}}}\\*
+$\int\abs{\nabla\sqrt\rho}^2\le\Tr(-\Delta\gamma)$ & \texttt{Admissible.isH1Density} & \\
+$C_d\ge1$ & \texttt{Consequences.one\_le\_constant} & \\
+\end{longtable}
+\endgroup

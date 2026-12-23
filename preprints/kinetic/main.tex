@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\input{macros}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Two-sided semiclassical kinetic energy bounds with gradient error}
+\author{Andrew Wang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In this paper, we tackle the problem of bounding the grand-canonical kinetic energy of fermions with a prescribed
+density $\rho$ in $\R^d$. Prior semiclassical lower and upper bounds due to Nam and Lewin--Lieb--Seiringer incur a
+multiplicative $(1\pm\eps)$ loss in the Thomas--Fermi term and an $\eps$-dependent gradient error, and removing $\eps$
+has remained open in both directions. We prove that $\eps$ can be removed in both bounds for all dimensions $d\ge2$
+(and in fact $d=1$ as well), with a finite constant depending only on $d$ in front of the gradient term
+$\int_{\R^d}\abs{\nabla\sqrt\rho}^2$.
+\end{abstract}
+
+\input{sections/01-introduction}
+\input{sections/03-density-matrices}
+\input{sections/03-patch-transport}
+\input{sections/04-expansion-layers}
+\input{sections/05-lower-bound}
+\input{sections/06-upper-tools}
+\input{sections/07-upper-bound}
+
+\appendix
+\input{sections/B-lean}
+
+\section*{Acknowledgements}
+The proof of Theorem~\ref{thm:main} was discovered and formalized in Lean~4 with heavy assistance from GPT 6.3 Astra
+as part of an autonomous research swarm. The author checked the Lean~4 statements against the mathematical formulation
+and wrote the exposition and proof outline in Section~\ref{sec:intro}, and takes full responsibility for the
+correctness and presentation of this manuscript.
+
+\input{sections/references}
+
+\end{document}

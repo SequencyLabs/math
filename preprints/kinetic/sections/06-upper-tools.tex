@@ -1,0 +1,713 @@
+\section{Patch projections, families, and high-frequency corrections}\label{sec:projection}
+
+We now assemble the tools needed to construct the trial operator for the upper bound, Theorem~\ref{thm:scalar-upper},
+in the local regime where the density is close to $\rz$. There are three main ingredients. First, starting from the
+patch operator $D_u = \Op(\theta_n) - \Sn\,u\,\Sn$ of Definition~\ref{def:patch}, we construct its negative spectral
+projection $\Proj_n(u)$ and use our Duhamel expansion (Theorem~\ref{thm:expansion}) to establish both its density
+response to changes in $u$ and its freezing estimate. Second, we glue finitely many patches covering a shell around the
+Fermi sphere into a single trial family, which we package as a \emph{Bessel field}---a finite list of $\LL$-valued
+maps whose components in any orthonormal basis form a countable Bessel family. Finally, because patch wave packets are
+band-limited and cannot generate rapid spatial oscillations, we introduce a high-frequency modulation of a small ball
+of deeply filled plane waves to produce density oscillations beyond the patch bandwidth while preserving the Bessel
+property.
+
+\subsection{Patch projections and response}
+
+On a single frequency patch around $\Lambda n$, we want to fill the negative spectral subspace of the bounded
+self-adjoint operator $D_u$---in other words, to apply the spectral projection $\one{(-\infty,0)}(D_u)$. Rather than
+invoking Borel functional calculus abstractly, we realize this projection directly as a strong limit of smooth
+functions of $D_u$. Doing so also gives us a clean integral formula in terms of the unitary group $\exp(-\ii\tau T)$.
+
+\begin{lemma}[Spectral projection as a strong limit]\label{lem:proj}
+Let $T = T^* \in \BL$. For every $v \in \LL$, the sequence $\frac12 v - \frac1\pi\arctan(mT)v$ converges in $\LL$ as
+$m \to \infty$, defining a bounded self-adjoint operator $\Proj(T)$ with $0 \le \Proj(T) \le 1$.
+\end{lemma}
+\begin{proof}
+Set $A_m = \arctan(mT)$. For any $m \le m'$ and $s \in \R$, the numbers $\alpha = \arctan(ms)$ and
+$\alpha' = \arctan(m's)$ have the same sign and satisfy $\abs{\alpha} \le \abs{\alpha'}$, so $\alpha\alpha' \ge \alpha^2$
+and therefore $(\alpha' - \alpha)^2 \le (\alpha')^2 - \alpha^2$. Applying the functional calculus gives
+\[
+ \norm{A_{m'}v - A_m v}^2 \le \norm{A_{m'}v}^2 - \norm{A_m v}^2.
+\]
+Thus the sequence $(\norm{A_m v}^2)_m$ is non-decreasing and bounded above by $\frac{\pi^2}{4}\norm{v}^2$. It follows
+that $(A_m v)_m$ is Cauchy in $\LL$, so $\frac12 v - \frac1\pi A_m v$ converges strongly to a bounded self-adjoint
+operator $\Proj(T)$. Since $0 \le \frac12 - \frac1\pi\arctan(ms) \le 1$ for all $s \in \R$, passing to the strong limit
+gives $0 \le \Proj(T) \le 1$.
+\end{proof}
+
+To express $\Proj(T)$ in terms of the unitary group $\exp(-\ii\tau T)$, we recall the elementary sine integral
+\begin{equation}\label{eq:projection:sine}
+ \int_0^\infty \exp(-\eps\tau)\,\frac{\sin(\tau s)}{\tau}\dd\tau = \arctan\frac{s}{\eps}
+ \qquad (\eps > 0,\ s \in \R),
+\end{equation}
+which can be verified by differentiating both sides in $s$.
+
+\begin{lemma}[Time-integral representation]\label{lem:time}
+Let $T,T' \in \BL$ be self-adjoint and let $v \in \LL$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\eps > 0$, the integral below converges absolutely and satisfies
+\[
+ \ip{v}{\arctan(T/\eps)v} = -\int_0^\infty \exp(-\eps\tau)\im\ip{v}{\exp(-\ii\tau T)v}\,\frac{d\tau}{\tau}.
+\]
+\item If the function $\tau \mapsto \tau^{-1}\im\bigip{v}{(\exp(-\ii\tau T) - \exp(-\ii\tau T'))v}$ lies in
+$L^1(0,\infty)$, then
+\[
+ \bigip{v}{(\Proj(T) - \Proj(T'))v}
+ = \frac1\pi \int_0^\infty \im\bigip{v}{(\exp(-\ii\tau T) - \exp(-\ii\tau T'))v}\,\frac{d\tau}{\tau}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $\abs{\sin(\tau s)} \le \tau\abs{s}$, the integral in \eqref{eq:projection:sine} converges uniformly on the
+interval $\abs{s} \le \norm{T}$. Thanks to this, the functional calculus commutes with integration in $\tau$, and
+noting that $\ip{v}{\sin(\tau T)v} = -\im\ip{v}{\exp(-\ii\tau T)v}$ gives part~(a). To obtain part~(b), apply part~(a)
+with $\eps = m^{-1}$ to both $T$ and $T'$, subtract the two identities, multiply by $-\frac1\pi$, and let
+$m \to \infty$; Lemma~\ref{lem:proj} and dominated convergence then yield the claimed formula.
+\end{proof}
+
+\begin{definition}[Patch projection]\label{def:projn}
+For a unit vector $n \in \R^d$ and measurable $u:\R^d \to [-b,b]$, set $\Proj_n(u) = \Proj(2\pi D_u^{(n)})$.
+\end{definition}
+
+By Lemma~\ref{lem:proj}, we have $0 \le \Proj_n(u) \le 1$, and the factor of $2\pi$ ensures that
+$\exp(-\ii t\cdot 2\pi D_u) = U_u(t)$ matches our unitary group from Section~\ref{sec:expansion}. It is convenient to
+introduce the \emph{level function}
+\begin{equation}\label{eq:h}
+ h(\xi) = \Lambda^{-1}\bigl(\abs{\xi}^2 - \Lambda^2\bigr),
+ \qquad \{h < s\} = \bigl\{\abs{\xi}^2 < \Lambda^2 + \Lambda s\bigr\},
+\end{equation}
+which measures the rescaled kinetic energy relative to the Fermi sphere $\{\abs{\xi} = \Lambda\}$.
+
+We first check how $\Proj_n(u)$ behaves when $u$ is a constant $s \in [-b,b]$. On patch functions, $D_s$ acts simply
+as the Fourier multiplier $h(\xi) - s$, so $\Proj_n(s)$ restricts frequencies to the Fermi ball $\{h < s\}$.
+
+\begin{lemma}[Constant potential]\label{lem:projconst}
+For every $\varphi = \ift{\phi} \in \Pn$, every $s \in [-b,b]$, and every $x \in \R^d$, we have
+$\ip{\varphi^x}{\Proj_n(s)\varphi^x} = \int \phi(\xi)^2\,\one{\{h < s\}}(\xi)\dd\xi$.
+\end{lemma}
+\begin{proof}
+Recall that $\ft{\varphi^x}(\xi) = \ee(-x\cdot\xi)\phi(\xi)$ is supported in the patch where $\theta_n = h$ by
+\eqref{eq:patch:linear}. Using Lemma~\ref{lem:patch}(c) and Plancherel's theorem, we obtain
+\[
+ \im\ip{\varphi^x}{U_s(t)\varphi^x} = -\int \phi(\xi)^2\sin\bigl(2\pi t(h(\xi) - s)\bigr)\dd\xi.
+\]
+We insert this into Lemma~\ref{lem:time}(a) with $T = 2\pi D_s$, apply Fubini's theorem, and evaluate the
+$\tau$-integral using \eqref{eq:projection:sine}, which gives
+\[
+ \ip{\varphi^x}{\arctan(2\pi D_s/\eps)\varphi^x}
+ = \int \phi(\xi)^2\arctan\Bigl(\frac{2\pi(h(\xi)-s)}{\eps}\Bigr)\dd\xi.
+\]
+Setting $\eps = m^{-1}$, letting $m \to \infty$, and using $\norm{\varphi^x}^2 = \int \phi^2$ together with the fact
+that the sphere $\{h = s\}$ has measure zero completes the proof.
+\end{proof}
+
+Next, we record that shifting the base point $x$ of a wave packet has the same effect as translating the potential $u$.
+
+\begin{lemma}[Translation covariance]\label{lem:translations}
+For every measurable $u:\R^d \to [-b,b]$, all $x,a \in \R^d$, every $t \in \R$, and every $\varphi \in \LL$, we have
+$\ip{\varphi^{x+a}}{U_u(t)\varphi^{x+a}} = \ip{\varphi^x}{U_{u(\cdot+a)}(t)\varphi^x}$.
+\end{lemma}
+\begin{proof}
+The unitary translation $(V_a f)(y) = f(y-a)$ satisfies $\varphi^{x+a} = V_a\varphi^x$, commutes with all Fourier
+multipliers, and obeys $V_a^{-1} u V_a = u(\cdot+a)$. As a result, $V_a^{-1} U_u(t) V_a = U_{u(\cdot+a)}(t)$, which
+immediately gives the identity.
+\end{proof}
+
+We can now analyze the local density $\pd{\varphi}{u}(x) = \ip{\varphi^x}{\Proj_n(u)\varphi^x}$ produced by a patch
+wave packet $\varphi^x$. Comparing two potentials $u$ and $u'$ through Lemma~\ref{lem:time}(b) and the Duhamel
+expansion (Theorem~\ref{thm:expansion}) splits the difference $\pd{\varphi}{u} - \pd{\varphi}{u'}$ into a linear
+convolution against an even \emph{response kernel} $\resp_\varphi$, plus a quadratic remainder.
+
+\begin{proposition}[Density response]\label{prop:response}
+Let $\varphi = \ift{\phi} \in \Pn$. For measurable $u:\R^d \to [-b,b]$, define the \emph{patch density}
+$\pd{\varphi}{u}$ and the \emph{response kernel} $\resp_\varphi$ (with $k_t$ as in \eqref{eq:kt}) by
+\begin{equation}\label{eq:pd}
+ \pd{\varphi}{u}(x) = \ip{\varphi^x}{\Proj_n(u)\varphi^x}, \qquad \resp_\varphi(z) = 2\int_0^\infty \re k_t(z)\,\frac{dt}{t}.
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item The function $\resp_\varphi$ is real, measurable, and even, and satisfies $\abs{\resp_\varphi} \le C\,Q(\varphi)^2\,W$.
+\item For all measurable $u,u':\R^d \to [-b,b]$ and every $x \in \R^d$,
+\begin{equation}\label{eq:response}
+\begin{gathered}
+ \pd{\varphi}{u}(x) - \pd{\varphi}{u'}(x)
+ = \int \resp_\varphi(z)\,(u-u')(x+z)\dd z + \mathcal E(x),\\
+ \abs{\mathcal E(x)} \le C\,Q(\varphi)^2\,\bigl[I_x(u)+I_x(u')\bigr]\,I_x(u-u').
+\end{gathered}
+\end{equation}
+\item The patch density $\pd{\varphi}{u}$ is continuous with values in $[0,\norm{\varphi}^2]$ and obeys
+$\pd{\varphi}{u}(x+a) = \pd{\varphi}{u(\cdot+a)}(x)$ for all $a \in \R^d$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For part~(a), Lemma~\ref{lem:free} tells us that $k_t$ is even and satisfies
+$t^{-1}\abs{k_t(z)} \le C\,Q(\varphi)^2(1+t^2)^{-2}W(z)$, which is integrable on $(0,\infty)$ and immediately gives the
+claimed properties of $\resp_\varphi$.
+
+For part~(b), apply Theorem~\ref{thm:expansion} with $s = 0$ to $\ip{\varphi^x}{(U_u(t)-U_{u'}(t))\varphi^x}$. Since
+$I_x(u)+I_x(u') \le 2bW_0$, the bounds on $k_t$ and $\Rem$ imply that
+\[
+ t^{-1}\bigabs{\ip{\varphi^x}{(U_u(t)-U_{u'}(t))\varphi^x}} \le C\,Q(\varphi)^2\,(1+t)(1+t^2)^{-2}\,I_x(u-u'),
+\]
+which is integrable on $(0,\infty)$. We may therefore invoke Lemma~\ref{lem:time}(b) with $T = 2\pi D_u$ and $T' = 2\pi D_{u'}$ at $v = \varphi^x$ to obtain
+\begin{equation}\label{eq:projection:diff}
+ \pd{\varphi}{u}(x) - \pd{\varphi}{u'}(x)
+ = \frac1\pi \int_0^\infty \im\bigip{\varphi^x}{(U_u(t)-U_{u'}(t))\varphi^x}\,\frac{dt}{t}.
+\end{equation}
+Because $u-u'$ is real, Fubini's theorem shows that the linear term in Theorem~\ref{thm:expansion} contributes
+$\int \resp_\varphi(z)(u-u')(x+z)\dd z$. Meanwhile, integrating the remainder bound \eqref{eq:remainder} and using
+$\int_0^\infty t(1+t^2)^{-2}\dd t = \frac12$ yields the bound on $\mathcal E(x)$.
+
+Finally, part~(c) follows from the continuity of $x \mapsto \varphi^x$ in $\LL$, the operator bound
+$0 \le \Proj_n(u) \le 1$, and Lemma~\ref{lem:translations} inserted into Lemma~\ref{lem:time}(a) as $\eps \to 0$.
+\end{proof}
+
+Just as in the lower bound (Proposition~\ref{prop:freeze-low}), when we integrate the patch density $\pd{\varphi}{u}(x)$
+against a spatial weight $f(x)$, we can freeze the potential $u$ at $x$---replacing $\pd{\varphi}{u}(x)$ by its
+constant-potential value $\int \phi^2\,\one{\{h < u(x)\}}\dd\xi$---at a purely quadratic $H^1$ cost. Thanks to the
+evenness of $k_t$ and the symmetrization lemma (Lemma~\ref{lem:symm}), all errors linear in $\nabla u$ cancel.
+
+\begin{proposition}[Freezing in the density]\label{prop:freeze-up}
+Let $\varphi = \ift{\phi} \in \Pn$, let $u:\R^d \to [-b,b]$ be measurable with gradient constant $A_u$, and let
+$f \in L^1(\R^d;\R)$ satisfy $\abs{f} \le M$ with gradient constant $A_f$. Then
+\begin{equation}\label{eq:freeze-up}
+ \Bigabs{\int f(x)\Bigl[\pd{\varphi}{u}(x) - \int \phi^2\,\one{\{h < u(x)\}}\dd\xi\Bigr]\dd x}
+ \le C\,Q(\varphi)^2(1+M)(A_f + A_u).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Combining Lemma~\ref{lem:projconst} (with $s = u(x)$) and \eqref{eq:projection:diff}, we write the bracket in
+\eqref{eq:freeze-up} as $\frac1\pi\int_0^\infty \im\mathcal D_t(x)\,\frac{dt}{t}$, where
+$\mathcal D_t(x) = \ip{\varphi^x}{(U_u(t)-U_{u(x)}(t))\varphi^x}$. Note that $(t,x) \mapsto \mathcal D_t(x)$ is
+measurable---since $\ip{\varphi^x}{U_{u(x)}(t)\varphi^x} = \ee(tu(x))\ip{\varphi}{U_0(t)\varphi}$ by
+Lemma~\ref{lem:patch}(c)---and satisfies $t^{-1}\abs{\mathcal D_t(x)} \le C\,Q(\varphi)^2(1+t)(1+t^2)^{-2}$ uniformly
+in $x$, which justifies applying Fubini's theorem.
+
+By Theorem~\ref{thm:expansion} with $u' = s = u(x)$, we have the expansion
+\begin{gather*}
+ \mathcal D_t(x) = 2\pi\ii\,\ee(t\,u(x))\int k_t(z)\,\dz{z}u(x)\dd z + \Rem_t(x),\\
+ \abs{\Rem_t(x)} \le C\,Q(\varphi)^2\,\frac{t^2}{(1+t^2)^2}\Bigl(\int W(z)\abs{\dz{z}u(x)}\dd z\Bigr)^2.
+\end{gather*}
+Just as in Proposition~\ref{prop:freeze-low}, integrating the remainder against $f$ gives
+$\int \abs{f\,\Rem_t}\dd x \le C\,Q(\varphi)^2\,t^2(1+t^2)^{-2} M A_u$. For the linear term, Lemma~\ref{lem:free}(c)
+tells us that $k_t$ is even and obeys $\int \abs{z}^2\abs{k_t(z)}\dd z \le C\,Q(\varphi)^2\,t(1+t^2)^{-2}$. Applying
+Lemma~\ref{lem:symm} (with $f$ and $tM$ in place of $w$ and $M$) therefore yields
+\[
+ \Bigabs{\int f(x)\,\ee(t\,u(x))\int k_t(z)\,\dz{z}u(x)\dd z\dd x}
+ \le C\,Q(\varphi)^2\,\frac{t}{(1+t^2)^2}\Bigl[\frac{A_f+A_u}{2} + 2\pi tM A_u\Bigr].
+\]
+Putting the two pieces together gives
+$t^{-1}\bigabs{\int f(x)\,\mathcal D_t(x)\dd x} \le C\,Q(\varphi)^2(1+M)(A_f+A_u)\,(1+t)(1+t^2)^{-2}$. Integrating
+over $t \in (0,\infty)$ establishes \eqref{eq:freeze-up}.
+\end{proof}
+
+\subsection{Families of patches and Bessel fields}\label{sec:families}
+
+A single patch $\Pn$ only covers a small neighborhood of one point $\Lambda n$ on the Fermi sphere. To build a trial
+state on all of frequency space, we cover a shell around the Fermi sphere with finitely many patches and fill the
+interior of the Fermi ball completely.
+
+For $\abs{s} \le b$, the ideal Fermi ball $\{h < s\} = \{\abs{\xi}^2 < \Lambda^2 + \Lambda s\}$ has density $\Nid(s)$
+and rescaled kinetic energy density $\Eid(s)$ (omitting the factor $4\pi^2$, to match $\kin{\cdot}$) given by
+\begin{equation}\label{eq:NE}
+\begin{gathered}
+ \Nid(s) = \int \one{\{h < s\}}\dd\xi = v_d(\Lambda^2 + \Lambda s)^{d/2},\qquad
+ \Eid(s) = \int \abs{\xi}^2\,\one{\{h < s\}}\dd\xi = \Kz\,\Nid(s)^{1+2/d},\\
+ \Kz\bigl(1 + \tfrac2d\bigr)\Nid(s)^{2/d} = \Lambda^2 + \Lambda s.
+\end{gathered}
+\end{equation}
+We set $\rz = \Nid(0) = v_d\Lambda^d$ and $\nu = \Nid'(0) = \tfrac{d}{2}v_d\Lambda^{d-1} > 0$. Observe also that the
+level function $h$ satisfies
+\begin{equation}\label{eq:families:shell}
+ h(\xi) = \bigl(\abs{\xi} - \Lambda\bigr)\,\frac{\abs{\xi}+\Lambda}{\Lambda},
+ \qquad \bigabs{\abs{\xi} - \Lambda} \le \abs{h(\xi)},
+\end{equation}
+so any shell $\{\abs{h} < 2\vartheta\}$ with $\vartheta \in (0,\frac18]$ stays within radial distance $2\vartheta$ of
+the Fermi sphere.
+
+We fix three dimension-dependent objects once and for all:
+\begin{itemize}
+\item a finite set $\mathcal C \subset \mathbb S^{d-1}$ such that every unit vector $e \in \mathbb S^{d-1}$ admits
+$n \in \mathcal C$ with $\abs{e - n} < \frac{1}{4\Lambda}$;
+\item a smooth patch profile $\Psi \in C_c^\infty(\R^d;[0,1])$ with $\Psi(y) = 1$ for $\abs{y} \le \frac12$ and
+$\Psi(y) = 0$ for $\abs{y} \ge 1$;
+\item a smooth shell profile $j \in C_c^\infty(\R;[0,1])$ with $j = 1$ on $[-1,1]$ and $j = 0$ outside $(-2,2)$.
+\end{itemize}
+Using these, we partition frequency space into an interior weight $\omega_\vartheta$ (supported deep inside the Fermi
+ball) and a finite collection of patch weights $(\phi_n^\vartheta)^2$ covering the shell $\{\abs{h} < 2\vartheta\}$.
+The key identity \eqref{eq:families:exact} ensures that for any constant potential $s \in [-\vartheta,\vartheta]$,
+filling the interior with weight $\omega_\vartheta$ and each patch up to level $s$ reproduces the exact Fermi ball
+$\one{\{h < s\}}$.
+
+\begin{lemma}[Patch family partition]\label{lem:family}
+Let $\vartheta \in (0,\frac18]$, set $\Psi_n(\xi) = \Psi(\xi - \Lambda n)$ and $J(\xi) = j(h(\xi)/\vartheta)$, and
+define
+\begin{equation}\label{eq:family}
+ \cover = \sum_{n\in\mathcal C} \Psi_n^2 + (1-J)^2,
+ \quad \phi_n^\vartheta = J\,\Psi_n\,\cover^{-1/2},
+ \quad \tau_\vartheta = \sum_{n\in\mathcal C} (\phi_n^\vartheta)^2,
+ \quad \omega_\vartheta = \one{\{h < 0\}}\,(1-\tau_\vartheta).
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+\item We have $\cover \ge 1$ everywhere. Each $\phi_n^\vartheta$ belongs to $C_c^\infty(\R^d;[0,1])$ and vanishes for
+$\abs{\xi - \Lambda n} \ge 1$; hence $\varphi_n^\vartheta := \iftb{\phi_n^\vartheta}$ and
+$\varphi_{n,i}^\vartheta := \iftb{\xi_i\phi_n^\vartheta}$ ($1 \le i \le d$) belong to $\Pn$.
+\item The weights satisfy $\omega_\vartheta,\tau_\vartheta \in [0,1]$ and $\omega_\vartheta + \tau_\vartheta \le 1$,
+and both vanish where $h \ge 2\vartheta$.
+\item Where $h \le -2\vartheta$, we have $\omega_\vartheta = 1$ and $\tau_\vartheta = 0$.
+\item For every constant $s$ with $\abs{s} \le \vartheta$,
+\begin{equation}\label{eq:families:exact}
+ \omega_\vartheta + \tau_\vartheta\,\one{\{h < s\}} = \one{\{h < s\}}
+ \qquad\text{everywhere.}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose first that $\abs{h(\xi)} < 2\vartheta \le \frac14$. Then \eqref{eq:families:shell} gives
+$\abs{\xi - \Lambda\xi/\abs{\xi}} < \frac14$; choosing $n \in \mathcal C$ with
+$\abs{\xi/\abs{\xi} - n} < \frac{1}{4\Lambda}$ gives $\abs{\xi - \Lambda n} < \frac12$, and hence $\Psi_n(\xi) = 1$.
+Outside $\{\abs{h} < 2\vartheta\}$, we have $J = 0$ and thus $(1-J)^2 = 1$. In both regions we obtain $\cover \ge 1$,
+which guarantees that each $\phi_n^\vartheta$ is smooth and that $\tau_\vartheta \le 1$, proving parts~(a)--(c).
+
+For part~(d), we check \eqref{eq:families:exact} in three regions. Where $h > \vartheta$, we have $h > s$ and $h > 0$,
+so both sides vanish. Where $\abs{h} \le \vartheta$, we have $J = 1$, which forces $\tau_\vartheta = 1$ and
+$\omega_\vartheta = 0$, so both sides equal $\one{\{h < s\}}$. Finally, where $h < -\vartheta$, we have $h < s$ and
+$h < 0$, so both sides equal $1$.
+\end{proof}
+
+\begin{definition}[Density and energy density of a family]\label{def:family}
+Let $\vartheta \in (0,\frac18]$ with $\vartheta \le b$, and let $u:\R^d \to [-\vartheta,\vartheta]$ be measurable.
+With the patch densities and response kernels of Proposition~\ref{prop:response}, define
+\begin{equation}\label{eq:dens}
+\begin{aligned}
+ \dens{\vartheta}{u}(x) &= \int \omega_\vartheta\dd\xi + \sum_{n\in\mathcal C} \pd{\varphi_n^\vartheta}{u}(x),\\
+ \ener{\vartheta}{u}(x) &= \int \abs{\xi}^2\omega_\vartheta\dd\xi + \sum_{n\in\mathcal C}\sum_{i=1}^d \pd{\varphi_{n,i}^\vartheta}{u}(x),
+ \qquad \resp^\vartheta = \sum_{n\in\mathcal C} \resp_{\varphi_n^\vartheta}.
+\end{aligned}
+\end{equation}
+\end{definition}
+
+Summing Propositions~\ref{prop:response} and~\ref{prop:freeze-up} over the finitely many patches in $\mathcal C$
+transfers our response and freezing estimates from a single patch to the full family. Notice that writing
+$\abs{\xi}^2 = \sum_{i=1}^d \xi_i^2$ allows us to treat the energy density $\ener{\vartheta}{u}$ on the exact same
+footing as $\dens{\vartheta}{u}$, using the patch functions $\varphi_{n,i}^\vartheta \in \Pn$.
+
+\begin{lemma}[Properties of a family]\label{lem:famprops}
+Let $\vartheta \in (0,\frac18]$ with $\vartheta \le b$. There exist finite constants
+$M_\vartheta, \Gamma_\vartheta, C_\vartheta$ depending only on $d$ and $\vartheta$ such that the following hold for all
+measurable $u,u':\R^d \to [-\vartheta,\vartheta]$.
+\begin{enumerate}[label=(\alph*)]
+\item For every constant $s \in [-\vartheta,\vartheta]$, we have $\dens{\vartheta}{s} = \Nid(s)$ and
+$\ener{\vartheta}{s} = \Eid(s)$.
+\item The kernel $\resp^\vartheta$ is real and even, with $\int \abs{z}\,\abs{\resp^\vartheta(z)}\dd z \le M_\vartheta$
+and $\int \resp^\vartheta = \nu$.
+\item For every $x \in \R^d$, the decomposition
+\begin{equation}\label{eq:densexp}
+ \dens{\vartheta}{u}(x) = \rz + \nu\,u(x) + \int \resp^\vartheta(z)\,\dz{z}u(x)\dd z + \NL{\vartheta}{u}(x)
+\end{equation}
+defines $\NL{\vartheta}{u}$, which satisfies $\NL{\vartheta}{0} = 0$ and
+$\bigabs{\NL{\vartheta}{u}(x) - \NL{\vartheta}{u'}(x)} \le \Gamma_\vartheta\,\bigl[I_x(u) + I_x(u')\bigr]\,I_x(u - u')$.
+\item If $u$ has gradient constant $A_u$ and $f \in L^1(\R^d;\R)$ satisfies $\abs{f} \le M$ with gradient constant
+$A_f$, then
+\[
+ \Bigabs{\int f\,\bigl(\dens{\vartheta}{u} - \Nid(u)\bigr)\dd x}
+ + \Bigabs{\int f\,\bigl(\ener{\vartheta}{u} - \Eid(u)\bigr)\dd x}
+ \le C_\vartheta(1+M)(A_f + A_u).
+\]
+\item Translation covariance holds: $\dens{\vartheta}{u(\cdot+y)}(x) = \dens{\vartheta}{u}(x+y)$ for all $y \in \R^d$.
+Moreover, both $\dens{\vartheta}{u}$ and $\ener{\vartheta}{u}$ are continuous with values in $[0,C_\vartheta]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part~(a), Lemma~\ref{lem:projconst} and \eqref{eq:families:exact} give
+$\dens{\vartheta}{s} = \int (\omega_\vartheta + \tau_\vartheta\one{\{h < s\}})\dd\xi = \Nid(s)$. Inserting $\abs{\xi}^2$
+and using $\sum_{i=1}^d (\xi_i\phi_n^\vartheta)^2 = \abs{\xi}^2(\phi_n^\vartheta)^2$ gives
+$\ener{\vartheta}{s} = \Eid(s)$ by the same argument.
+
+For part~(b), Proposition~\ref{prop:response}(a) ensures that $\resp^\vartheta$ is real and even and satisfies
+$\abs{\resp^\vartheta} \le C_\vartheta W$, which gives $\int \abs{z}\,\abs{\resp^\vartheta(z)}\dd z \le M_\vartheta$.
+Summing \eqref{eq:response} over $n \in \mathcal C$ for the constant potentials $u \equiv s$ and $u' \equiv 0$ gives
+$\Nid(s) - \Nid(0) = s\int \resp^\vartheta + O(s^2)$, so dividing by $s$ and letting $s \to 0$ yields
+$\int \resp^\vartheta = \Nid'(0) = \nu$.
+
+For part~(c), writing $u(x+z) = u(x) + \dz{z}u(x)$ and using $\int \resp^\vartheta = \nu$ gives
+\begin{equation}\label{eq:families:split}
+ \int \resp^\vartheta(z)\,u(x+z)\dd z = \nu\,u(x) + \int \resp^\vartheta(z)\,\dz{z}u(x)\dd z.
+\end{equation}
+Subtracting \eqref{eq:densexp} for $u'$ from \eqref{eq:densexp} for $u$ and comparing with \eqref{eq:response} summed
+over $n \in \mathcal C$ identifies $\NL{\vartheta}{u} - \NL{\vartheta}{u'}$ with the sum of the remainders
+$\mathcal E$, while $\NL{\vartheta}{0} = 0$ follows from part~(a).
+
+Finally, parts~(d) and~(e) follow by summing Propositions~\ref{prop:freeze-up} and~\ref{prop:response}(c) over
+$\{\varphi_n^\vartheta\}$ and $\{\varphi_{n,i}^\vartheta\}$, using part~(a) at $s = u(x)$ in part~(d).
+\end{proof}
+
+To realize $\dens{\vartheta}{u}$ as the density of a countable Bessel family of scalar functions, it is much cleaner to
+work first with $\LL$-valued maps of the form $x \mapsto B\varphi^x$. Their squared norm
+\begin{equation}\label{eq:families:length}
+ \norm{B\varphi^x}^2 = \ip{\varphi^x}{B^*B\varphi^x}
+\end{equation}
+matches $\pd{\varphi}{u}(x)$ whenever $B^*B = \Proj_n(u)$ (for instance, $B = \Proj_n(u)^{1/2}$). Expanding in a
+countable orthonormal basis of $\LL$ then extracts a scalar Bessel family. For any bounded measurable map
+$V:\R^d \to \LL$, we define its weak integral $\int V\dd x \in \LL$ by requiring
+$\ip{f}{\int V\dd x} = \int \ip{f}{V(x)}\dd x$ for all $f \in \LL$ (whenever $\int \norm{V(x)}\dd x < \infty$).
+
+\begin{definition}[Component and Bessel field]\label{def:field}
+A \emph{component} is a map $\cmp(x) = \mathsf c(x)\,B\varphi^x$ ($x \in \R^d$) into $\LL$, where $\mathsf c:\R^d \to \C$
+is bounded and measurable, $B \in \BL$, and $\varphi \in \LL$ has a bounded Fourier transform vanishing a.e.\ outside a
+ball. A \emph{field} is a finite list $\fld = (\cmp_a)$ of components, with \emph{density}
+$\abs{\fld(x)}^2 = \sum_a \norm{\cmp_a(x)}^2$. We call $\fld$ a \emph{Bessel field} if
+\begin{equation}\label{eq:besselfield}
+ \sum_a \Bignorm{\int g(x)\,\cmp_a(x)\dd x}^2 \le \norm{g}^2
+ \qquad\text{for all } g \in L^1 \cap L^2.
+\end{equation}
+\end{definition}
+
+We start with a quick identity showing that averaging translates $\varphi^x$ against a test function $g$ simply applies
+the Fourier multiplier $\Op(\ft{\varphi})$.
+
+\begin{lemma}[Average of translates]\label{lem:average}
+Let $g \in L^1 \cap L^2$ and $\varphi \in \LL$ with $\ft{\varphi}$ bounded. Then
+$\int g(x)\,\varphi^x\dd x = \Op(\ft{\varphi})g$.
+\end{lemma}
+\begin{proof}
+Multiplying $\ft{\varphi^x}(\xi) = \ee(-x\cdot\xi)\ft{\varphi}(\xi)$ by $g(x)$ and integrating in $x$ produces
+$\ft{g}(\xi)\ft{\varphi}(\xi) = \ft{\Op(\ft{\varphi})g}(\xi)$.
+\end{proof}
+
+Next, we record four basic rules for manipulating fields: how components act on test functions, how to take convex
+combinations of Bessel fields, how to extract a scalar Bessel family via an orthonormal basis, and how finite
+differences of translates approximate derivatives.
+
+\begin{lemma}[Calculus of fields]\label{lem:fieldrules}\leavevmode
+\begin{enumerate}[label=(\alph*),beginpenalty=10000]
+\item Every component $\cmp(x) = \mathsf c(x)\,B\varphi^x$ is bounded and strongly measurable, and obeys
+$\int g\,\cmp\dd x = B\Op(\ft{\varphi})(\mathsf c g)$ for all $g \in L^1 \cap L^2$.
+\item (Convex mixing.) If $\fld$ and $\fld'$ are Bessel fields and $\lambda \in [0,1]$, then the concatenated list of
+$\sqrt{1-\lambda}\,\cmp_a$ and $\sqrt{\lambda}\,\cmp'_{a'}$ is a Bessel field with density
+$(1-\lambda)\abs{\fld}^2 + \lambda\abs{\fld'}^2$.
+\item (Scalar realization.) For a countable orthonormal basis $(o_k)$ of $\LL$, the bounded measurable functions
+$\psi_{a,k}(x) = \ip{o_k}{\cmp_a(x)}$ satisfy $\sum_{a,k} \abs{\psi_{a,k}(x)}^2 = \abs{\fld(x)}^2$. If $\fld$ is a
+Bessel field, then $\sum_{a,k} \bigabs{\int \conj{\psi_{a,k}}\,g\dd x}^2 \le \norm{g}^2$ for all $g \in L^1 \cap L^2$.
+Moreover, for every bounded $\chi \in L^2$ and $z \in \R^d$, we have
+$\sum_{a,k} \norm{\dz{z}(\chi\psi_{a,k})}^2 = \int \sum_a \norm{\dz{z}(\chi\cmp_a)(x)}^2\dd x$.
+\item (Difference quotient.) If $\ft{\varphi} = 0$ a.e.\ for $\abs{\xi} > r$ and $\varphi_i = \iftb{\xi_i\ft{\varphi}}$,
+then for all $t \in \R$ we have $\bignorm{\varphi^{x+te_i} - \varphi^x + 2\pi\ii t\,(\varphi_i)^x} \le 2\pi^2 t^2 r^2 \norm{\varphi}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(a) follows from the continuity of $x \mapsto \varphi^x$ in $\LL$ together with Lemma~\ref{lem:average} applied to
+$\mathsf c g$. Part~(b) is immediate from $(1-\lambda)+\lambda = 1$.
+
+For part~(c), applying Parseval's identity in the basis $(o_k)$ to $\cmp_a(x)$ gives the density formula, applying it
+to $\int \conj{g}\,\cmp_a\dd x$ (using $\int \conj{\psi_{a,k}}\,g = \conj{\ip{o_k}{\int \conj{g}\,\cmp_a}}$) gives the
+Bessel inequality, and applying it to $\dz{z}(\chi\cmp_a)(x)$ and integrating in $x$ gives the finite-difference
+identity.
+
+For part~(d), the Fourier transform of $\varphi^{x+te_i} - \varphi^x + 2\pi\ii t\,(\varphi_i)^x$ is
+$(\ee(-t\xi_i) - 1 + 2\pi\ii t\xi_i)\ee(-x\cdot\xi)\ft{\varphi}(\xi)$. Using the elementary bound
+$\abs{\ee(-y) - 1 + 2\pi\ii y} \le 2\pi^2 y^2$ together with $\abs{t\xi_i} \le \abs{t}r$ on $\supp\ft{\varphi}$ and
+Plancherel's theorem yields the inequality.
+\end{proof}
+
+We can now realize the density $\dens{\vartheta}{u}$ of Definition~\ref{def:family} as a Bessel field. Notice that the
+proof also gives a slightly sharper frequency-space upper bound, which we will need shortly when we add high-frequency
+corrections.
+
+\begin{lemma}[Field of a patch family]\label{lem:famfield}
+Let $\vartheta$ and $u$ be as in Definition~\ref{def:family}, and let $B_n \in \BL$ satisfy $B_n^*B_n = \Proj_n(u)$
+for $n \in \mathcal C$. Then the field with components $\bigl(\iftb{\omega_\vartheta^{1/2}}\bigr)^x$ and
+$B_n(\varphi_n^\vartheta)^x$ ($n \in \mathcal C$) is a Bessel field with density $\dens{\vartheta}{u}$; moreover, the
+left-hand side of \eqref{eq:besselfield} is at most $\int (\omega_\vartheta + \tau_\vartheta)\abs{\ft{g}}^2\dd\xi$.
+\end{lemma}
+\begin{proof}
+By Plancherel's theorem and \eqref{eq:families:length}, the squared norms of the components sum to
+$\dens{\vartheta}{u}(x)$. For any $g \in L^1 \cap L^2$, Lemma~\ref{lem:fieldrules}(a), the operator bound
+$\norm{B_n f}^2 = \ip{f}{\Proj_n(u)f} \le \norm{f}^2$, Plancherel's theorem, and Lemma~\ref{lem:family}(b) give
+\[
+ \norm{\Op(\omega_\vartheta^{1/2})g}^2 + \sum_{n\in\mathcal C} \norm{B_n\Op(\phi_n^\vartheta)g}^2
+ \le \int \Bigl(\omega_\vartheta + \sum_{n\in\mathcal C} (\phi_n^\vartheta)^2\Bigr)\abs{\ft{g}}^2\dd\xi
+ = \int (\omega_\vartheta + \tau_\vartheta)\abs{\ft{g}}^2\dd\xi \le \norm{g}^2.\qedhere
+\]
+\end{proof}
+
+\subsection{High-frequency corrections}\label{sec:filled}
+
+Why are patch families alone not enough to match an arbitrary target density $\rz + \dev$? Take any patch function
+$\varphi = \ift{\phi} \in \Pn$, write $\Proj_n(u) = B^*B$, and expand
+$\pd{\varphi}{u}(x) = \sum_k \abs{\ip{B^*o_k}{\varphi^x}}^2$ in an orthonormal basis $(o_k)$ of $\LL$. Since
+$\phi$ is supported in $\{\abs{\xi - \Lambda n} < 1\}$, each amplitude $x \mapsto \ip{B^*o_k}{\varphi^x}$ is
+band-limited to $\{\abs{\xi - \Lambda n} < 1\}$. Taking the squared modulus convolves the Fourier transform with its
+conjugate reflection, so $\pd{\varphi}{u}$ is always band-limited to $\{\abs{\xi} < 2\}$, no matter how rapidly $u$
+oscillates.
+
+To generate arbitrarily high spatial frequencies, we take a small ball $\filled$ of deeply filled plane waves near
+$\Lambda e_1$ (well inside the Fermi ball) and modulate them by $1 + v(x)$. By restricting $\supp\ft{v}$ to a
+high-frequency region---a half-space outside a small ball, together with all very large frequencies---we ensure that
+every shifted frequency in $\filled + \supp\ft{v}$ lands strictly outside the occupied frequency sea $\sea$ of the
+family. In the field formalism, this replaces the unperturbed component $a^x$ (where $a = \iftb{\one{\filled}}$) by
+$(1 + \conj{v(x)})\,\Theta\,a^x$, where multiplication by $\Theta = (1 - \abs{v}^2)^{1/2}$ restores the Bessel
+inequality.
+
+\subsubsection{Constants of the upper bound}\label{sec:constants-up}
+
+There is a slight tension between the low-frequency and high-frequency mechanisms. On the one hand, the low-frequency
+response needs a thick shell (keeping $M_\vartheta$ moderate relative to the frequency cutoff $c_0$). On the other
+hand, a frequency vector $\xi$ of length $c_0$ orthogonal to $e_1$ shifts a point $k \approx \Lambda e_1 \in \filled$
+to $k + \xi$, raising $h$ only by roughly $c_0^2/\Lambda$; to guarantee that $k + \xi$ clears the occupied shell
+$\{h < 2\vartheta\}$, we need a much thinner shell. To accommodate both requirements at once, we will mix a thick
+family (thickness $\vartheta_1$, weight $1 - \lambda$) with a thin family (thickness $\vartheta_2$, small weight
+$\lambda$) that carries the modulation $v$.
+
+From the previously fixed constants $\Lambda \ge 1$ and $b \in (0,\frac12]$, together with $W_0 = \int W$ and the
+reference parameters $\rz$ and $\nu$, we fix the following constants sequentially, each depending only on $d$:
+\begin{enumerate}
+\item \emph{The thick family.} Set $\vartheta_1 = \min(\frac18, b)$, with $M_1 = M_{\vartheta_1}$ and
+$\Gamma_1 = \Gamma_{\vartheta_1}$ from Lemma~\ref{lem:famprops}.
+\item \emph{The frequency border $c_0$.} Fix a radial $\low_* \in C_c^\infty(\R^d;[0,1])$ with $\low_* = 1$ on
+$\{\abs{\xi} \le 1\}$ and $\low_* = 0$ on $\{\abs{\xi} \ge 2\}$, and set $Z_0 = \norm{\iftb{\low_*}}_1$ and
+$Z_1 = \norm{\nabla\iftb{\low_*}}_1$. Choose $c_0 \in (0,1]$ so that $M_1 c_0 Z_1 \le \frac\nu8$, and define
+$\low(\xi) = \low_*(\xi/c_0)$ and $\Klow = \iftb{\low}$ (which is real, with $\norm{\Klow}_1 = Z_0$ and
+$\norm{\nabla\Klow}_1 = c_0 Z_1$).
+\item \emph{The thin family.} Set $\vartheta_2 = \min\bigl(\vartheta_1,\frac{c_0^2}{40\Lambda}\bigr)$, with
+$M_2 = M_{\vartheta_2}$ and $\Gamma_2 = \Gamma_{\vartheta_2}$.
+\item \emph{The mixing weight $\lambda$.} Choose $\lambda \in (0,\frac12]$ such that $\lambda M_2 c_0 Z_1 \le \frac\nu8$.
+\item \emph{The filled ball and the sea.} With $h$ from \eqref{eq:h}, set
+$\filled = \bigl\{\xi : \abs{\xi - (\Lambda - 4\vartheta_2)e_1} < \vartheta_2\bigr\}$ (of volume
+$\abs{\filled} = v_d\vartheta_2^d$) and $\sea = \{\xi : h(\xi) < 2\vartheta_2\}$.
+\item \emph{The high-frequency multiplier $\mult$.} Set $\wide(\xi) = \low_*(\xi/(3\Lambda))$, fix a smooth step
+$\smst \in C^\infty(\R;[0,1])$ with $\smst(s) = 0$ for $s \le -1$ and $\smst(s) + \smst(-s) = 1$, and define
+\begin{equation}\label{eq:mult}
+\begin{gathered}
+ \multz(\xi) = \bigl(\wide(\xi) - \low(\xi)\bigr)\,\smst\bigl(8\Lambda\xi_1/c_0^2\bigr),
+ \qquad \mult = \tfrac12(1-\wide) + \multz,\\
+ \mu_{\mult} = \tfrac12 + \tfrac12\norm{\iftb{\wide}}_1 + \norm{\ift{\multz}}_1 < \infty.
+\end{gathered}
+\end{equation}
+\item \emph{The deviation threshold $\wmax$.} Choose $\wmax > 0$ small enough that
+\begin{gather}
+ \wmax \le \rz, \qquad \nu^{-1}Z_0\wmax \le \vartheta_2,
+ \qquad \frac{\mu_{\mult}\wmax}{\lambda\abs{\filled}} \le \tfrac12, \label{eq:w1}\\
+\begin{aligned}
+ 2(\Gamma_1+\Gamma_2)W_0^2 Z_0 \nu^{-2}\,\wmax + \frac{8\mu_{\mult}}{\lambda\abs{\filled}}\,\wmax &\le \tfrac14,\\
+ (\Gamma_1+\Gamma_2)W_0^2 Z_0^2 \nu^{-2}\,\wmax + \frac{13}{4}\,\frac{\mu_{\mult}^2}{\lambda\abs{\filled}}\,\wmax &\le \tfrac14.
+\end{aligned}\label{eq:w2}
+\end{gather}
+\end{enumerate}
+
+\subsubsection{Separation of frequencies}
+
+For $\abs{\xi} \le 3\Lambda$ we have $\wide(\xi) = 1$, so the definition \eqref{eq:mult} simplifies to
+\begin{equation}\label{eq:filled:multinner}
+ \mult(\xi) = \bigl(1 - \low(\xi)\bigr)\,\smst\bigl(8\Lambda\xi_1/c_0^2\bigr)
+ \qquad (\abs{\xi} \le 3\Lambda),
+\end{equation}
+whereas $\mult(\xi) = \frac12$ for $\abs{\xi} \ge 6\Lambda$. In particular, $\mult - \frac12 \in C_c^\infty(\R^d)$.
+
+\begin{lemma}[Supremum bound for smooth multipliers]\label{lem:supmult}
+If $m \in C_c^\infty(\R^d)$ and $w \in \LL$ satisfies $\abs{w} \le M$ a.e., then
+$\abs{\Op(m)w} \le \norm{\ift{m}}_1 M$ a.e.
+\end{lemma}
+\begin{proof}
+Writing $\Op(m)w$ as a convolution gives
+$\abs{(\Op(m)w)(x)} = \abs{\int \ift{m}(x-y)\,w(y)\dd y} \le M\norm{\ift{m}}_1$.
+\end{proof}
+
+We now verify the three key properties of the multiplier $\mult$, the filled ball $\filled$, and the sea $\sea$: the
+symmetry $\mult(\xi) + \mult(-\xi) = 1 - \low(\xi)$ (which will let us reproduce any real high-frequency target via
+$2\re v$), the fact that $\filled$ sits deep inside the interior of the thin family, and the frequency separation
+$\filled + \supp\mult \subset \R^d \setminus \sea$.
+
+\begin{lemma}[Multiplier and frequency separation]\label{lem:separation}\leavevmode
+\begin{enumerate}[label=(\alph*),beginpenalty=10000]
+\item The symbol satisfies $0 \le \mult \le 1$ everywhere, vanishes on $\{\abs{\xi} \le c_0\}$, and obeys
+$\mult(\xi) + \mult(-\xi) = 1 - \low(\xi)$.
+\item If $w \in \LL$ satisfies $\abs{w} \le M$ a.e., then $\abs{\Op(\mult)w} \le \mu_{\mult} M$ a.e.
+\item Every $\xi \in \filled$ satisfies $\abs{\xi} \le \Lambda$ and $h(\xi) \le -2\vartheta_2$; hence
+$\omega_{\vartheta_2} = 1$ and $\tau_{\vartheta_2} = 0$ on $\filled$, and $\filled \subset \sea$.
+\item If $k \in \filled$ and $\mult(\xi) \ne 0$, then $k + \xi \notin \sea$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part~(a), evenness of $\low$ and $\wide$ together with $\smst(s) + \smst(-s) = 1$ gives
+$\mult(\xi) + \mult(-\xi) = (1-\wide) + (\wide-\low) = 1-\low$. Whenever $\low(\xi) \ne 0$, we have
+$\abs{\xi} < 2c_0 < 3\Lambda$ and hence $\wide(\xi) = 1$. Thus $\low \le \wide$ and $0 \le \multz \le \wide$, which
+implies $0 \le \mult \le \frac12(1-\wide) + \wide \le 1$. Moreover, $\mult = 0$ on $\{\abs{\xi} \le c_0\}$ by
+\eqref{eq:filled:multinner}. Part~(b) then follows by applying Lemma~\ref{lem:supmult} to
+$\Op(\mult)w = \frac12 w - \frac12\Op(\wide)w + \Op(\multz)w$.
+
+For part~(c), every $\xi \in \filled$ satisfies
+\begin{equation}\label{eq:filled:length}
+ \Lambda - 5\vartheta_2 < \abs{\xi} < \Lambda - 3\vartheta_2,
+ \qquad
+ \Lambda h(\xi) = \abs{\xi}^2 - \Lambda^2 = -(\Lambda-\abs{\xi})(\Lambda+\abs{\xi}) \le -3\Lambda\vartheta_2.
+\end{equation}
+In particular, $h \le -2\vartheta_2$ on $\filled$, so Lemma~\ref{lem:family}(c) gives $\omega_{\vartheta_2} = 1$ and
+$\tau_{\vartheta_2} = 0$ on $\filled$.
+
+For part~(d), we must show that $\abs{k+\xi}^2 - \Lambda^2 \ge 2\Lambda\vartheta_2$. If $\abs{\xi} \ge 3\Lambda$, then
+$\abs{k+\xi} \ge 2\Lambda$ by part~(c), so $\abs{k+\xi}^2 - \Lambda^2 \ge 3\Lambda^2 \ge 2\Lambda\vartheta_2$. Suppose
+instead that $\abs{\xi} < 3\Lambda$. Then \eqref{eq:filled:multinner} and $\mult(\xi) \ne 0$ force $\abs{\xi} > c_0$
+and $\xi_1 > -c_0^2/(8\Lambda)$. Writing $k = (\Lambda - 4\vartheta_2)e_1 + k'$ with $\abs{k'} < \vartheta_2$, we find
+from \eqref{eq:filled:length} that $\abs{k}^2 - \Lambda^2 \ge -10\Lambda\vartheta_2$ and
+\[
+ 2k\cdot\xi = 2(\Lambda-4\vartheta_2)\xi_1 + 2k'\cdot\xi \ge -\tfrac14 c_0^2 - 6\Lambda\vartheta_2.
+\]
+Using $\abs{\xi}^2 > c_0^2$ and our choice $c_0^2 \ge 40\Lambda\vartheta_2$, we conclude that
+\[
+ \abs{k+\xi}^2 - \Lambda^2 = (\abs{k}^2 - \Lambda^2) + 2k\cdot\xi + \abs{\xi}^2
+ \ge \tfrac34 c_0^2 - 16\Lambda\vartheta_2 \ge 14\Lambda\vartheta_2 \ge 2\Lambda\vartheta_2.\qedhere
+\]
+\end{proof}
+
+\subsubsection{Corrected field: exclusion principle, density, and energy}
+
+For the rest of this section, we abbreviate $\omega = \omega_{\vartheta_2}$ and $\tau = \tau_{\vartheta_2}$.
+
+\begin{setting}[Corrected field]\label{set:corrected}
+Let $u:\R^d \to [-\vartheta_2,\vartheta_2]$ be measurable, and let $v \in L^2(\R^d;\C)$ be measurable with
+$\abs{v} \le \frac12$ everywhere and $\ft{v} = 0$ a.e.\ on $\{\mult = 0\}$. Let $B_n \in \BL$ satisfy
+$B_n^*B_n = \Proj_n(u)$, set $a = \iftb{\one{\filled}} \in \LL$, and let $\Theta$ be multiplication by
+$(1-\abs{v}^2)^{1/2}$. The \emph{corrected field} $\fld^{u,v}$ has components
+\begin{equation}\label{eq:corrected}
+ \cmp_0(x) = \bigl(\iftb{(\omega - \one{\filled})^{1/2}}\bigr)^x, \quad
+ \cmp_n(x) = B_n(\varphi_n^{\vartheta_2})^x \ (n \in \mathcal C), \quad
+ \cmp_*(x) = \bigl(1 + \conj{v(x)}\bigr)\,\Theta\,a^x.
+\end{equation}
+\end{setting}
+
+Note that $\omega - \one{\filled} \ge 0$ by Lemma~\ref{lem:separation}(c). When $v = 0$, the field $\fld^{u,0}$ is
+simply the thin-family field of Lemma~\ref{lem:famfield} with its interior component split into $\cmp_0$ (on
+$\omega - \one{\filled}$) and $\cmp_*$ (on $\filled$).
+
+Before checking the Bessel property for $\fld^{u,v}$, we record the standard convolution-support fact in $\LL$.
+
+\begin{lemma}[Fourier support of a product]\label{lem:prodsupport}
+Let $f,g \in \LL$ with $\ft{f} = 0$ a.e.\ outside $\mathsf A$ and $\ft{g} = 0$ a.e.\ outside $\mathsf B$. If
+$\xi \in \R^d$ does not lie in $\mathsf A + \mathsf B$, then $\int \ee(-x\cdot\xi)f(x)g(x)\dd x = 0$.
+\end{lemma}
+\begin{proof}
+Applying Plancherel's identity to $x \mapsto \ee(x\cdot\xi)\conj{f(x)}$ and $g$ rewrites the integral as
+$\int \ft{f}(\xi-\xi'')\,\ft{g}(\xi'')\dd\xi''$, which vanishes whenever $\xi \notin \mathsf A + \mathsf B$.
+\end{proof}
+
+We now show that the corrected field $\fld^{u,v}$ still satisfies the Bessel inequality (the Pauli exclusion principle
+for our trial state). The key mechanism is orthogonality in frequency: the three functions $f, g_1, vf$ below have
+pairwise disjoint Fourier supports (namely $\filled$ for $f$, the shell $\sea \setminus \filled$ for $g_1$, and the
+exterior $\R^d \setminus \sea$ for $vf$), which reduces the Bessel bound to a simple completion of the square.
+
+\begin{lemma}[Exclusion principle]\label{lem:exclusion}
+The corrected field $\fld^{u,v}$ of Setting~\ref{set:corrected} is a Bessel field.
+\end{lemma}
+\begin{proof}
+Let $g \in L^1 \cap L^2$, and set $f = \Op(\one{\filled})\bigl((1+\conj{v})g\bigr)$ and
+$g_1 = \Op(\one{\sea\setminus\filled})g$. By Lemma~\ref{lem:fieldrules}(a), we have $\int g\,\cmp_*\dd x = \Theta f$,
+and therefore $\norm{\int g\,\cmp_*\dd x}^2 = \norm{f}^2 - \norm{vf}^2$. Just as in Lemma~\ref{lem:famfield}, the
+unchanged components $\cmp_0$ and $\cmp_n$ contribute at most
+$\int (\omega - \one{\filled} + \tau)\abs{\ft{g}}^2\dd\xi \le \norm{g_1}^2$, because
+$\omega - \one{\filled} + \tau \in [0,1]$ vanishes outside $\sea \setminus \filled$ by Lemmas~\ref{lem:family}(b)
+and~\ref{lem:separation}(c). It therefore suffices to prove that
+\begin{equation}\label{eq:filled:goal}
+ \norm{g_1}^2 + \norm{f}^2 - \norm{vf}^2 \le \norm{g}^2.
+\end{equation}
+
+By construction, $\ft{f}$ and $\ft{g_1}$ are supported in $\filled$ and $\sea \setminus \filled$, respectively, while
+Lemmas~\ref{lem:prodsupport} and~\ref{lem:separation}(d) imply that $\ft{vf} = 0$ a.e.\ on $\sea$. As a result,
+$f, g_1, vf$ are pairwise orthogonal in $\LL$. Setting $g_2 = (1+v)f = f + vf$, we obtain $\ip{g_2}{g_1} = 0$ and
+$\norm{g_2}^2 = \norm{f}^2 + \norm{vf}^2$, together with
+\[
+ \ip{g_2}{g - g_1} = \ip{g_2}{g} = \ip{f}{(1+\conj{v})g}
+ = \ip{f}{\Op(\one{\filled})\bigl((1+\conj{v})g\bigr)} = \norm{f}^2.
+\]
+Since $\norm{g - g_1}^2 = \norm{g}^2 - \norm{g_1}^2$, expanding the nonnegative quantity
+\[
+ 0 \le \norm{(g - g_1) - g_2}^2 = \norm{g}^2 - \norm{g_1}^2 - 2\norm{f}^2 + \norm{f}^2 + \norm{vf}^2
+\]
+gives \eqref{eq:filled:goal}.
+\end{proof}
+
+Next, we compute the density of $\fld^{u,v}$. Expanding $\norm{\cmp_*(x)}^2$ separates the contribution of $v$ into a
+linear term $2\abs{\filled}\re v(x)$ and a quadratic remainder $\quadr{v}(x)$, for which we establish $L^2$-Lipschitz,
+$L^\infty$, and $L^1$ estimates.
+
+\begin{lemma}[Density of the corrected field]\label{lem:corrdens}
+For every $x \in \R^d$, we have $\abs{\fld^{u,v}(x)}^2 = \dens{\vartheta_2}{u}(x) + 2\abs{\filled}\re v(x) + \quadr{v}(x)$,
+where
+\begin{equation}\label{eq:quad}
+ \quadr{v}(x) = \abs{\filled}\abs{v(x)}^2 - \abs{1+v(x)}^2 \int \abs{a(y-x)}^2\abs{v(y)}^2\dd y.
+\end{equation}
+If $v,v' \in L^2(\R^d;\C)$ are measurable with $\abs{v},\abs{v'} \le Z \le \frac12$ everywhere, then
+\begin{equation}\label{eq:filled:quadbounds}
+ \norm{\quadr{v} - \quadr{v'}} \le 8\abs{\filled}Z\norm{v - v'},
+ \quad \abs{\quadr{v}} \le \tfrac{13}{4}\abs{\filled}Z^2,
+ \quad \norm{\quadr{v}}_1 \le \tfrac{13}{4}\abs{\filled}\norm{v}^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $E(x) = \int \abs{a(y-x)}^2\abs{v(y)}^2\dd y$. Since $\int \abs{a}^2 = \abs{\filled}$, we have
+\[
+ \norm{\cmp_*(x)}^2 = \abs{1+v(x)}^2\bigl(\abs{\filled} - E(x)\bigr)
+ = \abs{\filled} + 2\abs{\filled}\re v(x) + \quadr{v}(x).
+\]
+Adding the unchanged components $\cmp_0$ and $\cmp_n$, which contribute $\dens{\vartheta_2}{u}(x) - \abs{\filled}$ by
+\eqref{eq:dens}, gives the density formula.
+
+To prove \eqref{eq:filled:quadbounds}, let $E'$ denote the analogous integral for $v'$. Because $\abs{v},\abs{v'} \le Z \le \frac12$,
+we have $0 \le E,E' \le \abs{\filled}Z^2$ and $\abs{1+v}^2 \le \frac94$, as well as the pointwise bounds
+$\bigabs{\abs{v}^2 - \abs{v'}^2} \le 2Z\abs{v-v'}$ and $\bigabs{\abs{1+v}^2 - \abs{1+v'}^2} \le 3\abs{v-v'}$. By
+Young's inequality for convolutions, $\norm{E - E'} \le 2\abs{\filled}Z\norm{v-v'}$. Combining these estimates shows
+that the $L^2$-Lipschitz constant of $\quadr{\cdot}$ is at most
+$\abs{\filled}(2Z + \frac94\cdot 2Z + 3Z^2) \le 8\abs{\filled}Z$ (using $3Z^2 \le \frac32 Z$). The last two bounds in
+\eqref{eq:filled:quadbounds} follow from $1 + \frac94 = \frac{13}{4}$ and the identity
+$\int E(x)\dd x = \abs{\filled}\norm{v}^2$.
+\end{proof}
+
+Finally, we estimate the discrete kinetic energy (measured by finite-difference quotients $\delta = \dz{te_i}$) of the
+interior and corrected components $\cmp_0$ and $\cmp_*$ against a spatial weight $\mathsf w$. The leading term recovers
+the unperturbed interior kinetic energy $4\pi^2 t^2 \int \mathsf w\dd x \int \omega\,\xi_i^2\dd\xi$, while the
+modulation $v$ introduces only controlled $H^1$ and $L^2$ error terms.
+
+\begin{lemma}[Kinetic energy of the corrected states]\label{lem:correnergy}
+Let $\mathsf w:\R^d \to [0,1]$ be measurable and integrable with gradient constant $A_{\mathsf w}$, and let $A_v$ be a
+gradient constant of $v$. For $t > 0$ and $1 \le i \le d$, set $\delta = \dz{te_i}$. Then
+\begin{equation}\label{eq:correnergy}
+\begin{aligned}
+ \int \mathsf w\,\bigl(\norm{\delta\cmp_0}^2 + \norm{\delta\cmp_*}^2\bigr)\dd x
+ &\le 4\pi^2 t^2 \int \mathsf w\dd x \int \omega\,\xi_i^2\dd\xi\\
+ &\quad + C t^2 \Bigl\{A_v + \Bigabs{\int \mathsf w v\dd x} + \norm{v}^2
+  + \bigl(A_{\mathsf w}^{1/2} + A_v^{1/2}\bigr)\norm{v}\Bigr\}.
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $x' = x + te_i$. Applying the discrete product rule to $\cmp_*(x) = (1+\conj{v(x)})\,\Theta\,a^x$ gives
+\begin{equation}\label{eq:filled:product}
+ \delta\cmp_*(x) = \Theta\Bigl\{\conj{\delta v(x)}\,a^{x'} + \bigl(1+\conj{v(x)}\bigr)\bigl(a^{x'} - a^x\bigr)\Bigr\},
+ \qquad \norm{\Theta} \le 1.
+\end{equation}
+Expanding the squared norm of the right-hand side produces three terms:
+\begin{itemize}
+\item The first term $\conj{\delta v(x)}\,a^{x'}$ has squared norm $\abs{\filled}\abs{\delta v(x)}^2$. Since
+$\mathsf w \le 1$, its integral against $\mathsf w$ is at most $\abs{\filled}t^2 A_v$.
+\item The second term $(1+\conj{v(x)})(a^{x'}-a^x)$ has squared norm $s_t\abs{1+v(x)}^2$, where
+$s_t = \norm{a^{x'}-a^x}^2 = \int_{\filled} \abs{\ee(-t\xi_i)-1}^2\dd\xi \le C t^2$. Writing
+$\abs{1+v}^2 = 1 + 2\re v + \abs{v}^2$, we combine the $1$ with $\cmp_0$ to obtain
+\[
+ \norm{\delta\cmp_0}^2 + s_t = \int \omega\,\abs{\ee(-t\xi_i)-1}^2\dd\xi
+ \le 4\pi^2 t^2 \int \omega\,\xi_i^2\dd\xi,
+\]
+which gives the main term of \eqref{eq:correnergy}. Meanwhile, integrating $2\re v + \abs{v}^2$ against $\mathsf w$
+contributes at most $C t^2\bigl(\abs{\int \mathsf w v\dd x} + \norm{v}^2\bigr)$.
+\item The cross term is $2\re\bigl[r_t\,\delta v(x)(1+\conj{v(x)})\bigr]$, where
+$r_t = \ip{a^{x'}}{a^{x'}-a^x} = \int_{\filled}(1 - \ee(t\xi_i))\dd\xi$ satisfies $\abs{r_t} \le C t$. Integrating
+against $\mathsf w$, shifting the finite difference onto $\mathsf w$ in the linear part, and applying Cauchy--Schwarz
+yields
+\[
+ \Bigabs{\int \mathsf w\,\delta v\dd x}
+ = \Bigabs{\int \bigl(\mathsf w(x-te_i) - \mathsf w(x)\bigr)v(x)\dd x}
+ \le t A_{\mathsf w}^{1/2}\norm{v}
+\]
+and $\int \abs{\delta v}\,\abs{v}\dd x \le t A_v^{1/2}\norm{v}$. Together, these give the final error term in
+\eqref{eq:correnergy}.
+\end{itemize}
+Summing the three bounds completes the proof.
+\end{proof}
