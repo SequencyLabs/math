@@ -1,0 +1,146 @@
+\section{Consequences and examples}\label{sec:examples}
+
+Throughout this section and the next, we assume that $\rho>0$ is smooth, non-constant, and either periodic or bounded with $\sqrt\rho\in H^1(\R^d)$. (When $\rho$ is constant, we have $P(\rho)=0$, and averaging $\gamma$ over translations gives $T(\rho)=B(\rho)$.) Under these hypotheses, Theorem~\ref{thm:expansion} can be written as
+\begin{equation}\label{eq:quotient}
+ \frac{\Exc(\rho_N)}{P(\rho_N)}=\bd+\frac{m_h(\rho)}{P(\rho)}+o(1)\qquad\text{as }h=N^{-1/d}\to0.
+\end{equation}
+We begin by reading off universal bounds on the limit points of this quotient, and then we compute the exact set of limit points for several explicit families of radial densities.
+
+\begin{corollary}\label{cor:bounds}
+All limit points of $\Exc(\rho_N)/P(\rho_N)$ as $N\to\infty$ lie in
+\[
+ \Bigl[\bd-\frac{\cA(\rho)}{24\,P(\rho)},\ \bd+\frac{\cA(\rho)}{12\,P(\rho)}\Bigr]\ \subset\ \Bigl[\bd-\frac{d-1}{3d^2},\ \bd+\frac{2(d-1)}{3d^2}\Bigr].
+\]
+For $d=3$ the larger interval is $[\frac1{27},\frac7{27}]$, and for $d=2$ it is $[-\frac1{12},\frac16]$. In particular, if $\sigma(\cZ)=0$, then the expected term holds: $T(\rho_N)=B(\rho_N)+\bd P(\rho_N)+o(P(\rho_N))$.
+\end{corollary}
+
+\begin{proof}
+Combine \eqref{eq:quotient} with the bounds \eqref{eq:mbounds} on $m_h(\rho)$ and the estimate $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$ from Lemma~\ref{lem:weight}.
+\end{proof}
+
+\begin{remark}
+The endpoints of the larger interval in Corollary~\ref{cor:bounds} are $\frac{d^2-3d+1}{3d^2}$ and $\frac13-\frac2{3d^2}$. Thus, for each fixed $\rho$ as above, we have $T(\rho_N)\le B(\rho_N)+\frac13P(\rho_N)$ for all sufficiently large $N$, and for $d\ge3$ we also have $T(\rho_N)>B(\rho_N)$ for all sufficiently large $N$. This is consistent with two conjectures for general densities: the upper bound $T\le B+P$ proposed by March and Young (see \cite[(13)]{GN} and \cite{LLS20}), and the Lieb--Thirring conjecture $T\ge B$ for $d\ge3$ (see \cite{FrankLT}; a proof for all sufficiently large $d$ was announced in \cite{Peteranderl}). Because the threshold on $N$ depends on $\rho$, nothing follows directly for these conjectures.
+\end{remark}
+
+When all closed orbits share the same action and Maslov index, the phase $\ph$ is constant on $\cZ$, and the full interval in Corollary~\ref{cor:bounds} is attained.
+
+\begin{corollary}\label{cor:onephase}
+Suppose that $\sigma(\cZ)>0$ and that the functions $\act$ and $\mas$ are constant $\sigma$-almost everywhere on $\cZ$. Then the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ as $N\to\infty$ is precisely the interval
+\[
+ \Bigl[\bd-\frac{\cA(\rho)}{24\,P(\rho)},\ \bd+\frac{\cA(\rho)}{12\,P(\rho)}\Bigr].
+\]
+\end{corollary}
+
+\begin{proof}
+By assumption, the phase $\ph=-\frac{\act}{2\pi h}+\frac{\mas}2$ is constant on $\cZ$ and takes every value modulo $1$ infinitely often as $h\to0$. When $\ph\equiv0\pmod1$, we have $J_h(0)=\frac12\cA(\rho)\mathsf B_2(0)=\frac1{12}\cA(\rho)$, which matches the upper bound in \eqref{eq:mbounds} and therefore equals $m_h(\rho)$. When $\ph\equiv\frac12\pmod1$, we have $\mathsf B_1(\ph)=0$, so the derivative of $J_h$ at $V=0$ vanishes. Since $J_h$ is concave, its maximum is attained at $V=0$, giving $m_h(\rho)=J_h(0)=\frac12\cA(\rho)\mathsf B_2(\frac12)=-\frac1{24}\cA(\rho)$.
+
+Thus both endpoints of the interval are limit points of $\Exc(\rho_N)/P(\rho_N)$. In addition, the function $N\mapsto T(N\rho)$ is convex and finite, hence continuous. Using \eqref{eq:scaling} and the intermediate value theorem, we see that every number between the two endpoints is also a limit point. By Corollary~\ref{cor:bounds}, there are no others.
+\end{proof}
+
+\begin{remark}[Atomic units]\label{rem:atomic}
+For electrons in $\R^3$ with kinetic energy operator $-\frac12\Delta$ and two spin states, the functional is $T_{\mathrm{at}}(\rho)=\frac12\cdot2\,T(\rho/2)=T(\rho/2)$. Applying Theorem~\ref{thm:expansion} to $\rho/2$ with $h=N^{-1/3}$ gives
+\[
+ T_{\mathrm{at}}(\rho_N)=N\,\tfrac3{10}(3\pi^2)^{2/3}\int\rho^{5/3}+N^{1/3}\Bigl\{\frac1{72}\int\frac{\abs{\nabla\rho}^2}\rho+m_h(\rho/2)\Bigr\}+o(N^{1/3}),
+\]
+where $m_h(\rho/2)$ corresponds to the potential $W=(3\pi^2\rho)^{2/3}$ and satisfies $-\frac1{24}\cA(\rho/2)\le m_h(\rho/2)\le\frac1{12}\cA(\rho/2)$.
+\end{remark}
+
+\subsection{Radial densities}\label{sec:radial}
+
+In the radial setting, we can decide whether an orbit is closed by computing a single one-dimensional integral. Let $W$ be a radial function on $\R^d$. Set $r=\abs x$ and $u=\log r$, and define $\phi$ by $\ee^{\phi(u)}=rW^{1/2}$. Suppose that $\phi$ is smooth, that $\phi'>0$ to the left of a unique critical point and $\phi'<0$ to its right, and that $\phi(u)\to-\infty$ as $u\to\pm\infty$. Let $L_{\max}=\max\ee^\phi$.
+
+Every orbit in $\Sigma$ lies in a plane through the origin. Its angular momentum $L\ge0$ satisfies $L\le\ee^\phi$ along the orbit, with equality at the extremal radii. For $0<L<L_{\max}$, the radius oscillates between two turning points $r_1<r_2$, and the polar angle advances between a minimum and the next maximum of $r$ by
+\begin{equation}\label{eq:Theta}
+ \Theta(L)=\int_{\log r_1}^{\log r_2}\frac{L}{(\ee^{2\phi(u)}-L^2)^{1/2}}\dd u.
+\end{equation}
+Thus, the orbit is closed if and only if $\Theta(L)\in\pi\Q$. For any fixed value of $L$, the set of points in $\Sigma$ with angular momentum $L$ has $\sigma$-measure $0$. This gives a simple criterion for ruling out closed orbits of positive measure:
+\begin{equation}\label{eq:analyticTheta}
+\begin{minipage}{0.82\linewidth}
+if $\Theta$ is real analytic and not constant on an interval $I$, then almost no orbit with $L\in I$ is closed,
+\end{minipage}
+\end{equation}
+since a non-constant real analytic function takes values in the countable set $\pi\Q$ at countably many points only.
+
+\begin{theorem}\label{thm:power}
+The expected term holds for the Gaussian density $\rho(x)=\ee^{-a\abs x^2}$ with $a>0$, and for the power-law density $\rho(x)=(1+\abs x^2)^{-s}$ with $s>\frac d2$ and $s\ne d$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:bounds}, it suffices to show that $\sigma(\cZ)=0$. For $\ee^{-a\abs x^2}$ we may set $a=1$ by a dilation. In both families, $\ee^{2\phi}$ is real analytic, $\phi''<0$, and $\phi(u)\to-\infty$ as $u\to\pm\infty$. Writing \eqref{eq:Theta} as half of a contour integral around the segment $[\log r_1,\log r_2]$ shows that $\Theta$ is real analytic on $(0,L_{\max})$.
+
+We next compute the limits of $\Theta(L)$ at the two endpoints of $(0,L_{\max})$. As $L\to L_{\max}$, the radial motion approaches that of a harmonic oscillator, so $\Theta(L)\to\pi\abs{\phi''}^{-1/2}$, where $\phi''$ is evaluated at the maximum of $\phi$. As $L\to0$, the contribution near the pericenter, where $\ee^\phi\approx\text{const}\cdot r$, tends to $\frac\pi2$, while the contribution near the apocenter tends to $\frac\pi{2\abs{\phi'(+\infty)}}$ (which is $0$ when $\phi'(+\infty)=-\infty$).
+
+For $\rho(x)=\ee^{-\abs x^2}$, we have $\phi(u)=u-\frac1d\ee^{2u}+\text{const}$. Hence $\phi'(+\infty)=-\infty$, and at the maximum $\phi''=-2$. The two limits $\frac\pi2$ and $\frac\pi{\sqrt2}$ are unequal, so $\Theta$ is not constant.
+
+For $\rho(x)=(1+\abs x^2)^{-s}$, let $b=\frac{2s}d>1$. Then $\phi(u)=u-\frac b2\log(1+\ee^{2u})+\text{const}$, which gives $\phi'(+\infty)=1-b$ and $\phi''=-\frac{2(b-1)}b$ at the maximum. Setting $\beta=\frac b{2(b-1)}$, the limits are $\frac\pi2+\frac\pi{2(b-1)}=\pi\beta$ as $L\to0$ and $\pi\beta^{1/2}$ as $L\to L_{\max}$. These coincide if and only if $\beta=1$, that is, $b=2$ and $s=d$. In all remaining cases $\Theta$ is non-constant, and \eqref{eq:analyticTheta} yields $\sigma(\cZ)=0$.
+\end{proof}
+
+\subsection{The density \texorpdfstring{$(1+|x|^2)^{-d}$}{(1+|x|\textasciicircum 2)\textasciicircum(-d)} and its variants with Gaussian decay}\label{sec:fish}
+
+The excluded exponent $s=d$ in Theorem~\ref{thm:power} is genuinely exceptional: its Hamiltonian flow corresponds to the geodesic flow on the round sphere $\Sph^d$, so almost every orbit is closed. Let $\rho_\infty$ and $\rho_R$ be the densities defined in \eqref{eq:fish} and \eqref{eq:rhoR}, and set
+\begin{equation}\label{eq:qd}
+ q_d=\frac{2(d^2-1)}{3d^2(d+2)},\qquad\theta_R=\Bigl(1-\Bigl(\frac{2R}{1+R^2}\Bigr)^{d+2}\Bigr)\frac{P(\rho_\infty)}{P(\rho_R)}.
+\end{equation}
+
+\begin{theorem}\label{thm:fish}
+Let $d\ge2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The set of limit points of $\Exc(N\rho_\infty)/P(N\rho_\infty)$ as $N\to\infty$ is the interval $\bigl[\bd-\frac12q_d,\ \bd+q_d\bigr]$.
+\item For every $R>1$, the set of limit points of $\Exc(N\rho_R)/P(N\rho_R)$ as $N\to\infty$ is the interval $\bigl[\bd-\frac12q_d\theta_R,\ \bd+q_d\theta_R\bigr]$, and $\theta_R\to1$ as $R\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+For $d=2$, the interval in (a) is $[-\frac1{16},\frac18]$, whereas the expected value is $0$. For $d=3$, it is
+\[
+ \Bigl[\frac7{135},\frac{31}{135}\Bigr]\approx[\,0.052,\,0.230\,],\qquad\text{whereas the expected value is }\frac19=\frac{15}{135}\approx0.111.
+\]
+In part (b) with $d=3$ and $R=3$, one finds $\theta_R\approx0.918$, giving the interval $\approx[\,0.0567,\,0.2200\,]$.
+
+By Corollary~\ref{cor:bounds}, the limit points in dimension $d=3$ always lie in $[\frac5{135},\frac{35}{135}]$ for any density as in this section. Thus $\rho_\infty$ comes close to the extreme case. In fact, the proof below shows that $\cA(\rho_\infty)=12\,q_d\,P(\rho_\infty)$, which is $\frac{d+1}{d+2}$ times the universal upper bound in Lemma~\ref{lem:weight}.
+
+In atomic units with two spin states (Remark~\ref{rem:units}), the coefficient of $\int\frac{\abs{\nabla\rho}^2}\rho$ for $\rho_\infty$ oscillates between $\frac7{15}\cdot\frac1{72}$ and $\frac{31}{15}\cdot\frac1{72}$. With $N_{\mathrm{el}}=\frac23h^{-3}$ electrons, the smallest values occur when $\frac1h-\frac12\in\N$, that is, near the closed shells $N_{\mathrm{el}}=2,10,28,60,110,\dots$ of the sphere $\Sph^3$, while the largest values occur when $\frac1h\in\N$, in the middle of a shell. (By \eqref{eq:d3}, the phase cannot be $\frac12$ when $\frac1h\in\N$; since it is either $0$ or $\frac12$ there, it must be $0$.)
+
+\begin{proof}
+\emph{(a)} Up to scaling, we may take $W(x)=\frac4{(1+\abs x^2)^2}$. By Maupertuis' principle, the orbits of $H$ on $\Sigma$ are, up to parameterization, the geodesics of the metric $W\abs{\dd x}^2$. Under stereographic projection \eqref{eq:stereo}, this is the round metric on the unit sphere $\Sph^d$ punctured at the pole corresponding to $\abs x=\infty$. Hence the orbits are great circles, and all of them are closed except those passing through the pole, which form a set of measure $0$.
+
+The arc length $s$ along a great circle satisfies $\dd s=W^{1/2}\abs{\dot x}\dd t=2W\dd t$, so every closed orbit has the same action $\act=\int2W\dd t=2\pi$. Also, the great circles avoiding the pole form a connected set (for $d=2$, two connected components exchanged by a reflection). On this set, the period $\per$, the matrix $K_0(\per)$, and the differential $\dif\Phi^\per$ depend continuously on $z$, and therefore so does $Q$ by Lemma~\ref{lem:monodromy}. By \eqref{eq:mu}, the sign $(-1)^\mas$ is locally constant, hence constant. Corollary~\ref{cor:onephase} therefore applies, and it remains to compute $\cA(\rho_\infty)$.
+
+Let $\ell_0\in[0,1)$ be the length of the orthogonal projection of the pole onto the plane of a great circle. In \eqref{eq:stereo} the pole $\abs x=\infty$ corresponds to $\zeta_0=-1$, so with a suitable origin for $s$ we have $W^{1/2}=1+\zeta_0=1-\ell_0\cos s$ along the circle. The period is therefore
+\begin{equation}\label{eq:period-fish}
+ \per=\int_0^{2\pi}\frac{\dd s}{2W}=\frac12\int_0^{2\pi}\frac{\dd s}{(1-\ell_0\cos s)^2}=\pi(1-\ell_0^2)^{-3/2}.
+\end{equation}
+Let $\dd\Omega=\delta(\abs\xi_g^2-1)\dd x\dd\xi$ be the Liouville measure on the unit cosphere bundle of $\Sph^d$. It is invariant under the geodesic flow and has total mass $\frac12\abs{\Sph^{d-1}}\abs{\Sph^d}$. Since $\delta(\abs p^2-W)=W^{-1}\delta(\abs p^2/W-1)$, we have $\dd\sigma=W^{-1}\dd\Omega$, and the average of $W^{-1}$ over a great circle is $\per/\pi$. Using \eqref{eq:period-fish}, we obtain
+\[
+ \int_\cZ\omega^2\dd\sigma=\int\frac{4\pi^2}{\per^2}\cdot\frac{\per}{\pi}\dd\Omega=4\int(1-\ell_0^2)^{3/2}\dd\Omega.
+\]
+For a uniformly random $2$-plane in $\R^{d+1}$, the variable $\ell_0^2$ has density $\frac{d-1}2(1-t)^{(d-3)/2}$ on $(0,1)$, so the mean of $(1-\ell_0^2)^{3/2}$ is $\frac{d-1}{d+2}$. Since $(2\pi)^{-d}\abs{\Sph^{d-1}}\abs{\Sph^d}=d\,L_0\abs{\Sph^d}=\frac2{(d-1)!}$, it follows that
+\[
+ \cA(\rho_\infty)=\frac{4}{(d-1)!}\cdot\frac{d-1}{d+2}\qquad\text{and}\qquad\frac{\cA(\rho_\infty)}{12P(\rho_\infty)}=\frac{4(d-1)}{(d-1)!\,(d+2)}\cdot\frac{2(d+1)!}{12\,d^3}=q_d.
+\]
+
+\emph{(b)} Now let $W$ be the potential associated with $\rho_R$, and set $L_R=\frac{2R}{1+R^2}<1$. Writing $s=r^2/R^2$, we have
+\[
+ \phi'(u)=\frac{1-r^2}{1+r^2}-\frac2d\,s\,g'(s),\qquad g'\ge0.
+\]
+Hence $\phi$ increases for $r<1$ and decreases for $r>1$, and $\ee^\phi\le\frac{2r}{1+r^2}\le L_R$ for all $r\ge R$. Every orbit with angular momentum $L>L_R$ therefore stays inside $\{r<R\}$. On this ball $W$ agrees with the potential from part (a), so these orbits are great circles; their angular momentum is $L=(1-\ell_0^2)^{1/2}$, because the largest radius $r_2$ satisfies $1-\ell_0=\frac2{1+r_2^2}$ and $L=\frac{2r_2}{1+r_2^2}$. They are all closed with $\act=2\pi$ and the same constant $\mas$ as in (a), since $\mas$ depends only on $W$ in a neighborhood of the orbit.
+
+We next show that almost no orbit with $L<L_R$ is closed. For $0<L<L_R$, split the integral \eqref{eq:Theta} at $r=R$. On $r\le R$ we have $\ee^\phi=\frac1{\cosh u}$, which evaluates explicitly to
+\[
+ \Theta_1(L)=\frac\pi2+\arcsin\frac{L(R^2-1)}{2R\sqrt{1-L^2}}.
+\]
+On $r\ge R$ we change variables to $w=\ee^\phi$. Its inverse $u(w)$ is real analytic on $(0,L_R)$, and $\abs{u'(w)}=\frac1{w\abs{\phi'}}$ is bounded near $w=L_R$. Fixing any $c\in(L,L_R)$ and substituting $w^2=L^2+(c^2-L^2)\nu^2$ in the lower piece gives
+\[
+ \Theta_2(L)=\int_L^{L_R}\frac{L\,\abs{u'(w)}}{(w^2-L^2)^{1/2}}\dd w=\int_0^1\frac{L(c^2-L^2)^{1/2}\abs{u'(w)}}{w}\dd\nu+\int_c^{L_R}\frac{L\,\abs{u'(w)}}{(w^2-L^2)^{1/2}}\dd w.
+\]
+This representation shows that $\Theta=\Theta_1+\Theta_2$ is real analytic on $(0,L_R)$. To see that $\Theta$ is not constant, compare its endpoint limits: as $L\to L_R$, we have $\Theta_1(L)\to\pi$ and $\Theta_2(L)\ge0$; as $L\to0$, we have $\Theta_1(L)\to\frac\pi2$ and $\Theta_2(L)\to0$, since the region $w<\delta$ contributes at most $\frac\pi2\sup_{\ee^\phi<\delta,\,r>R}\abs{\phi'}^{-1}$ (which is small for small $\delta$) while the remainder is $O(L)$. By \eqref{eq:analyticTheta}, almost no orbit with $L<L_R$ is closed.
+
+Corollary~\ref{cor:onephase} therefore applies again. To compute $\cA(\rho_R)$, we restrict the integral from part (a) to $L>L_R$: in terms of $t=1-\ell_0^2=L^2$, the integrand is proportional to $t^{3/2}\,t^{(d-3)/2}=t^{d/2}$, and $\int_{L_R^2}^1t^{d/2}\dd t\big/\int_0^1t^{d/2}\dd t=1-L_R^{d+2}$. Thus $\cA(\rho_R)=(1-L_R^{d+2})\cA(\rho_\infty)=12\,q_d\,\theta_R\,P(\rho_R)$. Finally, $\theta_R\to1$ as $R\to\infty$ by \eqref{eq:tails}.
+\end{proof}
+
+\begin{remark}[Uniform inequalities]\label{rem:uniform}
+Suppose that a uniform lower bound $T(\rho)\ge B(\rho)+\kappa P(\rho)$ holds with some $\kappa\in\R$ for all smooth $\rho>0$ with $\sqrt\rho\in H^1(\R^d)$. Then Theorem~\ref{thm:fish}(a) forces $\kappa\le\bd-\frac12q_d$, which gives $\kappa\le-\frac1{16}$ for $d=2$ and $\kappa\le\frac7{135}$ for $d=3$. Similarly, a uniform upper bound $T\le B+\kappa P$ requires $\kappa\ge\bd+q_d$, though the condition $\kappa\ge1$ is already stronger: for densities of small mass we have $T(\rho)=P(\rho)$ whenever $\int\rho\le1$, while $B(c\rho)/P(c\rho)\to0$ as $c\to0$.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:fish} also provides a second proof that the expected term fails for densities with Gaussian decay. It yields a stronger conclusion than Corollary~\ref{cor:gauss}: every $R>1$ is allowed, and the limit fails to exist altogether. The trade-off is that it relies on the full closed-orbit theory of Sections~\ref{sec:orbits}--\ref{sec:whole}.
+\end{remark}

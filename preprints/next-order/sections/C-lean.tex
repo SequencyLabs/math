@@ -1,0 +1,32 @@
+\section{Formal verification in Lean~4}\label{sec:lean}
+
+This appendix summarizes the formal proof \cite{LeanProof} in Lean~4 for readers who do not use Lean. It covers the results listed in Section~\ref{sec:status}. The overall plan matches Sections~\ref{sec:locality} through~\ref{sec:converse}: smoothed functions of a Hamiltonian $H_V$, a density formula involving the closed orbits, a compactness argument for the variational problem, and locality on the whole space. The analytic tools differ in several places, though none of these changes reflects an error in the text above.
+
+\subsection*{Verified statements}
+
+The definitions and theorem statements live in two files, one for the present paper and one for the kinetic energy $T$, the Thomas--Fermi energy $B$, and the gradient functional $P$ of the companion paper. In addition, the main theorems are restated in a single short file (\texttt{Plain/Definitions.lean}) that depends only on Mathlib and uses textbook definitions; a reader who wants to inspect the verified statements should start there. Lean checks all proofs with no assumptions beyond the three standard axioms of Mathlib (propositional extensionality, the axiom of choice, and the soundness of quotients). Three conventions in the formalization should be noted:
+\begin{itemize}[leftmargin=1.5em]
+\item The energy per cell of a periodic operator $\gamma$ is defined as $\sum_n\int_{\text{cell}}\abs{\nabla\gamma^{1/2}u_n}^2$ for an orthonormal basis $(u_n)$ of $L^2(\R^d)$.
+\item The sign exponent $\mas$ is defined without metaplectic operators. Write $\dif\Phi^t(z)=\bigl(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\bigr)$, and follow the continuous square root of $\det(A+\ii B)$ starting from $1$ along the two paths $t\mapsto\dif\Phi^t(z)$ (for $0\le t\le\per$) and $s\mapsto1+s(\dif\Phi^\per(z)-1)$ (for $0\le s\le1$). Both paths have the same endpoint; the two square roots agree there if $\mas=0$ and have opposite signs if $\mas=1$. Applying both sides of \eqref{eq:mu} to a Gaussian shows that this matches \eqref{eq:mu}. Lean verifies this agreement for all unitary families solving \eqref{eq:K0} and the equation for $\ee^{-\ii s\widehat Q}$, and proves uniqueness of the unitary family in each case; no other result uses this comparison.
+\item In the main statement file, Lemma~\ref{lem:weight} and Corollary~\ref{cor:bounds} are stated with the constants $\frac8d$ and $\bigl(\frac{d-3}{3d},\frac13\bigr)$; the sharper constants given in the text are proved in a separate file. For $\cZ_D$, the formal proof uses the larger Borel set of all closed orbits that lie in $D$ for almost every time.
+\end{itemize}
+
+\subsection*{Differences from the paper proofs}
+
+\emph{Bounded Hamiltonians.} The Laplacian is replaced by $m(hD)$, where $m$ is smooth and bounded and satisfies $m(p)=\abs p^2$ on a ball containing the Fermi surface. With a suitable momentum cutoff, this change costs $O(h^3)$ in both the lower and the upper bound. The resulting Hamiltonian $H=m(hD)-W-hV$ is a bounded operator, so no domain issues arise. Only functions of $x$ and functions of $hD$ appear; no general symbol $a(x,p)$ is quantized, and the Weyl calculus of Appendix~\ref{sec:facts} is not needed.
+
+\emph{Band-limited functions.} Let $F_\eta(\eps)=\int(s-\eps)_+\kappa^\eta(s)\dd s$. Because $\kappa^\eta$ is an even probability density, Jensen's inequality gives $F_\eta(\eps)\ge(-\eps)_+$. This majorant yields the lower bound directly, avoiding the sharp cutoff $\theta_-$ and the bound (F4).
+
+\emph{Short times.} Properties (F1) and (F2) are proved from an explicit approximation to $\ee^{\ii sH}\chi(hD)\delta_x$ with $s=t/h$, whose coefficients are frozen at the point $x$. For longer times up to $t_0$, this vector is decomposed on each dyadic scale $\mathsf T$ of $\abs t$ into wave packets of width $(h\mathsf T)^{1/2}$ in position and $(h/\mathsf T)^{1/2}$ in momentum. No orbit near $\Sigma$ returns during this time, so the packets contribute $O(h^\infty)$. This argument replaces Egorov's theorem.
+
+\emph{The density formula.} Proposition~\ref{prop:density} and (F3) are combined into a single statement for all $f$ with $\hat f\in C_c^\infty(\R)$, treating time $0$ on the same footing as the other returns. The distribution $\chi(hD)\delta_x$ is written as a superposition of wave packets all centered at $x$, so the integral runs over momentum alone. A packet propagated along an orbit is compared with an explicit Gaussian up to an error $O(h^{1/2})$ in $L^2$. The time integral near the $k$-th return can then be evaluated directly, and it is independent of $k$ up to the sign $(-1)^{k\mas}$.
+
+\emph{Compactness.} Instead of Lemma~\ref{lem:compact}, the formal proof shows (also on the whole space) that the maximizers of $J_h$ and $J_h^\eta$ across all $h$ and $\eta$ lie in a single totally bounded set, using the fact that the orbit averages of a weakly convergent sequence converge strongly.
+
+\emph{The whole space.} In Step~2 of Section~\ref{sec:whole}, no flux through a sphere is needed: a closed orbit that visits both $\{\abs x<R_0\}$ and $\{\abs x\ge2R\}$ must have a long period, and in each period it spends at least a fixed amount of time in $\{\abs x<R_0+1\}$.
+
+\emph{Radial densities.} In the proof of Theorem~\ref{thm:fish}, the round sphere is not used to analyze the orbits. Instead, the angle, period, and action of a radial oscillation are written as nonsingular integrals, and the distribution of the angular momentum under $\sigma$ is computed directly.
+
+\emph{The criterion.} In the proof of Theorem~\ref{thm:criterion}(b), odd multiples $k\ge3$ are eliminated by induction rather than M\"obius inversion. In Corollary~\ref{cor:atoms}(c), the Hopf--Rinow theorem is replaced by a direct variational argument: for two points $x,y$, one minimizes $\int_0^T(\frac14\abs{\dot q}^2+W(q))\dd t$ over all curves from $x$ to $y$ \emph{and} over $T>0$. The minimizer is an orbit on $\Sigma$, so any two points are joined by an orbit.
+
+\emph{The converse example.} The example of Section~\ref{sec:converse} is built by a different construction with the same underlying ingredients: a thin Rajchman measure, a smooth function with a fat critical set, and Abel's equation for a perturbation of the fish-eye potential.

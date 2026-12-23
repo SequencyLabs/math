@@ -1,0 +1,178 @@
+\section{Semiclassical input}\label{sec:density}
+
+In this section and the next we work in the periodic case. The potential $W$ is then smooth, $\Lambda\Z^d$-periodic, and bounded below by a positive constant. We reuse the letter $H$ for the semiclassical Schrödinger operator $-h^2\Delta-W$ on $L^2(\R^d)$, and for a smooth, real-valued, periodic function $V$ we set
+\[
+ H_V=H-hV=-h^2\Delta-W-hV .
+\]
+Our convention for the Fourier transform is $\hat f(t)=\int_\R f(\eps)\ee^{-\ii t\eps}\dd\eps$, so that by Fourier inversion any function of $H_V/h$ can be written in terms of the unitary propagator $\ee^{\ii tH_V/h}$ as
+\begin{equation}\label{eq:functional}
+ f(H_V/h)=\frac1{2\pi}\int_\R\hat f(t)\,\ee^{\ii tH_V/h}\dd t .
+\end{equation}
+Throughout this section, constants $A$ do not depend on $x$ or $h$; the potential $V$ is fixed, and $h$ is assumed small enough that $h\le h_0(V)$.
+
+The representation \eqref{eq:functional} splits naturally into two regimes in the time variable $t$. For short times $\abs t<t_0$, no classical trajectory near $\Sigma$ can return to its starting position, so only local geometry enters. For longer times $\abs t\ge t_0/2$, trajectories that return to their starting point produce oscillatory contributions governed by the closed orbits. We treat these two regimes in turn.
+
+\subsection{Smoothed functions of the Hamiltonian}
+
+Let $t_0>0$ be the short-time threshold defined in \eqref{eq:sc-t0} with $v_0=\frac12\min W$ and $v_1=1+\max\abs{\nabla W}$. No classical orbit in a neighborhood of $\Sigma$ returns to its initial position in a time $0<\abs t\le t_0$, and the same remains true when $W$ is replaced by $W+hV$ for $h\le h_0(V)$.
+
+Let $\kappa_*(\eps)=t_0\,\kappa^1(t_0\eps)$, with $\kappa^1$ as in Section~\ref{sec:J}, so that $\hat\kappa_*\in C_c^\infty(-t_0,t_0)$. Define the step function $\theta_-=\ind_{(-\infty,0)}$, its short-time smoothing $g_*=\theta_-*\kappa_*$, and the second moment $v_*=\int\eps^2\kappa_*(\eps)\dd\eps$. We also set $\mathfrak e(w)=\frac2{d+2}L_0w_+^{1+d/2}$, so that $(2\pi)^{-d}\int(\abs p^2-w)_-\dd p=\mathfrak e(w)$, and write $\bar n_0=\int n_0\dd x$ for the integral over one cell.
+
+The following proposition summarizes the four short-time semiclassical facts that we need; their proofs are deferred to Appendix~\ref{sec:facts}.
+
+\begin{proposition}\label{prop:facts}
+Let $V$ be smooth, real-valued, and periodic. Then for $h\le h_0(V)$ the following four estimates hold.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=3em]
+\item The smoothed density satisfies $h^d\diag{g_*(H_V/h)}=L_0(W+hV)^{d/2}+O(h^2)$, and the same estimate holds for its spatial gradient in $x$.
+\item The smoothed trace satisfies
+\[
+ h^d\Tr H_Vg_*(H_V/h)=-\int\mathfrak e(W+hV)\dd x+h^2\Bigl\{\bd P(\rho)+\frac{v_*}2\bar n_0\Bigr\}+O(h^3).
+\]
+\item If $\hat f\in C_c^\infty(-t_0,t_0)$, then $h^{d-1}\diag{f(H_V/h)}=\hat f(0)\,n_0(x)+O(h)$, and the same estimate holds for its spatial gradient in $x$. If in addition $\hat f(0)=0$, then both $h^{d-1}\diag{f(H_V/h)}$ and its spatial gradient are $O(h)$.
+\item There exist constants $M$ and $A$ such that for every Borel function $f$ with $\norm f_{\bullet}:=\sum_{n\in\Z}(1+\abs n)^M\sup_{[n,n+1]}\abs f<\infty$ and every $x$,
+\[
+ h^{d-1}\diag{\abs f(H_V/h)}(x)\le A\norm f_\bullet,\qquad h^{d-1}\sum_j\diag{(h\partial_j)\abs f(H_V/h)(h\partial_j)^*}(x)\le A\norm f_\bullet .
+\]
+\end{enumerate}
+The error terms in \textup{(F1)--(F3)} are uniform in $x$ and depend on $V$ and $f$. The constants $M$ and $A$ in \textup{(F4)} depend on $V$, but not on $f$. In \textup{(F2)}, the terms of order $h^2$ are evaluated at $V=0$, since $V$ alters them only by $O(h^3)$.
+\end{proposition}
+
+Here \textup{(F1)} and \textup{(F2)} follow from Proposition~\ref{prop:sc-ground} applied to the potential $W+hV$; \textup{(F3)} is Proposition~\ref{prop:sc-window} at energy $E=0$; and \textup{(F4)} is Proposition~\ref{prop:sc-bounds}(ii) with $M=N_d$, since $\norm f_*+h\norm f_{*,N_d}\le2\norm f_\bullet$ in the notation of the appendix.
+
+Notice that \textup{(F2)} is precisely where the coefficient $\bd=\frac{d-2}{3d}$ enters: it is the standard gradient correction for the smoothed function $g_*$, where only short times contribute.
+
+\subsection{The density with the phases of the closed orbits}
+
+We now turn to the long-time part of \eqref{eq:functional}, where $\hat f$ vanishes near $t=0$. The next proposition shows that the rescaled density $h^{d-1}\diag{f(H_V/h)}(x)$ is asymptotically determined by the closed orbits passing through $x$, weighted by their semiclassical phases $\ph-\bar V/\omega$.
+
+\begin{proposition}\label{prop:density}
+Let $V$ be smooth, real-valued, and periodic, and let $\hat f\in C_c^\infty(\R)$ vanish on $[-t_0/2,t_0/2]$. Define $\varrho_h(x)=h^{d-1}\diag{f(H_V/h)}(x)$ and
+\begin{equation}\label{eq:D0}
+ \varrho_h^0(x)=(2\pi)^{-d}\int\ind_\cZ(x,p)\sum_{k\ne0}\hat f(k\per)\,\ee^{2\pi\ii k(\ph-\bar V/\omega)}\,\delta(H(x,p))\dd p .
+\end{equation}
+Then $\varrho_h-\varrho_h^0\to0$ and $h\nabla \varrho_h\to0$ in $L^2(\R^d/\Lambda\Z^d)$ as $h\to0$. In addition, $\varrho_h$ and $h\nabla \varrho_h$ are bounded uniformly in $x$ and in $0<h\le h_0(V)$.
+\end{proposition}
+
+When integrated over $x$, Proposition~\ref{prop:density} recovers a trace formula of Petkov and Popov \cite[Theorem~1.4]{PetkovPopov}, who established it for compact energy surfaces. For our variational argument we need the pointwise density $\varrho_h(x)$ itself, not just its trace. Our proof uses coherent states—Gaussian wave packets localized at scale $\sqrt h$ around a phase-space point $z$—whose quantum evolution closely tracks the classical flow; see \cite{CombescureRobert,CRquad,CombescureRobertBook}. Because we only need the leading order as $h\to0$, we derive the necessary propagation directly in Step~1 below.
+
+\begin{proof}
+\emph{Step 1: evolution near a classical orbit.} For each phase-space point $z=(q,\xi)\in\R^{2d}$, define the unitary translation-and-scaling operator $\mathsf U_z$ on $L^2(\R^d)$ by
+\[
+ (\mathsf U_zu)(x')=h^{-d/4}\,\ee^{\ii\xi\cdot(x'-q)/h}\,u\bigl((x'-q)/\sqrt h\bigr).
+\]
+Thus $\mathsf U_z$ takes a profile $u$ centered at the origin and turns it into a wave packet localized near position $q$ and momentum $\xi$ at spatial scale $\sqrt h$. Write $z_t=(q_t,p_t)=\Phi^t(z)$ for the classical orbit through $z$, let $\delta_t(z)=\int_0^t(p_s\cdot\dot q_s-H(z_s))\dd s$ be the classical action integral along it, and define the unitary remainder propagator $K_h(t)=K_{h,z}(t)$ by
+\begin{equation}\label{eq:CR}
+ \ee^{-\ii tH_V/h}\,\mathsf U_z=\ee^{\ii\delta_t(z)/h}\,\mathsf U_{z_t}\,K_h(t),\qquad t\in\R .
+\end{equation}
+Substituting $\psi(t)=\ee^{\ii\delta_t/h}\mathsf U_{z_t}v(t)$ into the Schrödinger equation $\ii h\partial_t\psi=H_V\psi$ and using the Hamilton equations $\dot q=2p$ and $\dot p=\nabla W(q)$, we see that the terms of orders $h^0$ and $h^{1/2}$ cancel out. What remains is
+\begin{equation}\label{eq:Kh}
+\begin{gathered}
+ \ii\,\partial_tK_h(t)=\bigl(-\Delta_y-w_h(t,y)-V(q_t+\sqrt hy)\bigr)K_h(t),\qquad K_h(0)=1,\\
+ w_h(t,y)=\frac1h\bigl(W(q_t+\sqrt hy)-W(q_t)-\sqrt h\,\nabla W(q_t)\cdot y\bigr).
+\end{gathered}
+\end{equation}
+
+Notice that $w_h(t,y)$ is simply the second-order Taylor remainder of $W$ at $q_t$, rescaled by $h^{-1}$. In particular, $\abs{\nabla_yw_h}\le A\abs y$, and all derivatives of $w_h$ in $y$ of order at least $2$ are bounded uniformly in $z$, $t$, and $h$. For $k\in\N_0$, define the weighted Sobolev norms $\norm u_{(k)}=\sum_{\abs\alpha+\abs\beta\le k}\norm{y^\alpha\partial^\beta u}$. The commutators of the generator in \eqref{eq:Kh} with $y_j$ and $\partial_j$ are $-2\partial_j$ and $\partial_j(w_h+V(q_t+\sqrt h\,\cdot\,))$, respectively. Thus, the commutator with any monomial $y^\alpha\partial^\beta$ of order $\abs\alpha+\abs\beta\le k$ is a linear combination of such operators of total order at most $k$ with bounded coefficients. By Gronwall's lemma,
+\begin{equation}\label{eq:Kbound}
+ \norm{K_{h,z}(t)u}_{(k)}\le A_{k,M}\,\norm u_{(k)}\qquad(\abs t\le M),
+\end{equation}
+uniformly in $z$ and $h$.
+
+Now fix $z$ and let $h\to0$. Then $w_h(t,y)\to\frac12y\cdot W''(q_t)y$ and $V(q_t+\sqrt hy)\to V(q_t)$ locally uniformly, with the uniform bound $\abs{w_h}\le A\abs y^2$. Recall that $K_0(t)$ solves the quadratic equation \eqref{eq:K0}. Comparing \eqref{eq:Kh} and \eqref{eq:K0} via Duhamel's formula on Schwartz functions, and using that all operators involved are unitary, we obtain the strong limit
+\begin{equation}\label{eq:Klimit}
+ K_{h,z}(t)\ \longrightarrow\ \exp\Bigl(\ii\int_0^tV(q_s)\dd s\Bigr)K_0(t)\qquad\text{strongly, for each }t .
+\end{equation}
+
+\emph{Step 2: energy cutoff and coherent-state representation.} Introduce the Gaussian energy cutoff
+\[
+ E=\ee^{-H_V^2/2h}=(2\pi)^{-1/2}\int_\R\ee^{-s^2/2}\,\ee^{\ii sH_V/\sqrt h}\dd s .
+\]
+Applying \textup{(F4)} to the function $\eps\mapsto f(\eps)(1-\ee^{-h\eps^2})$, whose norm $\norm\cdot_\bullet$ is $O(h)$, we see that replacing $f(H_V/h)$ by $Ef(H_V/h)E$ changes $\varrho_h$ only by $O(h)$ uniformly in $x$; by the Cauchy--Schwarz inequality, the same is true for $h\nabla\varrho_h$.
+
+Let $\varphi(y)=\pi^{-d/4}\ee^{-\abs y^2/2}$ be the standard $L^2$-normalized Gaussian, and let $\varphi_z=\mathsf U_z\varphi$ be the coherent state centered at $z$. These states form a resolution of the identity: $(2\pi h)^{-d}\int\ket{\varphi_z}\bra{\varphi_z}\dd z=1$. Inserting this resolution into \eqref{eq:functional} gives, up to an $o(1)$ error,
+\begin{equation}\label{eq:coherent}
+ \varrho_h(x)=\frac{h^{d-1}}{(2\pi h)^d}\int\dd z\,\frac1{2\pi}\int\dd t\,\hat f(t)\,\bigl(\ee^{\ii tH_V/h}E\varphi_z\bigr)(x)\,\overline{\bigl(E\varphi_z\bigr)(x)} .
+\end{equation}
+
+\emph{Step 3: uniform bounds and localization near $\Sigma$.} Conjugating $H_V$ by $\mathsf U_z$ expands the operator in powers of $\sqrt h$:
+\begin{equation}\label{eq:conj}
+ \mathsf U_z^{-1}H_V\mathsf U_z=H(z)+\sqrt h\,L_z+hR_h,\qquad L_z=-2\ii\xi\cdot\nabla_y-\nabla W(q)\cdot y,
+\end{equation}
+where $R_h=-\Delta_y-w_h(0,y)-V(q+\sqrt hy)$. Therefore $\mathsf U_z^{-1}\ee^{\ii sH_V/\sqrt h}\,\mathsf U_z=\ee^{\ii sH(z)/\sqrt h}\,G_h(s)$, with $G_h(s)=\exp(\ii s(L_z+\sqrt hR_h))$. The commutators of $L_z$ with $y_j$ and $\partial_j$ are constants of modulus at most $A(1+\abs\xi)$. Just as in Step~1, induction on $k$ yields $\norm{G_h(s)u}_{(k)}\le A_k(1+\abs\xi)^k\ee^{A_k\abs s}\norm u_{(k)}$. Also, $\partial_s^jG_h(s)\varphi=G_h(s)(\ii L_z+\ii\sqrt hR_h)^j\varphi$, and $\norm{(L_z+\sqrt hR_h)^j\varphi}_{(k)}\le A_{j,k}(1+\abs\xi)^j$.
+
+Writing $E\varphi_z=\mathsf U_zu_z$, we have
+\[
+ u_z=\frac1{\sqrt{2\pi}}\int_\R\ee^{-s^2/2}\,\ee^{\ii sH(z)/\sqrt h}\,G_h(s)\varphi\dd s .
+\]
+Integrating by parts $n$ times in $s$ produces rapid decay away from the energy surface $\{H=0\}$:
+\begin{equation}\label{eq:uz}
+ \norm{u_z}_{(k)}\le A_{k,n}\,(1+\abs\xi)^{k+n}\Bigl(1+\frac{\abs{H(z)}}{\sqrt h}\Bigr)^{-n}\qquad\text{for all }k\text{ and }n .
+\end{equation}
+By \eqref{eq:CR}, we have $\ee^{\ii tH_V/h}E\varphi_z=\ee^{\ii\delta_{-t}/h}\,\mathsf U_{z_{-t}}K_h(-t)u_z$. Combining \eqref{eq:Kbound} and \eqref{eq:uz} with Sobolev's inequality gives, for all $\abs t\le M$ and all $m$ and $n$,
+\begin{equation}\label{eq:dominate}
+ \bigabs{(\ee^{\ii tH_V/h}E\varphi_z)(x)}\le A_{m,n}h^{-d/4}\Bigl(1+\frac{\abs{x-X(-t,z)}}{\sqrt h}\Bigr)^{-m}(1+\abs\xi)^{m+n+d+1}\Bigl(1+\frac{\abs{H(z)}}{\sqrt h}\Bigr)^{-n},
+\end{equation}
+where $X(-t,z)=q_{-t}$; the same estimate holds with an additional factor $1+\abs\xi$ when $h\nabla$ acts on the left-hand side.
+
+Fix a small constant $e_0>0$. Whenever $\abs{H(z)}\ge e_0$, we have $\abs{H(z)}\ge c(1+\abs\xi)^2$, so \eqref{eq:dominate} implies that the region $\{\abs{H(z)}\ge e_0\}$ contributes only $O(h^\infty)$ to \eqref{eq:coherent}. From now on we restrict attention to $\{\abs{H(z)}<e_0\}$, where $\abs\xi$ is uniformly bounded.
+
+Near $\Sigma$, the speed $\abs{\dot X}=2\abs p$ is bounded below by a positive constant. As a result, for small $\sqrt hr$, a trajectory can stay within distance $\sqrt hr$ of $x$ only on a subset of $\supp\hat f$ of measure at most $A\sqrt hr$. Integrating over $t$ in \eqref{eq:coherent} therefore yields a factor of $A\sqrt h$. Next, parameterize phase-space points $z$ near $\Sigma$ by
+\[
+ z=\bigl(x+\sqrt hy',\,p+\sqrt hu\,p/\abs p\bigr),\qquad p\in\Sigma_x,\quad u\in\R .
+\]
+In these coordinates, the phase-space volume element is
+\begin{equation}\label{eq:volume}
+ \dd z=h^{(d+1)/2}\Bigl(1+\frac{\sqrt hu}{\abs p}\Bigr)^{d-1}\dd y'\,\dd u\;2\abs p\,\delta(H(x,p))\dd p .
+\end{equation}
+All powers of $h$ in \eqref{eq:coherent} cancel: $(d-1)-d+\frac{d+1}2-\frac d2+\frac12=0$. After the $t$-integration, the integrand is dominated by the integrable function $A(1+\abs{y'})^{-m}(1+\abs u)^{-m}$: the factor $\overline{(E\varphi_z)(x)}$ supplies the decay in $y'$, while
+\[
+ \frac{H(z)}{\sqrt h}=2\abs pu-\nabla W(x)\cdot y'+O\bigl(\sqrt h(\abs{y'}^2+u^2)\bigr)
+\]
+supplies the decay in $u$ (where we may assume $\sqrt h(\abs{y'}+\abs u)$ is small). This proves that $\varrho_h$ is uniformly bounded, and by dominated convergence it suffices to compute the pointwise limit of the integrand for almost every $(x,p)\in\Sigma$ and all $y'$ and $u$.
+
+\emph{Step 4: computing the limit.} Fix $z_0=(x,p)\in\Sigma$ satisfying the conclusion of Lemma~\ref{lem:loops} and, if $z_0\in\cZ$, also the conclusions of Lemma~\ref{lem:monodromy}. For almost every $x$, this holds for almost every $p\in\Sigma_x$. If $t\in\supp\hat f$ satisfies $X(-t,z_0)\ne x$, then the contribution of times near $t$ vanishes as $h\to0$ by \eqref{eq:dominate}. By Lemma~\ref{lem:loops}, if $z_0\notin\cZ$ the entire limit is $0$, while if $z_0\in\cZ$ only times near $-k\per$ with $k\in\Z\setminus\{0\}$ can survive.
+
+Assume now that $z_0\in\cZ$ and write $\mathsf U=\mathsf U_{z_0}$. Up to a constant phase that cancels between the two factors in \eqref{eq:coherent}, we have $\varphi_z=\mathsf U\varphi_{y',u}$, where
+\[
+ \varphi_{y',u}(y)=\ee^{\ii u\,p\cdot(y-y')/\abs p}\varphi(y-y').
+\]
+Let $\ell(y,\eta)=2p\cdot\eta-\nabla W(x)\cdot y$ be the differential $\dif H(z_0)$. Its quantization at $h=1$ is $L=L_{z_0}=-2\ii p\cdot\nabla_y-\nabla W(x)\cdot y$. Since $H(z_0)=0$, the expansion \eqref{eq:conj} gives $h^{-1/2}\mathsf U^{-1}H_V\mathsf U\to L$ on Schwartz functions. Hence $\mathsf U^{-1}E\,\mathsf U\to\ee^{-L^2/2}$ and $\mathsf U^{-1}\ee^{\ii\sqrt ht'H_V/h}\,\mathsf U\to\ee^{\ii t'L}$ strongly. (Indeed, the operators $\ee^{\ii t'L}$ are translations multiplied by phases and therefore preserve the Schwartz space, which shows that the Schwartz space is a core for $L$.) Because the action of the closed orbit is $\act=\delta_\per(z_0)$, combining \eqref{eq:CR}, \eqref{eq:Klimit}, and \eqref{eq:mu} yields
+\begin{equation}\label{eq:return}
+ \mathsf U^{-1}\ee^{-\ii k\per H_V/h}\,\mathsf U-(-1)^{k\mas}\,\ee^{\ii k(\act/h+\per\bar V)}\,\ee^{-\ii k\widehat Q}\ \longrightarrow\ 0\qquad\text{strongly.}
+\end{equation}
+
+Near the $k$-th return time, change variables by setting $t=-k\per+\sqrt ht'$. For any Schwartz function $v$, define
+\[
+ (\delta(L)v)(0)=\frac1{2\pi}\int_\R(\ee^{\ii t'L}v)(0)\dd t' .
+\]
+This integral converges absolutely because $(\ee^{\ii t'L}v)(0)$ equals $v(2t'p)$ multiplied by a phase. \emph{This integral is unchanged if $v$ is replaced by $\ee^{-\ii k\widehat Q}v$.} To see why, recall from Lemma~\ref{lem:monodromy} that $m$ and $\ell$ Poisson-commute, so $\widehat Q=L\mathsf M$ with $\mathsf M=\widehat m+\frac c2L$. We may therefore write $\ee^{-\ii k\widehat Q}v-v=Lg$, where $g=-\ii\int_0^k\mathsf M\,\ee^{-\ii s\widehat Q}v\dd s$ is again a Schwartz function. Integrating by parts gives
+\[
+ \int_\R(\ee^{\ii t'L}Lg)(0)\dd t'=-\ii\int_\R\frac{\dif}{\dif t'}(\ee^{\ii t'L}g)(0)\dd t'=0.
+\]
+By the exact same argument, $(\delta(L)v)(0)$ is also unchanged when $v$ is replaced by $\ee^{-L^2/2}v$.
+
+By Steps~1 and~3, the functions appearing in these strong limits are uniformly bounded in every norm $\norm\cdot_{(k)}$, so convergence in $L^2$ implies pointwise convergence at $y=0$. In addition, the $t'$-integrand is dominated by an integrable function: for $\sqrt h\abs{t'}\le\epsilon_0$ with $\epsilon_0>0$ small, the facts that $X(k\per,z_0)=x$, the speed there is $2\abs p>0$, and the flow is Lipschitz continuous imply that $\abs{X(-t,z)-x}\ge\sqrt h\,\bigl(\abs p\abs{t'}-A(1+\abs{y'}+\abs u)\bigr)$. Hence the first factor in \eqref{eq:dominate} (with exponent $j$ in place of $m$) is at most $A(1+\abs{y'}+\abs u)^j(1+\abs{t'})^{-j}$. Applying dominated convergence and the two invariance properties of $\delta(L)$, we find that the limit of the $k$-th contribution for fixed $y'$ and $u$ is
+\begin{equation}\label{eq:kth}
+ (-1)^{k\mas}\,\ee^{\ii k(\act/h+\per\bar V)}\,\hat f(-k\per)\ \bigl(\delta(L)\varphi_{y',u}\bigr)(0)\ \overline{\bigl(\ee^{-L^2/2}\varphi_{y',u}\bigr)(0)} .
+\end{equation}
+
+It remains to integrate the product of the last two factors in \eqref{eq:kth} over $y'$ and $u$; call this integral $I$. Choose a real quadratic form $\lambda$ on $\R^d$ satisfying $2p\cdot\nabla\lambda=-\nabla W(x)\cdot y$, so that $L=\ee^{-\ii\lambda}(-2\ii p\cdot\nabla)\ee^{\ii\lambda}$. Writing $e=p/\abs p$, we obtain
+\[
+ (\delta(L)u)(0)=\frac1{4\pi\abs p}\int_\R\ee^{\ii\lambda(se)}u(se)\dd s,\qquad(\ee^{-L^2/2}u)(0)=\int_\R k(s)\,\ee^{\ii\lambda(se)}u(se)\dd s,
+\]
+where $k(s)=\frac1{2\pi}\int_\R\ee^{\ii s\nu-2\abs p^2\nu^2}\dd\nu$. Using the orthogonality relation
+\[
+ \int\dd y'\dd u\,\varphi_{y',u}(se)\overline{\varphi_{y',u}(s'e)}=2\pi\delta(s-s'),
+\]
+we evaluate
+\[
+ I=\frac{2\pi}{4\pi\abs p}\int_\R k(s)\dd s=\frac1{2\abs p} .
+\]
+This factor cancels the $2\abs p$ in the volume element \eqref{eq:volume}. Summing over $k\ne0$ and replacing $k$ by $-k$, we find that the limit of the integrand is
+\[
+ (2\pi)^{-d}\sum_{k\ne0}\hat f(k\per)\,(-1)^{k\mas}\,\ee^{-\ii k(\act/h+\per\bar V)}\,\delta(H(x,p))\dd p ,
+\]
+which agrees with the integrand in \eqref{eq:D0} since $\per=2\pi/\omega$. Thus $\varrho_h(x)-\varrho_h^0(x)\to0$ for almost every $x$.
+
+\emph{Step 5: the gradient.} Applying $h\nabla$ to the product of the two factors in \eqref{eq:coherent} brings down a factor of $\ii(\Xi-\xi)+O(\sqrt h)$, where $\Xi$ is the momentum of the propagated wave packet when it returns near $x$. For every contribution that survives in Step~4, the orbit is closed and hence $\Xi=\xi$, so this factor tends to $0$. Therefore $h\nabla\varrho_h(x)\to0$ for almost every $x$, and the same argument gives a uniform bound. Since bounded functions on the compact cell that converge to $0$ almost everywhere also converge to $0$ in $L^2$, this completes the proof. (We note that the uniform bounds on $\varrho_h$ and $h\nabla\varrho_h$ also follow directly from \textup{(F4)} and the Cauchy--Schwarz inequality.)
+\end{proof}

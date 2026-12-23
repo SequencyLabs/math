@@ -1,0 +1,245 @@
+\section{An elementary counterexample}\label{sec:counterexample}
+
+In this section we study the potential and density on $\R^d$ given by
+\begin{equation}\label{eq:fish}
+ W(x)=\frac{4}{(1+\abs x^2)^2},\qquad \rho_\infty=L_0W^{d/2}=2^dL_0\,(1+\abs x^2)^{-d}\quad\text{on }\R^d ,
+\end{equation}
+where $L_0=(2\pi)^{-d}\abs{B_1}$ is the constant from Section~\ref{sec:intro}. The density $\rho_\infty$ is real analytic and strictly positive, and its square root lies in $H^1(\R^d)$.
+
+Before stating the main result of this section, it is convenient to rewrite the slowly varying limit $\rho_N(x)=\rho(N^{-1/d}x)$ as a high-density limit with a small parameter. For any $\lambda>0$, define the rescaled density $\rho^\lambda(x)=\lambda^d\rho(\lambda x)$. Conjugating a density matrix $\gamma$ by the unitary dilation $(U_\lambda f)(x)=\lambda^{d/2}f(\lambda x)$ on $L^2(\R^d)$ changes its density from $\rho$ to $\rho^\lambda$ and multiplies its kinetic energy $\Tr(-\Delta)\gamma$ by $\lambda^2$, so $T(\rho^\lambda)=\lambda^2T(\rho)$. A direct change of variables shows that $B(\rho^\lambda)=\lambda^2B(\rho)$ and $P(\rho^\lambda)=\lambda^2P(\rho)$ as well. Taking $\rho_N(x)=\rho(N^{-1/d}x)$ and $\lambda=N^{1/d}$, we have $(\rho_N)^\lambda=N\rho$, and the factor $\lambda^2$ cancels in the ratio:
+\begin{equation}\label{eq:scale}
+ \frac{\Exc(\rho_N)}{P(\rho_N)}=\frac{\Exc(N\rho)}{P(N\rho)}\qquad(N>0).
+\end{equation}
+As a result, we may study the family $N\rho=h^{-d}\rho$ with $h=N^{-1/d}\to0$. In the same way, multiplying $\rho$ by a positive constant merely rescales the parameter $N$, so the prefactor $2^dL_0$ in \eqref{eq:fish} does not affect the asymptotic behavior of the quotient.
+
+\begin{theorem}\label{thm:elementary}
+Let $d\ge2$. As $h\to0$,
+\[
+ \limsup_{h\to0}\frac{\Exc(h^{-d}\rho_\infty)}{P(h^{-d}\rho_\infty)}\ \ge\
+ \begin{cases}\dfrac{d^2-4}{3d^2}=\Bigl(1+\dfrac2d\Bigr)\bd&\text{if }d\ge3,\\[2.5ex]
+ \dfrac1{40}&\text{if }d=2.\end{cases}
+\]
+In both cases the right-hand side is strictly larger than $\bd=\frac{d-2}{3d}$. For $d=3$ and $h=1/n$ with $n\in\N$, one has more precisely
+\begin{equation}\label{eq:d3}
+ \frac{\Exc(n^{3}\rho_\infty)}{P(n^{3}\rho_\infty)}\ \ge\ \frac5{27}\Bigl(1-\frac3{2n}-\frac9{10n^2}\Bigr),
+\end{equation}
+which is strictly larger than $\bd=\frac19$ for every $n\ge5$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:elementary} is completely self-contained and uses only spherical harmonics on the unit sphere $\Sph^d$. The strategy is duality: to bound $\Tr(-\Delta)\gamma$ from below over all density matrices $0\le\gamma\le1$ with density $h^{-d}\rho_\infty$, we subtract the potential term $\int_{\R^d}W\rho_\gamma\dd x$ and analyze the resulting quadratic form of the operator $-h^2\Delta-W$. Because $W$ is the conformal factor of stereographic projection, moving this quadratic form to $\Sph^d$ diagonalizes it explicitly in the basis of spherical harmonics.
+
+The underlying geometric reason why $\rho_\infty$ fails the gradient expansion is that the classical trajectories of the Hamiltonian $\abs p^2-W(x)$ on the zero-energy surface (the Fermi surface) are, almost all, closed circles with the same action. This mechanism will be analyzed in Sections~\ref{sec:orbits}--\ref{sec:examples}; we do not need it here.
+
+\subsection{Transfer to the sphere}\label{sec:sphere}
+
+We begin by transferring the kinetic energy and the potential term from $\R^d$ to the unit sphere $\Sph^d\subset\R^{d+1}$. Let $\dd\zeta$ denote the surface measure on $\Sph^d$, and write $\zeta=(\zeta_0,\zeta')$ with $\zeta_0\in[-1,1]$ and $\zeta'\in\R^d$. Stereographic projection from $\R^d$ to $\Sph^d$, given by
+\[
+ \zeta_0=\frac{1-\abs x^2}{1+\abs x^2}\qquad\text{and}\qquad \zeta'=\frac{2x}{1+\abs x^2},
+\]
+is conformal, and the pullback of the round metric on $\Sph^d$ is $W\abs{\dd x}^2$. As a result,
+\begin{equation}\label{eq:stereo}
+ \dd\zeta=W^{d/2}\dd x,\qquad W^{1/2}=\frac2{1+\abs x^2}=1+\zeta_0 ,\qquad \abs{\nabla u}^2=W\abs{\nabla_{\Sph}u}^2 .
+\end{equation}
+We use the same letter for a function on $\R^d$ and the corresponding function on $\Sph^d$; in particular, $W=(1+\zeta_0)^2$ on $\Sph^d$.
+
+The following conformal change of variables is well known; see \cite[Subsection~4.6]{FrankLT}, where it is applied to the same potential in an example of Glaser, Grosse, and Martin. For $f\in H^1(\R^d)$, define $F$ on $\Sph^d$ by $f=W^{(d-2)/4}F$. Then
+\begin{equation}\label{eq:conformal}
+ \int_{\R^d}\abs{\nabla f}^2\dd x=\int_{\Sph^d}\Bigl(\abs{\nabla_{\Sph}F}^2+\tfrac{d(d-2)}4\abs F^2\Bigr)\dd\zeta,\qquad
+ \int_{\R^d}W\abs f^2\dd x=\int_{\Sph^d}\abs F^2\dd\zeta .
+\end{equation}
+To verify the first identity, set $v=W^{(d-2)/4}$ and take $f\in C_c^\infty(\R^d)$. Expanding $\abs{\nabla(vF)}^2$ and integrating the cross term by parts yields
+\[
+ \int_{\R^d}\abs{\nabla(vF)}^2\dd x=\int_{\R^d}v^2\abs{\nabla F}^2\dd x+\int_{\R^d}(-\Delta v)v\abs F^2\dd x .
+\]
+A direct calculation shows that $-\Delta v=\frac{d(d-2)}4Wv$, while $v^2W\dd x=W^{d/2}\dd x=\dd\zeta$ by \eqref{eq:stereo}. The second identity in \eqref{eq:conformal} follows directly from $v^2W\dd x=\dd\zeta$. Both identities extend to all $f\in H^1(\R^d)$ because $C_c^\infty(\R^d)$ is dense in $H^1(\R^d)$ and $W$ is bounded; in particular, $F\in H^1(\Sph^d)$.
+
+Now let $\Pi_k$ (for $k\in\N_0$) be the orthogonal projection of $L^2(\Sph^d)$ onto the space of spherical harmonics of degree $k$. Its rank is $D_k=\binom{k+d}d-\binom{k+d-2}d$, and the spherical Laplacian acts on its range by $-\Delta_{\Sph}\Pi_k=k(k+d-1)\Pi_k$. Using \eqref{eq:conformal}, we can write the quadratic form of $-h^2\Delta-W$ diagonally in this decomposition:
+\begin{equation}\label{eq:form}
+\begin{gathered}
+ a[F]:=h^2\int_{\R^d}\abs{\nabla f}^2\dd x-\int_{\R^d}W\abs f^2\dd x=\sum_{k\ge0}\kappa_k\norm{\Pi_kF}^2,\\
+ \kappa_k=h^2\Bigl(k(k+d-1)+\frac{d(d-2)}4\Bigr)-1=h^2\Bigl(\bigl(k+\tfrac{d-1}2\bigr)^2-\tfrac14\Bigr)-1 .
+\end{gathered}
+\end{equation}
+
+The next lemma turns any finite-rank lower bound on the quadratic form $a[\,\cdot\,]$ into a lower bound on the kinetic energy of every density matrix with density $h^{-d}\rho_\infty$.
+
+\begin{lemma}\label{lem:dual}
+Let $X\ge0$ be a finite-rank operator on $L^2(\Sph^d)$ whose range consists of finite sums of spherical harmonics, and suppose that $\ip F{XF}+a[F]\ge0$ for all $F\in H^1(\Sph^d)$. We call such an operator $X$ admissible. Then every operator $0\le\gamma\le1$ on $L^2(\R^d)$ with density $h^{-d}\rho_\infty$ satisfies
+\[
+ h^2\Tr(-\Delta)\gamma-h^{-d}\int_{\R^d}W\rho_\infty\dd x\ \ge\ -\Tr(XW),
+\]
+where $W$ on the right-hand side denotes multiplication by $(1+\zeta_0)^2$ on $L^2(\Sph^d)$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $\Tr(-\Delta)\gamma<\infty$, since otherwise the inequality is trivial. Write the spectral decomposition $\gamma=\sum_j\lambda_j\ket{f_j}\bra{f_j}$ with orthonormal functions $f_j\in H^1(\R^d)$ and eigenvalues $0\le\lambda_j\le1$, and let $F_j\in H^1(\Sph^d)$ correspond to $f_j$ via $f_j=W^{(d-2)/4}F_j$. Because $\gamma$ has density $h^{-d}\rho_\infty$, the left-hand side of the desired inequality equals
+$\sum_j\lambda_ja[F_j]$, which by the admissibility of $X$ is bounded below by $-\sum_j\lambda_j\ip{F_j}{XF_j}$.
+
+Next, write the finite-rank operator $X\ge0$ as $X=\sum_lx_l\ket{\Phi_l}\bra{\Phi_l}$ with $x_l\ge0$ and orthonormal $\Phi_l\in L^2(\Sph^d)$. Using \eqref{eq:stereo} and $f_j=W^{(d-2)/4}F_j$, we rewrite the inner product on $\Sph^d$ as an inner product on $\R^d$:
+\[
+ \ip{\Phi_l}{F_j}_{L^2(\Sph^d)}=\int_{\R^d}\overline{\Phi_l}\,F_jW^{d/2}\dd x=\ip{\widetilde\Phi_l}{f_j}_{L^2(\R^d)},
+ \qquad\text{where}\qquad\widetilde\Phi_l:=W^{(d+2)/4}\Phi_l .
+\]
+Here the operator bound $\gamma\le1$ enters:
+\[
+ \sum_j\lambda_j\abs{\ip{\Phi_l}{F_j}}^2=\ip{\widetilde\Phi_l}{\gamma\widetilde\Phi_l}\le\norm{\widetilde\Phi_l}_{L^2(\R^d)}^2
+ =\int_{\R^d}W^{(d+2)/2}\abs{\Phi_l}^2\dd x=\int_{\Sph^d}W\abs{\Phi_l}^2\dd\zeta .
+\]
+Multiplying by $x_l$ and summing over $l$ yields $\sum_j\lambda_j\ip{F_j}{XF_j}\le\sum_lx_l\ip{\Phi_l}{W\Phi_l}=\Tr(XW)$, which completes the proof.
+\end{proof}
+
+\subsection{The main terms}\label{sec:mainterms}
+
+To turn Lemma~\ref{lem:dual} into a lower bound on the excess energy $\Exc(h^{-d}\rho_\infty)=T(h^{-d}\rho_\infty)-B(h^{-d}\rho_\infty)$, we now compute the potential integral $\int_{\R^d}W\rho_\infty\dd x$, the Thomas--Fermi energy $B(h^{-d}\rho_\infty)$, and the gradient energy $P(\rho_\infty)$ explicitly in terms of the average of $W$ on the sphere.
+
+Let $\bar w$ be the mean of $W=(1+\zeta_0)^2$ over $\Sph^d$. By symmetry, $\zeta_0$ has mean $0$, and since $\zeta_0^2+\dots+\zeta_d^2=1$ on $\Sph^d$, the coordinate $\zeta_0^2$ has mean $\frac1{d+1}$; hence $\bar w=1+\frac1{d+1}=\frac{d+2}{d+1}$. Also, the duplication formula for the Gamma function gives $L_0\abs{\Sph^d}=\frac2{d!}$. Using \eqref{eq:stereo} and $\rho_\infty=L_0W^{d/2}$, we obtain
+\begin{equation}\label{eq:main-terms}
+\begin{gathered}
+ \int_{\R^d}W\rho_\infty\dd x=L_0\int_{\Sph^d}W\dd\zeta=\frac{2\bar w}{d!},\qquad
+ h^2B(h^{-d}\rho_\infty)=h^{-d}\,\frac d{d+2}\cdot\frac{2\bar w}{d!},\\
+ P(\rho_\infty)=L_0\,\frac{d^2}4\int_{\Sph^d}(1-\zeta_0^2)\dd\zeta=\frac{d^3}{2\,(d+1)!} .
+\end{gathered}
+\end{equation}
+To check the last line, observe that $\sqrt{\rho_\infty}=L_0^{1/2}(1+\zeta_0)^{d/2}$, so $\abs{\nabla\sqrt{\rho_\infty}}^2=L_0\frac{d^2}4(1+\zeta_0)^{d-2}\abs{\nabla\zeta_0}^2$, and by \eqref{eq:stereo} we have $\abs{\nabla\zeta_0}^2=W\abs{\nabla_\Sph\zeta_0}^2=W(1-\zeta_0^2)$ while $W^{d/2}\dd x=\dd\zeta$. Subtracting $h^2B(h^{-d}\rho_\infty)$ from the inequality in Lemma~\ref{lem:dual} and substituting \eqref{eq:main-terms} gives, for every admissible operator $X$,
+\begin{equation}\label{eq:lower}
+ h^2\,\Exc(h^{-d}\rho_\infty)\ \ge\ \frac{4\bar w}{(d+2)\,d!}\,h^{-d}-\Tr(XW).
+\end{equation}
+
+The simplest admissible choice is the negative part of the diagonal operator associated with $a[\,\cdot\,]$, namely
+\[
+ X=A_-:=\sum_{\kappa_k<0}\abs{\kappa_k}\Pi_k .
+\]
+Because $\kappa_k\to+\infty$ as $k\to\infty$, only finitely many $\kappa_k$ are negative, so $A_-$ has finite rank, and $\ip F{A_-F}+a[F]=\sum_{\kappa_k>0}\kappa_k\norm{\Pi_kF}^2\ge0$. For any orthonormal basis $(\Phi_l)$ of the degree-$k$ spherical harmonics, rotation invariance implies that $\sum_l\abs{\Phi_l(\zeta)}^2$ is constant on $\Sph^d$; integrating over $\Sph^d$ shows that this constant equals $D_k/\abs{\Sph^d}$. Integrating against $W$ therefore gives $\Tr(\Pi_kW)=D_k\bar w$, and consequently
+\begin{equation}\label{eq:S}
+ \Tr(A_-W)=\bar w\,\cS_h,\qquad\text{where}\qquad\cS_h:=\sum_{\kappa_k<0}D_k\abs{\kappa_k} .
+\end{equation}
+
+\subsection{Proof for \texorpdfstring{$d\ge3$}{d>=3}}\label{sec:d3}
+
+In dimension $d\ge3$, the diagonal choice $X=A_-$ already yields a lower bound strictly larger than $\bd$. We select a sequence of values of $h\to0$ for which the highest negative eigenvalue sits just below $0$, evaluate $\cS_h$ in closed form, and expand the result in powers of $h$.
+
+Take $1/h=m+\frac{d-1}2$ with $m\in\N_0$. From \eqref{eq:form}, the condition $\kappa_k<0$ is equivalent to $\bigl(k+\frac{d-1}2\bigr)^2<\bigl(m+\frac{d-1}2\bigr)^2+\frac14$, which holds if and only if $k\le m$. To evaluate $\cS_h$, we need two finite sums:
+\[
+ N_m:=\sum_{k\le m}D_k=\frac{(2m+d)\,(m+d-1)!}{m!\,d!},\qquad
+ \sum_{k\le m}D_k\,k(k+d-1)=\frac d{d+2}\,m(m+d)\,N_m .
+\]
+The first identity follows by telescoping $D_k=\binom{k+d}d-\binom{k+d-2}d$, which gives $N_m=\binom{m+d}d+\binom{m+d-1}d$. The second follows by induction on $m$, using $D_m=\frac{(2m+d-1)(m+d-2)!}{m!\,(d-1)!}$ together with the algebraic identity $(m+d)(2m+d)-(m-1)(2m+d-2)=(d+2)(2m+d-1)$. Substituting both sums into $\cS_h=\sum_{k\le m}D_k\abs{\kappa_k}$ yields
+\[
+ \cS_h=N_m\Bigl(1-\frac{d(d-2)}4h^2-\frac d{d+2}\,m(m+d)\,h^2\Bigr).
+\]
+
+Now set $y=m+\frac d2=\frac1h+\frac12$. Then $m(m+d)=y^2-\frac{d^2}4$, and we can factor $N_m$ as
+\[
+ N_m=\frac2{d!}\,y\prod_{i=1}^{d-1}\Bigl(y+i-\frac d2\Bigr).
+\]
+The offsets $i-\frac d2$ for $1\le i\le d-1$ are symmetric about $0$, so the $y^{d-1}$ term vanishes, and their sum of squares is $\sum_{i=1}^{d-1}\bigl(i-\frac d2\bigr)^2=\frac{d(d-1)(d-2)}{12}$. Expanding the product therefore gives
+\[
+ N_m=\frac2{d!}\Bigl(y^d-\frac{d(d-1)(d-2)}{24}\,y^{d-2}+O(y^{d-4})\Bigr).
+\]
+Next we substitute $y=\frac1h+\frac12$. On the one hand, $y^d=h^{-d}\bigl(1+\frac d2h+\frac{d(d-1)}8h^2+O(h^3)\bigr)$. On the other hand, since $h^2y^2=1+h+\frac14h^2$, the bracket in the formula for $\cS_h$ simplifies to
+\[
+ \frac2{d+2}-\frac d{d+2}\,h+\Bigl(-\frac{d(d-2)}4+\frac{d(d^2-1)}{4(d+2)}\Bigr)h^2 .
+\]
+Multiplying these two expansions, we read off the coefficients of $h^{-d}$ together with $h^{1-d}$ and $h^{2-d}$ in $\frac{d!}2\cS_h$:
+\[
+ \frac2{d+2},\qquad \frac d2\cdot\frac2{d+2}-\frac d{d+2}=0,
+\]
+and
+\[
+ \frac2{d+2}\Bigl(\frac{d(d-1)}8-\frac{d(d-1)(d-2)}{24}\Bigr)-\frac{d^2}{2(d+2)}-\frac{d(d-2)}4+\frac{d(d^2-1)}{4(d+2)}
+ =-\frac{d(d-2)}{12}.
+\]
+Thus we arrive at the asymptotic expansion
+\begin{equation}\label{eq:S-exp}
+ \cS_h=\frac2{d!}\,h^{-d}\Bigl(\frac2{d+2}-\frac{d(d-2)}{12}\,h^2+O(h^3)\Bigr).
+\end{equation}
+Inserting \eqref{eq:S} and \eqref{eq:S-exp} into \eqref{eq:lower}, we see that the leading terms of order $h^{-d}$ cancel exactly, leaving
+\[
+ h^2\,\Exc(h^{-d}\rho_\infty)\ \ge\ \bar w\,\frac2{d!}\,\frac{d(d-2)}{12}\,h^{2-d}+O(h^{3-d}) .
+\]
+Dividing by $h^2P(h^{-d}\rho_\infty)=h^{2-d}\frac{d^3}{2(d+1)!}$ from \eqref{eq:main-terms} and recalling that $\bar w=\frac{d+2}{d+1}$, we obtain the limiting lower bound
+\[
+ \frac{d+2}{d+1}\cdot\frac{d(d-2)}{6\,d!}\cdot\frac{2(d+1)!}{d^3}=\frac{(d+2)(d-2)}{3d^2}=\Bigl(1+\frac2d\Bigr)\bd .
+\]
+
+For $d=3$ and $n=1/h=m+1$, we can evaluate the sum without any asymptotic error. Here $D_k=(k+1)^2$, so putting $j=k+1$ gives
+\[
+ \cS_h=\sum_{j=1}^nj^2\Bigl(1+\frac1{4n^2}-\frac{j^2}{n^2}\Bigr)
+ =\frac2{15}n^3-\frac n{12}+\frac18+\frac3{40n}.
+\]
+With $\bar w=\frac54$ and $P(\rho_\infty)=\frac9{16}$, the bound \eqref{eq:lower} becomes
+\[
+ h^2\,\Exc(n^3\rho_\infty)\ge\frac54\Bigl(\frac n{12}-\frac18-\frac3{40n}\Bigr)
+ =\frac{5n}{48}\Bigl(1-\frac3{2n}-\frac9{10n^2}\Bigr),\qquad\text{while}\qquad h^2P(n^3\rho_\infty)=\frac{9n}{16}.
+\]
+Dividing the two yields \eqref{eq:d3}. At $n=5$ the right-hand side of \eqref{eq:d3} equals $\frac{83}{675}>\frac{75}{675}=\frac19$, and it is strictly increasing in $n$. This proves Theorem~\ref{thm:elementary} for $d\ge3$.
+
+\subsection{Proof for \texorpdfstring{$d=2$}{d=2}}\label{sec:d2}
+
+When $d=2$, the coefficient of $h^2$ in \eqref{eq:S-exp} vanishes, so the diagonal choice $X=A_-$ produces only the trivial lower bound $0$. To obtain a strictly positive bound, we must exploit the fact that multiplication by $W=(1+\zeta_0)^2$ does not preserve spherical harmonic degree: we modify $A_-$ by an off-diagonal perturbation that couples the degrees just below and just above the zero eigenvalue (the Fermi level).
+
+Let $h^{-2}=l(l+1)$ with an integer $l\ge2$. Then $\kappa_k=\frac{k(k+1)}{l(l+1)}-1$ and $D_k=2k+1$; in particular,
+\[
+ \kappa_{l-1}=-\frac2{l+1},\qquad\kappa_l=0,\qquad\kappa_{l+1}=\frac2l,
+\]
+and a direct summation gives
+\[
+ \cS_h=\sum_{k<l}(2k+1)\Bigl(1-\frac{k(k+1)}{l(l+1)}\Bigr)=\frac{h^{-2}}2 .
+\]
+Thus the leading term in \eqref{eq:lower} is $\frac{\bar w}2h^{-2}=\bar w\,\cS_h$, confirming that $X=A_-$ gives $0$.
+
+To improve on $A_-$, abbreviate the two neighboring projections by $\Pi_-=\Pi_{l-1}$ and $\Pi_+=\Pi_{l+1}$, and set $M=\Pi_+W\Pi_-$. For a parameter $t>0$ to be chosen shortly, define
+\[
+ X=A_--t(M+M^*)+t^2\,\frac{l+1}2\,MM^*+t^2\,\frac l2\,M^*M .
+\]
+First we check that $X$ is admissible. Introduce the two operators
+\[
+ C_1=\Bigl(\frac2{l+1}\Bigr)^{1/2}\Pi_--t\Bigl(\frac{l+1}2\Bigr)^{1/2}M^*\qquad\text{and}\qquad
+ C_2=\Bigl(\frac2l\Bigr)^{1/2}\Pi_+-t\Bigl(\frac l2\Bigr)^{1/2}M .
+\]
+Since $M=\Pi_+M\Pi_-$, expanding $C_1^*C_1$ and $C_2^*C_2$ gives
+\[
+ C_1^*C_1=\tfrac2{l+1}\Pi_--t(M+M^*)+t^2\tfrac{l+1}2MM^*,\qquad C_2^*C_2=\tfrac2l\Pi_+-t(M+M^*)+t^2\tfrac l2M^*M .
+\]
+Let $A=\sum_k\kappa_k\Pi_k$ be the operator associated with the quadratic form $a[\,\cdot\,]$. Using the values $\abs{\kappa_{l-1}}=\frac2{l+1}$ together with $\kappa_l=0$ and $\kappa_{l+1}=\frac2l$, we can rewrite $X$ and $X+A$ as sums of nonnegative operators:
+\begin{align*}
+ X&=\sum_{k<l-1}\abs{\kappa_k}\Pi_k+C_1^*C_1+t^2\tfrac l2M^*M\ \ge0,\\
+ X+A&=\sum_{k>l+1}\kappa_k\Pi_k+C_2^*C_2+t^2\tfrac{l+1}2MM^*\ \ge0 .
+\end{align*}
+In addition, $X$ clearly has finite rank and maps into finite sums of spherical harmonics, so $X$ is admissible.
+
+Next we estimate $\Tr(XW)$. By cyclicity of the trace, $\Tr(MW)=\Tr(\Pi_+W\Pi_-W\Pi_+)=\Tr(MM^*)=:s_l$, and the same holds for $\Tr(M^*W)$. Since $0\le W=(1+\zeta_0)^2\le4$ on $\Sph^2$ and $\Tr(M^*M)=\Tr(MM^*)=s_l$, we have
+\[
+ \Tr(XW)\le\bar w\,\cS_h-2ts_l+4t^2\Bigl(l+\frac12\Bigr)s_l=\bar w\,\cS_h-\frac{s_l}{4l+2}\qquad\text{for }t=\frac1{4l+2}.
+\]
+Substituting this estimate into \eqref{eq:lower} and noting that $\frac{\bar w}2h^{-2}=\bar w\,\cS_h$ cancels, we obtain
+\[
+ h^2\Exc(h^{-2}\rho_\infty)\ge\frac{s_l}{4l+2} .
+\]
+
+It remains to compute the asymptotic value of $s_l$. Let $Y_{k,j}$ (with $\abs j\le k$) be the standard orthonormal spherical harmonics on $\Sph^2$ with polar axis $\zeta_0$. Multiplication by $\zeta_0$ shifts the degree by $\pm1$ according to the three-term recurrence
+\[
+ \zeta_0Y_{k,j}=b_{k+1,j}Y_{k+1,j}+b_{k,j}Y_{k-1,j},\qquad\text{where}\qquad b_{k,j}^2=\frac{k^2-j^2}{4k^2-1} .
+\]
+In the expansion $W=1+2\zeta_0+\zeta_0^2$, the terms $1$ and $2\zeta_0$ change the degree by at most $1$ and therefore vanish under $\Pi_+(\,\cdot\,)\Pi_-$. Thus $M=\Pi_+\zeta_0^2\,\Pi_-$, which sends $Y_{l-1,j}$ to $b_{l,j}b_{l+1,j}Y_{l+1,j}$. It follows that
+\[
+ s_l=\sum_{\abs j\le l-1}b_{l,j}^2\,b_{l+1,j}^2 ,\qquad\text{and}\qquad
+ \lim_{l\to\infty}\frac{s_l}l=\frac1{16}\int_{-1}^1(1-t^2)^2\dd t=\frac1{15},
+\]
+by recognizing the sum as a Riemann sum with $t=j/l$. It follows that $h^2\Exc(h^{-2}\rho_\infty)\ge\frac1{60}-o(1)$. Since $h^2P(h^{-2}\rho_\infty)=P(\rho_\infty)=\frac23$ by \eqref{eq:main-terms}, dividing gives
+\[
+ \frac{\Exc(h^{-2}\rho_\infty)}{P(h^{-2}\rho_\infty)}\ge\frac1{40}-o(1).
+\]
+This completes the proof of Theorem~\ref{thm:elementary}. \qed
+
+\subsection{Remarks}
+
+\begin{remark}[Spin and atomic units]\label{rem:units}
+In quantum mechanics, particles such as electrons carry an internal discrete variable (spin) with $q$ possible states ($q=2$ for electrons). Averaging over spin rotations gives $T_q(\rho)=qT(\rho/q)$, and similarly $B_q(\rho)=qB(\rho/q)$ and $P(\rho)=qP(\rho/q)$. Hence the ratio $(T_q-B_q)/P$ at the density $q\rho$ is equal to the spinless ratio $(T-B)/P$ at $\rho$. In atomic units, the kinetic energy operator is $-\frac12\Delta$ rather than $-\Delta$. For electrons in $\R^3$ ($q=2$) with kinetic operator $-\frac12\Delta$, the expected gradient correction $\frac12\cdot\frac19\int_{\R^3}\abs{\nabla\sqrt\rho}^2\dd x$ equals $\frac1{72}\int_{\R^3}\frac{\abs{\nabla\rho}^2}\rho\dd x$. Theorem~\ref{thm:elementary} shows that for the density $\rho_\infty$, along the sequence of $\frac23n^3$ electrons (which is an even integer whenever $3$ divides $n$), the limiting coefficient is at least $\frac53\cdot\frac1{72}$.
+\end{remark}
+
+\begin{remark}
+The lower bounds in Theorem~\ref{thm:elementary} are not sharp. Theorem~\ref{thm:fish} in Section~\ref{sec:examples} determines the optimal constants: $\frac{31}{135}$ instead of $\frac5{27}=\frac{25}{135}$ for $d=3$, and $\frac18$ instead of $\frac1{40}$ for $d=2$. The loss comes from our simple choice of $X$, whereas the optimal operator $X$ couples many spherical harmonic degrees near the Fermi level.
+
+Even within the ansatz of Section~\ref{sec:d2}, one can immediately improve the $d=2$ constant from $\frac1{40}$ to $\frac1{20}$. Indeed, $MM^*$ and $M^*M$ are diagonal in the basis $Y_{k,j}$, and $\Tr(\zeta_0MM^*)=\Tr(\zeta_0M^*M)=0$ because $\abs{Y_{k,j}}^2$ is an even function of $\zeta_0$. Therefore, in the terms with $t^2$, the weight $W=1+2\zeta_0+\zeta_0^2$ acts like $1+\zeta_0^2\le2$ rather than $4$; optimizing with $t=\frac1{2l+1}$ then replaces $\frac{s_l}{4l+2}$ by $\frac{s_l}{2l+1}$.
+\end{remark}

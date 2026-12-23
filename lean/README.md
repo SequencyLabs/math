@@ -7,6 +7,7 @@ This directory contains self-contained Lean 4 formalizations of results in this 
 | Directory | Result | Lean / Mathlib |
 |---|---|---|
 | [`kinetic/`](kinetic/README.md) | Two-sided $\varepsilon$-free semiclassical kinetic energy bounds for fermions ($d \ge 2$) | `v4.37.0` |
+| [`next-order/`](next-order/README.md) | Closed orbits and the gradient correction to the kinetic energy at fixed density ($d \ge 2$) | `v4.37.0` |
 
 ## Verifying a project
 

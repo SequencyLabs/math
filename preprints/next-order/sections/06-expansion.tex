@@ -1,0 +1,125 @@
+\section{The expansion for periodic densities}\label{sec:expansion}
+
+We are now in a position to state the main next-order asymptotic expansion of the paper.
+
+\begin{theorem}\label{thm:expansion}
+Let $d\ge2$, and let $\rho>0$ be smooth and either periodic, or bounded on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$. Then, as $h\to0$,
+\begin{equation}\label{eq:expansion}
+ T_h(\rho)=B(\rho)+h^2\bigl\{\bd P(\rho)+m_h(\rho)\bigr\}+o(h^2),
+\end{equation}
+where $m_h(\rho)=\sup_VJ_h(V)$ is defined in \eqref{eq:J} and satisfies $-\frac1{24}\cA(\rho)\le m_h(\rho)\le\frac1{12}\cA(\rho)$.
+\end{theorem}
+
+In this section we prove Theorem~\ref{thm:expansion} in the periodic case; throughout, $\norm\cdot$ denotes the $L^2(\R^d/\Lambda\Z^d)$ norm. The strategy is straightforward. For the lower bound, we dualize using the shifted potential $W+hV$ for a fixed smooth potential $V$, and let the closed orbits enter through Proposition~\ref{prop:density}. For the upper bound, we build a trial density matrix as a smoothed function of $H_V$, choosing $V$ close to a maximizer of $J_h^\eta$. The Euler--Lagrange condition for a maximizer ensures that the density of this trial operator matches $\rho$ up to an error of size $o(h)$. We then correct this small density error using convexity together with the two-sided bound of Theorem~\ref{thm:twosided}.
+
+To apply Theorem~\ref{thm:twosided} in the periodic setting, we first transfer it from $\R^d$ to the torus $\R^d/\Lambda\Z^d$ by tiling large cubes and averaging.
+
+\begin{lemma}\label{lem:percell}
+If $\rho\ge0$ is $\Lambda\Z^d$-periodic with $\sqrt\rho\in H^1_{\mathrm{loc}}(\R^d)$, then $\abs{T(\rho)-B(\rho)}\le C_dP(\rho)$, where all three quantities are taken per cell.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound.} Let $M\in\N$ and set $R=M\Lambda$. Choose a smooth cutoff $0\le\zeta\le1$ satisfying $\sum_{a\in R\Z^d}\zeta(\cdot-a)^2=1$, equal to $1$ on a cube of side $R-\sqrt R$ and to $0$ outside a cube of side $R+\sqrt R$, with $\abs{\nabla\zeta}\le AR^{-1/2}$. Choose a second smooth cutoff $\xi$ of the same type with $\xi=1$ on $\supp\zeta$. By Theorem~\ref{thm:twosided} on $\R^d$, there exists an operator $0\le\tilde\gamma\le1$ with density $\rho\xi^2$ such that
+\[
+ \Tr(-\Delta)\tilde\gamma\le B(\rho\xi^2)+C_dP(\rho\xi^2)+1.
+\]
+Let $\tilde\gamma_a$ denote the translate of $\tilde\gamma$ by $a\in R\Z^d$, and form the $R\Z^d$-periodic operator $\gamma=\sum_{a\in R\Z^d}\zeta(\cdot-a)\tilde\gamma_a\zeta(\cdot-a)$. Then $0\le\gamma\le1$, the density of $\gamma$ is $\rho$, and because $\sum_a\nabla\zeta(\cdot-a)^2=0$, its kinetic energy per cube of side $R$ is at most $\Tr(-\Delta)\tilde\gamma+\int\rho\abs{\nabla\zeta}^2$. Averaging $\gamma$ over translations in $\Lambda\Z^d/R\Z^d$, dividing by $M^d$, and letting $M\to\infty$ gives the upper bound per cell.
+
+\emph{Lower bound.} Let $\gamma$ be any admissible $\Lambda\Z^d$-periodic density matrix with local kinetic energy density $t(x)=\sum\lambda_j\abs{\nabla f_j(x)}^2$. Pick a smooth compactly supported cutoff $0\le\xi\le1$ and set $\xi_M(x)=\xi(x/M)$. Then $\xi_M\gamma\xi_M$ is a density matrix on $\R^d$ with density $\xi_M^2\rho$, kinetic energy $\int\xi_M^2t\dd x+O(M^{d-1})$, and gradient energy $P(\xi_M^2\rho)=\int\xi_M^2\abs{\nabla\sqrt\rho}^2\dd x+O(M^{d-1})$. Applying Theorem~\ref{thm:twosided} to $\xi_M\gamma\xi_M$, dividing by $M^d$, letting $M\to\infty$, and then letting $\xi$ converge to the indicator function of a ball yields the lower bound per cell.
+\end{proof}
+
+Before proving the two bounds of Theorem~\ref{thm:expansion}, we record a short Fourier calculation that connects the smoothed step functions $g_\eta$ and $g_*$ to the smoothed Bernoulli functions $\mathsf B_1^{\eta,\omega}$ and $\mathsf B_2^{\eta,\omega}$ from \eqref{eq:Beta}. For $0<\eta\le1$, define $g_\eta=\theta_-*\kappa^\eta$, set $r=g_\eta-g_*$, and put $s(\eps)=\eps\,r(\eps)$. Both $r$ and $s$ belong to the Schwartz class. Since $(\theta_-*\kappa)'=-\kappa$, taking Fourier transforms gives
+\begin{equation}\label{eq:rhat}
+ \hat r(t)=\frac{\ii\,(\hat\kappa^\eta(t)-\hat\kappa_*(t))}t,\qquad\hat s(t)=\ii\,\hat r{}'(t),\qquad\hat r(0)=0,\qquad\hat s(0)=\tfrac12(v_\eta-v_*),
+\end{equation}
+where $v_\eta=\int\eps^2\kappa^\eta(\eps)\dd\eps=\eta^2\int\eps^2\kappa^1(\eps)\dd\eps$. In particular, both $\hat r$ and $\hat s$ are compactly supported.
+
+For any angular frequency $\omega=2\pi/\per$ with $\per\ge t_0$, we have $\hat\kappa_*(k\per)=0$ for all $k\ne0$. Using the Fourier series \eqref{eq:bernoulli} of $\mathsf B_2$ and its termwise derivative, we obtain
+\begin{equation}\label{eq:poisson}
+\begin{gathered}
+ \sum_{k\ne0}\hat r(k\per)\,\ee^{2\pi\ii kx}=\omega\,\mathsf B_1^{\eta,\omega}(x),\\
+ \sum_{k\ne0}\hat s(k\per)\,\ee^{2\pi\ii kx}=\tfrac12\omega^2\,\mathsf B_2^{\eta,\omega}(x)+O(\eta).
+\end{gathered}
+\end{equation}
+To check the second identity, note that at $t=k\per$ we have $\hat s(t)=t^{-2}\hat\kappa^\eta(t)-t^{-1}(\hat\kappa^\eta)'(t)$, while $\sum_{k\ne0}\frac{\ee^{2\pi\ii kx}}{(k\per)^2}=\frac{\omega^2}2\mathsf B_2(x)$. Multiplying the Fourier coefficients by $\hat\kappa^\eta(k\per)$ corresponds to convolving with $\kappa^\eta$ as in \eqref{eq:Beta}. Similarly, the term $-t^{-1}(\hat\kappa^\eta)'(t)$ produces the convolution of $\omega\mathsf B_1$ with $\eps\kappa^\eta(\eps)$ up to a constant factor, and its modulus is at most $\frac\omega2\int\abs\eps\kappa^\eta(\eps)\dd\eps=O(\eta)$.
+
+\subsection{Lower bound}
+
+Let $V$ be any smooth, real-valued, periodic function. For every density matrix $0\le\gamma\le1$ with $h^d\diag\gamma=\rho$, adding and subtracting $(W+hV)\rho$ gives the duality inequality
+\begin{equation}\label{eq:duality}
+ h^d\Tr(-h^2\Delta)\gamma=\int(W+hV)\rho\dd x+h^d\Tr H_V\gamma\ \ge\ \int(W+hV)\rho\dd x+h^d\Tr H_V\theta_-(H_V/h),
+\end{equation}
+because $\theta_-(H_V/h)$ is the spectral projection onto the negative spectrum of $H_V$ and therefore minimizes $\Tr H_V\gamma$ over all $0\le\gamma\le1$.
+
+To evaluate the right-hand side of \eqref{eq:duality}, we split the step function as
+\[
+ \theta_-=g_*+r+(\theta_--g_\eta)
+\]
+and treat the three pieces separately.
+
+First, the tail function $\eps\mapsto\eps(\theta_--g_\eta)(\eps)$ is $\eta$ times a rapidly decreasing function of $\eps/\eta$. Applying \textup{(F4)} from Proposition~\ref{prop:facts}, we see that this last piece contributes $h^{d+1}\cdot O(h^{1-d}\eta)=O(\eta h^2)$.
+
+Second, the middle piece is $h^{d+1}\Tr s(H_V/h)=h^2\cdot h^{d-1}\Tr s(H_V/h)$. Split $\hat s$ smoothly into a short-time part supported in $(-t_0,t_0)$ that coincides with $\hat s$ on $[-t_0/2,t_0/2]$, plus a remainder vanishing on $[-t_0/2,t_0/2]$. By \textup{(F3)}, the short-time part contributes $h^2\hat s(0)\bar n_0+O(h^3)$. For the remainder we apply Proposition~\ref{prop:density} integrated over one cell. Since every closed orbit has period $\per\ge t_0$, the second identity in \eqref{eq:poisson} yields
+\[
+ h^{d+1}\Tr s(H_V/h)=h^2\Bigl\{\frac{v_\eta-v_*}2\bar n_0+\frac{(2\pi)^{-d}}2\int_\cZ\omega^2\,\mathsf B_2\Bigl(\ph-\frac{\bar V}\omega\Bigr)\dd\sigma+O(\eta)\Bigr\}+o_{V,\eta}(h^2).
+\]
+
+Third, for the short-time piece $g_*$ we invoke \textup{(F2)} and expand $\mathfrak e(W+hV)$ in powers of $h$. Since $\mathfrak e'(W)=L_0W^{d/2}=\rho$ and $\mathfrak e''(W)=n_0(x)$, we obtain
+\begin{equation}\label{eq:g-star}
+\begin{split}
+ h^d\Tr H_Vg_*(H_V/h)={}&-\int\mathfrak e(W)\dd x-h\int V\rho\dd x-\frac{h^2}2\int n_0V^2\dd x\\
+ &+h^2\Bigl\{\bd P(\rho)+\frac{v_*}2\bar n_0\Bigr\}+O(h^3).
+\end{split}
+\end{equation}
+
+Now sum the three pieces and add $\int(W+hV)\rho\dd x$. Observe that $\int W\rho\dd x-\int\mathfrak e(W)\dd x=(1-\frac2{d+2})\int W\rho\dd x=B(\rho)$, while both the $O(h)$ term $\int V\rho\dd x$ and the $v_*$ term cancel identically. Since $v_\eta=O(\eta^2)$, letting $h\to0$ and then $\eta\to0$ yields, for every smooth periodic $V$,
+\begin{equation}\label{eq:lower-V}
+ T_h(\rho)\ \ge\ B(\rho)+h^2\bigl\{\bd P(\rho)+J_h(V)\bigr\}-o_V(h^2).
+\end{equation}
+
+It remains to pass from a single potential $V$ to the supremum $m_h(\rho)=\sup_VJ_h(V)$. Fix $\epsilon>0$. By the compactness of $\cK$ in Lemma~\ref{lem:compact}, there exist finitely many smooth periodic functions $V_1,\dots,V_n$ such that every maximizer of $J_h^\epsilon$, for every $h>0$, lies within $L^2$-distance $\epsilon$ of one of them. Combining \eqref{eq:Jeta} with the uniform Lipschitz bound of Lemma~\ref{lem:J}, we deduce that $\max_{1\le i\le n}J_h(V_i)\ge m_h(\rho)-A\epsilon$. Applying \eqref{eq:lower-V} to each of the finitely many functions $V_1,\dots,V_n$, letting $h\to0$, and then letting $\epsilon\to0$ proves the ``$\ge$'' inequality in \eqref{eq:expansion}. Notice that Theorem~\ref{thm:twosided} was not needed for the lower bound.
+
+\subsection{Upper bound}
+
+Fix parameters $\eta\in(0,1]$ and $\epsilon\in(0,1)$, and choose finitely many smooth periodic functions $V_1,\dots,V_n$ that form an $\epsilon$-dense subset of the compact set $\cK$ from Lemma~\ref{lem:compact}. For each $h>0$, let $V_h^\eta$ be a maximizer of $J_h^\eta$, and pick $V=V_{i(h)}$ from our finite net so that $\norm{V-V_h^\eta}\le\epsilon$. As our trial density matrix we take
+\[
+ \gamma=g_\eta(H_V/h),\qquad 0\le\gamma\le1 .
+\]
+
+\emph{Its density.} Decompose $g_\eta=g_*+r$. By \textup{(F1)}, we have $h^d\diag{g_*(H_V/h)}=\rho+hn_0V+O(h^2)$, and the same holds for the spatial gradients. For $r$, we split $\hat r$ into short-time and long-time parts just as in the lower bound. The part near $t=0$ contributes $O(h^2)$ by \textup{(F3)} because $\hat r(0)=0$, while the rest is given by Proposition~\ref{prop:density} and the first identity in \eqref{eq:poisson}. Thus $h^d\diag\gamma=\rho+he_1$, where
+\begin{equation}\label{eq:e1}
+ e_1=n_0V+(2\pi)^{-d}\int\ind_\cZ\,\omega\,\mathsf B_1^{\eta,\omega}\Bigl(\ph-\frac{\bar V}\omega\Bigr)\delta(H(x,p))\dd p+o(1)\qquad\text{in }L^2,
+\end{equation}
+with $\abs{e_1}\le A_{\eta,\epsilon}$ uniformly in $x$ and $h$ (the constant depending on $V_1,\dots,V_n$), and $h\nabla e_1\to0$ in $L^2$. Because $V$ is drawn from a finite set, all $o(1)$ errors are uniform in $h$.
+
+Notice that the main term in \eqref{eq:e1} is, up to a minus sign, precisely the $L^2$-gradient of $J_h^\eta$ at $V$. This gradient vanishes at the maximizer $V_h^\eta$. It is also Lipschitz continuous on $L^2$ with a constant $A_\eta$ independent of $\epsilon$: indeed, the derivative of $\mathsf B_1^{\eta,\omega}(x)$ is $-\sum_{k\ne0}\hat\kappa^1(\eta k\per)\ee^{2\pi\ii kx}$, where at most $2/(\eta\per)\le2/(\eta t_0)$ terms are nonzero, and $\int_\cZ\bar V^2\dd\sigma\le A\norm V^2$. Since $\norm{V-V_h^\eta}\le\epsilon$, it follows that
+\begin{equation}\label{eq:e1small}
+ \norm{e_1}\le A_\eta\epsilon+o(1).
+\end{equation}
+
+\emph{Its energy.} Repeating the trace calculation from the lower bound with $g_\eta$ in place of $\theta_-$ gives
+\[
+ h^d\Tr H_V\gamma=-\int\mathfrak e(W)\dd x-h\int V\rho\dd x+h^2\bigl\{\bd P(\rho)+J_h^\eta(V)+O(\eta)+o(1)\bigr\}.
+\]
+Here the tail $\theta_--g_\eta$ is absent, so \textup{(F4)} is not needed. The $O(\eta)$ term arises solely from $v_\eta$ and the remainder in \eqref{eq:poisson}, so its implied constant depends on neither $V$ nor $\epsilon$; the $o(1)$ term depends on $\eta$ and on the finite net $V_1,\dots,V_n$. Adding $\int(W+hV)h^d\diag\gamma=\int(W+hV)(\rho+he_1)$ therefore yields
+\begin{equation}\label{eq:energy}
+\begin{split}
+ h^d\Tr(-h^2\Delta)\gamma&=h^d\Tr H_V\gamma+\int(W+hV)(\rho+he_1)\dd x\\
+ &=B(\rho)+h\int We_1\dd x+h^2\Bigl\{\bd P(\rho)+J_h^\eta(V)+\int Ve_1\dd x+O(\eta)+o(1)\Bigr\}.
+\end{split}
+\end{equation}
+
+\emph{Correction of the density.} To eliminate the $O(h)$ density error $he_1$, set $\lambda=\epsilon$ and define the compensating density $\rho'=\rho-\frac{1-\lambda}\lambda he_1$, so that $\rho$ is the convex combination $\rho=(1-\lambda)(\rho+he_1)+\lambda\rho'$. For $h$ sufficiently small we have $\rho'\ge\frac12\min\rho>0$. Since the functional $T_h$ is convex, combining \eqref{eq:energy} with the per-cell upper bound of Lemma~\ref{lem:percell} gives
+\[
+ T_h(\rho)\le(1-\lambda)\,h^d\Tr(-h^2\Delta)\gamma+\lambda\bigl(B(\rho')+C_dh^2P(\rho')\bigr).
+\]
+Because the derivative of $B$ at $\rho$ is $W$, a second-order Taylor expansion gives
+\[
+ B(\rho')\le B(\rho)-\frac{1-\lambda}\lambda h\int We_1\dd x+A\lambda^{-2}h^2\norm{e_1}^2,
+\]
+so the $O(h)$ terms involving $\int We_1\dd x$ cancel exactly. Also, since $h\nabla e_1\to0$ in $L^2$, we have $P(\rho')\le A(1+\lambda^{-2}\norm{h\nabla e_1}^2)\le2A$ for small $h$. Putting everything together, we obtain for small $h$
+\begin{align*}
+ T_h(\rho)-B(\rho)-h^2\bd P(\rho)&\le h^2\Bigl\{(1-\lambda)J_h^\eta(V)+\norm V\norm{e_1}+A\lambda^{-1}\norm{e_1}^2+A\lambda+A\eta+o(1)\Bigr\}\\
+ &\le h^2\bigl\{m_h(\rho)+A_\eta\epsilon+A\eta+o(1)\bigr\}.
+\end{align*}
+In the last step we used $J_h^\eta(V)\le m_h(\rho)+A\eta$ from \eqref{eq:Jeta}, the bound \eqref{eq:e1small}, and the uniform estimate $\abs{m_h(\rho)}\le A$. Letting $h\to0$, then $\epsilon\to0$, and finally $\eta\to0$ establishes the ``$\le$'' inequality in \eqref{eq:expansion}, completing the proof of Theorem~\ref{thm:expansion} in the periodic case. \qed

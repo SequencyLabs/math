@@ -1,0 +1,75 @@
+\section{From periodic densities to the whole space}\label{sec:whole}
+
+We now extend Theorem~\ref{thm:expansion} from periodic densities to bounded smooth densities $\rho>0$ on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$. No decay assumptions on $\rho$ or its derivatives are needed. The strategy mirrors Section~\ref{sec:locality}: we compare $\rho$ with a periodic density $\tilde\rho$ that agrees with $\rho$ on a large ball, and we show that both the excess energy $\Exc$ and the closed-orbit correction $m_h$ change by arbitrarily little as the ball grows.
+
+Our first step is a localization estimate comparing a whole-space density with a periodic one that matches it on a ball of radius $2R$.
+
+\begin{proposition}\label{prop:locality-periodic}
+Let $R>0$ and $\Lambda\ge4R$. Let $\rho\ge0$ on $\R^d$ satisfy $\sqrt\rho\in H^1(\R^d)$, and let $\tilde\rho\ge0$ be a $\Lambda\Z^d$-periodic function with $\sqrt{\tilde\rho}\in H^1_{\mathrm{loc}}$. Suppose that $\tilde\rho=\rho$ for $\abs x\le2R$, and let $\tail_R^{\mathrm{per}}(\tilde\rho)$ denote the integral of $\abs{\nabla\sqrt{\tilde\rho}}^2+R^{-2}\tilde\rho$ over the points $x$ in the cell $[-\frac\Lambda2,\frac\Lambda2)^d$ with $\abs x>R/2$. Then for all $N>0$,
+\[
+ \frac1N\bigabs{\Exc(N\tilde\rho)-\Exc(N\rho)}\le C_d'\bigl(\tail_R^{\mathrm{per}}(\tilde\rho)+\tail_R(\rho)\bigr),
+\]
+where $\Exc(N\tilde\rho)=T(N\tilde\rho)-B(N\tilde\rho)$ is taken per cell.
+\end{proposition}
+
+\begin{proof}
+By scaling, we may assume that $N=1$. Let $\chi_1,\chi_2,\eta$ be the cutoff functions from the proof of Theorem~\ref{thm:locality}. In the periodic problem we replace $\chi_1^2$ by the periodic sum $\sum_{a\in\Lambda\Z^d}\chi_1(\cdot-a)^2$, whose terms have disjoint supports up to measure $0$ because $\Lambda\ge4R$, and we set $\chi_2^{\mathrm{per}}=\bigl(1-\sum_{a\in\Lambda\Z^d}\chi_1(\cdot-a)^2\bigr)^{1/2}$.
+
+Applying Lemma~\ref{lem:four} in the whole space and in the periodic cell gives the four identities
+\begin{align*}
+ \Exc(\rho)&=\alpha_1+\beta-\theta G, & \Exc(\eta^2\rho)&=\alpha_2+\beta-\theta'G,\\
+ \Exc(\tilde\rho)&=\alpha_1+\tilde\beta-\theta''G, & \Exc(\tilde\eta^2\tilde\rho)&=\alpha_2+\tilde\beta-\theta'''G,
+\end{align*}
+where $\tilde\eta$ is the $\Lambda\Z^d$-periodic function that equals $\eta$ on the ball $\{\abs x\le R\}$ and its translates and equals $1$ elsewhere, and where all four coefficients $\theta,\theta',\theta'',\theta'''$ lie in $[0,1]$.
+
+The key point is that the inner quantities $\alpha_1$ and $\alpha_2$ are the same in both problems, because they are defined by operators acting on $L^2(\{\abs x\le2R\})$. Indeed, if $\gamma$ is a periodic density matrix, then its restriction to $\{\abs x\le2R\}$ is admissible for $\alpha_i$. Conversely, given an operator on $L^2(\{\abs x\le2R\})$, we obtain a periodic operator by summing its $\Lambda\Z^d$-translates, which act on mutually orthogonal subspaces because $\Lambda\ge4R$. Taking the alternating sum of the four identities eliminates $\alpha_1,\alpha_2,\beta,\tilde\beta$, and combining the result with Theorem~\ref{thm:twosided} for $\eta^2\rho$ and Lemma~\ref{lem:percell} for $\tilde\eta^2\tilde\rho$ yields the desired bound, just as in the proof of Theorem~\ref{thm:locality}.
+\end{proof}
+
+With Proposition~\ref{prop:locality-periodic} in hand, we can approximate a whole-space density by periodic ones and pass to the limit in Theorem~\ref{thm:expansion}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:expansion} in the whole space]
+We divide the argument into three steps: constructing a family of periodic approximations $\rho^{(R)}$, showing that their closed-orbit functionals $m_h(\rho^{(R)})$ converge uniformly to $m_h(\rho)$, and passing to the limit $R\to\infty$.
+
+\emph{Step 1: Periodic approximation.} Fix a cutoff $\vartheta\in C_c^\infty(\R^d)$ with $0\le\vartheta\le1$ such that $\vartheta(x)=1$ for $\abs x\le2$ and $\vartheta(x)=0$ for $\abs x\ge3$. For each $R\ge1$, pick a constant $c_R\in(0,1]$ small enough that $c_R^2R^{d-2}\to0$ as $R\to\infty$. On the cell $[-4R,4R)^d$ we define
+\[
+ \rho^{(R)}=u_R^2,\qquad u_R(x)=\vartheta(x/R)\sqrt{\rho(x)}+\bigl(1-\vartheta(x/R)\bigr)\,c_R,
+\]
+and we extend $\rho^{(R)}$ periodically with period $\Lambda=8R$. Then $\rho^{(R)}$ is smooth, strictly positive, uniformly bounded in $R$, and equal to $\rho$ on $\{\abs x\le2R\}$.
+
+To control the tails of $\rho^{(R)}$, observe that $\abs{\nabla u_R}\le\abs{\nabla\sqrt\rho}+AR^{-1}(\sqrt\rho+c_R)$ for a constant $A$ depending only on $\vartheta$. Squaring and integrating over the part of the cell with $\abs x>r$ gives, for every $r\ge0$,
+\begin{equation}\label{eq:uR}
+ \int_{\text{cell},\,\abs x>r}\abs{\nabla u_R}^2\dd x\le A\int_{\abs x>r}\abs{\nabla\sqrt\rho}^2\dd x+AR^{-2}\int\rho\dd x+Ac_R^2R^{d-2}.
+\end{equation}
+From \eqref{eq:uR} and our choice of $c_R$, it follows that $\tail_R^{\mathrm{per}}(\rho^{(R)})+\tail_R(\rho)\to0$ and $P(\rho^{(R)})\to P(\rho)$ as $R\to\infty$. Proposition~\ref{prop:locality-periodic} therefore yields
+\begin{equation}\label{eq:sR}
+ \sup_{N>0}\frac1N\bigabs{\Exc(N\rho^{(R)})-\Exc(N\rho)}\longrightarrow0\qquad\text{as }R\to\infty.
+\end{equation}
+
+\emph{Step 2: Comparing the closed orbits.} Next we show that the closed-orbit corrections converge uniformly in $h$:
+\begin{equation}\label{eq:mR}
+ \sup_{h>0}\bigabs{m_h(\rho^{(R)})-m_h(\rho)}\longrightarrow0\qquad\text{as }R\to\infty.
+\end{equation}
+Let $\cZ_R$ be the set of closed orbits that remain inside $\{\abs x<2R\}$. Since $\rho^{(R)}$ and $\rho$ agree on $\{\abs x\le2R\}$, these orbits belong to both Hamiltonian flows and have the same frequency $\omega$, action $\act$, and Maslov index $\mas$ in both problems. Let $\delta_R$ denote the integral $(2\pi)^{-d}\int\omega^2\dd\sigma$ over all other closed orbits of $\rho$, and let $\delta_R'$ denote the corresponding integral for $\rho^{(R)}$, taken modulo the lattice and excluding the translates of $\cZ_R$.
+
+If we replace a trial function $V$ in \eqref{eq:J} for $\rho$ by $V\ind_{\{\abs x<2R\}}$, then the quadratic term $\int n_0V^2$ does not increase, the contribution of $\cZ_R$ is unchanged, and the contribution of the remaining closed orbits changes by at most $\frac18\delta_R$ (since $\mathsf B_2$ oscillates by at most $\frac14$). The same holds for $\rho^{(R)}$. For functions $V$ supported in $\{\abs x<2R\}$, the two functionals differ only in the contributions of the closed orbits outside $\cZ_R$. Taking suprema over $V$ therefore gives
+\[
+ \bigabs{m_h(\rho^{(R)})-m_h(\rho)}\le\delta_R+\delta_R'.
+\]
+
+We now show that both $\delta_R$ and $\delta_R'$ vanish as $R\to\infty$. First, $\delta_R\to0$ because $\cA(\rho)<\infty$ and every closed orbit is bounded, so $\cZ_R$ exhausts $\cZ$ as $R\to\infty$. To estimate $\delta_R'$, fix an auxiliary radius $0<R_0<R$ and split the closed orbits contributing to $\delta_R'$ into two groups:
+\begin{itemize}[leftmargin=1.5em]
+\item The orbits that never enter $\{\abs x<R_0\}$ or any of its translates contribute at most $\frac{8(d-1)}{d^2}\int_{\text{cell},\,\abs x>R_0}\abs{\nabla u_R}^2\dd x$, by Lemma~\ref{lem:weight}.
+\item Every remaining orbit has a point over $\{\abs x<R_0\}$ (up to a lattice translation) as well as a point with $\abs x\ge2R$. Because $\rho^{(R)}$ is uniformly bounded in $R$, the speed $2\abs p$ along any orbit in $\Sigma$ is bounded by a constant $A$ independent of $R$. As a result, every such orbit has period $\per\ge(2R-R_0)/A$, and it crosses the sphere $\{\abs x=R_0\}$ outwards at least once during each period. (The orbits that meet the sphere tangentially form a null set: the points of $\Sigma$ satisfying $\abs x=R_0$ and $p\cdot x=0$ form a submanifold of dimension $2d-3$, so the orbits through them are the smooth image of a manifold of dimension $2d-2$, whereas $\Sigma$ has dimension $2d-1$.)
+\end{itemize}
+Computing the flux of $\sigma$ across the sphere $\{\abs x=R_0\}$, with outer unit normal $\nu$ and surface measure $\dd a$, bounds the contribution of the second group by
+\[
+ \int\omega^2\dd\sigma\le\int_{\abs x=R_0}\int\frac{4\pi^2}{\per}\,(2p\cdot\nu)_+\,\delta(H(x,p))\dd p\dd a(x)\le\frac{A(R_0)}{2R-R_0}.
+\]
+Combining the two bounds with \eqref{eq:uR}, we let $R\to\infty$ first and then $R_0\to\infty$ to conclude that $\delta_R'\to0$. This proves \eqref{eq:mR}.
+
+\emph{Step 3: Passing to the limit.} By the scaling relation \eqref{eq:scaling}, we have $h^{-2}(T_h(\rho)-B(\rho))=\frac1N\Exc(N\rho)$ with $N=h^{-d}$. Since Theorem~\ref{thm:expansion} already holds for each periodic density $\rho^{(R)}$, the triangle inequality bounds
+\[
+ \limsup_{h\to0}\Bigabs{\frac{T_h(\rho)-B(\rho)}{h^2}-\bd P(\rho)-m_h(\rho)}
+\]
+by the sum of $\abs{\bd}\abs{P(\rho^{(R)})-P(\rho)}$ and the two suprema in \eqref{eq:sR} and \eqref{eq:mR}. Letting $R\to\infty$, all three terms vanish, and Theorem~\ref{thm:expansion} follows.
+\end{proof}

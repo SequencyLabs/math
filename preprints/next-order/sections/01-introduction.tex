@@ -1,0 +1,112 @@
+\section{Introduction and main results}\label{sec:intro}
+
+In density functional theory (DFT), the grand-canonical Levy--Lieb kinetic energy of spinless non-interacting fermions with prescribed density $\rho\in L^1(\R^d;\R_+)$ is defined by
+\begin{equation}\label{eq:T}
+ T(\rho):=\inf\bigl\{\Tr(-\Delta\gamma):\ 0\le\gamma\le1\text{ on }L^2(\R^d),\ \rho_\gamma=\rho\bigr\}.
+\end{equation}
+Here, the one-body density matrix $\gamma$ ranges over trace-class self-adjoint operators on $L^2(\R^d)$ such that $0\le\gamma\le1$ (the upper bound $\gamma\le1$ expresses the Pauli exclusion principle). Using the spectral theorem, we obtain that $\gamma$ has an orthonormal eigenbasis $(\psi_j)$ in $L^2(\R^d)$ with eigenvalues $\lambda_j\in[0,1]$ summing to $\Tr(\gamma)<\infty$. Its density is the function $\rho_\gamma(x):=\sum_j\lambda_j\abs{\psi_j(x)}^2$, so that $\int_{\R^d}\rho_\gamma(x)\dd x=\Tr(\gamma)$, and its kinetic energy is defined in the quadratic-form sense by
+\[
+ \Tr(-\Delta\gamma):=\sum_j\lambda_j\int_{\R^d}\abs{\nabla\psi_j(x)}^2\dd x\in[0,\infty],
+\]
+with the convention that $\int_{\R^d}\abs{\nabla\psi_j}^2=\infty$ if $\psi_j\notin H^1(\R^d)$. By the Hoffmann--Ostenhof inequality, every admissible $\gamma$ satisfies $\int_{\R^d}\abs{\nabla\sqrt\rho}^2\le\Tr(-\Delta\gamma)$, so $T(\rho)<\infty$ requires that $\sqrt\rho\in H^1(\R^d)$.
+
+In the literature \cite{LLS}, the grand-canonical functional \eqref{eq:T} is often denoted $T_{\mathrm{GC}}(\rho)$; we write $T(\rho)$ here for brevity. It provides a lower bound for the canonical pure-state and Slater-determinant kinetic energies; see Remark~\ref{rem:determinants}. For simplicity we work with spinless particles and units in which the kinetic operator is $-\Delta$; Remark~\ref{rem:units} records the conversion to spin-$1/2$ fermions and atomic units.
+
+Two local functionals serve as natural benchmarks for $T(\rho)$: the \emph{Thomas--Fermi energy} $B(\rho)$, obtained by treating the system locally as a uniform Fermi gas of density $\rho(x)$, and the \emph{von Weizs\"acker energy} $P(\rho)$, which is the exact lowest kinetic energy in the absence of the exclusion principle:
+\[
+ B(\rho):=\cTF\int_{\R^d}\rho(x)^{1+2/d}\dd x,\qquad
+ \cTF:=\frac d{d+2}\,\frac{(2\pi)^2}{\abs{B_1}^{2/d}},\qquad
+ P(\rho):=\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x,
+\]
+where $\abs{B_1}$ denotes the volume of the unit ball in $\R^d$. We write $\Exc(\rho):=T(\rho)-B(\rho)$ for the excess energy.
+
+Fix a density $\rho$ and consider the slowly varying rescaling $\rho_N(x)=\rho(N^{-1/d}x)$ for a real parameter $N>0$, which spreads $N\int_{\R^d}\rho$ particles over volume $N$. (Restricting to integer particle numbers does not change any of our results; see Remarks~\ref{rem:determinants} and~\ref{rem:integer}.) By a change of variables, the Thomas--Fermi energy scales as $B(\rho_N)=N\,B(\rho)$, whereas the gradient energy scales as $P(\rho_N)=N^{1-2/d}P(\rho)$. The leading semiclassical asymptotics $T(\rho_N)=B(\rho_N)+o(N)$ are well known \cite[Theorem~15]{LLS}. The natural question is: what is the next term in the expansion as $N\to\infty$?
+
+In 1957, Kirzhnits \cite{Kirzhnits} used a formal gradient expansion to predict that in dimension $d=3$ the next term should be $\frac19P(\rho_N)$. In general dimension $d$, the formal second-order coefficient is
+\[
+ \bd:=\frac{d-2}{3d};
+\]
+see \cite{HKM,Salasnich}. This is the second-order gradient correction of density functional theory \cite{ParrYang}. Lewin, Lieb, and Seiringer \cite[(52)]{LLS} write that this next term is expected ``for a sufficiently regular $\rho$'' (with kinetic operator $-\frac12\Delta$ and coefficient $\frac{d-2}{6d}$), and Lewin \cite[p.~2834]{LewinOWR} calls its justification ``an interesting open problem.'' The problem was also posed publicly \cite{Issue} with smooth, strictly positive densities of Gaussian decay as the benchmark class, noting that closed classical orbits can contribute at this exact order for a fixed potential and asking whether such contributions vanish for a fixed smooth density. Recently, Csirik \cite{Csirik} proved the expected term and the next order beyond it in dimension $3$ for periodic densities $\rho_0+h^\theta\sigma$ with constant $\rho_0>0$ and $0<\theta<\frac12$, whose variation vanishes in the limit.
+
+In this paper, we show that the expected gradient correction fails for certain smooth, strictly positive densities---including densities with Gaussian decay---while holding for others, such as radial Gaussians and generic smooth periodic densities. More completely, we determine the exact next-order term for every smooth, strictly positive density that is either periodic or bounded with $\sqrt\rho\in H^1(\R^d)$.
+
+\subsection{Main results}
+
+Our first result disproves the universal gradient correction in every dimension $d\ge2$. For $\rho(x)=(1+\abs{x}^2)^{-d}$, the proof (Section~\ref{sec:counterexample}) is short, elementary, and self-contained. For densities with Gaussian decay, Section~\ref{sec:locality} combines that argument with the $\eps$-free two-sided bound \eqref{eq:twosided-intro} from the companion paper \cite{TwoSided}.
+
+\begin{theorem}\label{thm:main1}
+Let $d\ge2$. The asymptotic expansion
+\begin{equation}\label{eq:expected}
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+o\bigl(P(\rho_N)\bigr)\qquad(N\to\infty)
+\end{equation}
+is false for $\rho(x)=(1+\abs{x}^2)^{-d}$. It is also false for some smooth, strictly positive densities with Gaussian decay. In both cases, $\limsup_{N\to\infty}\Exc(\rho_N)/P(\rho_N)>\bd$.
+\end{theorem}
+
+For $d=3$ and $\rho(x)=(1+\abs{x}^2)^{-3}$, the elementary proof already yields a limit superior of at least $\frac5{27}$, strictly larger than $\frac19=\frac3{27}$. The counterexamples with Gaussian decay are written explicitly in \eqref{eq:rhoR} up to a single large parameter; Theorem~\ref{thm:fish} later removes this restriction.
+
+The mechanism behind the failure is classical. Define the effective potential $W(x):=(\rho(x)/L_0)^{2/d}$, where $L_0:=(2\pi)^{-d}\abs{B_1}$ is chosen so that the momentum ball $\{\abs{p}^2\le W(x)\}$ has phase-space volume $(2\pi)^d\rho(x)$ and local Fermi momentum $W(x)^{1/2}$. Consider the classical Hamiltonian $H(x,p):=\abs{p}^2-W(x)$ and its Hamiltonian flow on the zero-energy Fermi surface $\Sigma:=\{(x,p):H(x,p)=0\}$. When $\rho(x)=(1+\abs{x}^2)^{-d}$, the potential $W$ is a constant multiple of Maxwell's fish-eye potential $(1+\abs{x}^2)^{-2}$. Almost every orbit on $\Sigma$ is a circle---the stereographic image of a great circle on $\Sph^d$ \cite{Leonhardt}---and all of these orbits share the same action. In the quantum problem, this degeneracy produces a shell structure whose energy contribution is of the same order $N^{1-2/d}$ as the gradient correction.
+
+Sections~\ref{sec:orbits}--\ref{sec:converse} determine the exact next-order term for every density satisfying the hypotheses of Theorem~\ref{thm:main2}. The deviation from $\bd P(\rho_N)$ is governed by the closed classical orbits on $\Sigma$. For each closed orbit on $\Sigma$, let $\per$ denote its least period, let $\omega:=2\pi/\per$ be its angular frequency, and let $\act:=\int p\cdot\dd x$ be its action. Denote by $\cZ\subset\Sigma$ the set of points lying on closed orbits, by $\dd\sigma=\delta(H)\dd x\dd p$ the Liouville measure on $\Sigma$, and by $\cA(\rho):=(2\pi)^{-d}\int_\cZ\omega^2\dd\sigma$ the weighted measure of the closed orbits. (For periodic $\rho$, an orbit is called closed only if it closes in $\R^{2d}$, not merely modulo the lattice, and integrals are taken over one unit cell.) Lemma~\ref{lem:weight} shows that $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$ always holds.
+
+\begin{theorem}\label{thm:main2}
+Let $d\ge2$, and let $\rho>0$ be smooth and bounded with $\sqrt\rho\in H^1(\R^d)$. Setting $h=N^{-1/d}$, we have
+\[
+ T(\rho_N)=B(\rho_N)+N^{1-2/d}\bigl\{\bd\,P(\rho)+m_h(\rho)\bigr\}+o(N^{1-2/d}),\qquad-\frac{\cA(\rho)}{24}\le m_h(\rho)\le\frac{\cA(\rho)}{12}.
+\]
+Here $m_h(\rho)$ is the maximum of the explicit concave functional \eqref{eq:J}, which depends only on $W$ and on the closed orbits on $\Sigma$ together with their periods, actions, and sign exponents (a Maslov-type index in $\{0,1\}$; see \eqref{eq:mu}). The same expansion holds per unit cell for smooth, strictly positive periodic densities, where $T(\rho_N)$ and $B(\rho_N)$ are taken over a cell of $\rho_N$ (whose volume is $N$ times that of a cell of $\rho$), while $P(\rho)$, $m_h(\rho)$, and $\cA(\rho)$ are taken over a cell of $\rho$.
+\end{theorem}
+
+Combining the bounds on $m_h(\rho)$ and $\cA(\rho)$ confines every limit point of $\Exc(\rho_N)/P(\rho_N)$ to the universal interval $\bigl[\bd-\frac{d-1}{3d^2},\,\bd+\frac{2(d-1)}{3d^2}\bigr]$, which equals $\bigl[\frac1{27},\frac7{27}\bigr]$ in dimension $3$ (Corollary~\ref{cor:bounds}).
+
+Theorem~\ref{thm:main2} covers the entire benchmark class of \cite{Issue}. Indeed, by Taylor's formula, every smooth nonnegative function $\rho$ satisfies $\abs{\nabla\rho(x)}^2\le4\rho(x)\bigl(\rho(x)+\sup_{\abs{y-x}\le1}\abs{D^2\rho(y)}\bigr)$. Thanks to this, $\sqrt\rho\in H^1(\R^d)$ whenever $\rho>0$ and both $\rho$ and its second derivatives have Gaussian decay. Remark~\ref{rem:atomic} states the resulting expansion in atomic units.
+
+An immediate consequence of Theorem~\ref{thm:main2} is that \eqref{eq:expected} holds whenever the closed orbits on $\Sigma$ have Liouville measure zero. This condition is satisfied by the radial Gaussians $\ee^{-a\abs{x}^2}$ with $a>0$, by the power-law densities $(1+\abs{x}^2)^{-s}$ with $s>\frac d2$ and $s\ne d$ (Theorem~\ref{thm:power}), by every real analytic periodic density (Corollary~\ref{cor:atoms}), and by generic smooth periodic densities (Corollary~\ref{cor:generic}). For the fish-eye density, we compute the exact set of limit points.
+
+\begin{theorem}\label{thm:main3}
+Let $q_d=\frac{2(d^2-1)}{3d^2(d+2)}$. For $\rho(x)=(1+\abs{x}^2)^{-d}$, the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ as $N\to\infty$ is the interval $[\bd-\frac12q_d,\bd+q_d]$. For $d=3$, this interval is $[\frac7{135},\frac{31}{135}]$, whereas $\bd=\frac{15}{135}$.
+\end{theorem}
+
+Figure~\ref{fig:quotient} illustrates Theorem~\ref{thm:main3} numerically; the oscillation is already visible at roughly ten particles. In dimension $d=2$, the interval is $[-\frac1{16},\frac18]$. There $\bd=0$, and in fact every term of the formal gradient expansion vanishes \cite{Salasnich}, so the formal expansion misses even the leading correction to the Thomas--Fermi energy. Theorem~\ref{thm:fish} gives the analogous intervals of limit points for the counterexamples with Gaussian decay.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/quotient.pdf}
+\caption{Numerical illustration of Theorem~\ref{thm:main3} (not part of a proof): the quotient $(T-B)/P$ for $d=3$ and $\rho=(1+\abs{x}^2)^{-3}$, as a function of $1/h=(3M)^{1/3}$, where $M$ is the number of particles. Both curves are lower bounds on the quotient, up to double-precision errors. Thin curve: the dual value $D_h$ for the potential $W$ itself; see \eqref{eq:num-dual}. Thick curve: the maximum of the dual functional \eqref{eq:num-G} over a space of $40$ splines; we expect, but have not proved, that it agrees with the quotient up to about $0.002$. The dots are the values of Table~\ref{tab:T}. The horizontal lines mark the expected value $\frac19$ and the endpoints $\frac7{135}$ and $\frac{31}{135}$ of the limit-point interval.}\label{fig:quotient}
+\end{figure}
+
+Finally, we characterize the densities for which \eqref{eq:expected} holds.
+
+\begin{theorem}\label{thm:main4}
+Let $\rho$ be as in Theorem~\ref{thm:main2}, or periodic, and suppose that the actions of almost all closed orbits on $\Sigma$ are bounded from below by a positive constant (this is automatic for periodic $\rho$). Then \eqref{eq:expected} holds if and only if the distribution $\nu$ of these actions, weighted with $\omega^2$, satisfies $\int\ee^{\ii\xi a}\dd\nu(a)\to0$ as $\xi\to\infty$. For real analytic $\rho$, this means that the closed orbits have measure $0$. For smooth $\rho$, it does not: for every $d\ge2$, there is a smooth $\rho$ with actions bounded below in this way for which \eqref{eq:expected} holds although the closed orbits have positive measure.
+\end{theorem}
+
+\subsection{Relation to the literature}
+
+\paragraph{Physics.} It is well known in nuclear physics and in the statistical theory of matter that shell effects can enter at the same order as the gradient correction. Kirzhnits, Lozovik, and Shpatakovskaya \cite[p.~653]{KLS} point this out for a fixed external potential. Brack, Jennings, and Chu \cite{BJC} compare the gradient expansion with exact energies in a given potential, passing to averaged densities because the expansion is not expected to hold for densities that themselves exhibit shell oscillations. Closed-orbit theory accounts for these oscillations \cite{BrackBhaduri,RBK}. In dimension one, Burke and collaborators \cite{CLEB,Burke} analyze boundary and oscillatory corrections to the gradient expansion. In all of these settings, either the potential is fixed or the density itself oscillates. The point of Theorem~\ref{thm:main1} is that the failure already occurs for a \emph{fixed smooth density} with no oscillation.
+
+\paragraph{Uniform inequalities.} Peteranderl \cite[Theorem~6]{Peteranderl} recently announced that for all sufficiently large $d$, the uniform bound $T(\rho)\ge B(\rho)+\kappa_dP(\rho)$ holds for all densities, with optimal constant satisfying $\frac13-\frac23\sqrt{2/d}\le\kappa_d\le\bd$. Theorem~\ref{thm:main3} improves the upper bound to $\kappa_d\le\bd-\frac12q_d=\frac13-\frac1d+O(d^{-2})$; see Remark~\ref{rem:uniform}.
+
+\paragraph{Dimension one.} On a circle, Carvalho Corso and Garrigue \cite{CCG} identified a correction of the same order as the gradient term that depends on the parity of $N$. For a family of smooth, nonconstant densities their formula is exact for every $N$, producing two distinct limit points at next order. This is the one-dimensional manifestation of the same phenomenon: on a circle every classical orbit is closed.
+
+\paragraph{Spectral theory.} For a fixed potential, two-term spectral asymptotics under the hypothesis that periodic orbits have measure zero go back to Duistermaat and Guillemin \cite{DG}; see also \cite{PetkovRobert,Ivrii100}. Without that nonperiodicity hypothesis, oscillating second terms appear \cite{Safarov,PetkovPopov}. In our notation, $J_h(0)$ is the counterpart, for the sum of the negative eigenvalues, of the oscillating function in \cite{PetkovPopov}, and Helffer and Robert \cite{HR2} computed the oscillating second term for the harmonic oscillator. What is new here is the passage from a prescribed potential to a prescribed density, which produces the concave variational problem defining $m_h(\rho)$ and yields the consequences for $T(\rho)$. We are not aware of an earlier proof of the next-order term for a fixed nonconstant density in dimension $d\ge2$, or of an earlier counterexample in dimension $d\ge2$.
+
+\subsection{Proof outline}
+
+\paragraph{Elementary counterexample and localization (Sections~\ref{sec:counterexample}--\ref{sec:locality}).}
+We prove Theorem~\ref{thm:main1} in two steps. First, Section~\ref{sec:counterexample} handles $\rho(x)=(1+\abs{x}^2)^{-d}$ (Theorem~\ref{thm:elementary}) by a self-contained argument: stereographic projection maps the fish-eye Schr\"odinger operator on $\R^d$ to the Laplacian on the round sphere $\Sph^d$, whose eigenvalues are completely degenerate on spherical-harmonic shells. Choosing a dual test operator on $\Sph^d$ near a closed-shell jump gives an explicit lower bound strictly above $\bd P(\rho_N)$. Second, Section~\ref{sec:locality} establishes a localization principle that transfers this counterexample to smooth, strictly positive densities with Gaussian decay. That localization step relies on the $\eps$-free two-sided bound
+\begin{equation}\label{eq:twosided-intro}
+ \abs{T(\rho)-B(\rho)}\le C_dP(\rho)\qquad\text{for all }\rho\ge0\text{ with }\sqrt\rho\in H^1(\R^d),
+\end{equation}
+proved and formally verified in Lean~4 in the companion paper \cite{TwoSided}. Earlier two-sided bounds \cite{Nam,LLS20} carry an additional error $\eps B(\rho)$, which is insufficient here because $B(\rho_N)$ is of order $N$ while we require error control at order $N^{1-2/d}$. A reader interested solely in the disproof of \eqref{eq:expected} can stop at the end of Section~\ref{sec:locality}.
+
+\paragraph{Closed orbits and the variational expansion (Sections~\ref{sec:orbits}--\ref{sec:whole}).}
+To find the exact next-order term in Theorem~\ref{thm:main2}, we switch from a prescribed density to a dual family of semiclassical Hamiltonians $H_V=-h^2\Delta-W-hV$ (with $h=N^{-1/d}$), where $V$ is a smooth bounded perturbation of the local chemical potential $W$. Section~\ref{sec:orbits} sets up the closed-orbit geometry on $\Sigma$, proves the weight bound $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$, and introduces the concave variational functional \eqref{eq:J} whose maximum is $m_h(\rho)$. Sections~\ref{sec:density} and~\ref{sec:expansion} establish the density and energy asymptotics in the periodic setting using semiclassical trace formulas proved in Appendix~\ref{sec:facts} from the standard Weyl calculus: for each $V$, the return phases of closed classical orbits shift both the particle density and the sum of negative eigenvalues at order $h^2$, and maximizing over $V$ matches the prescribed density $\rho$ to obtain $m_h(\rho)$. The periodic lower bound does not need \eqref{eq:twosided-intro}, whereas the periodic upper bound and the passage from periodic densities to the whole space $\R^d$ in Section~\ref{sec:whole} rely on \eqref{eq:twosided-intro} via the localization results of Section~\ref{sec:locality}.
+
+\paragraph{Examples and the Rajchman criterion (Sections~\ref{sec:examples}--\ref{sec:converse}).}
+Section~\ref{sec:examples} evaluates $m_h(\rho)$ for radial power-law densities, radial Gaussians, and the fish-eye and Gaussian-decay examples, proving Theorem~\ref{thm:main3} and Theorem~\ref{thm:fish}. Section~\ref{sec:criterion} proves Theorem~\ref{thm:main4}: expressing the vanishing of $m_h(\rho)$ in Fourier space and applying M\"obius inversion over odd multiples of primitive periods shows that \eqref{eq:expected} holds if and only if the weighted action distribution $\nu$ is a Rajchman measure. Finally, Section~\ref{sec:converse} constructs a smooth radial density whose closed orbits have positive measure yet whose action distribution is Rajchman (using a thin Rajchman Cantor measure, a smooth function with a fat critical set, and Abel's integral equation); nothing elsewhere depends on Section~\ref{sec:converse}. Appendix~\ref{sec:numerics} documents the numerical computation behind Figure~\ref{fig:quotient}, and Appendix~\ref{sec:lean} describes the Lean~4 formalization.
+
+\subsection{Formal verification}\label{sec:status}
+
+The results and proofs in this paper were discovered with AI assistance and have been formally verified in Lean~4 on top of Mathlib \cite{LeanProof}, available at \url{https://github.com/SequencyLabs/math/tree/main/lean/next-order}. The formalization verifies the statements of Theorems~\ref{thm:main1}, \ref{thm:main2}, \ref{thm:main3}, \ref{thm:main4}, \ref{thm:elementary}, \ref{thm:twosided}, \ref{thm:locality}, \ref{thm:expansion}, \ref{thm:power}, \ref{thm:fish}, \ref{thm:criterion}, and~\ref{thm:converse}, Corollaries~\ref{cor:gauss}, \ref{cor:bounds}, \ref{cor:onephase}, \ref{cor:atoms}, and~\ref{cor:generic}, Lemmas~\ref{lem:rhoR}, \ref{lem:loops}, \ref{lem:monodromy}, \ref{lem:weight}, \ref{lem:J}, and~\ref{lem:percell}, and Proposition~\ref{prop:locality-periodic}, together with the integer-particle statement in Remark~\ref{rem:integer}, the atomic-unit formulas in Remark~\ref{rem:atomic}, and the periodic counterexample following Corollary~\ref{cor:generic}.
+
+Lean verifies the formal theorem statements rather than the prose proofs printed here: the formalization follows the same overall plan but replaces the Weyl calculus with elementary bounded-operator and wave-packet arguments, as detailed in Appendix~\ref{sec:lean}. The remaining auxiliary lemmas, numerical tables, and remarks are not covered by the formalization. A standalone statement file depending only on Mathlib (\path{NextOrder/Plain/Definitions.lean}) is provided so that the verified statements can be audited directly.

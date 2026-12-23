@@ -1,0 +1,138 @@
+\section{A criterion for the expected term}\label{sec:criterion}
+
+Let $\rho$ be as in Theorem~\ref{thm:expansion}. Corollary~\ref{cor:bounds} tells us that the expected term holds whenever the closed orbits have measure $0$, but this sufficient condition is not necessary. What actually governs the limit is the distribution of the actions of the closed orbits.
+
+Let $\nu$ be the pushforward of the finite measure $(2\pi)^{-d}\omega^2\ind_\cZ\,\sigma$ under the action map $\act:\cZ\to(0,\infty)$. Recall that a finite Borel measure $\nu$ on $\R$ is called a \emph{Rajchman measure} if its Fourier transform vanishes at infinity:
+\[
+ \int\ee^{\ii\xi a}\dd\nu(a)\to0\qquad\text{as }\xi\to\infty.
+\]
+
+\needspace{8\baselineskip}
+\begin{theorem}\label{thm:criterion}
+Let $\rho$ be as in Theorem~\ref{thm:expansion}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $\nu$ is a Rajchman measure, then $T(\rho_N)=B(\rho_N)+\bd P(\rho_N)+o(P(\rho_N))$.
+\item Suppose that $\act\ge\act_0$ almost everywhere on $\cZ$ for some constant $\act_0>0$. If
+\begin{equation}\label{eq:limsup-hyp}
+ \limsup_{N\to\infty}\frac{\Exc(\rho_N)}{P(\rho_N)}\le\bd,
+\end{equation}
+then $\nu$ is a Rajchman measure.
+\end{enumerate}
+In particular, under the lower bound on $\act$ in \textup{(b)} (which always holds for periodic $\rho$), the expected term holds if and only if $\nu$ is a Rajchman measure; and whenever it fails, we have $\limsup_{N\to\infty}\Exc(\rho_N)/P(\rho_N)>\bd$.
+\end{theorem}
+
+In the periodic case, the lower bound in (b) is automatic because $\act=\int_0^\per2W\dd t\ge2t_0\min W>0$. In the whole space, this hypothesis rules out closed orbits of arbitrarily small action, which could only occur far from the origin.
+
+\begin{proof}[Proof of \textup{(a)}]
+We first show that the Rajchman property persists after multiplying by any bounded weight, and then use this to drive the oscillatory part of $J_h(V)$ to $0$. If $\nu$ is a Rajchman measure, then so is $b\,\nu$ for every $b\in L^1(\nu)$: approximate $b$ in $L^1(\nu)$ by a continuous compactly supported function, and then approximate that function uniformly by a trigonometric polynomial $\sum_jc_j\ee^{\ii\xi_ja}$ of sufficiently long period. Taking conditional expectations with respect to $\act$, we obtain
+\begin{equation}\label{eq:RL}
+ \int_\cZ\omega^2\,b\,\ee^{\ii\xi\act}\dd\sigma\to0\quad(\xi\to\pm\infty)\qquad\text{for every }b\in L^\infty(\cZ).
+\end{equation}
+Using the Fourier series \eqref{eq:bernoulli} of $\mathsf B_2$ and dominated convergence for the sum over $k$, it follows that for each fixed $V\in L^2(n_0\dd x)$,
+\begin{equation}\label{eq:Jlimit}
+ \int_\cZ\omega^2\,\mathsf B_2\Bigl(\ph-\frac{\bar V}\omega\Bigr)\dd\sigma=\sum_{k\ne0}\frac1{2\pi^2k^2}\int_\cZ\omega^2(-1)^{k\mas}\,\ee^{-\ii k\per\bar V}\,\ee^{-\ii k\act/h}\dd\sigma\ \longrightarrow\ 0
+\end{equation}
+as $h\to0$. Hence $J_h(V)\to-\frac12\int n_0V^2\le0$ pointwise in $V$.
+
+To upgrade this pointwise limit to the supremum $m_h(\rho)=\sup_V J_h(V)$, we localize to bounded orbits and use compactness. For $R>0$, let $\cZ_R$ be the set of closed orbits that stay in $\{\abs x<2R\}$, and let $J_{h,R}$ be the functional \eqref{eq:J} for $V\in L^2(\{\abs x<2R\})$ with $\cZ_R$ in place of $\cZ$. (In the periodic case, take $\cZ_R=\cZ$ and the entire cell.) Just as in the proof of \eqref{eq:mR}, we have $\sup_h\abs{m_h(\rho)-\sup_VJ_{h,R}(V)}\to0$ as $R\to\infty$. On $\cZ_R$ the frequency $\omega$ is bounded, so the proof of Lemma~\ref{lem:compact} applies to the smoothed functional $J_{h,R}^\eta$: its maximizers have the form $n_0^{-1}(2\pi)^{-d}\int c\,\delta(H)\dd p$ for an invariant function $c$ on $\Sigma$ supported on $\cZ_R$ and bounded independently of $h$ and $\eta$. Thus all maximizers lie in a single compact subset of $L^2(\{\abs x<2R\})$.
+
+By \eqref{eq:RL}, the limit \eqref{eq:Jlimit} holds for $\cZ_R$ as well. Since the functionals $J_{h,R}$ are uniformly Lipschitz on bounded sets, we have $\limsup_{h\to0}J_{h,R}(V)\le0$ uniformly for $V$ in this compact set. Combining this with \eqref{eq:Jeta} for $J_{h,R}$ gives $\limsup_{h\to0}\sup_VJ_{h,R}(V)\le0$, and letting $R\to\infty$ yields $\limsup_{h\to0}m_h(\rho)\le0$. On the other hand, $m_h(\rho)\ge J_h(0)\to0$. Therefore $m_h(\rho)\to0$, and Theorem~\ref{thm:expansion} completes the proof of (a).
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+Let $s_n\to\infty$ be any sequence. We must show that $\int\ee^{\ii s_na}\dd\nu(a)\to0$ along a subsequence. By the Banach--Alaoglu theorem and a diagonal argument, pass to a subsequence so that for every rational $r>0$, the functions $\ee^{\ii rs_n\act}$ converge weakly-$*$ in $L^\infty(\cZ)$ to some limit $\varphi_r$. Set $f_r=\abs{\varphi_r}^2$. We will prove that $f_1=0$ almost everywhere on $\cZ$, which implies $\varphi_1=0$ almost everywhere and hence $\int\ee^{\ii s_na}\dd\nu(a)\to0$.
+
+\emph{Step 1: An upper bound on the limiting oscillation.} Fix a test function $\phi\in C_c^\infty$ with $\phi\ge0$ (in the periodic case, take $\phi=1$). By \eqref{eq:limsup-hyp} and Theorem~\ref{thm:expansion}, we have $\limsup_{h\to0}J_h(t\phi)\le0$ for every $t\in\R$. Expanding $\mathsf B_2$ and using $2\pi/\omega=\per$, this yields
+\[
+ \limsup_{h\to0}\sum_{k\ge1}\frac1{k^2}\int_\cZ\omega^2(-1)^{k\mas}\cos\Bigl(\frac{k\act}h+kt\per\bar\phi\Bigr)\dd\sigma\ \le\ At^2,
+\]
+where the constant $A$ depends only on $\phi$. Now fix a rational number $r>0$ and a real number $a\in\R$. Choosing $\frac1h=r(s_n-s_m)+a$, we let $n\to\infty$ first and then $m\to\infty$. In this double limit, $\ee^{\ii kr(s_n-s_m)\act}$ converges weakly-$*$ to $\varphi_{rk}\overline{\varphi_{rk}}=f_{rk}$, and we obtain
+\begin{equation}\label{eq:Psi}
+ \Psi_r(a,t):=\sum_{k\ge1}\frac1{k^2}\int_\cZ\omega^2(-1)^{k\mas}f_{rk}\cos(ka\act+kt\per\bar\phi)\dd\sigma\ \le\ At^2\qquad\text{for all }a,t\in\R.
+\end{equation}
+
+\emph{Step 2: Using the action gap to isolate a linear identity.} Viewed as functions of $a$, all oscillatory terms in \eqref{eq:Psi} have frequencies $k\act\ge\act_0$. Pick a continuous integrable function $\chi\ge0$, not identically $0$, whose Fourier transform vanishes outside $(-\act_0,\act_0)$. Then $\int\Psi_r(a,t)\chi(a-a_0)\dd a=0$ for every $a_0\in\R$. Combining this cancellation with the one-sided bound \eqref{eq:Psi} yields
+\[
+ \int\abs{\Psi_r(a,t)}\,\chi(a-a_0)\dd a\le2At^2\int\chi.
+\]
+As a result, for every real $\psi\in C_c^\infty(\R)$, there is a constant $A_\psi$ such that
+\[
+ \Bigabs{\int\Psi_r(a,t)\,\psi(a)\dd a}\le A_\psi t^2,
+\]
+so the derivative with respect to $t$ at $t=0$ must vanish.
+
+We may differentiate under the sum and the integral: here $\omega^2\per=2\pi\omega$, the integral $\int_\cZ\omega\bar\phi\dd\sigma=\int_\cZ\omega\phi\dd\sigma$ is finite because $\omega$ is bounded on closed orbits meeting $\supp\phi$, and $\int\sin(a\xi)\psi(a)\dd a$ decays rapidly in $\xi=k\act\ge k\act_0$. Carrying out the differentiation gives
+\[
+ \sum_{k\ge1}\frac1k\int_\cZ\omega\bar\phi\,(-1)^{k\mas}f_{rk}\Bigl(\int\sin(ak\act)\,\psi(a)\dd a\Bigr)\dd\sigma=0.
+\]
+In other words, the sine transform of the measure $\sum_{k\ge1}k^{-1}(k\act)_*\bigl[\omega\bar\phi(-1)^{k\mas}f_{rk}\sigma\bigr]$ on $[\act_0,\infty)$ vanishes as a distribution. Because the total variation of this measure on $[0,X]$ is $O(1+\log X)$, it is tempered, and its odd extension to $\R$ has zero Fourier transform. Hence the measure itself is $0$: for every bounded Borel function $g$ with compact support in $(0,\infty)$ and every rational $r>0$,
+\begin{equation}\label{eq:relation}
+ \sum_{k\ge1}\frac1k\int_\cZ\omega\bar\phi\,(-1)^{k\mas}f_{rk}\,g(k\act)\dd\sigma=0.
+\end{equation}
+
+\emph{Step 3: M\"obius inversion over the odd integers.} For $g\ge0$, write $g_k(\xi)=g(k\xi)$ and define
+\[
+ w(r;g)=\int_\cZ\omega\bar\phi\,f_r\,g(\act)\dd\sigma,\qquad D(r;g)=\int_\cZ\omega\bar\phi\,(-1)^{\mas}f_r\,g(\act)\dd\sigma.
+\]
+Splitting the sum in \eqref{eq:relation} into odd and even indices gives
+\[
+ \sum_{k\text{ odd}}k^{-1}D(rk;g_k)+\sum_{k\text{ even}}k^{-1}w(rk;g_k)=0.
+\]
+Now replace $(r,g)$ by $(rl,g_l)$, multiply by $\lambda(l)/l$ (where $\lambda$ is the M\"obius function), and sum over all odd positive integers $l$. All sums are finite because $\act\ge\act_0$ and $g$ has compact support. Using $\sum_{l\mid n}\lambda(l)=0$ for $n>1$, only the $n=1$ term $D(r;g)$ survives from the first sum. In the second sum, write $k=2^jk'$ with $k'$ odd and $j\ge1$, and group terms by $n=lk'$. This leaves
+\begin{equation}\label{eq:moebius}
+ D(r;g)=-\sum_{j\ge1}2^{-j}\,w(2^jr;g_{2^j}).
+\end{equation}
+
+\emph{Step 4: Ruling out cancellation via a monotone sequence.} Fix $b>0$. For each $i\in\Z$, set
+\[
+ x_i=\int_{\{2^ib\le\act<2^{i+1}b\}}\omega\bar\phi\,f_{2^{-i}}\dd\sigma\ \ge0.
+\]
+Notice that $x_i=w(r;g)$ for $r=2^{-i}$ and $g=\ind_{[2^ib,2^{i+1}b)}$, while $w(2^jr;g_{2^j})=x_{i-j}$. Since $\abs{D(r;g)}\le w(r;g)$, the identity \eqref{eq:moebius} implies $x_i\ge\sum_{j\ge1}2^{-j}x_{i-j}$.
+
+Define $U_i=\sum_{j\ge0}2^{-j}x_{i-j}$. Then $U_i=x_i+\frac12U_{i-1}\ge U_{i-1}$, so the sequence $(U_i)$ is non-decreasing. On the other hand, $x_i\to0$ as $i\to\infty$ because $\int_\cZ\omega\bar\phi\dd\sigma<\infty$, and therefore $U_i\to0$ as $i\to\infty$. A non-negative, non-decreasing sequence with limit $0$ must vanish identically. In particular, $x_0=0$, meaning that $f_1\bar\phi=0$ almost everywhere on $\{b\le\act<2b\}$. Since $b>0$ is arbitrary and every closed orbit satisfies $\bar\phi>0$ for a suitable choice of $\phi$, we conclude that $f_1=0$ almost everywhere on $\cZ$.
+\end{proof}
+
+\begin{remark}
+Step 4 is genuinely necessary. A series $\sum_jw_j\mathsf B_2(2^jx+\alpha_j)$ with positive weights $w_j$ can vanish identically, for instance with weights $\frac12$ and $\frac12$ at $x$ and $x+\frac12$, and weights $2^{-j-1}$ at $2^jx+\frac12$ for $j\ge1$. Thus the contributions of closed orbits with commensurable actions could cancel in principle; Step 4 shows that such cancellation would require infinitely many orbits with $\int_\cZ\omega\bar\phi\dd\sigma=\infty$.
+\end{remark}
+
+\subsection{Consequences}
+
+Theorem~\ref{thm:criterion} has immediate consequences for real analytic densities and for generic smooth periodic densities.
+
+\begin{corollary}\label{cor:atoms}
+Let $\rho$ be as in Theorem~\ref{thm:expansion}, and suppose that $\act\ge\act_0>0$ almost everywhere on $\cZ$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $\sigma\{z\in\cZ:\act(z)=a\}>0$ for some $a$, then the expected term fails. In particular, this occurs whenever $\cZ$ contains a non-empty open subset of $\Sigma$.
+\item If $\rho$ is real analytic, then the expected term holds if and only if $\sigma(\cZ)=0$.
+\item If $\rho$ is real analytic and periodic, then $\sigma(\cZ)=0$, and the expected term holds.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(a)} By Wiener's theorem on the mean of $\abs{\hat\nu}^2$, a Rajchman measure cannot have atoms, so the first claim follows from Theorem~\ref{thm:criterion}(b). Now suppose that $U\subset\cZ$ is a non-empty open subset of $\Sigma$. Since the least period $\per$ is lower semicontinuous, it has a point of continuity in $U$. Near this point, $\per$ coincides with the smooth return-time function $\vartheta$ of \eqref{eq:theta}, and \eqref{eq:dS} gives $\dif\act=\Xi\cdot\dif X-p\cdot\dif x=0$. Hence $\act$ is constant on a ball in $U$.
+
+\emph{(b)} If $\sigma(\cZ)=0$, the expected term holds by Corollary~\ref{cor:bounds}. Suppose conversely that $\sigma(\cZ)>0$. Since $\rho$ is real analytic, so are $W$, the Hamiltonian flow, and the local solutions $\vartheta$ of \eqref{eq:theta}. Countably many balls $U\subset\Sigma$ equipped with such functions $\vartheta$ cover $\cZ$, in the sense that every $z\in\cZ$ satisfies $\Phi^{\vartheta(z)}(z)=z$ for at least one of them. For one of these balls, the real analytic function $\Phi^{\vartheta(z)}(z)-z$ vanishes on a set of positive measure, and hence on the entire ball. Then $U\subset\cZ$, and part (a) applies.
+
+\emph{(c)} Suppose for contradiction that $\sigma(\cZ)>0$, and let $U$ and $\vartheta$ be as in (b), working now on $\Sigma\subset\R^{2d}$ without quotienting by the lattice. By the proof of (a), the integral $\int_0^{\vartheta(z)}2W\dd t$ takes a constant value $s_1$ on $U$. Introduce the arc-length parameter $\dd s=2W\dd t$ for the metric $W\abs{\dd x}^2$. In this parameter, the flow $\psi^s$ is the geodesic flow; it is complete and real analytic, and $\psi^{s_1}$ is the identity on $U$. Because $d\ge2$, the energy surface $\Sigma$ is connected, so $\psi^{s_1}$ must be the identity on all of $\Sigma$. Thus every geodesic starting at $0$ stays within distance $s_1$ of $0$. On the other hand, since $W\ge\min W>0$, the metric $W\abs{\dd x}^2$ is complete, and the Hopf--Rinow theorem ensures that every point of $\R^d$ can be joined to $0$ by a minimizing geodesic. This implies that $\R^d$ has finite diameter in this metric, a contradiction.
+\end{proof}
+
+For compact energy surfaces of contact type, Petkov and Popov \cite{PetkovPopov95} proved a similar dichotomy: in the real analytic case, either almost no orbit is closed or every orbit is closed.
+
+Notice that in part (c), periodicity enters only through the lower bound $W\ge c>0$. For the real analytic whole-space density $(1+\abs x^2)^{-d}$, the metric is incomplete (it is the round sphere minus a point), which is why almost every orbit can be closed.
+
+\begin{corollary}\label{cor:generic}
+In the space of all smooth positive $\Lambda\Z^d$-periodic functions equipped with the $C^\infty$ topology, the set of densities $\rho$ with $\sigma(\cZ)=0$ (for which the expected term holds) contains a dense $G_\delta$ set.
+\end{corollary}
+
+\begin{proof}
+For any smooth positive $\Lambda\Z^d$-periodic density $\rho$, we parameterize $\Sigma$ by $(x,\zeta)\in(\R^d/\Lambda\Z^d)\times\Sph^{d-1}$ with $p=\sqrt{W(x)}\,\zeta$. In these coordinates, $\sigma$ has the same null sets as the fixed finite measure $\dd x\dd\zeta$. For $M>0$, let $C_M(\rho)$ be the set of all $(x,\zeta)$ whose orbit satisfies $\Phi^t(z)=z$ for some $0<t\le M$ (closed in $\R^{2d}$, as before).
+
+Suppose that $\rho_j\to\rho$ in $C^\infty$ and that $(x_j,\zeta_j)\in C_M(\rho_j)$ converges to $(x,\zeta)$. By \eqref{eq:sc-noreturn}, with constants uniform along the sequence, the return times are bounded away from $0$, so a subsequence converges to some $t\in(0,M]$. Since $\nabla W_j\to\nabla W$ uniformly, the Hamiltonian flows converge uniformly on compact sets, and therefore $(x,\zeta)\in C_M(\rho)$. Because the space of all $(x,\zeta)$ is compact, this closedness implies $\limsup_{j\to\infty}\abs{C_M(\rho_j)}\le\abs{C_M(\rho)}$, where $\abs\cdot$ denotes the measure $\dd x\dd\zeta$. Thus, for all $M,n\in\N$, the set $U_{M,n}=\{\rho:\abs{C_M(\rho)}<\frac1n\}$ is open.
+
+Each set $U_{M,n}$ contains every real analytic $\rho$, by Corollary~\ref{cor:atoms}(c) (and for constant $\rho$ there are no closed orbits). Also, real analytic positive periodic functions are dense in $C^\infty$: convolving $\rho$ with $c_m\prod_{i=1}^d(1+\cos(2\pi x_i/\Lambda))^m$ as $m\to\infty$ (where $c_m$ normalizes the cell integral to $1$) produces positive trigonometric polynomials converging to $\rho$ with all derivatives. Hence $\bigcap_{M,n}U_{M,n}$ is a dense $G_\delta$ set, and every $\rho$ in it satisfies $\sigma(\cZ)=0$. Applying Corollary~\ref{cor:bounds} completes the proof.
+\end{proof}
+
+More is known for generic $\rho$: by a theorem of Bernard \cite[Theorem~1]{Bernard} applied to $\abs p^2-W$, all periodic orbits on $\Sigma$ are non-degenerate for a generic smooth periodic potential; see also the earlier work of Rifford and Ruggiero \cite{RiffordRuggiero}.
+
+Thus failure of the expected term is exceptional among smooth periodic densities, though it does occur. Indeed, let $\rho$ be any smooth, strictly positive periodic function that agrees with $\rho_\infty$ on a ball $\{\abs x\le R\}$ inside the cell, with $R>1$. As in the proof of Theorem~\ref{thm:fish}(b), every orbit on $\Sigma$ starting in this ball with angular momentum larger than $\frac{2R}{1+R^2}$ never leaves the ball and is a great circle. Hence $\cZ$ contains a non-empty open subset of $\Sigma$, and Corollary~\ref{cor:atoms}(a) shows that the expected term fails for $\rho$.

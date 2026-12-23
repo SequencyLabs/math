@@ -1,0 +1,299 @@
+\section{Closed orbits of positive measure do not exclude the expected term}\label{sec:converse}
+
+Corollary~\ref{cor:bounds} tells us that if $\sigma(\cZ)=0$, then the expected term holds. In this section we show that the converse is false for smooth densities. As before, we write $\rho_N(x)=\rho(N^{-1/d}x)$.
+
+\begin{theorem}\label{thm:converse}
+For every $d\ge2$, there exists a radial, smooth, bounded density $\rho>0$ on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$ such that $\sigma(\cZ)>0$ and
+\[
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+o(P(\rho_N))\qquad\text{as }N\to\infty.
+\]
+\end{theorem}
+
+For a finite Borel measure $\lambda$ on $\R$, we write $\widehat\lambda(\xi)=\int\ee^{-\ii\xi x}\dd\lambda(x)$. Recall that $\lambda$ is a Rajchman measure if $\widehat\lambda(\xi)\to0$ as $\abs\xi\to\infty$; for real measures, the sign of $\xi$ makes no difference. Let $\nu$ be the action measure from Section~\ref{sec:criterion}, omitting the constant factor $(2\pi)^{-d}$ throughout this section so that $\nu$ is the pushforward of $\omega^2\ind_\cZ\,\sigma$ under $\act$.
+
+By Theorem~\ref{thm:criterion}(a), it suffices to construct a radial density $\rho$ with $\sigma(\cZ)>0$ whose action measure $\nu$ is a Rajchman measure. The construction proceeds in four stages:
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=2em]
+\item Build a Rajchman probability measure $\lambda$ supported on a very thin Cantor set $E$ (Section~\ref{sec:ex-cantor}).
+\item Construct a smooth non-decreasing function $k$ whose critical set $K$ has positive Lebesgue measure and is mapped onto $E$ with pushforward $\lambda$ (Section~\ref{sec:ex-function}).
+\item Prescribe the radial deflection angle $\Theta$ using $k'$ and invert Abel's integral equation to obtain a smooth radial potential $W$ (Section~\ref{sec:ex-potential}).
+\item Identify the closed orbits $\cZ$ and verify that $\nu$ is a Rajchman measure (Section~\ref{sec:ex-orbits}).
+\end{enumerate}
+Rajchman measures on very thin sets are also constructed in \cite{Bluhm}; because we need explicit control over the gaps of $E$ in Stage~2, we give a self-contained construction here.
+
+\subsection{A thin Rajchman measure}\label{sec:ex-cantor}
+
+Set $\eps_n=2^{-2^n}$ and $M_n=4^{n-2}$ for $n\ge2$. Then $\eps_2=\frac1{16}$, while $\eps_{n+1}=\eps_n^2$ and $M_{n+1}=4M_n$.
+
+\begin{lemma}\label{lem:ex-cantor}
+There exist compact sets $[0,\frac1{16}]=E_2\supset E_3\supset\cdots$ and a probability measure $\lambda$ supported on $E=\bigcap_nE_n$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each set $E_n$ is the union of $M_n$ disjoint closed intervals of length $\eps_n$, and each of these intervals contains exactly four intervals of $E_{n+1}$.
+\item Every interval $I$ of $E_n$ has measure $\lambda(I)=1/M_n$. In particular, $\lambda$ has no atoms.
+\item The measure $\lambda$ is a Rajchman measure.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We construct the sets $E_n$ randomly, show that the Fourier transforms of the uniform measures $\lambda_n$ on $E_n$ form a Cauchy sequence on $\Z$ almost surely, and then extend the decay from integer frequencies to all real frequencies.
+
+\emph{Construction.} Given $E_n$, divide each of its $M_n$ intervals into four \emph{cells} of equal length $\ell_n=\eps_n/4$. Inside each cell $[c,c+\ell_n]$, pick a subinterval $[a,a+\eps_{n+1}]$ by choosing $a$ uniformly at random in $[c,c+\ell_n-\eps_{n+1}]$; this is possible because $\eps_{n+1}/\ell_n=4\eps_n\le\frac14$. All choices across cells and generations are independent. Let $E_{n+1}$ be the union of the $M_{n+1}$ chosen intervals. Because intervals in neighboring cells share an endpoint with probability $0$, property (i) holds almost surely. Let $\lambda_n$ be the uniform probability measure on $E_n$, which assigns mass $1/M_n$ to each interval of $E_n$.
+
+\emph{The mean of one step.} Fix $E_n$ and let $\lambda_n'$ be the conditional expectation of $\lambda_{n+1}$ given $E_n$. On a single cell $C=[c,c+\ell_n]$, averaging the uniform probability measure on $[a,a+\eps_{n+1}]$ over $a$ yields a probability measure on $C$ whose density $f$ satisfies $f\le(\ell_n-\eps_{n+1})^{-1}$. Therefore,
+\[
+ \int_C\Bigabs{f-\frac1{\ell_n}}\dd x=2\int_C\Bigl(f-\frac1{\ell_n}\Bigr)_+\dd x
+ \le2\ell_n\Bigl(\frac1{\ell_n-\eps_{n+1}}-\frac1{\ell_n}\Bigr)=\frac{2\eps_{n+1}}{\ell_n-\eps_{n+1}}
+ \le\frac83\,\frac{\eps_{n+1}}{\ell_n}\le16\,\eps_n.
+\]
+Since both $\lambda_n$ and $\lambda_{n+1}$ give each cell the mass $1/M_{n+1}$, summing over all cells shows that the total variation of $\lambda_n'-\lambda_n$ is at most $16\eps_n$. Hence
+\begin{equation}\label{eq:ex-mean}
+ \sup_{\xi\in\R}\bigabs{\widehat{\lambda_n'}(\xi)-\widehat{\lambda_n}(\xi)}\le16\,\eps_n.
+\end{equation}
+
+\emph{The fluctuation of one step.} Fix $E_n$ and $\xi\in\R$, and write $M=M_{n+1}$. Then $\widehat{\lambda_{n+1}}(\xi)$ is a sum of $M$ independent random variables, one per cell, each of modulus at most $1/M$. Its real part is a sum of $M$ independent real variables taking values in $[-1/M,1/M]$, so Hoeffding's inequality bounds the probability that it deviates from its mean by at least $t$ by $2\exp\bigl(-2t^2/(M(2/M)^2)\bigr)=2\exp(-Mt^2/2)$. The same bound holds for the imaginary part, giving
+\[
+ \mathbb P\bigl(\,\bigabs{\widehat{\lambda_{n+1}}(\xi)-\widehat{\lambda_n'}(\xi)}\ge2t\,\big|\,E_n\bigr)\le4\,\ee^{-Mt^2/2}.
+\]
+Take $t=4\cdot2^{-n/2}$. Since $M=4^{n-1}$, we have $Mt^2/2=2^{n+1}$. Set $\Lambda_n=2^n/\eps_{n+1}=2^n2^{2^{n+1}}$. Because there are at most $3\Lambda_n$ integers $\xi$ with $\abs\xi\le\Lambda_n$, the probability that
+\begin{equation}\label{eq:ex-fluct}
+ \bigabs{\widehat{\lambda_{n+1}}(\xi)-\widehat{\lambda_n'}(\xi)}\le8\cdot2^{-n/2}\qquad
+ \text{for all }\xi\in\Z\text{ with }\abs\xi\le\Lambda_n
+\end{equation}
+fails is at most $12\cdot2^n\,2^{2^{n+1}}\ee^{-2^{n+1}}=12\cdot2^n(2/\ee)^{2^{n+1}}$. This is summable over $n$, so by the Borel--Cantelli lemma, \eqref{eq:ex-fluct} holds almost surely for all $n\ge n_0$, where $n_0$ is a random index.
+
+\emph{High frequencies.} The uniform probability measure on an interval of length $\eps$ has Fourier transform bounded in modulus by $2/(\eps\abs\xi)$. Thus, for $\abs\xi>\Lambda_n$, both $\abs{\widehat{\lambda_{n+1}}(\xi)}$ and $\abs{\widehat{\lambda_n}(\xi)}$ are at most $2/(\eps_{n+1}\Lambda_n)=2\cdot2^{-n}$.
+
+\emph{The limit on the integers.} Fix one realization for which (i) holds for all $n$ and \eqref{eq:ex-fluct} holds for all $n\ge n_0$. Combining \eqref{eq:ex-mean}, \eqref{eq:ex-fluct}, and the high-frequency bound yields
+\begin{equation}\label{eq:ex-cauchy}
+ \sup_{\xi\in\Z}\bigabs{\widehat{\lambda_{n+1}}(\xi)-\widehat{\lambda_n}(\xi)}\le16\,\eps_n+8\cdot2^{-n/2}+4\cdot2^{-n}
+ \qquad(n\ge n_0).
+\end{equation}
+For $n\ge m$, both $\lambda_n$ and $\lambda_m$ assign mass $1/M_m$ to each interval of $E_m$, so $\abs{\int f\dd\lambda_n-\int f\dd\lambda_m}\le\sup_{\abs{x-y}\le\eps_m}\abs{f(x)-f(y)}$ for every continuous function $f$. Thus $\lambda_n$ converges weakly to a probability measure $\lambda$ supported on $E=\bigcap_nE_n$. For any interval $I$ of $E_m$, closedness gives $\lambda(I)\ge\limsup_{n\to\infty}\lambda_n(I)=1/M_m$. Since the $M_m$ intervals of $E_m$ are disjoint and $\lambda$ has total mass $1$, equality $\lambda(I)=1/M_m$ must hold for each of them, proving (ii). In addition, \eqref{eq:ex-cauchy} implies that $\widehat{\lambda_n}\to\widehat\lambda$ uniformly on $\Z$. Since each $\widehat{\lambda_n}$ vanishes at infinity, we obtain $\widehat\lambda(j)\to0$ for integers $j$ as $\abs j\to\infty$.
+
+\emph{From integers to real frequencies.} Choose a smooth cutoff $\chi_1\in C_c^\infty((-1,1))$ that equals $1$ on $[0,\frac1{16}]$. For each $\theta\in[0,1]$, expand $\chi_1(x)\ee^{-\ii\theta x}$ for $\abs x\le\pi$ in a Fourier series $\sum_{j\in\Z}c_j(\theta)\ee^{-\ii jx}$. Integrating by parts twice gives $\abs{c_j(\theta)}\le A(1+j^2)^{-1}$ for a constant $A$ depending only on $\chi_1$. Since $\lambda$ is supported on $[0,\frac1{16}]$, we have for every $m\in\Z$,
+\begin{gather*}
+ \widehat\lambda(m+\theta)=\int\chi_1(x)\,\ee^{-\ii\theta x}\ee^{-\ii mx}\dd\lambda(x)
+ =\sum_{j\in\Z}c_j(\theta)\,\widehat\lambda(m+j),\\
+ \sup_{0\le\theta\le1}\abs{\widehat\lambda(m+\theta)}\le\sum_{j\in\Z}\frac{A\,\abs{\widehat\lambda(m+j)}}{1+j^2}.
+\end{gather*}
+Since $\abs{\widehat\lambda}\le1$ and $\widehat\lambda(m+j)\to0$ as $\abs m\to\infty$ for each fixed $j$, dominated convergence shows that the right-hand side tends to $0$ as $\abs m\to\infty$. This establishes (iii).
+\end{proof}
+
+\subsection{A smooth function with a fat critical set}\label{sec:ex-function}
+
+Next we construct a smooth monotone function $k$ whose derivative vanishes on a compact set $K$ of Lebesgue measure $1$, and which pushes Lebesgue measure on $K$ forward to the Rajchman measure $\lambda$.
+
+\begin{lemma}\label{lem:ex-function}
+Let $\lambda$ be the measure of Lemma~\ref{lem:ex-cantor}. There exist a number $\ell\in(1,\infty)$, a non-decreasing function $k\in C^\infty(\R)$, and a compact set $K\subset[0,\ell]$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The derivative $k'$ vanishes on $K$ and outside $[0,\ell]$, and $0,\ell\in K$.
+\item The complement $[0,\ell]\setminus K$ is a countable union of disjoint open intervals; on each of them, $k'>0$, and $k'$ is strictly increasing on the first half and strictly decreasing on the second half.
+\item The set $K$ has Lebesgue measure $1$, and the pushforward of $\ind_K\dd y$ under $k$ is $\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first count and bound the complementary gaps of $E$. Then we define a measure $m$ combining $\lambda$ on $E$ with smooth measures on the gaps, let $G$ be its distribution function, and set $k=G^{-1}$.
+
+\emph{The gaps.} Set $e_-=\min E$ and $e_+=\max E$. Since $\abs E\le\abs{E_n}=M_n\eps_n\to0$, the Cantor set $E$ has Lebesgue measure $0$. Let $U=(a_U,b_U)$ be a connected component of $[e_-,e_+]\setminus E$; then $a_U,b_U\in E$. Let $n=n(U)$ be the largest integer such that $a_U$ and $b_U$ belong to the same interval $I$ of $E_n$, which exists because $\eps_n\to0$. Then the gap length satisfies $\delta_U:=b_U-a_U\le\eps_{n(U)}$. Inside $I$, the points $a_U$ and $b_U$ lie in two different intervals of $E_{n+1}$, and these two intervals must be neighbors because every interval of $E_{n+1}$ meets $E$ while $U$ does not. Since each interval $I$ of $E_n$ contains four intervals of $E_{n+1}$, there are three pairs of neighbors in $I$. Hence
+\begin{equation}\label{eq:ex-gaps}
+ \#\{U:\ n(U)=n\}\le3M_n=3\cdot4^{n-2},\qquad\delta_U\le\eps_n=2^{-2^n}\quad\text{whenever }n(U)=n.
+\end{equation}
+
+\emph{Definition of $k$.} Let $\beta\in C^\infty(\R)$ equal $0$ on $(-\infty,0]$ and $1$ on $[1,\infty)$, with $\beta'(t)=c\,\ee^{-1/(t(1-t))}$ on $(0,1)$ (where $c$ normalizes $\int_0^1\beta'=1$). Then $\beta'>0$ on $(0,1)$, strictly increasing on $(0,\frac12]$ and strictly decreasing on $[\frac12,1)$. For each gap $U=(a_U,b_U)$, let $\eta_U$ be the pushforward of Lebesgue measure on $[0,1]$ under $t\mapsto a_U+\delta_U\beta(t)$. Then $\eta_U$ is a non-atomic probability measure on $[a_U,b_U]$ that assigns positive mass to every non-empty open subinterval. Define
+\[
+ m=\lambda+\sum_U8^{-n(U)}\eta_U,\qquad\ell=m(\R)=1+\sum_U8^{-n(U)}.
+\]
+By \eqref{eq:ex-gaps}, we have $1<\ell<\infty$. The measure $m$ is supported on $[e_-,e_+]$ and has no atoms. Also, every non-empty open subinterval of $[e_-,e_+]$ intersects a gap (since $\abs E=0$) and therefore has positive $m$-measure. As a result, $G(x)=m((-\infty,x])$ is a homeomorphism from $[e_-,e_+]$ onto $[0,\ell]$, and the pushforward of $m$ under $G$ is Lebesgue measure on $[0,\ell]$.
+
+Now define
+\[
+ k=G^{-1}\text{ on }[0,\ell],\qquad k=e_-\text{ on }(-\infty,0],\qquad k=e_+\text{ on }[\ell,\infty),\qquad K=G(E).
+\]
+Then $K$ is compact and contains $0=G(e_-)$ and $\ell=G(e_+)$. Since $\eta_U(E)=0$ for every gap $U$, we have $\lambda=\ind_Em$, so the pushforward of $\lambda$ under $G$ is $\ind_K\dd y$. Equivalently, the pushforward of $\ind_K\dd y$ under $k$ is $\lambda$, which proves (iii). The complement $[0,\ell]\setminus K$ is the disjoint union of the open intervals $G(U)$, each of length $8^{-n(U)}$.
+
+\emph{Smoothness.} Write $y_U=G(a_U)$. We claim that
+\begin{equation}\label{eq:ex-k}
+ k(y)=e_-+\sum_U\delta_U\,\beta\bigl(8^{n(U)}(y-y_U)\bigr)\qquad\text{for all }y\in\R.
+\end{equation}
+If $y=G(x)$ with $x\in E$, then the terms with $U\subset(-\infty,x)$ equal $\delta_U$ and all other terms vanish; their sum is $x-e_-$ because $\abs E=0$. If $x$ lies in a gap $V$, the same reasoning shows that the sum over all $U\ne V$ equals $a_V-e_-$, while by the definition of $\eta_V$ we have $G(a_V+\delta_V\beta(t))=y_V+8^{-n(V)}t$ for $0\le t\le1$, so the term $U=V$ equals $x-a_V$. For $y<0$ and $y>\ell$, the identity \eqref{eq:ex-k} is immediate.
+
+To check smoothness, observe that the $j$-th derivative of the term indexed by $U$ in \eqref{eq:ex-k} is bounded by $\delta_U8^{jn(U)}\sup\abs{\beta^{(j)}}$. By \eqref{eq:ex-gaps}, the sum of these bounds over all $U$ is at most
+\[
+ \sup\abs{\beta^{(j)}}\sum_{n\ge2}3\cdot4^{n-2}\,2^{-2^n}\,8^{jn}<\infty.
+\]
+Hence the series \eqref{eq:ex-k} converges uniformly together with all its derivatives, so $k\in C^\infty(\R)$. The derivative of the $U$-th term is positive on $G(U)$ (where it is a rescaled copy of $\beta'$) and $0$ elsewhere. This proves (i) and (ii).
+\end{proof}
+
+\subsection{Radial potentials with a prescribed angle}\label{sec:ex-potential}
+
+We now construct a smooth radial potential $W$ whose deflection angle $\Theta(L)$ is constant and equal to a rational multiple of $\pi$ on an affine copy of $K$, while remaining strictly monotone on all complementary intervals.
+
+\emph{Notation.} For a radial function $W>0$ on $\R^d$, we write $W(r)$ for its value at $\abs x=r$, and set
+\[
+ w(t)=r^2W(r),\qquad r=\ee^t,\quad t\in\R.
+\]
+We call $W$ \emph{admissible} if $W$ is smooth on $\R^d$ with $w(t)\to0$ as $t\to\pm\infty$, and there is a point $t_m\in\R$ such that $w'>0$ on $(-\infty,t_m)$ and $w'<0$ on $(t_m,\infty)$, with $w''(t_m)<0$. Let $L_m>0$ be defined by $L_m^2=w(t_m)$. For $0<L<L_m$, let $t_-(L)<t_m<t_+(L)$ be the two solutions of $w(t)=L^2$, and set
+\begin{equation}\label{eq:ex-Theta}
+ \Theta(L)=\int_{t_-(L)}^{t_+(L)}\frac{L\dd t}{\sqrt{w(t)-L^2}}.
+\end{equation}
+
+To see that $\Theta$ is smooth, it is convenient to introduce a new coordinate. By Taylor's formula, $L_m^2-w(t)=(t-t_m)^2b(t)$ for a smooth function $b>0$. Thus $z(t)=(t-t_m)\sqrt{b(t)}$ is smooth and satisfies $w=L_m^2-z^2$. We also have $z'>0$ everywhere: at $t_m$ we have $z'(t_m)=\sqrt{b(t_m)}>0$, and for $t\ne t_m$ we have $z'=-w'/(2z)>0$. Hence $z$ maps $\R$ diffeomorphically onto $(-L_m,L_m)$. Writing $t(z)$ for the inverse function and substituting $z=R\sin\alpha$ with $R=\sqrt{L_m^2-L^2}$, we obtain
+\begin{equation}\label{eq:ex-smooth}
+ \int_{t_-(L)}^{t_+(L)}\frac{f(t)\dd t}{\sqrt{w(t)-L^2}}
+ =\int_{-\pi/2}^{\pi/2}f\bigl(t(R\sin\alpha)\bigr)\,t'(R\sin\alpha)\dd\alpha\qquad\text{for all }f\in C(\R).
+\end{equation}
+In particular, $\Theta$ is smooth on $(0,L_m)$, and it is real analytic there whenever $w$ is real analytic.
+
+\emph{The unperturbed potential.} Take $W_0(r)=(1+r^2)^{-3/2}$; we attach the subscript $0$ to the corresponding functions $w_0$ and $\Theta_0$ (while $L_0$ retains its earlier meaning from $\rho=L_0W^{d/2}$). A direct calculation gives
+\[
+ w_0=\frac{r^2}{(1+r^2)^{3/2}},\quad w_0'=\frac{2-r^2}{1+r^2}\,w_0,\quad w_0''(t_m)=-\tfrac43L_m^2,\quad
+ \ee^{2t_m}=2,\quad L_m^2=2\cdot3^{-3/2}.
+\]
+Thus $W_0$ is admissible and $\Theta_0$ is real analytic on $(0,L_m)$.
+
+We check that $\Theta_0$ is not constant by comparing its limits at $L_m$ and $0$. As $L\to L_m$, we have $R\to0$, so \eqref{eq:ex-smooth} gives $\Theta_0(L)\to\pi L_mt'(0)$. Since $z'(t_m)^2=-w_0''(t_m)/2=\frac23L_m^2$, this limit is $\pi\sqrt{3/2}$. As $L\to0$, we use $t'(z)=2z/(-w_0'(t))$ and $w_0=L_m^2-z^2$. Because $w_0'/w_0$ tends to $2$ as $t\to-\infty$ and to $-1$ as $t\to+\infty$, the function $q(z)=(L_m^2-z^2)t'(z)$ is bounded and tends to $L_m$ as $z\to-L_m$ and to $2L_m$ as $z\to L_m$. Hence
+\[
+ \Theta_0(L)=\int_{-\pi/2}^{\pi/2}\frac{L\,q(R\sin\alpha)\dd\alpha}{L_m^2\cos^2\alpha+L^2\sin^2\alpha}
+ \ \longrightarrow\ \frac\pi2(1+2)=\frac{3\pi}2\qquad\text{as }L\to0,
+\]
+where we used $\int_0^{\pi/2}LL_m(L_m^2\cos^2\alpha+L^2\sin^2\alpha)^{-1}\dd\alpha=\frac\pi2$ together with the concentration of this integral near $\alpha=\frac\pi2$ as $L\to0$. Since $\pi\sqrt{3/2}\ne\frac{3\pi}2$, the function $\Theta_0$ is not constant.
+
+\emph{The prescribed angle.} Because $\Theta_0$ is real analytic and not constant, there is an open interval on which $\Theta_0'\ne0$. Its image contains a rational multiple of $\pi$, so there exist $L_*\in(0,L_m)$ and coprime integers $\mathsf m,\mathsf n\ge1$ such that
+\[
+ \Theta_0(L_*)=\theta_0:=\pi\,\mathsf m/\mathsf n,\qquad\Theta_0'(L_*)\ne0.
+\]
+Choose $\eta_0\in(0,1]$ such that $[L_*-2\eta_0,L_*+2\eta_0]\subset(0,L_m)$ and $\Theta_0'\ne0$ on this interval. Fix an even smooth function $\chi_0$ such that $\chi_0=1$ on $[-1,1]$ and $\chi_0=0$ outside $(-2,2)$, with $\chi_0$ strictly decreasing on $[1,2]$. For $0<\eta\le\eta_0$ and $a>0$, set
+\begin{gather*}
+ I_0=[L_*-\eta,L_*+\eta],\qquad I_1=[L_*-2\eta,L_*+2\eta],\\
+ \chi(L)=\chi_0\Bigl(\frac{L-L_*}\eta\Bigr),\qquad
+ \widetilde k(L)=a\,k\Bigl(\ell\,\frac{L-L_*+\eta}{2\eta}\Bigr),
+\end{gather*}
+and let $\widetilde K\subset I_0$ be the image of $K$ under the affine bijection from $[0,\ell]$ onto $I_0$. We will choose $\eta$ small and then $a=a(\eta)$ small. By Lemma~\ref{lem:ex-function}(i), the convex hull of $\widetilde K$ is precisely $I_0$, and $\widetilde k'=0$ on $\widetilde K$ and outside $I_0$. We aim to realize the deflection angle
+\begin{equation}\label{eq:ex-prescribed}
+ \Theta=\Theta_0+\vartheta,\qquad
+ \vartheta:=\chi\,(\theta_0-\Theta_0)-\frac{\widetilde k'}{2\mathsf n}\in C_c^\infty\bigl((0,L_m)\bigr),\qquad\supp\vartheta\subset I_1.
+\end{equation}
+
+\begin{lemma}\label{lem:ex-potential}
+If $\eta$ and $a$ are chosen sufficiently small, then there exists an admissible radial potential $W$ with the same maximum value $L_m$ whose deflection angle is given by \eqref{eq:ex-prescribed}. The associated density $\rho=L_0W^{d/2}$ is smooth, bounded, and strictly positive, with $\sqrt\rho\in H^1(\R^d)$.
+\end{lemma}
+
+\begin{proof}
+We solve for the perturbation of $W_0$ by Abel inversion on the outer branch $r\ge r_m$, verify that the resulting radial reparameterization $\psi$ is a diffeomorphism when $\eta$ and $a$ are small, and then check the decay and regularity of $\rho$.
+
+\emph{Abel inversion.} Define $g(s)=\vartheta(\sqrt s)/\sqrt s$ for $s>0$ and $g(s)=0$ for $s\le0$. Then $g\in C_c^\infty(\R)$ is supported in $[(L_*-2\eta)^2,(L_*+2\eta)^2]\subset(0,L_m^2)$. Set
+\begin{equation}\label{eq:ex-Q}
+ Q(s)=\frac2\pi\int_0^\infty g(s+v^2)\dd v\qquad(s\in\R).
+\end{equation}
+The function $Q$ is smooth and vanishes for $s\ge(L_*+2\eta)^2$. For $L>0$, substituting $s=L^2+u^2$ and passing to polar coordinates in the quadrant $u,v>0$ gives
+\begin{equation}\label{eq:ex-abel}
+\begin{aligned}
+ -\int_{L^2}^\infty\frac{L\,Q'(s)\dd s}{\sqrt{s-L^2}}&=-2L\int_0^\infty Q'(L^2+u^2)\dd u
+ =-\frac{4L}\pi\int_0^\infty\!\!\int_0^\infty g'(L^2+u^2+v^2)\dd u\dd v\\
+ &=-2L\int_0^\infty g'(L^2+R^2)\,R\dd R=L\,g(L^2)=\vartheta(L).
+\end{aligned}
+\end{equation}
+
+\emph{Making $Q'$ small.} In this paragraph, $A$ denotes a constant depending only on $\Theta_0,L_*,\eta_0,\chi_0$. On $I_1$ we have $\abs{\Theta_0-\theta_0}\le A\eta$ and $\abs{\chi'}\le A/\eta$, so the derivative of $\chi(\theta_0-\Theta_0)$ is bounded by $A$. For a given $\eta$, choose $a$ small enough that $\abs{\widetilde k'}+\abs{\widetilde k''}\le1$; then $\abs\vartheta+\abs{\vartheta'}\le A$. On $\supp g$ we have $s\ge(L_*-2\eta_0)^2>0$, so $g'(s)=\frac1{2s}\vartheta'(\sqrt s)-\frac12s^{-3/2}\vartheta(\sqrt s)$ satisfies $\abs{g'}\le A$.
+
+Because $\supp g$ lies in an interval of length $8L_*\eta$, the set of $v>0$ for which $s+v^2\in\supp g$ has measure at most $(8L_*\eta)^{1/2}$ (using $\sqrt{x+y}-\sqrt x\le\sqrt y$). Differentiating \eqref{eq:ex-Q} therefore gives $\abs{Q'}\le A\eta^{1/2}$. Since $\abs{w_0'}\le2w_0\le2L_m^2$, we can fix $\eta$ and then $a$ so small that
+\begin{equation}\label{eq:ex-half}
+ \abs{Q'(w_0(t))\,w_0'(t)}\le\tfrac12\qquad\text{for all }t\in\R.
+\end{equation}
+
+\emph{Constructing the potential.} Let $r_m=\ee^{t_m}$ and define
+\[
+ \psi(r)=r\quad(0\le r\le r_m),\qquad\psi(r)=r\,\ee^{Q(w_0(\log r))}\quad(r\ge r_m).
+\]
+Near $r=r_m$ we have $w_0>(L_*+2\eta)^2$, so $Q(w_0(\log r))=0$ and $\psi(r)=r$ there; hence $\psi$ is smooth. By \eqref{eq:ex-half}, the derivative of $\log\psi$ with respect to $t=\log r$ lies in $[\frac12,\frac32]$. Since $Q$ is bounded, $\psi(r)\to\infty$ as $r\to\infty$, so $\psi$ is a diffeomorphism of $(0,\infty)$. We now define $W$ by
+\begin{equation}\label{eq:ex-W}
+ \psi(r)^2\,W(\psi(r))=r^2W_0(r)\qquad(r>0).
+\end{equation}
+Then $W=W_0$ on a ball of radius larger than $r_m$, so $W$ is smooth and strictly positive on $\R^d$. Its associated function $w$ satisfies $w(\log\psi(\ee^t))=w_0(t)$, which shows that $W$ is admissible with the same $t_m$ and $L_m$.
+
+\emph{Computing the angle.} Substituting $\log\psi(\ee^t)$ for $t$ in \eqref{eq:ex-Theta} and letting $t_\pm$ denote the turning points for $W_0$, the Jacobian of the substitution is $1$ for $t\le t_m$ and $1+Q'(w_0)w_0'$ for $t\ge t_m$. Thus the deflection angle of $W$ is
+\[
+ \Theta_0(L)+\int_{t_m}^{t_+(L)}\frac{L\,Q'(w_0(t))\,w_0'(t)}{\sqrt{w_0(t)-L^2}}\dd t
+ =\Theta_0(L)-\int_{L^2}^{L_m^2}\frac{L\,Q'(s)}{\sqrt{s-L^2}}\dd s=\Theta_0(L)+\vartheta(L),
+\]
+where we changed variables via $s=w_0(t)$ (which decreases on $[t_m,\infty)$) and applied \eqref{eq:ex-abel} together with $Q'=0$ on $[L_m^2,\infty)$.
+
+\emph{Regularity of the density.} Because $W_0(r)\le r^{-3}$ and $\log(\psi(r)/r)$ is bounded, \eqref{eq:ex-W} yields $W(r)\le A(1+r)^{-3}$ for a constant $A$ depending on $d$ and the construction. Hence $\rho$ is bounded, and $\int\rho\le A\int_0^\infty(1+r)^{-3d/2}r^{d-1}\dd r<\infty$. Differentiating \eqref{eq:ex-W}, the logarithmic derivative of $W$ with respect to $\log r$ at $\psi(\ee^t)$ is
+\[
+ \frac{w_0'(t)}{w_0(t)}\cdot\frac{\dd t}{\dd\log\psi}-2,
+\]
+which is bounded because $\abs{w_0'}\le2w_0$ and $\dd t/\dd\log\psi\le2$. As a result, we have
+$\abs{\nabla\sqrt\rho}=\frac d4\sqrt\rho\,\abs{\nabla\log W}\le A\sqrt\rho$ for $\abs x\ge1$, while $\nabla\sqrt\rho$ is bounded on $\{\abs x\le1\}$. Thus $\sqrt\rho\in H^1(\R^d)$.
+\end{proof}
+
+\subsection{The closed orbits}\label{sec:ex-orbits}
+
+We now have all the ingredients needed to prove Theorem~\ref{thm:converse}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:converse}]
+Let $W$ and $\rho$ be the potential and density from Lemma~\ref{lem:ex-potential}, with $\eta$ and $a$ fixed. For $(x,p)\in\Sigma$, let $L=\abs{x\wedge p}$ be the angular momentum and $r=\abs x$; then $L^2\le r^2\abs p^2=r^2W(r)\le L_m^2$.
+
+\emph{The distribution of $L$.} For $x\ne0$, write $p=\sqrt{W(x)}\,\zeta$ with $\zeta\in\Sph^{d-1}$, so that $\dd\sigma=\frac12W^{d/2-1}\dd x\dd\zeta$. Let $\alpha\in[0,\pi]$ be the angle between $x$ and $p$; then $L=r\sqrt W\sin\alpha$. For every Borel function $f\ge0$ (allowing both sides to be infinite),
+\begin{align}
+ \int_\Sigma f(L)\dd\sigma
+ &=\tfrac12\abs{\Sph^{d-1}}\abs{\Sph^{d-2}}\int_0^\infty\!\!\int_0^\pi f(r\sqrt W\sin\alpha)\,(\sin\alpha)^{d-2}
+ \,W^{d/2-1}r^{d-1}\dd\alpha\dd r\notag\\
+ &=\abs{\Sph^{d-1}}\abs{\Sph^{d-2}}\int_0^{L_m}f(L)\,L^{d-2}\,\per_r(L)\dd L,\label{eq:ex-sigmaL}\\
+ \per_r(L)&=\int_{t_-(L)}^{t_+(L)}\frac{\ee^{2t}\dd t}{\sqrt{w(t)-L^2}},\label{eq:ex-taur}
+\end{align}
+with the convention $\abs{\Sph^0}=2$. The second equality follows from $\dd L=r\sqrt W\cos\alpha\dd\alpha$, the relation $r\sqrt W\abs{\cos\alpha}=\sqrt{r^2W-L^2}$ (with two values of $\alpha$ contributing to each $L$), Tonelli's theorem, and $r\dd r=\ee^{2t}\dd t$. By \eqref{eq:ex-smooth}, the radial period $\per_r$ is continuous and strictly positive on $(0,L_m)$. As a result, \eqref{eq:ex-sigmaL} implies that \emph{if $N\subset[0,L_m]$ has Lebesgue measure $0$, then $\sigma\{L\in N\}=0$.}
+
+\emph{Characterizing closed orbits.} Fix $0<L<L_m$. The orbit lies in a plane, where polar coordinates $(r,\varphi)$ satisfy $\dot r=2p_r$ and $\dot\varphi=2L/r^2$, with $p_r^2=W-L^2/r^2$. Thus $r$ oscillates between $\ee^{t_-(L)}$ and $\ee^{t_+(L)}$. One full radial oscillation takes time $2\int\dd r/(2\abs{p_r})=\per_r(L)$, during which $\varphi$ advances by $2\int L\,(r^2\abs{p_r})^{-1}\dd r=2\Theta(L)$. Because $w'(t_\pm(L))\ne0$, the turning points are simple, so $(r,p_r)$ traces a simple closed curve in time $\per_r(L)$ and returns to its initial value only at integer multiples of $\per_r(L)$. Hence the orbit is closed if and only if $j\Theta(L)\in\pi\Z$ for some integer $j\ge1$, that is, $\Theta(L)\in\pi\Q$; and if $j$ is the smallest such integer, then the least period is $j\per_r(L)$.
+
+\emph{Identifying the closed-orbit angular momenta.} We claim that, up to a countable set, $\{L\in(0,L_m):\Theta(L)\in\pi\Q\}$ coincides with $\widetilde K$. We check this region by region:
+\begin{itemize}[leftmargin=1.5em]
+\item On $(0,L_m)\setminus I_1$, we have $\Theta=\Theta_0$. Because $\Theta_0$ is real analytic and not constant on $(0,L_m)$, it takes each value at most countably many times, so $\Theta(L)\in\pi\Q$ for only countably many $L$.
+\item On $I_1\setminus I_0$, we have $\widetilde k'=0$, so $\Theta-\theta_0=(1-\chi)(\Theta_0-\theta_0)$. Moving away from $I_0$ along either component of $I_1\setminus I_0$, the factor $1-\chi$ is non-negative and strictly increasing; meanwhile $\Theta_0-\theta_0$ has constant sign and $\abs{\Theta_0-\theta_0}$ is positive and strictly increasing, since $\Theta_0'\ne0$ on $I_1$ and $\Theta_0(L_*)=\theta_0$. Hence their product is strictly monotone, so $\Theta$ is injective on each component and hits $\pi\Q$ at most countably often.
+\item On $I_0$, we have $\chi=1$, so $\Theta=\theta_0-\widetilde k'/(2\mathsf n)$. By Lemma~\ref{lem:ex-function}(ii), $I_0\setminus\widetilde K$ is a countable union of open intervals on each of which $\widetilde k'$ is strictly monotone, so again only countably many $L$ satisfy $\Theta(L)\in\pi\Q$.
+\item On $\widetilde K$, we have $\widetilde k'=0$, and hence $\Theta=\theta_0=\pi\mathsf m/\mathsf n$.
+\end{itemize}
+
+Since the orbits with $L\in\{0,L_m\}$ or with $L$ in a countable set have $\sigma$-measure $0$, it follows that up to a $\sigma$-null set,
+\begin{equation}\label{eq:ex-Z}
+ \cZ=\{(x,p)\in\Sigma:\ L\in\widetilde K\},\qquad\per=\mathsf n\,\per_r(L)\quad\text{on }\cZ,
+\end{equation}
+because $\mathsf m$ and $\mathsf n$ are coprime. By Lemma~\ref{lem:ex-function}(iii), $\abs{\widetilde K}=2\eta/\ell>0$. Since the density $L^{d-2}\per_r(L)$ is strictly positive on $(0,L_m)$, \eqref{eq:ex-sigmaL} gives $\sigma(\cZ)>0$.
+
+\emph{Computing the action.} Take $L\in\widetilde K$. During one least period, the radius completes $\mathsf n$ oscillations and the angle increases by $2\mathsf n\Theta=2\pi\mathsf m$. Since $p\cdot\dd x=p_r\dd r+L\dd\varphi$, the action is $\act=F(L)$, where
+\[
+ F(L):=\mathsf n\,J(L)+2\pi\mathsf mL,\qquad
+ J(L):=2\int_{t_-(L)}^{t_+(L)}\sqrt{w(t)-L^2}\dd t=2\int_\R\sqrt{(w(t)-L^2)_+}\dd t.
+\]
+The function $F$ is defined on all of $(0,L_m)$. For each fixed $t\in\R$, the map $L\mapsto\sqrt{(w(t)-L^2)_+}$ is continuous, non-increasing, and absolutely continuous on compact subintervals of $(0,L_m)$, with derivative $-L(w(t)-L^2)^{-1/2}$ where $L^2<w(t)$ and $0$ where $L^2>w(t)$. Tonelli's theorem therefore yields $J(L_2)-J(L_1)=-2\int_{L_1}^{L_2}\Theta(L)\dd L$, and since $\Theta$ is continuous, we have $J'=-2\Theta$. On $I_0$, this gives
+\[
+ F'(L)=-2\mathsf n\Theta(L)+2\pi\mathsf m=-2\mathsf n\Bigl(\theta_0-\frac{\widetilde k'(L)}{2\mathsf n}\Bigr)+2\pi\mathsf m=\widetilde k'(L).
+\]
+Since $I_0$ is an interval, there is a constant $s_0$ such that $F=s_0+\widetilde k$ on $I_0$. By \eqref{eq:ex-Z}, we conclude that
+\begin{equation}\label{eq:ex-action}
+ \act=s_0+\widetilde k(L)\qquad\sigma\text{-almost everywhere on }\cZ.
+\end{equation}
+Notice in particular that the actions of almost all closed orbits are bounded below by a positive constant, since $F$ is continuous and satisfies $F(L)\ge2\pi\mathsf mL>0$ on the compact interval $I_0$.
+
+\emph{Verifying the Rajchman property.} On $\cZ$ we have $\omega=2\pi/(\mathsf n\per_r(L))$. Combining \eqref{eq:ex-sigmaL}, \eqref{eq:ex-Z}, and \eqref{eq:ex-action}, we see that $\nu$ is the pushforward of the measure
+\[
+ f(L)\,\ind_{\widetilde K}(L)\dd L,\qquad
+ f(L)=\abs{\Sph^{d-1}}\abs{\Sph^{d-2}}\,\frac{4\pi^2}{\mathsf n^2}\,\frac{L^{d-2}}{\per_r(L)},
+\]
+under the map $L\mapsto s_0+\widetilde k(L)$. Because $f$ is continuous on the compact interval $I_0\subset(0,L_m)$, there is a constant $A$ (depending on $d$ and $W$) such that $f\le A$ on $I_0$.
+
+Let $\nu_1$ be the pushforward of $\ind_{\widetilde K}\dd L$ under the same map. Since $\widetilde k(L)=a\,k(y)$ with $y=\ell(L-L_*+\eta)/(2\eta)$, Lemma~\ref{lem:ex-function}(iii) shows that $\nu_1$ is $2\eta/\ell$ times the pushforward of $\lambda$ under $x\mapsto s_0+ax$. Hence
+\[
+ \widehat{\nu_1}(\xi)=\frac{2\eta}\ell\,\ee^{-\ii\xi s_0}\,\widehat\lambda(a\xi)\ \longrightarrow\ 0\qquad\text{as }\abs\xi\to\infty,
+\]
+so $\nu_1$ is a Rajchman measure. Because $0\le\nu\le A\nu_1$, the Radon--Nikodym theorem yields $\nu=b\,\nu_1$ for a Borel function $0\le b\le A$. As shown at the start of the proof of Theorem~\ref{thm:criterion}(a), multiplying a Rajchman measure by an $L^1$ weight preserves the Rajchman property, so $\nu$ is a Rajchman measure as well. Theorem~\ref{thm:criterion}(a) now applies to $\rho$ and completes the proof.
+\end{proof}
+
+\begin{remark}[Total mass]\label{rem:ex-mass}
+The total mass $\int\rho$ can be prescribed arbitrarily. For any $c>0$, the rescaled density $\rho(x/c)$ has mass $c^d\int\rho$ and potential $W(x/c)$. The map $(x,p)\mapsto(cx,p)$ transports the Hamiltonian orbits, multiplying both $\act$ and $\per$ by $c$. Thus $\nu$ is replaced by a scalar multiple of its pushforward under $s\mapsto cs$, which remains a Rajchman measure, and $\sigma(\cZ)$ remains positive.
+\end{remark}
+
+\begin{remark}[Why a singular measure is needed]\label{rem:ex-sard}
+For any smooth density $\rho>0$ as in Theorem~\ref{thm:criterion}, the action measure \emph{$\nu$ is singular with respect to Lebesgue measure}: there exists a set $N\subset\R$ of Lebesgue measure $0$ with $\nu(\R\setminus N)=0$. Thus, whenever $\sigma(\cZ)>0$, the Riemann--Lebesgue lemma can never be used to show that $\widehat\nu\to0$; any application of Theorem~\ref{thm:criterion} with $\sigma(\cZ)>0$, such as the proof of Theorem~\ref{thm:converse}, necessarily involves a singular Rajchman measure.
+
+To see this, associate to each $z_1\in\cZ$ the local smooth solution $\vartheta$ of \eqref{eq:theta} near $(\per(z_1),z_1)$. Since the points $(\per(z),z)$ with $z\in\cZ$ form a separable metric space, we can cover $\cZ$ by countably many open sets $V_i\subset\Sigma$ equipped with such smooth functions $\vartheta_i$, so that $\cZ=\bigcup_i\{z\in\cZ\cap V_i:\per(z)=\vartheta_i(z)\}$. Each piece is contained in the relatively closed set $\cZ_i=\{z\in V_i:\Phi^{\vartheta_i(z)}(z)=z\}$. On $V_i$, define the smooth function $\act_i(z)=\int_0^{\vartheta_i(z)}\Xi\cdot\dif X$, which agrees with $\act$ wherever $\per=\vartheta_i$. At almost every point $z\in\cZ_i$ (by Lebesgue density), the derivative of the map $z\mapsto\Phi^{\vartheta_i(z)}(z)-z$ vanishes, and therefore $\dif\act_i(z)=0$ by \eqref{eq:dS}. By Sard's theorem on the manifold $\Sigma$, the set of critical values of $\act_i$ has Lebesgue measure $0$. Taking $N$ to be the union of these critical-value sets over $i$, we obtain $\act(z)\in N$ for almost every $z\in\cZ$. In our construction above, this mechanism is visible directly in \eqref{eq:ex-action}: the critical set $\widetilde K$ of $\widetilde k$ has positive measure, while its image under $\widetilde k$ is an affine copy of the null set $E$.
+\end{remark}

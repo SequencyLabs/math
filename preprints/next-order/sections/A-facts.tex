@@ -1,0 +1,422 @@
+\newcommand{\AsymS}{\mathsf S}
+\newcommand{\AOpL}{\operatorname{Op}_{\mathrm L}}
+\section{Semiclassical facts}\label{sec:facts}
+
+The results in this appendix are essentially known: see \cite{IvriiBook} for the local expansions, \cite{BouzouinaRobert} for the propagation of observables with full symbols, and \cite{HR2} for the term that produces the constant $\frac{d-2}{3d}$ after an integration by parts. We give self-contained proofs here because we need pointwise statements that are uniform in $x\in\R^d$ and in the potential. From the literature we use only three standard theorems of the Weyl calculus, listed as (C1)--(C3) below.
+
+The appendix is organized in five steps. Section~\ref{sec:sc-setting} fixes the potential class, symbol classes, and Sobolev norms. Section~\ref{sec:sc-lemmas} proves four microlocal lemmas: an elliptic cutoff outside the energy shell, Egorov's theorem with support tracking, a non-return lemma, and a short-time parametrix. Section~\ref{sec:sc-densities} uses them to expand the diagonal of $f(H)$ for smooth functions $f$ and for functions localized to an energy window of width $h$. Section~\ref{sec:sc-smoothed} applies these expansions to the smoothed ground state and extracts the $h^2$ coefficient $\bd P$. Finally, Section~\ref{sec:sc-bounds} establishes uniform pointwise bounds for general Borel functions on the scale $h$.
+
+\subsection{Setting}\label{sec:sc-setting}
+
+Fix positive constants $v_0$ and $v_1$, together with finite bounds $M_\alpha<\infty$ for all multi-indices $\alpha$. Throughout this appendix, $\cV$ denotes the set of all real functions $W\in C^\infty(\R^d)$ satisfying
+\[
+\norm{\partial^\alpha W}_\infty\le M_\alpha\ \text{ for all }\alpha,\qquad\norm{\nabla W}_\infty\le v_1,\qquad W\ge v_0 .
+\]
+A potential $W\in\cV$ is allowed to depend on $h$. Our main application is to $W+hV$ with smooth periodic $W$ and $V$; for $h\le h_0$ all such potentials lie in a single class $\cV$. Notice also that $\cV$ is closed under translations and zoom-ins: for every $W\in\cV$, every point $x_0\in\R^d$, and every scale $0<\theta\le1$,
+\begin{equation}\label{eq:sc-dilation}
+W(x_0+\theta\,\cdot\,)\in\cV .
+\end{equation}
+
+Let $0<h\le1$, set $H=-h^2\Delta-W$, and write $H(x,p)=\abs p^2-W(x)$ for its classical symbol. Let $\Phi^t$ be the Hamiltonian flow of $\dot x=2p$ and $\dot p=\nabla W$, and write $X^t(z)$ for the position component of $\Phi^t(z)$. Define
+\begin{equation}\label{eq:sc-t0}
+e_0=\tfrac14v_0,\qquad p_0=(v_0/2)^{1/2},\qquad t_0=\min(1,p_0/v_1).
+\end{equation}
+On the energy layer $\abs{H(x,p)}\le2e_0$, we have $\abs p^2\ge v_0-2e_0=p_0^2$, so the initial speed is at least $2p_0$. Because $\ddot x=2\nabla W$, the displacement satisfies $\abs{X^t(x,p)-x-2tp}\le t^2\norm{\nabla W}_\infty$. Hence
+\begin{equation}\label{eq:sc-noreturn}
+\abs{X^t(z)-X^0(z)}\ge2p_0\abs t-t^2\norm{\nabla W}_\infty\ge p_0\abs t
+\qquad\text{if }\abs{H(z)}\le2e_0\text{ and }\abs t\,\norm{\nabla W}_\infty\le p_0 .
+\end{equation}
+In particular, no point in this energy layer returns to its starting position during the time $0<\abs t\le t_0$.
+
+\emph{Symbols and quantizations.} Write $\langle p\rangle=(1+\abs p^2)^{1/2}$. For $N\in\Z$, let $\AsymS^N$ be the class of functions $a\in C^\infty(\R^{2d})$ satisfying $\abs{\partial^\alpha a}\le A_\alpha\langle p\rangle^N$ for every multi-index $\alpha$. Set $\AsymS^\infty=\bigcup_N\AsymS^N$, and let $\AsymS_c$ be the set of symbols $a\in\AsymS^0$ that vanish for large $\abs p$. Symbols may depend on auxiliary parameters; our estimates are then uniform as long as the symbol seminorms—and, for $\AsymS_c$, the radius of the $p$-support—stay uniformly bounded. The operator $\Op(a)$ is the $h$-Weyl quantization of $a$, while the left quantization is
+\[
+\AOpL(a)u(x)=(2\pi h)^{-d}\iint\ee^{\ii(x-y)\cdot p/h}a(x,p)u(y)\dd y\dd p .
+\]
+We abbreviate $\hbar=-\ii h$, so that $\hbar^2=-h^2$, and write $\{f,g\}=\partial_pf\cdot\partial_xg-\partial_xf\cdot\partial_pg$ for the Poisson bracket. With this sign convention, $\frac{\mathrm d}{\mathrm dt}(b\circ\Phi^t)=\{H,b\}\circ\Phi^t$.
+
+\emph{Constants and remainders.} Throughout this appendix, $A$ denotes a positive constant that may depend on the class $\cV$ (that is, on the dimension $d$, the bounds $v_0$ and $v_1$, and the constants $(M_\alpha)_\alpha$), on the seminorms and $p$-supports of the symbols in play, and on fixed auxiliary functions; any additional dependence is stated explicitly. The value of $A$ may change from line to line, but it never depends on $h$, on $x$, or on the particular choice of $W\in\cV$. For a compact interval $I$, a bounded subset of $C_c^\infty(I)$ consists of smooth functions supported in $I$ whose derivatives of each order are uniformly bounded. We say that a remainder is \emph{$O(h^J)$ in $C^\infty$} if each of its $x$-derivatives is bounded by $Ah^J$ uniformly in $x\in\R^d$, with $A$ allowed to depend on the order of the derivative.
+
+\emph{The three cited theorems} (\cite[Chapter~4]{Zworski}). Let $a\in\AsymS^N$ and $b\in\AsymS^{N'}$, and fix $J\in\N$.
+\begin{enumerate}[label=(C\arabic*),leftmargin=3em]
+\item The two quantizations agree up to a series: $\Op(a)=\AOpL(\tilde a)$, where $\tilde a-\sum_{k<J}\frac1{k!}\bigl(\frac\hbar2\partial_x\!\cdot\partial_p\bigr)^ka\in h^J\AsymS^N$. Conversely, $\AOpL(a)=\Op(\check a)$, where $\check a$ has the same expansion with $-\hbar$ in place of $\hbar$.
+\item The composition of two Weyl operators is given by $\Op(a)\Op(b)=\Op(a\#b)$, where modulo $h^J\AsymS^{N+N'}$ we have
+\[
+(a\#b)(x,p)=\sum_{k<J}\frac1{k!}\Bigl(\frac\hbar2(\partial_p\cdot\partial_y-\partial_x\cdot\partial_q)\Bigr)^ka(x,p)b(y,q)\Big|_{y=x,\,q=p}.
+\]
+\item On $L^2(\R^d)$, the operator norm satisfies $\norm{\Op(a)}\le A\sum_{\abs\alpha\le M_d}\sup\abs{\partial^\alpha a}$ for all $a\in\AsymS^0$, with $A$ and $M_d$ depending only on $d$.
+\end{enumerate}
+Every term in the sum in (C1) is supported in $\supp a$, and every term in (C2) is supported in $\supp a\cap\supp b$. Up to remainders of arbitrarily high order in $h$, we can therefore compute with finite sums of symbols having these supports.
+
+\emph{Sobolev norms and negligible operators.} For $m\in\Z$, let $\sF^m$ be the semiclassical Sobolev space with norm $\norm u_{\sF^m}=\norm{(1-h^2\Delta)^mu}_{L^2}$. The following three properties let us translate symbol bounds into operator norms and pointwise kernel bounds.
+\begin{enumerate}[label=(N\arabic*),leftmargin=3em]
+\item \emph{If $c\in\AsymS^{2(m-m')}$, then $\Op(c)$ and $\AOpL(c)$ are bounded from $\sF^m$ to $\sF^{m'}$ with norm at most $A$.} Indeed, $(1-h^2\Delta)^m=\Op(\langle p\rangle^{2m})$, so by (C2) the conjugated operator $(1-h^2\Delta)^{m'}\Op(c)(1-h^2\Delta)^{-m}$ has a symbol in $\AsymS^0$; we then apply (C3), and use (C1) to pass to $\AOpL(c)$.
+\item \emph{Set $C_*=2+\sup_{W\in\cV}\norm W_\infty$. Then $H+C_*\ge2$, and the norms $\norm{(H+C_*)^mu}_{L^2}$ and $\norm u_{\sF^m}$ are equivalent for each $m\in\Z$.} For $m\ge0$, the bound $\norm{(H+C_*)^mu}_{L^2}\le A\norm u_{\sF^m}$ follows from (N1). In the other direction, writing $1-h^2\Delta=(H+C_*)+(W+1-C_*)$ and applying (N1) gives $\norm u_{\sF^m}\le\norm{(H+C_*)u}_{\sF^{m-1}}+A\norm u_{\sF^{m-1}}$, so induction on $m$ yields the reverse inequality. Thus $(H+C_*)^m(1-h^2\Delta)^{-m}$ is bounded with bounded inverse, and taking adjoints handles $m<0$. As a consequence, whenever $\abs{F(E)}\le A(E+C_*)^k$ on the spectrum of $H$ for some $k\in\Z$, the operator $F(H)$ is bounded from $\sF^m$ to $\sF^{m-k}$; in particular, $\ee^{\ii sH}$ is bounded on every $\sF^m$, uniformly in $s\in\R$.
+\item \emph{If $R:\sF^{-m}\to\sF^m$ has norm at most $\epsilon$ and $4m>d+2j$, then its integral kernel satisfies $\abs{(h\partial_x)^\alpha(h\partial_y)^\beta R(x,y)}\le Ah^{-d}\epsilon$ for all multi-indices with $\abs\alpha\le j$ and $\abs\beta\le j$, where $A=A(d,m,j)$.} This follows by pairing $R$ with $(h\partial)^\alpha\delta_x$ and $(h\partial)^\beta\delta_y$, since
+\[
+\norm{(h\partial)^\alpha\delta_x}_{\sF^{-m}}^2=(2\pi h)^{-d}\int\langle p\rangle^{-4m}\abs{p^\alpha}^2\dd p<\infty .
+\]
+\end{enumerate}
+We call an operator $R$ \emph{negligible}, and write $R\equiv0$, if for all $m\in\N$ and $N\in\N$ its norm from $\sF^{-m}$ to $\sF^m$ is at most $A_{m,N}h^N$, uniformly in all parameters. By (N3), a negligible operator has an integral kernel that is $O(h^\infty)$ together with all its derivatives. If a symbol satisfies $r\in h^J\AsymS^{-N}$ for every $N$ (with seminorms allowed to depend on $N$), then $\Op(r)$ and $\AOpL(r)$ have norm $O(h^J)$ from $\sF^{-m}$ to $\sF^m$ for every $m$ by (N1). In particular, this applies to the remainders in (C1) when $a\in\AsymS_c$, and to the remainders in (C2) when either factor lies in $\AsymS_c$.
+
+\subsection{Four lemmas}\label{sec:sc-lemmas}
+
+When $H=-h^2\Delta-W$ acts from the left on a left-quantized operator, there is no remainder at all: a direct differentiation under the integral sign gives
+\begin{equation}\label{eq:sc-HOp}
+H\,\AOpL(\beta)=\AOpL\bigl(H(x,p)\beta+2\hbar\,p\cdot\nabla_x\beta+\hbar^2\Delta_x\beta\bigr).
+\end{equation}
+
+Our first lemma shows that a function of $H$ localized near an energy $E$ (or a compact interval $I$) has negligible product with any pseudodifferential operator whose symbol is supported away from that energy shell. This will let us insert momentum and energy cutoffs freely.
+
+\begin{lemma}[Outside the energy shell]\label{lem:shell}
+Let $b\in\AsymS^\infty$ and $c_1>0$.
+
+\textup{(i)} Suppose that $\abs E\le A$ and $\abs{H(x,p)-E}\ge c_1\langle p\rangle^2$ on $\supp b$. If $\phi$ is a Schwartz function and $h\le\eta\le h^{1/2}$, then $\phi((H-E)/\eta)Q\equiv0\equiv Q\,\phi((H-E)/\eta)$ both for $Q=\AOpL(b)$ and for $Q=\Op(b)$.
+
+\textup{(ii)} Suppose that the assumption of \textup{(i)} holds for all $E$ in a compact interval $I$. Then $f(H)Q\equiv0\equiv Qf(H)$ for the same choices of $Q$, uniformly for $f$ in bounded subsets of $C_c^\infty(I)$.
+
+The constants depend also on $c_1$, on the bound for $\abs E$, on $\phi$, and on $I$.
+\end{lemma}
+\begin{proof}
+(i) Let $b\in\AsymS^N$ and fix $K\in\N$. Because $H(x,p)-E$ is elliptic on $\supp b$, we can invert $H-E$ asymptotically by setting $\beta_{-1}=0$ and $\beta_0=b/(H-E)$, and defining inductively
+\[
+\beta_k=-\frac{2p\cdot\nabla_x\beta_{k-1}+\Delta_x\beta_{k-2}}{H-E}\qquad(1\le k\le K).
+\]
+Every $\beta_k$ is supported in $\supp b$, and induction gives $\beta_k\in\AsymS^{N-2-k}$. Put $b^1=\sum_{k\le K}\hbar^k\beta_k\in\AsymS^{N-2}$. By \eqref{eq:sc-HOp}, the terms of orders $\hbar,\dots,\hbar^K$ in $(H-E)\AOpL(b^1)$ cancel, leaving
+\[
+\AOpL(b)=(H-E)\AOpL(b^1)+h^{K+1}\AOpL(\rho_0),\qquad \rho_0\in\AsymS^{N-1-K}.
+\]
+Here $\rho_0$ equals $2p\cdot\nabla_x\beta_K+\Delta_x\beta_{K-1}+\hbar\Delta_x\beta_K$ up to a factor of modulus $1$. Since $b^1$ satisfies the same support hypothesis as $b$ with $N-2$ in place of $N$, iterating this factorization $n$ times yields
+\[
+\AOpL(b)=(H-E)^n\AOpL(b^n)+h^{K+1}\sum_{i<n}(H-E)^i\AOpL(\rho_i),\qquad b^n\in\AsymS^{N-2n},\quad \rho_i\in\AsymS^{N-2i-1-K}.
+\]
+
+Fix $m\in\N$. If we choose $K\ge N+4m$, then (N1) shows that $\AOpL(\rho_i)$ is bounded from $\sF^{-m}$ to $\sF^{m+i}$, so $(H-E)^i\AOpL(\rho_i)$ is bounded from $\sF^{-m}$ to $\sF^m$. By (N2), the operator $\phi((H-E)/\eta)$ is bounded on $\sF^m$. Hence the remainder sum contributes $O(h^{K+1})$ from $\sF^{-m}$ to $\sF^m$. For the leading term, write
+\[
+\phi((H-E)/\eta)(H-E)^n=\eta^n\phi_n((H-E)/\eta),\qquad\phi_n(s)=s^n\phi(s).
+\]
+Because $\phi_n$ is a Schwartz function and $\eta\le1$, we have $\abs{\phi_n((\lambda-E)/\eta)}\le A(\lambda+C_*)^{-m}$ for all $\lambda+C_*\ge2$. Thus $\phi_n((H-E)/\eta)$ is bounded from $\sF^0$ to $\sF^m$ by (N2). If we also take $2n\ge N+2m$, then $\AOpL(b^n)$ is bounded from $\sF^{-m}$ to $\sF^0$ by (N1). Since $\eta\le h^{1/2}$, the product $\phi((H-E)/\eta)\AOpL(b)$ has norm $O(h^{\min(n/2,K+1)})$ from $\sF^{-m}$ to $\sF^m$. As $n$ and $K$ can be chosen arbitrarily large, $\phi((H-E)/\eta)\AOpL(b)\equiv0$.
+
+To pass to $\Op(b)$, expand $\Op(b)$ via (C1). Each term of the finite sum is supported in $\supp b$, so the result for $\AOpL$ applies to it. The remainder has the form $h^J\AOpL(r)$ with $r\in\AsymS^N$: it maps $\sF^{-m}$ to some $\sF^{-m''}$ with norm $O(h^J)$, and $\phi((H-E)/\eta)$ maps $\sF^{-m''}$ to $\sF^m$ with bounded norm by (N2). Taking adjoints gives $\Op(b)\phi((H-E)/\eta)\equiv0$, since $\Op(b)^*=\Op(\bar b)$, and applying (C1) once more gives $\AOpL(b)\phi((H-E)/\eta)\equiv0$.
+
+(ii) Choose a Schwartz function $\phi$ whose Fourier transform $\hat\phi\in C_c^\infty(\R)$ satisfies $\hat\phi=1$ on $[-\delta,\delta]$ for some $\delta>0$. Set $r(\lambda)=f(\lambda)-\int f(E)h^{-1}\phi((\lambda-E)/h)\dd E$. Then $\hat r(s)=(1-\hat\phi(hs))\hat f(s)$ vanishes for $\abs s\le\delta/h$. Because $\hat f$ is a Schwartz function uniformly on bounded subsets of $C_c^\infty(I)$, we have $\abs{r(\lambda)}\le A_Nh^N(1+\abs\lambda)^{-N}$ for every $N$, so $r(H)Q\equiv0\equiv Qr(H)$ by (N1) and (N2). The integral over $E\in I$ is negligible by part (i) with $\eta=h$.
+\end{proof}
+
+Next, we need a version of Egorov's theorem for symbols in $\AsymS_c$ that tracks the phase-space support of every term in the expansion and controls the remainder in $\sF^{-m}\to\sF^m$.
+
+\begin{lemma}[Egorov's theorem with supports]\label{lem:egorov}
+Let $a\in\AsymS_c$, and fix $M>0$ and $J\in\N$. Then there exist symbols $a_{t,2j}\in\AsymS_c$, smooth in $t$, such that
+\[
+\ee^{-\ii tH/h}\Op(a)\,\ee^{\ii tH/h}=\Op\Bigl(\sum_{j\le J}h^{2j}a_{t,2j}\Bigr)+O(h^{2J+2})\qquad(\abs t\le M)
+\]
+in the operator norm from $\sF^{-m}$ to $\sF^m$ for every $m\in\N$, with constants depending also on $M,J,m$. In addition, we have $a_{t,0}=a\circ\Phi^{-t}$ and $\supp a_{t,2j}\subset\Phi^t(\supp a)$, and every $a_{t,2j}$ is real whenever $a$ is real.
+\end{lemma}
+
+The expansion itself is \cite[Theorem~1.2]{BouzouinaRobert}, where the remainder is estimated in $\AsymS^0$. Because we need rapid decay in $p$ and support control, we include the proof.
+
+\begin{proof}
+Let $b\in\AsymS_c$. In the Weyl commutator $H\#b-b\#H$, only the odd indices $k$ in (C2) survive. For the kinetic part $\abs p^2$, only $k=1$ is nonzero. For the potential $-W$, the term $k=2j+1$ carries the factor $\frac{\ii}h\cdot2\bigl(\frac\hbar2\bigr)^{2j+1}=(-1)^j4^{-j}h^{2j}$. Therefore
+\begin{equation}\label{eq:sc-commutator}
+\begin{gathered}
+\frac{\ii}h[H,\Op(b)]=\Op\Bigl(\{H,b\}+\sum_{1\le j\le J}h^{2j}D_jb\Bigr)+O(h^{2J+2}),\\
+D_jb=\frac{(-1)^j}{4^j}\sum_{\abs\alpha=2j+1}\frac{\partial^\alpha W\,\partial_p^\alpha b}{\alpha!} .
+\end{gathered}
+\end{equation}
+Since $b\in\AsymS_c$, the remainder symbol lies in $h^{2J+2}\AsymS^{-N}$ for every $N$, so the error is $O(h^{2J+2})$ from $\sF^{-m}$ to $\sF^m$.
+
+Define $a_{t,0}=a\circ\Phi^{-t}$ and, inductively for $j\ge1$,
+\[
+a_{t,2j}=-\int_0^t\sum_{i=1}^j\bigl(D_ia_{r,2j-2i}\bigr)\circ\Phi^{r-t}\dd r .
+\]
+Differentiating in $t$ shows that $\partial_ta_{t,2j}=-\{H,a_{t,2j}\}-\sum_{i=1}^jD_ia_{t,2j-2i}$. The Hamiltonian vector field $(2p,\nabla W)$ has bounded derivatives of all orders $\ge1$, so Gronwall's lemma gives uniform bounds on all derivatives of $\Phi^t$ of order $\ge1$ for $\abs t\le M$, uniformly in $W\in\cV$. During time $M$, the momentum changes by at most $Mv_1$. Hence $a_{t,2j}\in\AsymS_c$, and induction gives $\supp\bigl((D_ia_{r,2j-2i})\circ\Phi^{r-t}\bigr)\subset\Phi^{t-r}\Phi^r(\supp a)=\Phi^t(\supp a)$. Reality is clear from the formulas.
+
+Put $\mathcal A(t)=\Op\bigl(\sum_{j\le J}h^{2j}a_{t,2j}\bigr)$. By \eqref{eq:sc-commutator} and the transport equations for $a_{t,2j}$, all terms up to order $h^{2J}$ cancel in $\frac{\ii}h[H,\mathcal A(t)]+\partial_t\mathcal A(t)$. On $\bigcap_m\sF^m$, which is dense in every $\sF^m$ and invariant under $\ee^{\ii tH/h}$, we therefore have
+\[
+\frac{\mathrm d}{\mathrm dt}\Bigl(\ee^{\ii tH/h}\mathcal A(t)\ee^{-\ii tH/h}\Bigr)
+=\ee^{\ii tH/h}\Bigl(\frac{\ii}h[H,\mathcal A(t)]+\partial_t\mathcal A(t)\Bigr)\ee^{-\ii tH/h}=O(h^{2J+2})
+\]
+from $\sF^{-m}$ to $\sF^m$, by (N2). Integrating from $0$ to $t$ and conjugating back completes the proof.
+\end{proof}
+
+Combining Egorov's theorem with the support property of Weyl composition shows that the propagator produces a negligible kernel near the diagonal whenever the classical flow moves points away from their initial positions.
+
+\begin{lemma}[No return, no contribution]\label{lem:noreturn}
+Let $b\in\AsymS_c$ and $b'\in\AsymS^\infty$, fix $\epsilon>0$ and $M>0$, and let $\mathcal T\subset[-M,M]$. Assume that $\abs{X^t(z)-X^0(z)}\ge3\epsilon$ for all $z\in\supp b$ and all $t\in\mathcal T$. Then the integral kernel of $\Op(b)\ee^{\ii tH/h}\Op(b')$ is $O(h^\infty)$ together with all its derivatives at every point $(x,y)$ with $\abs{x-y}<\epsilon/2$, uniformly in $t\in\mathcal T$; the constants depend also on $\epsilon$ and $M$.
+\end{lemma}
+\begin{proof}
+Fix $x\in\R^d$. Choose $\psi_0\in C_c^\infty(\R^d)$ equal to $1$ on the ball of radius $\epsilon/2$ around $0$ and supported in the ball of radius $\epsilon$, and set $\psi=\psi_0(\,\cdot-x)$. Near $(x,y)$ with $\abs{x-y}<\epsilon/2$, the kernel of $\Op(b)\ee^{\ii tH/h}\Op(b')$ agrees with that of $\psi\Op(b)\ee^{\ii tH/h}\Op(b')\psi$.
+
+Fix $J\in\N$; in what follows, $O(h^J)$ refers to the operator norm from $\sF^{-m}$ to $\sF^m$ for all $m$. By (C2), we may write $\psi\Op(b)=\Op(b^x)+O(h^J)$, where $b^x\in\AsymS_c$ satisfies $\supp b^x\subset\{z\in\supp b:\abs{X^0(z)-x}\le\epsilon\}$. Because $\ee^{\ii tH/h}\Op(b')\psi$ maps $\sF^{-m}$ into some $\sF^{-m''}$ with bounded norm, this error stays $O(h^J)$ after multiplication on the right. Applying Lemma~\ref{lem:egorov} gives
+\[
+\Op(b^x)\ee^{\ii tH/h}=\ee^{\ii tH/h}\bigl(\Op(b^x_t)+O(h^J)\bigr),\qquad \supp b^x_t\subset\Phi^t(\supp b^x)\subset\{z:\abs{X^0(z)-x}\ge2\epsilon\},
+\]
+where the last inclusion follows from the hypothesis on $\mathcal T$. Since $b^x_t$ and $\psi$ have disjoint supports, every term in the composition expansion of $b^x_t\#b'\#\psi$ vanishes, so $\Op(b^x_t)\Op(b')\psi=O(h^J)$. As $J$ is arbitrary, we conclude that $\psi\Op(b)\ee^{\ii tH/h}\Op(b')\psi\equiv0$. Because $\psi$ is a translate of $\psi_0$, all bounds are uniform in $x$, and (N3) yields the kernel estimate.
+\end{proof}
+
+Our fourth lemma handles short times, where the classical flow has not moved far. Here we approximate $\ee^{\ii sH}\AOpL(b)$ directly by a left-quantized operator whose symbol is $\ee^{\ii sH(x,p)}$ times a polynomial in $s$.
+
+\begin{lemma}[Short times]\label{lem:short}
+Let $b\in\AsymS_c$ be real. Put $w_{-1}=0$ and $w_0=b$, and define $w_k(\sigma;x,p)$ for $k\ge1$ by $w_k(0;x,p)=0$ and
+\begin{equation}\label{eq:sc-transport}
+\partial_\sigma w_k=2p\cdot(\nabla_x-\sigma\nabla W)w_{k-1}+(\nabla_x-\sigma\nabla W)^2w_{k-2}.
+\end{equation}
+Then each $w_k$ is a polynomial in $\sigma$ of degree at most $2k$ with real coefficients in $\AsymS_c$, supported in $\supp b$. In addition, for every $s\in\R$ and all $K,m\in\N$,
+\[
+\Bigl\lVert\ee^{\ii sH}\AOpL(b)-\AOpL\Bigl(\ee^{\ii sH(x,p)}\sum_{k\le K}\hbar^kw_k(\ii s;x,p)\Bigr)\Bigr\rVert_{\sF^{-m}\to\sF^m}
+\le A\,h^{K+1}(1+\abs s)^{2K+A_m},
+\]
+where $A_m=2m+d+4$ does not depend on $K$, and $A$ depends also on $K$ and $m$.
+\end{lemma}
+\begin{proof}
+The right-hand side of \eqref{eq:sc-transport} has degree in $\sigma$ at most $\max(1+2(k-1),2+2(k-2))=2k-1$, so the polynomial and support assertions follow by induction on $k$.
+
+Since $\nabla_xH(x,p)=-\nabla W$, we have $\nabla_x\bigl(\ee^{\sigma H(x,p)}w\bigr)=\ee^{\sigma H(x,p)}(\nabla_x-\sigma\nabla W)w$. Set $\sigma=\ii s$, and let $U(s)$ be the approximating operator in the lemma. By \eqref{eq:sc-HOp} and \eqref{eq:sc-transport}, all terms up to order $\hbar^K$ cancel in the time derivative, leaving
+\[
+\Bigl(\frac{\mathrm d}{\mathrm ds}-\ii H\Bigr)U(s)=h^{K+1}\AOpL\bigl(\ee^{\ii sH(x,p)}r(s;x,p)\bigr),
+\]
+where $r$ is a polynomial in $s$ of degree at most $2K+2$ with coefficients in $\AsymS_c$. Because $U(0)=\AOpL(b)$, Duhamel's formula gives
+\[
+U(s)-\ee^{\ii sH}\AOpL(b)=h^{K+1}\int_0^s\ee^{\ii(s-s')H}\AOpL\bigl(\ee^{\ii s'H(x,p)}r(s')\bigr)\dd s'.
+\]
+By (N2), the $\sF^{-m}\to\sF^m$ norm of the integrand is bounded by $A\norm{(H+C_*)^m\AOpL(\ee^{\ii s'H}r)(1-h^2\Delta)^m}_{L^2\to L^2}$. The factor $(1-h^2\Delta)^m$ on the right multiplies the symbol by $\langle p\rangle^{2m}$, and $(H+C_*)^m$ on the left acts on the symbol through \eqref{eq:sc-HOp}, taking at most $2m$ derivatives in $x$. This reduces the estimate to bounding $\norm{\AOpL(\beta)}_{L^2\to L^2}$ for a symbol $\beta$ with bounded $p$-support. Integrating by parts at most $d+1$ times in $p$ bounds the integral kernel of $\AOpL(\beta)$ by
+\[
+A\,h^{-d}\Bigl(1+\frac{\abs{x-y}}h\Bigr)^{-d-1}\max_{\abs\alpha\le d+1}\sup\abs{\partial_p^\alpha\beta},
+\]
+and Schur's test gives $\norm{\AOpL(\beta)}_{L^2\to L^2}\le A\max_{\abs\alpha\le d+1}\sup\abs{\partial_p^\alpha\beta}$. Each derivative of $\ee^{\ii s'H(x,p)}$ brings down a factor bounded by $A(1+\abs{s'})$. The integrand is therefore at most $A(1+\abs{s'})^{2K+2+2m+d+1}$, and integrating from $0$ to $s$ adds one more power of $1+\abs s$.
+\end{proof}
+
+\subsection{Densities of functions of \texorpdfstring{$H$}{H}}\label{sec:sc-densities}
+
+We now apply the lemmas of Section~\ref{sec:sc-lemmas} to compute the diagonal of $f(H)$ in two regimes: first for a fixed smooth compactly supported function $f$, and then for a function concentrated on an energy window of width $h$.
+
+\begin{proposition}\label{prop:sc-smooth}
+Let $f\in C_c^\infty(\R)$ and $J\in\N$. Then in $C^\infty$, uniformly for $f$ in bounded subsets of $C_c^\infty(I)$ for any compact interval $I$ (with constants depending also on $I$ and $J$),
+\begin{equation}\label{eq:sc-F2}
+h^d\diag{f(H)}(x)=\sum_{j\le J}h^{2j}F_{2j}[f](x)+O(h^{2J+2}),
+\end{equation}
+where each $F_{2j}[f](x)$ is a finite sum of integrals $\int\beta(x,p)f^{(l)}(H(x,p))\dd p$ with $\beta$ polynomial in $p$ and in the derivatives of $W$ at $x$. The first two coefficients are
+\begin{align}
+F_0[f]&=(2\pi)^{-d}\int f(H(x,p))\dd p,\notag\\
+F_2[f]&=(2\pi)^{-d}\int\Bigl\{\frac16\Delta W\,f''(H)-\frac1{12}\abs{\nabla W}^2f'''(H)\Bigr\}\dd p.\label{eq:sc-WK}
+\end{align}
+\end{proposition}
+\begin{proof}
+Choose a real cutoff $\chi\in C_c^\infty(\R^d)$ equal to $1$ on a ball so large that $\abs{H(x,p)-E}\ge c_1\langle p\rangle^2$ for all $p\in\supp(1-\chi)$ and all $E$ in a neighborhood of $I$. Applying Lemma~\ref{lem:shell}(ii) to $1-\chi(p)$ and using Fourier inversion gives
+\[
+f(H)\equiv f(H)\AOpL(\chi)=\frac1{2\pi}\int\hat f(s)\,\ee^{\ii sH}\AOpL(\chi)\dd s .
+\]
+We now insert the short-time approximation of Lemma~\ref{lem:short} with $b=\chi$. Because $\hat f$ is a Schwartz function, $\int\abs{\hat f(s)}(1+\abs s)^{2K+A_m}\dd s\le A$ (with $A$ depending on $K$ and $m$). The remainder is therefore $O(h^{K+1})$ from $\sF^{-m}$ to $\sF^m$. By (N3), if we choose first $m$ and then $K$ sufficiently large, the error in $h^d\diag{f(H)}$ and in any prescribed number of its derivatives is $O(h^{2J+2})$.
+
+For any symbol $\beta\in\AsymS_c$, the diagonal of $\AOpL(\beta)$ is $(2\pi h)^{-d}\int\beta(x,p)\dd p$. Writing $w_k(\sigma;x,p)=\sum_l\sigma^lw_{k,l}(x,p)$ and using $(2\pi)^{-1}\int\hat f(s)(\ii s)^l\ee^{\ii sE}\dd s=f^{(l)}(E)$, we obtain
+\[
+h^d\diag{f(H)}(x)=(2\pi)^{-d}\sum_{k\le K}\hbar^k\sum_l\int w_{k,l}(x,p)f^{(l)}(H(x,p))\dd p+O(h^{2J+2}).
+\]
+On the support of $f^{(l)}(H)$ we have $\chi=1$, so we may compute $w_{k,l}$ with $b=1$; each $w_{k,l}$ is then a polynomial in $p$ and in derivatives of $W$. Terms with $k>2J+1$ are absorbed into the $O(h^{2J+2})$ remainder.
+
+\emph{Vanishing of odd powers.} By linearity, we may assume that $f$ is real. Because all $w_{k,l}$ are real, the coefficients of $\hbar^k=(-\ii h)^k$ are real, so the odd-$k$ terms are purely imaginary. Since $\diag{f(H)}$ is real, the sum of the odd-$k$ terms must be $O(h^{2J+2})$ for every $h$, and can be dropped. (For a fixed potential $W$, the $w_{k,l}$ do not depend on $h$, so each odd-$k$ term vanishes identically.)
+
+\emph{The $k=2$ term.} With $b=1$, the recurrence \eqref{eq:sc-transport} gives $w_1=-\sigma^2\,p\cdot\nabla W$ and
+\[
+w_2=-\tfrac23\sigma^3(p\cdot\nabla)^2W+\tfrac12\sigma^4(p\cdot\nabla W)^2-\tfrac12\sigma^2\Delta W+\tfrac13\sigma^3\abs{\nabla W}^2 .
+\]
+Replacing each $\sigma^l$ by $f^{(l)}(H)$ and integrating by parts in $p$ using $\partial_{p_j}f^{(l)}(H)=2p_jf^{(l+1)}(H)$, which gives $\int p_ip_jf^{(l+1)}(H)\dd p=-\frac12\delta_{ij}\int f^{(l)}(H)\dd p$, we find that the $k=2$ contribution is
+\[
+\hbar^2(2\pi)^{-d}\int\Bigl\{\bigl(\tfrac13-\tfrac12\bigr)\Delta W\,f''(H)+\bigl(\tfrac13-\tfrac14\bigr)\abs{\nabla W}^2f'''(H)\Bigr\}\dd p .
+\]
+Since $\hbar^2=-h^2$, this gives \eqref{eq:sc-WK}.
+\end{proof}
+
+Next, we zoom in to an energy window of width $h$ around a level $E$ with $\abs E\le e_0$. Because the test function $q$ has $\supp\hat q\subset(-t_0,t_0)$, the non-return estimate \eqref{eq:sc-noreturn} cuts off all times beyond $h^{3/4}$, leaving only a short-time integral.
+
+\begin{proposition}\label{prop:sc-window}
+Let $q$ be a Schwartz function on $\R$ with $\hat q\in C_c^\infty((-t_0,t_0))$, and let $J\in\N$. Then in $C^\infty$, uniformly for $\abs E\le e_0$ (with constants depending also on $q$ and $J$),
+\begin{equation}\label{eq:sc-F4}
+h^{d-1}\diag{q((H-E)/h)}(x)=\sum_{k\le J}h^kG_k(x,E)+O(h^{J+1}),
+\end{equation}
+where the leading coefficient is
+\[
+G_0(x,E)=(2\pi)^{-d}\int_\R q(s)\dd s\int\delta(H(x,p)-E)\dd p .
+\]
+For $\abs E\le e_0$, each $G_k$ is smooth in $(x,E)$ with all derivatives bounded by constants $A$, and $G_k(x,E)$ depends only on $q$, on $E$, and on the derivatives of $W$ at $x$. If $q$ is real and even, then $G_k=0$ for every odd $k$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: cutting in energy.} Choose a real function $\chi\in C_c^\infty((-2e_0,2e_0))$ with $\chi=1$ on $[-\frac32e_0,\frac32e_0]$, and set $a=\chi(H(x,p))\in\AsymS_c$. On $\supp(1-a)$ we have $\abs{H-E}\ge\frac12e_0$, and for large $\abs p$ we have $\abs{H-E}\ge\frac12\abs p^2$. Lemma~\ref{lem:shell}(i) therefore gives
+\[
+q((H-E)/h)\equiv q((H-E)/h)\AOpL(a)=\frac1{2\pi}\int\hat q(t)\,\ee^{-\ii tE/h}\,\ee^{\ii tH/h}\AOpL(a)\dd t .
+\]
+
+\emph{Step 2: times $h^{3/4}\le\abs t\le t_0$ are negligible.} Fix a point $x_0\in\R^d$ and a time $t$ in this range. Put $\theta=\abs t$ and $h'=h/\theta\le h^{1/4}$. Conjugating by the unitary dilation $u\mapsto\theta^{d/2}u(x_0+\theta\,\cdot\,)$ sends $H$ to $H'=-h'^2\Delta-W'$ with $W'=W(x_0+\theta\,\cdot\,)$, sends $\ee^{\ii tH/h}$ to $\ee^{\pm\ii H'/h'}$, and sends $\AOpL(a)$ to the left quantization (with parameter $h'$) of
+\[
+a'(y,p)=a(x_0+\theta y,p)=\chi(\abs p^2-W'(y)).
+\]
+By \eqref{eq:sc-dilation} we have $W'\in\cV$, so $a'$ lies in a bounded subset of $\AsymS_c$. Also, $\norm{\nabla W'}_\infty\le\theta v_1\le t_0v_1\le p_0$, so \eqref{eq:sc-noreturn} applies to $W'$ at times $\pm1$: on $\supp a'$, the flow of $H'$ moves every point by at least $p_0$ in time $\pm1$. By (C1), $\AOpL(a')$ equals a Weyl operator $\Op(\check a')$ with $\supp\check a'\subset\supp a'$ up to $O(h'^{J'})$ from $\sF^{-m}$ to $\sF^m$ (with $h'$ in place of $h$). The adjoint of $\ee^{\pm\ii H'/h'}\Op(\check a')$ is $\Op(b)\ee^{\mp\ii H'/h'}$, where $b=\overline{\check a'}$. Applying Lemma~\ref{lem:noreturn} with parameters $\epsilon=p_0/3$ and $M=1$, time set $\mathcal T=\{\pm1\}$, and symbol $b'=1$, we see that the kernel of $\ee^{\pm\ii H'/h'}\AOpL(a')$ and all its derivatives are $O(h'^\infty)=O(h^\infty)$ at $(0,0)$. Since $W'\in\cV$, all bounds are uniform in the base point $x_0$, the time $t$, and the potential $W$. Scaling back costs only powers of $\theta^{-1}\le h^{-1}$, so the contribution of $h^{3/4}\le\abs t\le t_0$ is $O(h^\infty)$ in $C^\infty$.
+
+\emph{Step 3: times $\abs t\le2h^{3/4}$.} Pick $\omega\in C_c^\infty((-2,2))$ satisfying $\omega=1$ on $[-1,1]$. By Step~2, we may insert the factor $\omega(h^{-3/4}t)$ into the time integral. Changing variables to $t=hs$ (so $\abs s\le2h^{-1/4}$) and applying Lemma~\ref{lem:short} with $b=a$, the integral over $s$ of the error has $\sF^{-m}\to\sF^m$ norm $O(h^{K+1-(2K+A_m+1)/4})$. For fixed $m$, the exponent tends to infinity with $K$ because $A_m$ is independent of $K$. Using (N3) with $K$ large enough, we obtain in $C^\infty$
+\begin{multline}\label{eq:sc-shortpart}
+h^{d-1}\diag{q((H-E)/h)}(x)=O(h^{J+1})\\
++(2\pi)^{-d}\sum_{k\le K}\hbar^k\sum_l\frac1{2\pi}\int\hat q(hs)\,\omega(h^{1/4}s)\,(\ii s)^l\int\ee^{\ii s(H(x,p)-E)}w_{k,l}(x,p)\dd p\dd s .
+\end{multline}
+On $\supp w_{k,l}\subset\supp a$, we have $\abs{\nabla_pH}=2\abs p\ge2p_0$. Integrating by parts repeatedly in $p$ with the operator $(\ii s\abs{\nabla_pH}^2)^{-1}\nabla_pH\cdot\nabla_p$ shows that the inner $p$-integral and all its $(x,E)$-derivatives are bounded by $A_N(1+\abs s)^{-N}$ for every $N$. By Taylor's formula,
+\[
+\Bigabs{\hat q(hs)\,\omega(h^{1/4}s)-\sum_{j\le J}\frac{\hat q^{(j)}(0)}{j!}(hs)^j}\le A(h\abs s)^{J+1}+A\,\ind_{\{\abs s>h^{-1/4}\}}(1+\abs s)^J .
+\]
+We may therefore replace $\hat q(hs)\omega(h^{1/4}s)$ in \eqref{eq:sc-shortpart} by its Taylor polynomial, up to an error $O(h^{J+1})$ in $C^\infty$. For any $\beta\in\AsymS_c$ supported in $\supp a$, define $n_\beta(x,E)=\int\beta(x,p)\delta(H(x,p)-E)\dd p$; this is smooth in $(x,E)$ because $\nabla_pH\ne0$ on $\supp\beta$. Fourier inversion gives
+\[
+\frac1{2\pi}\int(\ii s)^l\int\ee^{\ii s(H(x,p)-E)}\beta(x,p)\dd p\dd s=(-\partial_E)^ln_\beta(x,E).
+\]
+Writing $s^j=(-\ii)^j(\ii s)^j$ and noting that $\hbar^kh^j(-\ii)^j=(-\ii)^{k+j}h^{k+j}$, we arrive at \eqref{eq:sc-F4} with
+\begin{equation}\label{eq:sc-Gk}
+G_i=(2\pi)^{-d}(-\ii)^i\sum_{j+k=i}\frac{\hat q^{(j)}(0)}{j!}\sum_l(-\partial_E)^{j+l}n_{w_{k,l}} .
+\end{equation}
+For $\abs E\le e_0$, we have $a=1$ near $\{H=E\}$, so we may compute $w_{k,l}$ in \eqref{eq:sc-Gk} with $b=1$. In particular $w_0=1$, which yields the stated formula for $G_0$.
+
+\emph{Step 4: parity.} Suppose $q$ is real and even. Then $\hat q^{(j)}(0)=(-\ii)^j\int s^jq(s)\dd s$ vanishes for odd $j$ and is real for even $j$. Because the $w_{k,l}$ are real, $G_i$ is purely imaginary when $i$ is odd. On the other hand, the left-hand side of \eqref{eq:sc-F4} is real. Fixing $W$ and letting $h\to0$ in \eqref{eq:sc-F4} shows inductively for $i=0,1,2,\dots$ that every $G_i$ is real, so $G_i=0$ for all odd $i$.
+\end{proof}
+
+\subsection{The smoothed ground state}\label{sec:sc-smoothed}
+
+We now smooth the spectral projection $\ind_{(-\infty,0)}(H)$ on the energy scale $h$. Let $\kappa_*$ be a real, even Schwartz function on $\R$ with $\int\kappa_*=1$ and $\hat\kappa_*\in C_c^\infty((-t_0,t_0))$, and set
+\[
+v_*=\int s^2\kappa_*(s)\dd s,\qquad g_*=\ind_{(-\infty,0)}*\kappa_*,\qquad\text{so that } g_*(\eps)=\int_\eps^\infty\kappa_*(s)\dd s .
+\]
+For $W\in\cV$, write $\rho=L_0W^{d/2}$ and $n_0(x)=(2\pi)^{-d}\int\delta(H(x,p))\dd p$. When $W$ is periodic, write $P=\int\abs{\nabla\sqrt\rho}^2\dd x$, integrated over a unit cell. The next proposition computes the pointwise density and energy density of $g_*(H/h)$ to order $h^2$, and the integrated energy per cell to order $h^4$, where the coefficient $\bd=(d-2)/(3d)$ emerges.
+
+\begin{proposition}\label{prop:sc-ground}
+\textup{(i)} In $C^\infty$ (and in particular in $C^1$),
+\begin{align}
+h^d\diag{g_*(H/h)}&=L_0W^{d/2}+O(h^2),\label{eq:sc-F5a}\\
+h^d\diag{Hg_*(H/h)}&=(2\pi)^{-d}\int_{H(x,p)<0}H(x,p)\dd p+O(h^2).\label{eq:sc-F5b}
+\end{align}
+\textup{(ii)} Suppose that $W$ is periodic with respect to a fixed lattice $\Lambda\Z^d$. Then, with traces and $x$-integrals taken per cell and $\bar n_0=\int n_0(x)\dd x$,
+\begin{equation}\label{eq:sc-F5c}
+h^d\Tr Hg_*(H/h)=(2\pi)^{-d}\iint_{H<0}H\dd x\dd p+h^2\Bigl\{\bd P+\frac12v_*\bar n_0\Bigr\}+O(h^4).
+\end{equation}
+The constants depend also on $\kappa_*$, and in \textup{(ii)} on $\Lambda$.
+\end{proposition}
+
+Every term in Proposition~\ref{prop:sc-ground} is formed with the potential $W\in\cV$ itself. If the potential depends on $h$, say $W+hV$ with smooth periodic $W$ and $V$, then the density $\rho$, the gradient integral $P$, the local density of states $n_0(x)$, and the symbol $H(x,p)$ on the right-hand side are all evaluated with $W+hV$. Replacing $W+hV$ by $W$ inside $P$ and $\bar n_0$ changes those quantities by $O(h)$ (since $W$ and $W+hV$ are bounded below by $v_0$), which changes \eqref{eq:sc-F5c} only by $O(h^3)$; in the leading term, however, $W+hV$ must be kept.
+
+\begin{proof}
+\emph{Step 1: splitting into two energy regimes.} Set $\kappa_h(E)=h^{-1}\kappa_*(E/h)$. For $G(E)=1$ or $G(E)=E$, define
+\[
+g_G(E)=\int_{-\infty}^0G(E')\kappa_h(E-E')\dd E'=\int_{E/h}^\infty G(E-hs)\kappa_*(s)\dd s .
+\]
+For $G=1$ this is simply $g_*(E/h)$, whereas for $G=E$ we get
+\begin{equation}\label{eq:sc-K1}
+E\,g_*(E/h)=g_E(E)+hK_1(E/h),\qquad K_1(\eps)=\int_\eps^\infty s\,\kappa_*(s)\dd s .
+\end{equation}
+The function $K_1$ is an even Schwartz function because $s\kappa_*(s)$ is odd. From $K_1'(\eps)=-\eps\kappa_*(\eps)$ we obtain $\hat K_1(t)=-\hat\kappa_*'(t)/t$, so $\hat K_1\in C_c^\infty((-t_0,t_0))$ and $\int K_1=\int s^2\kappa_*=v_*$.
+
+Now choose $\varphi\in C_c^\infty((-e_0,e_0))$ with $\varphi=1$ on $[-\frac12e_0,\frac12e_0]$, and set $\varphi_2=(1-\varphi)\ind_{(-\infty,0)}$, which is smooth. Splitting $\ind_{(-\infty,0)}=\varphi\ind_{(-\infty,0)}+\varphi_2$ gives
+\begin{equation}\label{eq:sc-split}
+g_G(H)=\int_{-e_0}^0(G\varphi)(E')\kappa_h(H-E')\dd E'+\bigl((G\varphi_2)*\kappa_h\bigr)(H).
+\end{equation}
+
+\emph{Step 2: the window part.} Applying Proposition~\ref{prop:sc-window} with $q=\kappa_*$ (which is real and even, so $G_1=G_3=0$) gives, in $C^\infty$,
+\begin{equation}\label{eq:sc-part1}
+h^d\diag{\,\cdot\,}=\int_{-e_0}^0(G\varphi)(E)\bigl(G_0(x,E)+h^2G_2(x,E)\bigr)\dd E+O(h^4),
+\end{equation}
+where $G_0$ and $G_2$ are the coefficients associated with $\kappa_*$.
+
+\emph{Step 3: the bulk part.} Choose $\vartheta\in C^\infty(\R)$ satisfying $\vartheta(E)=1$ for $E\ge-C_*$ and $\vartheta(E)=0$ for $E\le-C_*-1$, and put $f=\vartheta G\varphi_2\in C_c^\infty(\R)$. The spectrum of $H$ lies in $[2-C_*,\infty)$. For $\lambda\ge2-C_*$ and $E'\le-C_*$ we have $\lambda-E'\ge2$, so $\bigl(((1-\vartheta)G\varphi_2)*\kappa_h\bigr)(\lambda)=O(h^\infty(1+\abs\lambda)^{-\infty})$, and by (N2) this piece of the operator is negligible. For $f*\kappa_h$, Taylor's formula and the evenness of $\kappa_*$ give
+\[
+f*\kappa_h=f+\tfrac12v_*h^2f''+\sum_{2\le j<n}\frac{h^{2j}}{(2j)!}\int s^{2j}\kappa_*\dd s\;f^{(2j)}+h^{2n}r_h,
+\]
+where $\abs{r_h(\lambda)}\le A_N(1+\abs\lambda)^{-N}$ for every $N$, uniformly in $h$, because $f$ has compact support and $\kappa_*$ is a Schwartz function. By (N2) and (N3), taking $n$ large makes the diagonal of $h^{2n}r_h(H)$ and any prescribed number of its derivatives $O(h^4)$. Applying Proposition~\ref{prop:sc-smooth} to $f,f'',\dots$ then gives, in $C^\infty$,
+\begin{equation}\label{eq:sc-part2}
+h^d\diag{\,\cdot\,}=F_0[f]+h^2\bigl(F_2[f]+\tfrac12v_*F_0[f'']\bigr)+O(h^4).
+\end{equation}
+Since $H(x,p)>-C_*$ everywhere, we may replace $f$ by $G\varphi_2$ in \eqref{eq:sc-part2}.
+
+\emph{Step 4: proof of \textup{(i)}.} By Proposition~\ref{prop:sc-window}, $G_0(x,E)=(2\pi)^{-d}\int\delta(H-E)\dd p$. Hence the order-$h^0$ terms in \eqref{eq:sc-part1} and \eqref{eq:sc-part2} sum to $(2\pi)^{-d}\int_{H<0}G(H)\dd p$. For $G=1$ this equals $(2\pi)^{-d}\abs{B_1}W^{d/2}=L_0W^{d/2}$, proving \eqref{eq:sc-F5a}. For $G=E$, we must also include the term $hK_1(H/h)$ from \eqref{eq:sc-K1}. Applying Proposition~\ref{prop:sc-window} with $q=K_1$ and $E=0$ yields
+\begin{equation}\label{eq:sc-K1dens}
+h^d\diag{hK_1(H/h)}(x)=h^2v_*n_0(x)+O(h^4)\quad\text{in }C^\infty ,
+\end{equation}
+which gives \eqref{eq:sc-F5b}.
+
+\emph{Step 5: identifying $\int G_2(x,E)\dd x$.} Let $\tilde f\in C_c^\infty((-e_0,e_0))$. Computing the diagonal of $(\tilde f*\kappa_h)(H)=\int\tilde f(E)\kappa_h(H-E)\dd E$ in two ways—first by Step~2 and then by Step~3—and comparing powers of $h$ for a fixed potential $W$ (which is valid because the coefficients at $x$ depend only on the derivatives of $W$ at $x$ and not on $h$) yields
+\begin{equation}\label{eq:sc-compare}
+\int\tilde f(E)G_2(x,E)\dd E=F_2[\tilde f](x)+\tfrac12v_*F_0[\tilde f''](x).
+\end{equation}
+Now integrate over a unit cell. Because $\nabla_xH=-\nabla W$, integration by parts in $x$ gives $\int\Delta W\,f''(H)\dd x=\int\abs{\nabla W}^2f'''(H)\dd x$, so \eqref{eq:sc-WK} simplifies to
+\begin{equation}\label{eq:sc-F2cell}
+\int F_2[f]\dd x=\frac1{12}(2\pi)^{-d}\iint\abs{\nabla W}^2f'''(H)\dd x\dd p .
+\end{equation}
+For $\abs E<2e_0$, define the smooth functions
+\begin{align*}
+n(E)&=(2\pi)^{-d}\iint\delta(H-E)\dd x\dd p,\\
+\nu(E)&=(2\pi)^{-d}\iint\abs{\nabla W}^2\delta(H-E)\dd x\dd p=\frac{\abs{\Sph^{d-1}}}{2(2\pi)^d}\int\abs{\nabla W}^2(W+E)^{d/2-1}\dd x ,
+\end{align*}
+which are smooth because $W+E\ge v_0-2e_0>0$. Combining \eqref{eq:sc-compare} and \eqref{eq:sc-F2cell} and integrating by parts in $E$ shows that
+\[
+\int G_2(x,E)\dd x=-\tfrac1{12}\nu'''(E)+\tfrac12v_*n''(E)\qquad(\abs E<e_0).
+\]
+
+\emph{Step 6: proof of \textup{(ii)}.} Take $G(E)=E$ and set $u(E)=E\varphi(E)$. For $E<0$ and $j\ge2$ we have $(E\varphi_2)^{(j)}=-u^{(j)}$, supported in $(-e_0,-\frac12e_0]$. Integrating the order-$h^2$ terms of \eqref{eq:sc-part1} and \eqref{eq:sc-part2} over a cell therefore gives
+\begin{multline*}
+\int_{-\infty}^0\Bigl\{-\frac1{12}(u\nu'''+u'''\nu)+\frac12v_*(un''-u''n)\Bigr\}\dd E\\
+=\Bigl[-\frac1{12}(u\nu''-u'\nu'+u''\nu)+\frac12v_*(un'-u'n)\Bigr]_{E=0}=\frac1{12}\nu'(0)-\frac12v_*n(0),
+\end{multline*}
+since $u(0)=u''(0)=0$ and $u'(0)=1$. By \eqref{eq:sc-K1} and \eqref{eq:sc-K1dens}, we also add $h^2v_*n(0)$. Since $n(0)=\bar n_0$, the total $h^2$ coefficient is $\frac1{12}\nu'(0)+\frac12v_*\bar n_0$. Finally, using $\abs{\Sph^{d-1}}=d\abs{B_1}$, we compute
+\begin{align*}
+\nu'(0)&=\frac d2\Bigl(\frac d2-1\Bigr)L_0\int W^{d/2-2}\abs{\nabla W}^2\dd x,\\
+P&=L_0\int\bigabs{\nabla W^{d/4}}^2\dd x=\frac{d^2}{16}L_0\int W^{d/2-2}\abs{\nabla W}^2\dd x .
+\end{align*}
+Hence $\frac1{12}\nu'(0)=\frac1{12}\cdot\frac{d(d-2)}4\cdot\frac{16}{d^2}P=\frac{d-2}{3d}P=\bd P$.
+\end{proof}
+
+\subsection{Bounds for functions on the scale \texorpdfstring{$h$}{h}}\label{sec:sc-bounds}
+
+To compare smoothed operators such as $g_*(H/h)$ with sharp spectral projections, we need uniform pointwise bounds for rough Borel functions of $H/h$. For a Borel function $f:\R\to\C$ and $N\ge0$, define the Wiener-type norms
+\[
+\norm f_*=\sum_{n\in\Z}\sup_{[n,n+1]}\abs f,\qquad
+\norm f_{*,N}=\sum_{n\in\Z}(1+\abs n)^N\sup_{[n,n+1]}\abs f .
+\]
+Set $m_d=\lfloor\frac{d+2}4\rfloor+1$, so that $4m_d>d+2$, and put $N_d=2m_d+2$.
+
+To define the diagonal for general non-negative Borel functions, note that for any bounded Borel set $\mathcal B\subset\R$, the spectral projection $\ind_{\mathcal B}(H)$ maps every $\sF^{-m}$ to $L^2(\R^d)$. Thus each $\eta\in\sF^{-m}$ induces a spectral measure $\mu_\eta(\mathcal B)=\norm{\ind_{\mathcal B}(H)\eta}_{L^2}^2$ on $\R$, and for any Borel function $f\ge0$ we set $\ip\eta{f(H/h)\eta}=\int f(\lambda/h)\dd\mu_\eta(\lambda)\in[0,\infty]$. This expression is monotone in $f$ and countably additive on series of non-negative functions. By (N3), both $\delta_x$ and $(h\partial_j)^*\delta_x$ belong to $\sF^{-m_d}$. Choosing $\eta=\delta_x$ and $\eta=(h\partial_j)^*\delta_x$ defines $\diag{f(H/h)}(x)$ and $\diag{h\partial_jf(H/h)(h\partial_j)^*}(x)$ for every $x\in\R^d$; for operators with smooth kernels, these coincide with the diagonal values of the kernels.
+
+\begin{proposition}\label{prop:sc-bounds}
+\textup{(i)} For every $\lambda\in\R$, every $x\in\R^d$, and every $0<h\le1$,
+\begin{equation}\label{eq:sc-crude}
+h^d\,\diag{\ind(H\le\lambda)}(x)+h^d\sum_{j=1}^d\diag{h\partial_j\ind(H\le\lambda)(h\partial_j)^*}(x)\le A(1+\abs\lambda)^{2m_d}.
+\end{equation}
+
+\textup{(ii)} Let $f:\R\to\C$ be a Borel function with $\norm f_{*,N_d}<\infty$. Then for all $x\in\R^d$ and all $0<h\le1$,
+\begin{equation}\label{eq:sc-F6}
+h^{d-1}\diag{\abs f(H/h)}(x)+h^{d-1}\sum_{j=1}^d\diag{h\partial_j\abs f(H/h)(h\partial_j)^*}(x)\le A\bigl(\norm f_*+h\norm f_{*,N_d}\bigr).
+\end{equation}
+
+\textup{(iii)} Under the assumption of \textup{(ii)}, we also have $h^{d-1}\bigabs{h\nabla\diag{f(H/h)}(x)}\le A(\norm f_*+h\norm f_{*,N_d})$.
+
+The constants $A$ depend only on $\cV$, not on $f$. Part \textup{(i)} does not use the lower bound $W\ge v_0$.
+\end{proposition}
+
+Every bounded Borel function $f$ satisfying $\abs{f(\eps)}\le A_N(1+\abs\eps)^{-N}$ for all $N$ obeys the hypothesis of (ii); in particular, $f=g_*-\ind_{(-\infty,0)}$ is allowed. For any fixed nonzero $f$ in (ii), the right-hand side of \eqref{eq:sc-F6} is at most $2A\norm f_*$ once $h$ is sufficiently small (depending on $f$). The second term cannot be dropped in general: for a constant potential $W$, with $f=\ind_{[n,n+1]}$ and $nh=\lambda\ge1$, the left-hand side of \eqref{eq:sc-F6} is at least $A^{-1}\lambda^{d/2}$, whereas $\norm f_*=3$.
+
+Note also that if a potential $W+hV$ with bounded derivatives lies in $\cV$ only for $h\le h_0$, then for $h_0\le h\le1$ part (i) alone implies \eqref{eq:sc-F6} with a constant depending also on $h_0$, simply by bounding $\abs f(H/h)\le\sum_n\sup_{[n,n+1]}\abs f\;\ind(H\le(n+1)h)$.
+
+\begin{proof}
+(i) If $\lambda<-C_*$, the spectrum of $H$ lies strictly above $\lambda$, so the left-hand side vanishes. For $\lambda\ge-C_*$, we have $\ind(H\le\lambda)\le(\lambda+C_*)^{2m_d}(H+C_*)^{-2m_d}$. By (N2), the operator $(H+C_*)^{-2m_d}$ is bounded from $\sF^{-m_d}$ to $\sF^{m_d}$, and applying (N3) with $j=1$ yields \eqref{eq:sc-crude}.
+
+(ii) \emph{Step 1: an auxiliary window function.} Put $\delta=\min(\frac13t_0,\frac12)$, choose an even non-negative function $\psi\in C_c^\infty((-\delta,\delta))$ with $\int\psi=1$, and define $q(s)=A_1\bigabs{\int\psi(t)\ee^{\ii ts}\dd t}^2$. For $0\le s\le1$, the integral has real part at least $\cos\frac12$, so choosing $A_1=(\cos\frac12)^{-2}$ ensures $q\ge1$ on $[0,1]$. In addition, $q\ge0$ is a Schwartz function with $\hat q=2\pi A_1\,\psi*\psi$ supported in $(-2\delta,2\delta)\subset(-t_0,t_0)$. The function $q_1(s)=s\,q(s)$ has $\hat q_1=\ii\hat q'$, which is supported in the same interval.
+
+\emph{Step 2: a single interval.} Fix $E$ with $\abs E\le e_0$ and set $X=q((H-E)/h)$. Its kernel $X(x,y)$ is smooth and Hermitian. We claim that
+\begin{equation}\label{eq:sc-gradid}
+\sum_{j=1}^d\diag{h\partial_jX(h\partial_j)^*}=W\diag X+\diag{HX}+\frac{h^2}2\Delta\diag X .
+\end{equation}
+Indeed, the left-hand side is $h^2(\nabla_x\cdot\nabla_yX)(x,x)$. Differentiating on the diagonal gives $\Delta[X(x,x)]=((\Delta_x+\Delta_y)X)(x,x)+2(\nabla_x\cdot\nabla_yX)(x,x)$. On the other hand, the kernels of $-h^2\Delta X=(H+W)X$ and $X(-h^2\Delta)=X(H+W)$ are $-h^2\Delta_xX(x,y)$ and $-h^2\Delta_yX(x,y)$; since $X$ commutes with $H$, both restrict to $W\diag X+\diag{HX}$ on the diagonal, which proves \eqref{eq:sc-gradid}. Writing $HX=EX+h\,q_1((H-E)/h)$ and applying Proposition~\ref{prop:sc-window} to $q$ and $q_1$ gives
+\begin{equation}\label{eq:sc-onen}
+h^{d-1}\Bigl(\diag X+\sum_{j=1}^d\diag{h\partial_jX(h\partial_j)^*}\Bigr)\le A\qquad(\abs E\le e_0).
+\end{equation}
+
+\emph{Step 3: summing over $n$.} Put $f_n=\sup_{[n,n+1]}\abs f$. Because $q\ge1$ on $[0,1]$, we have the operator inequality
+\[
+\abs f(H/h)\le\sum_{\abs n\le e_0/h}f_n\,q\Bigl(\frac{H-nh}h\Bigr)+\sum_{\abs n>e_0/h}f_n\ind\bigl(H\le(n+1)h\bigr).
+\]
+By \eqref{eq:sc-onen} with $E=nh$, the first sum contributes at most $A\sum_nf_n=A\norm f_*$ to the left-hand side of \eqref{eq:sc-F6}. In the second sum, we have $h^{-1}\le e_0^{-2}hn^2$ and $1+\abs{n+1}h\le2(1+\abs n)$, so part (i) bounds its contribution by
+\[
+\sum_{\abs n>e_0/h}f_n\,h^{-1}A(1+\abs{n+1}h)^{2m_d}\le Ah\sum_nf_n(1+\abs n)^{2m_d+2}=Ah\norm f_{*,N_d}.
+\]
+
+(iii) Set $Y=f(H/h)$ and $\eta_j=(h\partial_j)^*\delta_x$. For fixed $h$, we have $\abs{f(\lambda/h)}\le A_h(\lambda+C_*)^{-2m_d}$ on the spectrum of $H$, so $Y$ is bounded from $\sF^{-m_d}$ to $\sF^{m_d}$. Because $4m_d>d+2$, the map $x\mapsto\delta_x\in\sF^{-m_d}$ is continuously differentiable with $h\partial_{x_j}\delta_x=\eta_j$. Hence $Y(x,x)=\ip{\delta_x}{Y\delta_x}$ is differentiable, and $h\partial_j[Y(x,x)]=\ip{\eta_j}{Y\delta_x}+\ip{\delta_x}{Y\eta_j}$. Applying the Cauchy--Schwarz inequality to the quadratic form of $\abs Y=\abs f(H/h)$ gives $\abs{\ip{\eta_j}{Y\delta_x}}\le\ip{\eta_j}{\abs Y\eta_j}^{1/2}\ip{\delta_x}{\abs Y\delta_x}^{1/2}$, and the same estimate holds for $\ip{\delta_x}{Y\eta_j}$. Using $2\sum_ja_jb\,\xi_j\le b^2+\sum_ja_j^2$ for unit vectors $\xi\in\R^d$, we deduce $\abs{h\nabla\diag Y}\le\diag{\abs Y}+\sum_j\diag{h\partial_j\abs Y(h\partial_j)^*}$, and part (ii) finishes the proof.
+\end{proof}
