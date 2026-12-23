@@ -1,0 +1,20 @@
+# Lean formalizations
+
+This directory contains self-contained Lean 4 formalizations of results in this repository. Each subdirectory is an independent Lake project pinned to a specific Lean and Mathlib release.
+
+## Projects
+
+| Directory | Result | Lean / Mathlib |
+|---|---|---|
+| [`kinetic/`](kinetic/README.md) | Two-sided $\varepsilon$-free semiclassical kinetic energy bounds for fermions ($d \ge 2$) | `v4.37.0` |
+
+## Verifying a project
+
+Install [elan](https://github.com/leanprover/elan), then from inside a project directory (for example `lean/kinetic/`):
+
+```sh
+lake exe cache get
+lake build
+```
+
+Do not run `lake update`, which would unpin Mathlib from `lake-manifest.json`.
