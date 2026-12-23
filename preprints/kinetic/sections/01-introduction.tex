@@ -94,10 +94,10 @@ Consequently,
 \begin{remark}[Semiclassical scaling]\label{rem:semiclassical}
 In the semiclassical (large-particle) regime, where we have $N\int\rho$ particles spread over volume $N$, that is,
 $\rho_N(x)=\rho(N^{-1/d}x)$, the Thomas--Fermi energy scales as $N$, whereas the gradient energy
-$\int\abs{\nabla\sqrt{\rho_N}}^2$ scales as $N^{1-2/d}$. Thanks to this, a pure gradient error is $O(N^{1-2/d})$
-(relative error $O(N^{-2/d})$), which is the exact order of the expected next term in the semiclassical gradient expansion
-$\frac{d-2}{3d}\int\abs{\nabla\sqrt\rho}^2$ \cite[(52)]{LLS2}; meanwhile, the geometric-mean error from optimizing
-$\eps$ in \eqref{eq:lls} and \cite{SS} is $O(N^{1-1/d})$---an entire factor of $N^{1/d}$ larger.
+$\int\abs{\nabla\sqrt{\rho_N}}^2$ scales as $N^{1-2/d}$. Thanks to this, a pure gradient error is $O(N^{1-2/d})$ (relative error $O(N^{-2/d})$). This is precisely the scale of
+the formal second-order gradient correction $\frac{d-2}{3d}\int\abs{\nabla\sqrt\rho}^2$ predicted by the semiclassical
+gradient expansion \cite[(52)]{LLS2}; meanwhile, the geometric-mean error from optimizing $\eps$ in \eqref{eq:lls} and
+\cite{SS} is $O(N^{1-1/d})$---an entire factor of $N^{1/d}$ larger.
 \end{remark}
 
 \begin{remark}[Dimension one]
@@ -134,10 +134,9 @@ particular case $d=2$, the strict inequality $C_2>0$ is already necessary for a 
 \begin{remark}[Formal verification]\label{sec:found}
 This result was obtained with heavy assistance from GPT 6.3 Astra as part of an autonomous research swarm. The proof
 has been formally verified in Lean~4 \cite{Lean} on top of Mathlib \cite{Mathlib}. The Lean statements have been
-checked by the author, and the author wrote the proof outline in Section~\ref{sec:overview}. Please also see the
-Acknowledgements section. The Lean proof is available at
-\url{https://github.com/SequencyLabs/math/tree/main/lean/kinetic}. Appendix~\ref{app:lean} records the verified Lean
-statements and maps each step of the proof below to its Lean counterpart.
+checked by the author, and the author wrote the proof outline in Section~\ref{sec:overview}. The Lean proof is
+available at \url{https://github.com/SequencyLabs/math/tree/main/lean/kinetic}. Appendix~\ref{app:lean} records the
+verified Lean statements and maps each step of the proof below to its Lean counterpart.
 \end{remark}
 
 \subsection{Proof outline}\label{sec:overview}
@@ -262,10 +261,13 @@ in terms of $U_u(t)$ and freezing $u$ gives a linear response in $u$, plus a sma
 (Propositions~\ref{prop:response} and~\ref{prop:freeze-up}).
 
 However, we know that patch wave packets have bounded frequency width, and they cannot resolve rapid oscillations, so a
-second mechanism for the high frequencies of $\dev$ is required. To handle them, we perturb a small ball of deeply filled plane waves
-inside the Fermi ball, replacing each plane wave $e^{2\pi\ii k\cdot x}$ by $(1+v(x))e^{2\pi\ii k\cdot x}$. By
-restricting the Fourier support of $v$ to a half-space, we ensure that the perturbed frequencies land strictly outside
-the Fermi ball, so the Bessel property is preserved (Lemma~\ref{lem:exclusion}). We then mix the low-frequency patch
+second mechanism for the high frequencies of $\dev$ is required. To handle them, we perturb a small ball of deeply
+filled plane waves inside the Fermi ball, replacing each plane wave $e^{2\pi\ii k\cdot x}$ by $(1+v(x))e^{2\pi\ii k\cdot x}$
+with $\abs{v}\le\frac12$ and damping the perturbed modes by a normalization factor $(1-\abs{v}^2)^{1/2}$. Restricting
+the Fourier support of $v$ to a half-space pushes the perturbed frequencies strictly outside the Fermi ball, making the
+perturbation orthogonal to the remaining occupied modes; combined with the damping factor $(1-\abs{v}^2)^{1/2}$, this
+orthogonality ensures that the operator norm stays at most~$1$, so the Bessel property is preserved
+(Lemma~\ref{lem:exclusion}). We then mix the low-frequency patch
 family with a small weight of a thin-shell family carrying this high-frequency correction. The resulting density map is
 a contraction on a small $L^\infty$ ball (Proposition~\ref{prop:exact}), so the Banach fixed-point theorem gives a
 choice of parameters that hits the exact density $\rz+\dev$. Convexity of $y\mapsto\Kz y^{1+2/d}$ and our freezing

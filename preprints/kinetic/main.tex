@@ -26,12 +26,16 @@
 \maketitle
 
 \begin{abstract}
-In this paper, we tackle the problem of bounding the grand-canonical kinetic energy of fermions with a prescribed
-density $\rho$ in $\R^d$. Prior semiclassical lower and upper bounds due to Nam and Lewin--Lieb--Seiringer incur a
-multiplicative $(1\pm\eps)$ loss in the Thomas--Fermi term and an $\eps$-dependent gradient error, and removing $\eps$
-has remained open in both directions. We prove that $\eps$ can be removed in both bounds for all dimensions $d\ge2$
-(and in fact $d=1$ as well), with a finite constant depending only on $d$ in front of the gradient term
-$\int_{\R^d}\abs{\nabla\sqrt\rho}^2$.
+We prove an $\eps$-free two-sided semiclassical bound for the grand-canonical kinetic energy $T_{\mathrm{GC}}(\rho)$
+of non-interacting fermions with $q\ge1$ spin states and prescribed density $\rho$ in $\R^d$: for every dimension
+$d\ge2$ (and in fact $d=1$ as well), there exists a finite constant $C_d$ depending only on $d$ such that
+\[
+ \Bigabs{T_{\mathrm{GC}}(\rho)-\cTF\,q^{-2/d}\int_{\R^d}\rho(x)^{1+2/d}\dd x}
+ \le C_d\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x
+\]
+for all $q\ge1$ and nonnegative $\rho\in L^1(\R^d)$ with $\sqrt\rho\in H^1(\R^d)$. This removes the multiplicative
+$(1\pm\eps)$ loss in the prior bounds of Nam and Lewin--Lieb--Seiringer, resolving open questions of Frank (for the
+lower bound), Lewin, Lieb, and Seiringer (for the upper bound in dimensions $d=2,3$), and Nam (in both directions).
 \end{abstract}
 
 \input{sections/01-introduction}
@@ -44,12 +48,6 @@ $\int_{\R^d}\abs{\nabla\sqrt\rho}^2$.
 
 \appendix
 \input{sections/B-lean}
-
-\section*{Acknowledgements}
-The proof of Theorem~\ref{thm:main} was discovered and formalized in Lean~4 with heavy assistance from GPT 6.3 Astra
-as part of an autonomous research swarm. The author checked the Lean~4 statements against the mathematical formulation
-and wrote the exposition and proof outline in Section~\ref{sec:intro}, and takes full responsibility for the
-correctness and presentation of this manuscript.
 
 \input{sections/references}
 
