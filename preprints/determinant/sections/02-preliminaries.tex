@@ -1,39 +1,43 @@
 \section{Preliminaries}\label{sec:prelim}
-In this section, we fix our notation and scaling conventions, introduce the finite-dimensional vector-field representation of mixed states, and record two elementary lemmas that handle small particle numbers and multiple spin states.
+
+In this section, we fix our notation and scaling conventions, translate mixed states into finite-dimensional real vector fields, and record two elementary lemmas that handle small particle numbers and multiple spin states.
 
 \subsection{Conventions}\label{sec:conv}
-Throughout the paper, the constants $C,c>0$ depend only on the dimension $d$ (unless stated otherwise) and may change from line to line. We write $\abs{\cdot}$ for the Euclidean norm on vectors and the Hilbert--Schmidt norm on matrices, and $\norm{\cdot}$ for the operator norm. Inequalities between symmetric matrices are understood in the sense of quadratic forms.
+
+Throughout the paper, the constants $C>0$ and $c>0$ depend only on the dimension $d$ (unless stated otherwise) and may change from line to line. We write $\abs{\cdot}$ for the Euclidean norm on vectors and the Hilbert--Schmidt norm on matrices, and $\norm{\cdot}$ for the operator norm. Inequalities between symmetric matrices are understood in the sense of quadratic forms.
 
 We fix an integer dimension $d\ge2$ and introduce the shorthand
 \[
  p=1+\frac2d\in(1,2],\quad h=\sqrt\rho,\quad \theta=\rho^{2/d},\quad \dd\mu=\rho\dd x,\quad a=N^{-1/3},\quad J=P+a^2B.
 \]
-With this notation, the measure $\mu$ has total mass $\mu(\R^d)=N$, and the integral $\int_{\R^d}\theta\dd\mu$ equals $B/\cTF$. The quantity $J$ is the total error budget allowed by Theorem~\ref{thm:main} for $q=1$. By definition, it controls both $P$ and $B$ through
+Each of these symbols has a concrete role in the proof. The measure $\mu$ has total mass $\mu(\R^d)=N$, turning density-weighted averages into integrals against $\dd\mu$. The function $\theta=\rho^{2/d}$ is the local Fermi-energy scale, so $\int_{\R^d}\theta\dd\mu=B/\cTF$. The parameter $a=N^{-1/3}$ sets the baseline mixing angle in Section~\ref{sec:round}, and $J=P+a^2B$ is the total error budget allowed by Theorem~\ref{thm:main} for $q=1$. By definition, $J$ controls both $P$ and $B$ through
 \begin{equation}\label{eq:J}
  P\le J,\qquad B\le N^{2/3}J.
 \end{equation}
-We have $P>0$ because $h\in H^1(\R^d)$ is nonzero in $L^2(\R^d)$, and we have $B<\infty$ by the Gagliardo--Nirenberg--Sobolev inequality (see also Lemma~\ref{lem:few}(ii)). Whenever two spatial points $x,y\in\R^d$ appear in an estimate, a prime denotes evaluation at the second point: we write $f=f(x)$ and $f'=f(y)$.
+Notice that $P>0$ because $h\in H^1(\R^d)$ is nonzero in $L^2(\R^d)$, and $B<\infty$ by the Gagliardo--Nirenberg--Sobolev inequality (see also Lemma~\ref{lem:few}(ii)). Whenever two spatial points $x$ and $y$ in $\R^d$ appear in an estimate, a prime denotes evaluation at the second point: we write $f=f(x)$ and $f'=f(y)$.
 
 \subsection{Fields}\label{sec:fields}
-To work conveniently with finite-rank operators that have real integral kernels, we represent them by finite-dimensional real vector fields. A \emph{field} is a measurable map $W:\R^d\to\R^n$ in $L^2(\R^d;\R^n)$ for some finite integer $n\ge1$. Its kinetic energy and its Gram matrix are defined by
-\[
- T(W)=\sum_{j=1}^d\int_{\R^d}\abs{\partial_jW(x)}^2\dd x\in[0,\infty],\qquad G_W=\int_{\R^d}W(x)W(x)^T\dd x.
-\]
-Here we set $T(W)=\infty$ if $W$ does not have weak derivatives in $L^2(\R^d;\R^n)$. For every vector $b\in\R^n$, the quadratic form of the Gram matrix is $b\cdot G_Wb=\int_{\R^d}(b\cdot W)^2\dd x$.
 
-Many kinetic energy bounds in this paper are established by comparing pointwise increments of a newly constructed field with those of existing fields. This method relies on the difference-quotient characterization of $H^1$: we have $T(W)\le A$ if and only if
+To manipulate finite-rank mixed states without carrying spectral decompositions around, we represent any finite-rank operator with a real integral kernel by a finite-dimensional real vector field. A \emph{field} is a measurable map $W:\R^d\to\R^n$ in $L^2(\R^d;\R^n)$ for some finite integer $n\ge1$. Its kinetic energy and its Gram matrix are defined by
+\[
+ T(W)=\sum_{j=1}^d\int_{\R^d}\abs{\partial_jW(x)}^2\dd x\in[0,\infty],\qquad
+ G_W=\int_{\R^d}W(x)W(x)^T\dd x,
+\]
+with the convention that $T(W)=\infty$ if $W$ does not have weak derivatives in $L^2(\R^d;\R^n)$. For every vector $b\in\R^n$, the quadratic form of the Gram matrix is $b\cdot G_Wb=\int_{\R^d}(b\cdot W)^2\dd x$.
+
+In the sections ahead, we will repeatedly build new fields from old ones by pointwise nonlinear operations---such as normalizing $S/\abs S$, multiplying by trigonometric cutoffs, or compressing infinitely many components into one. Differentiating such expressions weakly can be tedious, so we instead bound kinetic energies using the difference-quotient characterization of $H^1$: we have $T(W)\le A$ if and only if
 \begin{equation}\label{eq:quot}
  \sum_{j=1}^d\int_{\R^d}\abs{W(x+te_j)-W(x)}^2\dd x\le At^2
 \end{equation}
-for all real $t$, and it suffices that \eqref{eq:quot} hold along a sequence of nonzero numbers $t$ tending to zero. Every energy estimate below is proved as a pointwise inequality between $x$ and $y=x+te_j$ and then integrated over $x$. For example, if $\abs{W-W'}^2\le\abs{U-U'}^2+\abs{V-V'}^2$ for almost all $x$ and $y=x+te_j$, then $T(W)\le T(U)+T(V)$. In particular, the reverse triangle inequality gives $T(\abs W)\le T(W)$.
+for all real $t$, and it suffices that \eqref{eq:quot} hold along a sequence of nonzero numbers $t$ tending to zero. Every kinetic-energy estimate below is proved by comparing pointwise increments between $x$ and $y=x+te_j$ and then integrating over $x$. For instance, if $\abs{W-W'}^2\le\abs{U-U'}^2+\abs{V-V'}^2$ for almost all $x$ and $y=x+te_j$, then $T(W)\le T(U)+T(V)$. In particular, the reverse triangle inequality gives $T(\abs W)\le T(W)$ immediately.
 
-A field $W$ with $G_W\le1$ represents the finite-rank operator $\gamma$ on $L^2(\R^d)$ with integral kernel $W(x)\cdot W(y)$. Indeed, let $A:\R^n\to L^2(\R^d)$ be the linear map defined by $Ab=b\cdot W$. Then $\gamma=AA^T$ and $G_W=A^TA$, which have the same nonzero eigenvalues. As a result, we have $0\le\gamma\le1$, the density of $\gamma$ is $\abs W^2$, and its kinetic energy is $\Tr(-\Delta)\gamma=T(W)$. We will repeatedly use \emph{Bessel's inequality}: if $G_W\le\eta$ for some $\eta>0$, then
+A field $W$ with $G_W\le1$ represents the finite-rank operator $\gamma$ on $L^2(\R^d)$ with integral kernel $W(x)\cdot W(y)$. Indeed, let $A:\R^n\to L^2(\R^d)$ be the linear map $Ab=b\cdot W$. Then $\gamma=AA^T$ and $G_W=A^TA$, which share the same nonzero eigenvalues. Thanks to this, we have $0\le\gamma\le1$, the density of $\gamma$ is $\abs W^2$, and its kinetic energy is $\Tr(-\Delta)\gamma=T(W)$. We will repeatedly use \emph{Bessel's inequality}: if $G_W\le\eta$ for some $\eta>0$, then
 \begin{equation}\label{eq:bessel}
  \sum_{k=1}^n\Bigl(\int_{\R^d}f(x)W_k(x)\dd x\Bigr)^2\le\eta\int_{\R^d}f(x)^2\dd x\qquad\text{for all }f\in L^2(\R^d),
 \end{equation}
 because the left-hand side equals $\abs{A^Tf}^2$ and $\norm{A}^2=\norm{G_W}\le\eta$. Note also that applying an orthogonal transformation of $\R^n$ to $W$ leaves both $\abs W$ and $T(W)$ unchanged while allowing us to diagonalize $G_W$.
 
-The next lemma translates Theorem~M into the language of finite-dimensional real fields. Part~(i) states the semiclassical lower bound for any field with $G_W\le1$, while part~(ii) constructs a real field with prescribed density and Gram matrix bounded by a chosen threshold $\vartheta+\tau$.
+Theorem~M(ii) provides a complex, possibly infinite-rank operator with prescribed density, whereas our rounding and mixing steps require a finite-dimensional real field whose Gram matrix sits below a chosen occupation ceiling $\vartheta+\tau$. The next lemma translates Theorem~M into this field language. To make the field real, we split each eigenfunction into its real and imaginary parts; to make it finite-dimensional without losing the exact density or increasing the kinetic energy, we compress the tail into a single nonnegative component.
 
 \begin{lemma}[Mixed states]\label{lem:mixed}
 \begin{enumerate}
@@ -45,26 +49,34 @@ The next lemma translates Theorem~M into the language of finite-dimensional real
 \begin{proof}
 Part~(i) follows directly from Theorem~M(i) applied to the operator $\gamma$ represented by $W$.
 
-For part~(ii), we first construct a possibly infinite family of real functions with the desired density and energy, and then compress its tail into a single component so that the resulting field is finite-dimensional. Apply Theorem~M(ii) to the rescaled density $\sigma/\vartheta$. This gives orthonormal functions $\psi_i\in L^2(\R^d)$ and eigenvalues $\lambda_i\in(0,1]$ such that $\sum_i\lambda_i\abs{\psi_i}^2=\sigma/\vartheta$. Define $F_i=(\vartheta\lambda_i)^{1/2}\psi_i$. Then $\sum_i\abs{F_i}^2=\sigma$, and by the homogeneity of $B$ and $P$ we obtain
+For part~(ii), apply Theorem~M(ii) to the rescaled density $\sigma/\vartheta$. This yields orthonormal functions $\psi_i\in L^2(\R^d)$ and eigenvalues $\lambda_i\in(0,1]$ such that $\sum_i\lambda_i\abs{\psi_i}^2=\sigma/\vartheta$. Setting $F_i=(\vartheta\lambda_i)^{1/2}\psi_i$ restores the density $\sum_i\abs{F_i}^2=\sigma$, and by the homogeneity of $B$ and $P$ we obtain
 \[
- \sum_i\int_{\R^d}\abs{\nabla F_i}^2\dd x\le\vartheta\bigl(\vartheta^{-p}B(\sigma)+C\vartheta^{-1}P(\sigma)\bigr)=\vartheta^{-2/d}B(\sigma)+CP(\sigma).
+ \sum_i\int_{\R^d}\abs{\nabla F_i}^2\dd x
+ \le\vartheta\bigl(\vartheta^{-p}B(\sigma)+C\vartheta^{-1}P(\sigma)\bigr)
+ =\vartheta^{-2/d}B(\sigma)+CP(\sigma).
 \]
-Now split each $F_i$ into its real and imaginary parts, enumerating them as $f_1,f_2,\dots=\Re F_1,\Im F_1,\Re F_2,\dots$. This preserves both the sum of squares and the total kinetic energy. Every finite real linear combination of the functions $f_k$ has the form $\Re\sum_i z_iF_i$ with complex coefficients $z_i\in\C$ whose squared moduli sum to the sum of squares of the real coefficients. Using the orthonormality of the $\psi_i$ and $\lambda_i\le1$, we find
+Now split each $F_i$ into its real and imaginary parts, enumerating them as $f_1,f_2,\dots=\Re F_1,\Im F_1,\Re F_2,\dots$. This leaves both the sum of squares and the total kinetic energy unchanged. Every finite real linear combination of the $f_k$ has the form $\Re\sum_i z_iF_i$ for complex coefficients $z_i\in\C$ whose squared moduli sum to the sum of squares of the real coefficients. Using the orthonormality of the $\psi_i$ and $\lambda_i\le1$, we find
 \[
- \int_{\R^d}\Bigl(\Re\sum_i z_iF_i\Bigr)^2\dd x\le\int_{\R^d}\Bigabs{\sum_i z_iF_i}^2\dd x=\sum_i\vartheta\lambda_i\abs{z_i}^2\le\vartheta\sum_i\abs{z_i}^2.
+ \int_{\R^d}\Bigl(\Re\sum_i z_iF_i\Bigr)^2\dd x
+ \le\int_{\R^d}\Bigabs{\sum_i z_iF_i}^2\dd x
+ =\sum_i\vartheta\lambda_i\abs{z_i}^2
+ \le\vartheta\sum_i\abs{z_i}^2.
 \]
 
-To pass to a finite-dimensional field, we keep the first $m$ functions $f_1,\dots,f_m$ and replace the remaining ones by the single nonnegative function $g=(\sum_{i>m}f_i^2)^{1/2}$. This leaves the density unchanged. By the triangle inequality in $\ell^2$, we have $\abs{g-g'}^2\le\sum_{i>m}\abs{f_i-f_i'}^2$, so \eqref{eq:quot} implies that the kinetic energy does not increase. For the Gram matrix of $Y=(f_1,\dots,f_m,g)$, the triangle inequality in $L^2(\R^d)$ and the Cauchy--Schwarz inequality give, for all $b\in\R^m$ and $b_0\in\R$,
+To pass to a finite-dimensional field, we keep the first $m$ functions $f_1,\dots,f_m$ and compress the entire tail into the single nonnegative function $g=(\sum_{i>m}f_i^2)^{1/2}$. This keeps the density equal to $\sigma$. By the triangle inequality in $\ell^2$, we have $\abs{g-g'}^2\le\sum_{i>m}\abs{f_i-f_i'}^2$, so \eqref{eq:quot} ensures that the kinetic energy does not increase. For the Gram matrix of $Y=(f_1,\dots,f_m,g)$, the triangle inequality in $L^2(\R^d)$ and the Cauchy--Schwarz inequality give, for all $b\in\R^m$ and $b_0\in\R$,
 \[
- \int_{\R^d}\Bigl(\sum_{i=1}^m b_if_i+b_0g\Bigr)^2\dd x\le\bigl(\vartheta^{1/2}\abs b+\norm g_{L^2}\abs{b_0}\bigr)^2\le(\vartheta+\norm g_{L^2}^2)(\abs b^2+b_0^2).
+ \int_{\R^d}\Bigl(\sum_{i=1}^m b_if_i+b_0g\Bigr)^2\dd x
+ \le\bigl(\vartheta^{1/2}\abs b+\norm g_{L^2}\abs{b_0}\bigr)^2
+ \le(\vartheta+\norm g_{L^2}^2)(\abs b^2+b_0^2).
 \]
-Because $\sum_{i\ge1}\norm{f_i}_{L^2}^2=\int_{\R^d}\sigma\dd x<\infty$, we can choose $m$ large enough that $\norm g_{L^2}^2\le\tau$. Modifying $Y$ on a set of measure zero ensures that $\abs Y^2=\sigma$ holds everywhere.
+Since $\sum_{i\ge1}\norm{f_i}_{L^2}^2=\int_{\R^d}\sigma\dd x<\infty$, we may choose $m$ large enough that $\norm g_{L^2}^2\le\tau$. Modifying $Y$ on a set of measure zero ensures that $\abs Y^2=\sigma$ holds everywhere.
 \end{proof}
 
 \subsection{Few particles and spin}\label{sec:few}
-The iterative construction in Sections~\ref{sec:slack}--\ref{sec:correction} applies to spinless fermions ($q=1$) when $N$ is large. To cover bounded values of $N$ and to reduce general $q\ge1$ to the spinless case, we record two elementary lemmas. We write $\TS^{(1)}$ for $\TS$ in the case $q=1$.
 
-The first lemma gives a simple phase-modulation upper bound on $\TS^{(1)}(\rho)$ that suffices when $N$ is bounded, together with a basic comparison between $B$ and $P$.
+The iterative construction in Sections~\ref{sec:slack}--\ref{sec:correction} treats spinless fermions ($q=1$) when $N$ is large. To cover bounded values of $N$ and to reduce arbitrary $q\ge1$ to the spinless case, we record two elementary lemmas. We write $\TS^{(1)}$ for $\TS$ when $q=1$.
+
+When $N$ is bounded, we do not need semiclassical precision: any $N$-dependent multiple of $P$ is already good enough. The first lemma gives such a bound by modulating $N^{-1/2}h$ with plane-wave phases in a single coordinate, together with a one-line comparison between $B$ and $P$.
 
 \begin{lemma}\label{lem:few}
 \begin{enumerate}
@@ -74,47 +86,57 @@ The first lemma gives a simple phase-modulation upper bound on $\TS^{(1)}(\rho)$
 \end{lemma}
 
 \begin{proof}
-For part~(i), we construct $N$ orthonormal orbitals by multiplying $N^{-1/2}h$ by phases that depend only on the first coordinate $x_1$. Let $m(t)=\int_{\R^{d-1}}\rho(t,x')\dd x'$ be the one-dimensional marginal of $\rho$. By the Cauchy--Schwarz inequality, $\sqrt m\in H^1(\R)$ satisfies $\int_{\R}\abs{(\sqrt m)'(t)}^2\dd t\le P$. Using the fundamental theorem of calculus on $\R$, we obtain $m(t)\le\norm{\sqrt m}_{L^2(\R)}\norm{(\sqrt m)'}_{L^2(\R)}\le\sqrt{NP}$ for every $t\in\R$, and therefore
+For part~(i), we push the one-dimensional marginal of $\rho$ forward to the uniform distribution on $[0,2\pi]$ via its cumulative distribution function, and pull back the standard Fourier modes. Let $m(t)=\int_{\R^{d-1}}\rho(t,x')\dd x'$ be the marginal of $\rho$ in the first coordinate. By the Cauchy--Schwarz inequality, $\sqrt m\in H^1(\R)$ satisfies $\int_{\R}\abs{(\sqrt m)'(t)}^2\dd t\le P$. The fundamental theorem of calculus on $\R$ gives $m(t)\le\norm{\sqrt m}_{L^2(\R)}\norm{(\sqrt m)'}_{L^2(\R)}\le\sqrt{NP}$ for every $t\in\R$, and therefore
 \[
  \int_{\R}m(t)^3\dd t\le\Bigl(\sup_{t\in\R}m(t)^2\Bigr)\int_{\R}m(t)\dd t\le N^2P.
 \]
-Define $f(r)=\frac{2\pi}{N}\int_{-\infty}^{r}m(t)\dd t$ on $\R$, which is Lipschitz continuous with $f'(r)=\frac{2\pi}{N}m(r)$. The functions $\varphi_j(x)=N^{-1/2}h(x)\,\ee^{\ii jf(x_1)}$ for $0\le j<N$ have total density $\rho$. Changing variables to $s=f(t)$ shows that they are orthonormal in $L^2(\R^d)$, since
+Define $f(r)=\frac{2\pi}{N}\int_{-\infty}^{r}m(t)\dd t$ on $\R$, which is Lipschitz continuous with $f'(r)=\frac{2\pi}{N}m(r)$. The orbitals $\varphi_j(x)=N^{-1/2}h(x)\,\ee^{\ii jf(x_1)}$ for $0\le j<N$ clearly have total density $\rho$. Changing variables to $s=f(t)$ shows that they are orthonormal in $L^2(\R^d)$:
 \[
- \int_{\R^d}\overline{\varphi_j(x)}\varphi_k(x)\dd x=\frac1N\int_{\R}m(t)\,\ee^{\ii(k-j)f(t)}\dd t=\frac1{2\pi}\int_0^{2\pi}\ee^{\ii(k-j)s}\dd s=\delta_{jk}.
+ \int_{\R^d}\overline{\varphi_j(x)}\varphi_k(x)\dd x
+ =\frac1N\int_{\R}m(t)\,\ee^{\ii(k-j)f(t)}\dd t
+ =\frac1{2\pi}\int_0^{2\pi}\ee^{\ii(k-j)s}\dd s
+ =\delta_{jk}.
 \]
-Expanding $\abs{\nabla\varphi_j(x)}^2=N^{-1}(\abs{\nabla h(x)}^2+j^2h(x)^2f'(x_1)^2)$ and summing over $0\le j<N$, we obtain the kinetic energy
+Because the real derivative $\nabla h$ and the imaginary phase derivative $\ii jhf'(x_1)e_1$ are pointwise orthogonal, we have $\abs{\nabla\varphi_j(x)}^2=N^{-1}(\abs{\nabla h(x)}^2+j^2h(x)^2f'(x_1)^2)$. Summing over $0\le j<N$ and integrating over $\R^d$ gives
 \[
- \sum_{j=0}^{N-1}\int_{\R^d}\abs{\nabla\varphi_j(x)}^2\dd x=P+\frac1N\sum_{j=0}^{N-1}j^2\frac{4\pi^2}{N^2}\int_{\R}m(t)^3\dd t\le P+CN^2P.
+ \sum_{j=0}^{N-1}\int_{\R^d}\abs{\nabla\varphi_j(x)}^2\dd x
+ =P+\frac1N\sum_{j=0}^{N-1}j^2\frac{4\pi^2}{N^2}\int_{\R}m(t)^3\dd t
+ \le P+CN^2P.
 \]
 
-For part~(ii), consider the one-component real field $W=N^{-1/2}h$, which satisfies $G_W=1$. Applying Lemma~\ref{lem:mixed}(i) to $W$ gives $P/N\ge N^{-p}B-CP/N$, and rearranging gives $B\le CN^{2/d}P$.
+For part~(ii), consider the one-component real field $W=N^{-1/2}h$, which has Gram matrix $G_W=1$. Applying Lemma~\ref{lem:mixed}(i) to $W$ yields $P/N\ge N^{-p}B-CP/N$, and rearranging gives $B\le CN^{2/d}P$.
 \end{proof}
 
-The second lemma reduces the general spin case $q\ge1$ to the spinless case $q=1$ by distributing the $N$ particles as evenly as possible among the $q$ spin components.
+To pass from $q=1$ to general $q\ge1$, we distribute the $N$ particles as evenly as possible among the $q$ orthogonal spin components. When $q>N$, each spin channel receives at most one particle and we can simply place a rescaled copy of $h$ in $N$ distinct channels. When $q\le N$, rounding $N/q$ to integers creates a relative imbalance of at most $q/N$ in each channel, whose linear effect on the Thomas--Fermi energy cancels upon averaging, leaving only a quadratic error $q^2/N^2$.
 
 \begin{lemma}\label{lem:spin}
 \begin{enumerate}
 \item If $q>N$, then $\TS(\rho)\le CP$.
 \item If $q\le N$, there are integers $n_j\ge\frac N{2q}$ with $\sum_{j=1}^qn_j=N$ such that
 \[
- \TS(\rho)\le\sum_{j=1}^q\TS^{(1)}\Bigl(\frac{n_j}N\rho\Bigr),\qquad\sum_{j=1}^qP\Bigl(\frac{n_j}N\rho\Bigr)=P,\qquad\sum_{j=1}^qB\Bigl(\frac{n_j}N\rho\Bigr)\le\Bigl(1+\frac{q^2}{N^2}\Bigr)q^{-2/d}B.
+ \TS(\rho)\le\sum_{j=1}^q\TS^{(1)}\Bigl(\frac{n_j}N\rho\Bigr),\qquad
+ \sum_{j=1}^qP\Bigl(\frac{n_j}N\rho\Bigr)=P,\qquad
+ \sum_{j=1}^qB\Bigl(\frac{n_j}N\rho\Bigr)\le\Bigl(1+\frac{q^2}{N^2}\Bigr)q^{-2/d}B.
 \]
 \item If $q\le N$, then $q^{-2/d}B\le C(N/q)^{2/d}P$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Choose integers $n_1,\dots,n_q\in\{\lfloor N/q\rfloor,\lceil N/q\rceil\}$ with $\sum_{j=1}^qn_j=N$. Placing $n_j$ orthonormal scalar orbitals with density $\frac{n_j}N\rho$ into the $j$-th spin component of $\C^q$ (and zero into the other components) produces $N$ orthonormal $\C^q$-valued orbitals with total density $\rho$.
+Choose integers $n_1,\dots,n_q\in\{\lfloor N/q\rfloor,\lceil N/q\rceil\}$ with $\sum_{j=1}^qn_j=N$. Placing $n_j$ orthonormal scalar orbitals with density $\frac{n_j}N\rho$ into the $j$-th spin component of $\C^q$ (and zero into the other components) yields $N$ orthonormal $\C^q$-valued orbitals with total density $\rho$.
 
-If $q>N$, then $n_j\in\{0,1\}$ for each $j$. Applying Lemma~\ref{lem:few}(i) with one particle to each of the $N$ nonzero spin densities $\frac1N\rho$ gives $\TS(\rho)\le CP$, which proves part~(i).
+If $q>N$, then $n_j\in\{0,1\}$ for each $j$. Applying Lemma~\ref{lem:few}(i) with a single particle to each of the $N$ nonzero spin densities $\frac1N\rho$ gives $\TS(\rho)\le CP$, proving part~(i).
 
-Now assume $q\le N$ and set $u_j=qn_j/N$. The numbers $u_1,\dots,u_q$ have average $1$ and satisfy $\abs{u_j-1}\le q/N$. Writing $k=\lfloor N/q\rfloor\ge1$, we have $N/q<k+1\le2k\le2n_j$, so $n_j\ge\frac N{2q}$. The identity for $P$ holds by homogeneity. For $1\le p\le2$ and $u\ge0$, the weighted arithmetic--geometric mean inequality applied to $u^p=u^{2-p}(u^2)^{p-1}$ gives
+Now assume $q\le N$ and set $u_j=qn_j/N$. The numbers $u_1,\dots,u_q$ have average~$1$ and satisfy $\abs{u_j-1}\le q/N$. Writing $k=\lfloor N/q\rfloor\ge1$, we have $N/q<k+1\le2k\le2n_j$, so $n_j\ge\frac N{2q}$. The identity for $P$ holds by homogeneity. For $1\le p\le2$ and $u\ge0$, the weighted arithmetic--geometric mean inequality applied to $u^p=u^{2-p}(u^2)^{p-1}$ gives
 \[
  u^p\le(2-p)u+(p-1)u^2=1+p(u-1)+(p-1)(u-1)^2.
 \]
 Averaging over $j=1,\dots,q$ and using $\sum_{j=1}^q(u_j-1)=0$ together with $p-1=2/d\le1$, we obtain
 \[
- \sum_{j=1}^q\Bigl(\frac{n_j}N\Bigr)^p=q^{1-p}\cdot\frac1q\sum_{j=1}^qu_j^p\le q^{-2/d}\Bigl(1+(p-1)\frac{q^2}{N^2}\Bigr)\le q^{-2/d}\Bigl(1+\frac{q^2}{N^2}\Bigr).
+ \sum_{j=1}^q\Bigl(\frac{n_j}N\Bigr)^p
+ =q^{1-p}\cdot\frac1q\sum_{j=1}^qu_j^p
+ \le q^{-2/d}\Bigl(1+(p-1)\frac{q^2}{N^2}\Bigr)
+ \le q^{-2/d}\Bigl(1+\frac{q^2}{N^2}\Bigr).
 \]
-Multiplying by $B$ establishes part~(ii). Finally, part~(iii) follows directly from Lemma~\ref{lem:few}(ii) upon multiplying both sides by $q^{-2/d}$.
+Multiplying by $B$ establishes part~(ii). Finally, part~(iii) follows immediately from Lemma~\ref{lem:few}(ii) upon multiplying both sides by $q^{-2/d}$.
 \end{proof}

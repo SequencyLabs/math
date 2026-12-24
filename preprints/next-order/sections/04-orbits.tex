@@ -5,51 +5,51 @@
 From this section onward, we assume that the density $\rho$ is smooth and strictly positive, and we work in one of two settings.
 \begin{itemize}[leftmargin=2em]
 \item \emph{Whole space:} the density $\rho$ is bounded on $\R^d$ and satisfies $\sqrt\rho\in H^1(\R^d)$.
-\item \emph{Periodic case:} the density $\rho$ is periodic with respect to $\Lambda\Z^d$ for some $\Lambda>0$. In this case $B(\rho)$, $P(\rho)$, and all integrals over $x$ or over phase space are taken over one fundamental cell $\R^d/\Lambda\Z^d$. The functional $T(\rho)$ is the infimum of the kinetic energy per cell over all operators $0\le\gamma\le1$ on $L^2(\R^d)$ that commute with translations by $\Lambda\Z^d$ and have density $\rho$. Traces of periodic operators are understood as traces per cell.
+\item \emph{Periodic case:} the density $\rho$ is periodic with respect to $\Lambda\Z^d$ for some $\Lambda>0$. In this case the functionals $B(\rho)$ and $P(\rho)$, along with all integrals over $x$ or over phase space, are taken over one fundamental cell $\R^d/\Lambda\Z^d$. The functional $T(\rho)$ is the infimum of the kinetic energy per cell over all operators $0\le\gamma\le1$ on $L^2(\R^d)$ that commute with translations by $\Lambda\Z^d$ and have density $\rho$. Traces of periodic operators are understood as traces per cell.
 \end{itemize}
 
-To pass to the semiclassical regime, we set $W=(\rho/L_0)^{2/d}$ as before, so that $\rho=L_0W^{d/2}$, and introduce the small parameter $h=N^{-1/d}$. We define the rescaled kinetic energy functional
+To pass to the semiclassical regime, we set $W=(\rho/L_0)^{2/d}$ as before, so that $\rho=L_0W^{d/2}$, and introduce the small parameter $h=N^{-1/d}$. We define the rescaled kinetic energy functional by
 \[
  T_h(\rho)=h^{d+2}\,T(h^{-d}\rho)=\inf\bigl\{h^d\Tr(-h^2\Delta)\gamma:\ 0\le\gamma\le1,\ h^d\diag\gamma=\rho\bigr\},
 \]
 where $\diag X(x)$ denotes the density of an operator $X$, that is, the diagonal value $X(x,x)$ of its integral kernel. Since $h^{d+2}B(h^{-d}\rho)=B(\rho)$ and $h^{d+2}P(h^{-d}\rho)=h^2P(\rho)$, the normalized excess energy takes the form
 \begin{equation}\label{eq:scaling}
- \frac{\Exc(\rho_N)}{P(\rho_N)}=\frac{\Exc(h^{-d}\rho)}{P(h^{-d}\rho)}=\frac{T_h(\rho)-B(\rho)}{h^2P(\rho)} .
+ \frac{\Exc(\rho_N)}{P(\rho_N)}=\frac{\Exc(h^{-d}\rho)}{P(h^{-d}\rho)}=\frac{T_h(\rho)-B(\rho)}{h^2P(\rho)}.
 \end{equation}
-Thus finding the next-order behavior of $T(\rho_N)$ is equivalent to expanding $T_h(\rho)$ up to order $h^2$ as $h\to0$.
+In other words, finding the next-order behavior of $T(\rho_N)$ is equivalent to expanding $T_h(\rho)$ up to order $h^2$ as $h\to0$.
 
-As we will see, the $O(h^2)$ term is governed by the classical dynamics associated with the potential $W$. Consider the classical Hamiltonian $H(x,p)=\abs p^2-W(x)$ on phase space $\R^{2d}$, where $x\in\R^d$ is position and $p\in\R^d$ is momentum. Its Hamiltonian flow $\Phi^t$ is given by the system
+As we will see, the $O(h^2)$ term is governed by the classical dynamics in the potential $W$. Consider the classical Hamiltonian $H(x,p)=\abs p^2-W(x)$ on phase space $\R^{2d}$, where $x\in\R^d$ is position and $p\in\R^d$ is momentum. Its Hamiltonian flow $\Phi^t$ is given by the system
 \[
  \dot x=2p,\qquad \dot p=\nabla W(x).
 \]
 This flow is complete because $W$ is bounded: along any orbit the energy $H(x,p)$ is conserved, so $\abs p$ remains bounded and $x$ stays in a compact set on bounded time intervals. On the zero-energy surface $\Sigma=\{H=0\}$ we have $\abs p^2=W(x)>0$.
 
-Let $\dd\sigma=\delta(H)\dd x\dd p$ be the invariant Liouville measure on $\Sigma$. In concrete terms, $\sigma$ is the surface measure on $\{H=0\}$ divided by $\abs{\nabla H}$, so that $\int_\Sigma f\dd\sigma=\int_{\R^{2d}}f(x,p)\delta(H(x,p))\dd x\dd p$; by Liouville's theorem it is preserved by the flow $\Phi^t$. Integrating out the momentum variable at a fixed position $x$ gives the local density of states on $\Sigma$,
+Let $\dd\sigma=\delta(H)\dd x\dd p$ be the invariant Liouville measure on $\Sigma$. Concretely, $\sigma$ is the surface measure on $\{H=0\}$ divided by $\abs{\nabla H}$, so that $\int_\Sigma f\dd\sigma=\int_{\R^{2d}}f(x,p)\delta(H(x,p))\dd x\dd p$; by Liouville's theorem it is preserved by the flow $\Phi^t$. Integrating out the momentum variable at a fixed position $x$ gives the local density of states on $\Sigma$,
 \[
  n_0(x)=(2\pi)^{-d}\int_{\R^d}\delta\bigl(H(x,p)\bigr)\dd p=\tfrac d2\,L_0\,W(x)^{d/2-1}.
 \]
 
-Let $\cZ\subset\Sigma$ be the set of phase-space points whose orbit under $\Phi^t$ is closed. In the periodic case this means closed in $\R^{2d}$ itself, not merely modulo the lattice $\Lambda\Z^d$. For each $z\in\cZ$, let $\per(z)>0$ denote its least period, let $\omega=2\pi/\per$ be its angular frequency, and let
+Let $\cZ\subset\Sigma$ be the set of phase-space points whose orbit under $\Phi^t$ is closed. In the periodic case this means closed in $\R^{2d}$ itself, not merely modulo the lattice $\Lambda\Z^d$. For each $z\in\cZ$, let $\per(z)>0$ denote its least period, let $\omega=2\pi/\per$ be its angular frequency, and define its classical action by
 \[
- \act(z)=\int_{\text{orbit}}p\cdot\dd x=\int_0^{\per}2\,W\dd t>0
+ \act(z)=\int_{\text{orbit}}p\cdot\dd x=\int_0^{\per}2\,W\dd t>0.
 \]
-be its classical action. For any function $V$ on $\R^d$, we write
+For any function $V$ on $\R^d$, we write the orbit mean of $V$---its time average along the closed orbit through $z$---as
 \[
- \bar V(z)=\frac1{\per}\int_0^\per V\bigl(\text{position at time }t\bigr)\dd t
+ \bar V(z)=\frac1{\per}\int_0^\per V\bigl(\text{position at time }t\bigr)\dd t.
 \]
-for the orbit mean of $V$, that is, the time average of $V$ along the closed orbit through $z$. Because points of $\Sigma$ have $\abs p>0$ and are therefore never fixed points, periods are locally bounded away from zero. Thus, for every $M>0$ the set $\{z\in\Sigma:\ \Phi^t(z)=z\text{ for some }0<t\le M\}$ is closed, which shows that $\per$ is lower semicontinuous. It follows that the set $\cZ$ and the functions $\per$, $\act$, and $\bar V$ are all Borel measurable.
+Because points of $\Sigma$ have $\abs p>0$ and are never fixed points, periods are locally bounded away from zero. For every $M>0$, the set $\{z\in\Sigma:\ \Phi^t(z)=z\text{ for some }0<t\le M\}$ is therefore closed, which shows that $\per$ is lower semicontinuous. It follows that the set $\cZ$, the period $\per$, the action $\act$, and the orbit mean $\bar V$ are all Borel measurable.
 
 Throughout this part of the paper, the letter $A$ denotes a positive constant that may change from line to line. It may depend on $d$, on $\rho$, and on any parameters explicitly indicated, but never on $h$.
 
 \subsection{Almost all loops are closed orbits}
 
-When we later compute the semiclassical density at a point $x$, any classical trajectory that starts at $x$ and returns to the same position $x$ at some time $t\ne0$ could in principle contribute. The next lemma shows that, outside a $\sigma$-null set, a trajectory can return to its starting position only if it also returns with the same momentum—in other words, only if it is genuinely a closed orbit in phase space.
+When we later compute the semiclassical density at a point $x$, any classical trajectory that starts at $x$ and returns to the same position $x$ at some time $t\ne0$ could in principle contribute. The next lemma shows that, outside a $\sigma$-null set, a trajectory can return to its starting position only if it also returns with the same momentum---in other words, only if it is genuinely a closed orbit in phase space.
 
 \begin{lemma}\label{lem:loops}
 For $\sigma$-almost every $z=(x,p)\in\Sigma$ the following holds: if the orbit of $z$ returns to the position $x$ at a time $t\ne0$, then $\Phi^t(z)=z$.
 \end{lemma}
 
-This lemma is likely known to specialists; we give a short self-contained proof because the return-time function $\vartheta$ constructed here will be needed again in the next subsection.
+This lemma is likely known to specialists; we give a short self-contained proof because the return-time function $\vartheta$ constructed here will be needed again in the next subsection. The key point is that on a set of positive measure where a loop returns to its starting position, the first variation of the classical action constrains the returning momentum $\Xi$ to satisfy $\Xi=\pm p$, and time-reversal symmetry immediately rules out $\Xi=-p$.
 
 \begin{proof}
 Write $(X,\Xi)(t,z)=\Phi^t(z)$ for the position and momentum at time $t$, and suppose that $X(t_1,z_1)=x_1$ for some $t_1\ne0$ and $z_1=(x_1,p_1)\in\Sigma$. Consider the equation
@@ -66,7 +66,7 @@ Taking the exterior derivative $\dif$ of \eqref{eq:dS} and setting $\Gamma=\Xi-p
 \[
  \sum_j\dif\Gamma_j\wedge\dif x_j+\sum_j\dif\Xi_j\wedge\dif F_j=0\qquad\text{on }T\Sigma.
 \]
-At our chosen point $z$ we have $\dif F=0$, so $\sum_j\dif\Gamma_j\wedge\dif x_j=0$ on $T_z\Sigma$.
+At our chosen point $z$ we have $\dif F=0$, so the second sum drops out and $\sum_j\dif\Gamma_j\wedge\dif x_j=0$ on $T_z\Sigma$.
 
 Now evaluate this two-form on a vertical tangent vector $(0,\pi)\in T_z\Sigma$, where $\pi\perp p$, together with a tangent vector $(\xi,\cdot)\in T_z\Sigma$ whose spatial component $\xi\in\R^d$ is arbitrary. The result is $\partial_\pi\Gamma\cdot\xi=0$, where $\partial_\pi$ denotes the directional derivative along $(0,\pi)$. Since $\xi$ is arbitrary, we obtain $\partial_\pi\Xi=\pi$ for all $\pi\perp p$. On the other hand, the identity $\abs\Xi^2=W(x+F)$ on $\Sigma$ has vanishing derivative in vertical directions at $z$, which yields $\Xi\cdot\partial_\pi\Xi=0$, and hence $\Xi\cdot\pi=0$ for all $\pi\perp p$.
 
@@ -75,12 +75,12 @@ Because $\abs\Xi=\abs p$, this forces $\Xi=\pm p$. If $\Xi=-p$, then by time-rev
 
 \subsection{The return map and the sign}\label{sec:sign}
 
-To determine the phase acquired by a quantum wave packet after traversing a closed orbit, we need to understand the linearized return map $\dif\Phi^\per(z)$ at a typical point $z\in\cZ$. The next lemma shows that, almost everywhere on $\cZ$, this symplectic map is forced to be the time-one flow of a very simple degenerate quadratic Hamiltonian.
+To determine the phase acquired by a quantum wave packet after traversing a closed orbit, we need to understand the linearized return map $\dif\Phi^\per(z)$ at a typical point $z\in\cZ$. Intuitively, if $z$ is a density point of closed orbits, then $\Phi^{\vartheta(z')}(z')=z'$ on a set of density~$1$ in $\Sigma$, so the linearization $\dif\Phi^\per(z)$ must act as the identity on $T_z\Sigma$ up to a shift along the flow direction $X_H$. Because a symplectic map is tightly constrained once its action on a hyperplane is fixed, this forces $\dif\Phi^\per(z)$ to be the time-one flow of a very simple degenerate quadratic Hamiltonian.
 
 \begin{lemma}\label{lem:monodromy}
 For $\sigma$-almost every $z\in\cZ$ there exist a neighborhood $U$ of $z$ in $\Sigma$ and a smooth function $\vartheta$ on $U$ such that the set of points $z'\in U$ with $\Phi^{\vartheta(z')}(z')=z'$ has density $1$ at $z$ and satisfies $\vartheta(z)=\per(z)$. For every such $z$, let $X_H$ be the Hamiltonian vector field of $H$ and let $\ell=\dif H(z)$. Then there exist a linear form $m$ on $\R^{2d}$ and a real number $c$ such that the Poisson bracket $\{\ell,m\}$ vanishes and
 \begin{equation}\label{eq:monodromy}
- \dif\Phi^{\per}(z)\ \text{ is the time-one flow of the quadratic Hamiltonian }\ Q=\ell m+\tfrac c2\,\ell^2 .
+ \dif\Phi^{\per}(z)\ \text{ is the time-one flow of the quadratic Hamiltonian }\ Q=\ell m+\tfrac c2\,\ell^2.
 \end{equation}
 In addition, the quadratic form $Q$ is uniquely determined by $\dif\Phi^\per(z)$.
 \end{lemma}
@@ -95,30 +95,33 @@ The time-one flow of the quadratic Hamiltonian $\ell m$ acts on $\ker\ell$ by $v
 
 We now lift this linearized classical flow to quantum mechanics in order to define the phase of a closed orbit. Along the trajectory $(q_t,p_t)=\Phi^t(z)$, the linearized flow $\dif\Phi^t(z)$ is generated by the time-dependent quadratic Hamiltonian $\abs\eta^2-\frac12 y\cdot W''(q_t)y$. Quantizing this quadratic Hamiltonian gives a family of unitary operators $K_0(t)$ on $L^2(\R^d)$ solving the Schrödinger equation
 \begin{equation}\label{eq:K0}
- \ii\,\partial_tK_0(t)=\bigl(-\Delta_y-\tfrac12\,y\cdot W''(q_t)\,y\bigr)K_0(t),\qquad K_0(0)=1 .
+ \ii\,\partial_tK_0(t)=\bigl(-\Delta_y-\tfrac12\,y\cdot W''(q_t)\,y\bigr)K_0(t),\qquad K_0(0)=1.
 \end{equation}
-In the language of symplectic geometry, $t\mapsto K_0(t)$ is the continuous lift of the symplectic path $t\mapsto\dif\Phi^t(z)$ to the metaplectic group, which is the double cover of the symplectic group.
+Recall that in symplectic geometry, $t\mapsto K_0(t)$ is the continuous lift of the symplectic path $t\mapsto\dif\Phi^t(z)$ to the metaplectic group, the double cover of the symplectic group.
 
-Let $\widehat Q$ be the Weyl quantization of the quadratic form $Q$ from Lemma~\ref{lem:monodromy} (with $h=1$). Then $\ee^{-\ii\widehat Q}$ is another metaplectic lift of the same symplectic matrix $\dif\Phi^\per(z)$. Because the covering is two-to-one, the two unitary operators can differ only by a sign: $K_0(\per)=\pm\ee^{-\ii\widehat Q}$. We define the \emph{sign exponent} $\mas(z)\in\{0,1\}$ (the Maslov index modulo $2$) by
+Let $\widehat Q$ be the Weyl quantization of the quadratic form $Q$ from Lemma~\ref{lem:monodromy} (with $h=1$). Then $\ee^{-\ii\widehat Q}$ is another metaplectic lift of the same symplectic matrix $\dif\Phi^\per(z)$. Because the covering is two-to-one, these two unitary operators can differ only by a sign: $K_0(\per)=\pm\ee^{-\ii\widehat Q}$. We define the \emph{sign exponent} $\mas(z)\in\{0,1\}$ (the Maslov index modulo~$2$) by
 \begin{equation}\label{eq:mu}
  K_0(\per)=(-1)^{\mas(z)}\,\ee^{-\ii\widehat Q},
 \end{equation}
 and combine it with the classical action to define the \emph{phase}
 \begin{equation}\label{eq:phase}
- \ph(z)=-\frac{\act(z)}{2\pi h}+\frac{\mas(z)}2 .
+ \ph(z)=-\frac{\act(z)}{2\pi h}+\frac{\mas(z)}2.
 \end{equation}
+In short, $\ph(z)$ packages both the dynamical action phase and the Maslov sign into a single real number modulo~$1$.
 
 Since the coefficients of \eqref{eq:K0} are periodic with period $\per$, iterating the return map gives $K_0(k\per)=K_0(\per)^k=(-1)^{k\mas}\ee^{-\ii k\widehat Q}$ for every $k\in\Z$. The function $\mas$ is defined almost everywhere on $\cZ$, namely on the Borel set of points $z$ for which $\dif\Phi^\per(z)-1$ is the Hamiltonian vector field of a quadratic form $Q$ as in Lemma~\ref{lem:monodromy}. It is Borel measurable because $Q$ depends linearly on $\dif\Phi^\per(z)$, while $K_0(t)$ and $\ee^{-\ii\widehat Q}$ depend strongly continuously on $(z,t)$ and $Q$, respectively. Replacing $z$ by $\Phi^s(z)$ conjugates both sides of \eqref{eq:mu} by $K_0(s)$, so $\mas$ is constant along each orbit. In the applications of Section~\ref{sec:examples}, all that matters is that $\act$ and $\mas$ are constant on $\cZ$ up to a set of measure zero.
 
 \subsection{The weight of the closed orbits}
 
-In the energy expansion, each closed orbit contributes with a weight proportional to $\omega^2=(2\pi/\per)^2$. Before we can form the variational problem over potentials, we need to verify that the total weight $\cA(\rho)$ of all closed orbits is finite—and in fact bounded by an explicit multiple of the gradient energy $P(\rho)$.
+In the energy expansion, each closed orbit contributes with a weight proportional to $\omega^2=(2\pi/\per)^2$. Before we can form the variational problem over potentials, we need to verify that the total weight $\cA(\rho)$ of all closed orbits is finite---and in fact bounded by an explicit multiple of the gradient energy $P(\rho)$.
+
+To see why $\omega^2$ is controlled by $\abs{\nabla W}^2/W$, think about the velocity direction $e=p/\abs p$ along a closed orbit. Because the particle returns to its starting point, the vector $e$ cannot stay inside any open hemisphere of the unit sphere $\Sph^{d-1}$, so it must trace a closed curve of length at least $2\pi$. Bending the trajectory requires a transverse force from $\nabla W$, and Cauchy--Schwarz turns this geometric length bound into an integral bound on $\omega^2$.
 
 \begin{lemma}\label{lem:weight}
 Define the total weight of closed orbits by $\cA(\rho)=(2\pi)^{-d}\int_\cZ\omega^2\dd\sigma$. For every Borel set $D\subset\R^d$ of positions (in the periodic case, every $\Lambda\Z^d$-periodic Borel set), let $\cZ_D\subset\cZ$ consist of the closed orbits whose position stays inside $D$. Then
 \begin{equation}\label{eq:weight}
  (2\pi)^{-d}\int_{\cZ_D}\omega^2\dd\sigma\ \le\ \Bigl(1-\frac1d\Bigr)(2\pi)^{-d}\int_{\Sigma,\,x\in D}\frac{\abs{\nabla W}^2}W\dd\sigma
- =\frac{8(d-1)}{d^2}\int_D\abs{\nabla\sqrt\rho}^2\dd x .
+ =\frac{8(d-1)}{d^2}\int_D\abs{\nabla\sqrt\rho}^2\dd x.
 \end{equation}
 In particular, $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$.
 \end{lemma}
@@ -126,27 +129,27 @@ In particular, $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$.
 \begin{proof}
 For $z=(x,p)\in\Sigma$, let $e=p/\abs p$ be the unit vector in the direction of the velocity. Along the Hamiltonian flow we have $\dot p=\nabla W$ and $\abs p^2=W$, so $e$ evolves according to $\dot e=\abs p^{-1}\bigl(\nabla W-(e\cdot\nabla W)e\bigr)$. Its squared speed on the unit sphere is therefore
 \[
- \abs{\dot e}^2=f(z):=\frac{\abs{\nabla W(x)}^2-(e\cdot\nabla W(x))^2}{W(x)}\ \ge0 .
+ \abs{\dot e}^2=f(z):=\frac{\abs{\nabla W(x)}^2-(e\cdot\nabla W(x))^2}{W(x)}\ \ge0.
 \]
 Now consider a closed orbit in $\cZ$. As $t$ runs from $0$ to $\per$, the vector $e$ traces a closed curve on the unit sphere $\Sph^{d-1}$. We also have
 \[
  \int_0^\per\abs p\,e\dd t=\frac12\int_0^\per\dot x\dd t=0.
 \]
-Since $\abs p>0$, this integral identity implies that the curve cannot lie in any open hemisphere of $\Sph^{d-1}$. By the standard lemma in the proof of Fenchel's theorem on total curvature, any closed curve on $\Sph^{d-1}$ not contained in an open hemisphere has length at least $2\pi$. Applying the Cauchy--Schwarz inequality gives
+Since $\abs p>0$, this identity implies that the curve cannot lie in any open hemisphere of $\Sph^{d-1}$. By the standard lemma in the proof of Fenchel's theorem on total curvature, any closed curve on $\Sph^{d-1}$ not contained in an open hemisphere has length at least $2\pi$. Applying the Cauchy--Schwarz inequality gives
 \begin{equation}\label{eq:fenchel}
- \omega^2=\Bigl(\frac{2\pi}\per\Bigr)^2\le\frac1{\per^2}\Bigl(\int_0^\per\abs{\dot e}\dd t\Bigr)^2\le\frac1\per\int_0^\per f(\Phi^t(z))\dd t .
+ \omega^2=\Bigl(\frac{2\pi}\per\Bigr)^2\le\frac1{\per^2}\Bigl(\int_0^\per\abs{\dot e}\dd t\Bigr)^2\le\frac1\per\int_0^\per f(\Phi^t(z))\dd t.
 \end{equation}
 
 The set $\cZ_D$ is invariant under the flow $\Phi^t$. (It is measurable with respect to the completion of $\sigma$, because $\cZ\setminus\cZ_D$ is the projection onto the first factor of a Borel set of pairs $(z,t)$.) Since the Liouville measure $\sigma$ is also flow-invariant, integrating \eqref{eq:fenchel} over $\cZ_D$ and using $f\ge0$ yields
 \[
- \int_{\cZ_D}\omega^2\dd\sigma\ \le\ \int_{\cZ_D}f\dd\sigma\ \le\ \int_{\Sigma,\,x\in D}f\dd\sigma .
+ \int_{\cZ_D}\omega^2\dd\sigma\ \le\ \int_{\cZ_D}f\dd\sigma\ \le\ \int_{\Sigma,\,x\in D}f\dd\sigma.
 \]
 In the last integral we integrate first over $p$ for fixed $x\in D$. The measure $\delta(H(x,p))\dd p$ is rotationally invariant in $p$, and the average of $(e\cdot a)^2$ over all unit vectors $e\in\Sph^{d-1}$ is $\frac1d\abs a^2$. Hence $f(x,p)$ may be replaced by $(1-\frac1d)\abs{\nabla W(x)}^2/W(x)$, which gives the inequality in \eqref{eq:weight}. The final equality follows from $(2\pi)^{-d}\int\delta(H)\dd p=\frac d2L_0W^{d/2-1}$ together with $\abs{\nabla\sqrt\rho}^2=\frac{d^2}{16}L_0W^{d/2-2}\abs{\nabla W}^2$.
 \end{proof}
 
 \subsection{The variational problem}\label{sec:J}
 
-We are now ready to define the variational functional $J_h$ that determines the closed-orbit contribution to the next-order energy. Let $\mathsf B_1(x)=x-\frac12$ and $\mathsf B_2(x)=x^2-x+\frac16$ for $0\le x<1$, extended periodically to $\R$ with period $1$. Note that $-\frac1{12}\le\mathsf B_2\le\frac16$, and that $\mathsf B_2$ has the Fourier series
+With the weight bound in hand, we are ready to define the variational functional $J_h$ that determines the closed-orbit contribution to the next-order energy. Let $\mathsf B_1(x)=x-\frac12$ and $\mathsf B_2(x)=x^2-x+\frac16$ for $0\le x<1$, extended periodically to $\R$ with period~$1$. Note that $-\frac1{12}\le\mathsf B_2\le\frac16$, and that $\mathsf B_2$ has the Fourier series
 \begin{equation}\label{eq:bernoulli}
  \mathsf B_2(x)=\sum_{k\ne0}\frac{\ee^{2\pi\ii kx}}{2\pi^2k^2}.
 \end{equation}
@@ -157,9 +160,9 @@ For real-valued $V\in L^2(n_0\dd x)$ and $h>0$, define
 \end{equation}
 Thanks to Jensen's inequality and the invariance of $\sigma$, we have $\int_\cZ\bar V^2\dd\sigma\le\int_\Sigma V^2\dd\sigma=(2\pi)^d\int n_0V^2\dd x$; combined with $\cA(\rho)<\infty$ from Lemma~\ref{lem:weight}, this ensures that $J_h(V)$ is well defined.
 
-Intuitively, the functional $J_h$ arises as follows. Minimizing the kinetic energy at fixed density is dual to maximizing over external potentials, and to leading order the optimal potential is $W$. The function $V$ represents an $O(h)$ correction, shifting the potential from $W$ to $W+hV$. On the one hand, this shift incurs a quadratic Thomas--Fermi energy penalty of $\frac12h^2\int n_0V^2\dd x$. On the other hand, it shifts the semiclassical phases of the closed orbits from $\ph$ to $\ph-\bar V/\omega$. The supremum $m_h(\rho)$ measures the optimal balance between these two competing effects.
+To see where $J_h$ comes from, recall that minimizing the kinetic energy at fixed density is dual to maximizing over external potentials, and to leading order the optimal potential is $W$. The function $V$ represents an $O(h)$ correction, shifting the potential from $W$ to $W+hV$. On the one hand, this shift incurs a quadratic Thomas--Fermi energy penalty of $\frac12h^2\int n_0V^2\dd x$. On the other hand, it shifts the semiclassical phases of the closed orbits from $\ph$ to $\ph-\bar V/\omega$. The supremum $m_h(\rho)$ measures the optimal balance between these two competing effects.
 
-The next lemma collects the basic analytical properties of $J_h$ and shows that the supremum $m_h(\rho)$ is always attained.
+Even though $\mathsf B_2$ is convex between integers, the quadratic penalty $-\int n_0V^2\dd x$ is just strong enough to cancel its positive curvature, leaving a concave functional whose supremum is always attained.
 
 \begin{lemma}\label{lem:J}
 The functional $J_h$ is concave, and it is Lipschitz continuous on bounded subsets of $L^2(n_0\dd x)$ uniformly in $h$. The supremum in \eqref{eq:J} is attained, and we have
@@ -169,38 +172,38 @@ The functional $J_h$ is concave, and it is Lipschitz continuous on bounded subse
 \end{lemma}
 
 \begin{proof}
-Consider the one-variable function $y\mapsto-y^2+\omega^2\mathsf B_2(\alpha-y/\omega)$. On any open interval where $\alpha-y/\omega\notin\Z$, we have $\mathsf B_2''=2$, so the second derivative of this function vanishes and it is affine. At points where $\alpha-y/\omega\in\Z$, the periodic function $\mathsf B_2$ has a local maximum with a downward-pointing corner, so the slope jumps downwards. Hence this function of $y$ is concave on all of $\R$.
+Consider the one-variable function $y\mapsto-y^2+\omega^2\mathsf B_2(\alpha-y/\omega)$. On any open interval where $\alpha-y/\omega\notin\Z$, we have $\mathsf B_2''=2$, so the second derivative of this function vanishes and it is affine. At points where $\alpha-y/\omega\in\Z$, the periodic function $\mathsf B_2$ has a local maximum with a downward-pointing corner, so the slope jumps downward. Hence this function of $y$ is concave on all of $\R$.
 
 Now rewrite $2J_h(V)$ by adding and subtracting $(2\pi)^{-d}\int_\cZ\bar V^2\dd\sigma$:
 \begin{equation}\label{eq:Jsplit}
  2J_h(V)=-\Bigl(\int n_0V^2\dd x-(2\pi)^{-d}\int_\cZ\bar V^2\dd\sigma\Bigr)+(2\pi)^{-d}\int_\cZ\Bigl(-\bar V^2+\omega^2\mathsf B_2
- \bigl(\ph-\tfrac{\bar V}\omega\bigr)\Bigr)\dd\sigma .
+ \bigl(\ph-\tfrac{\bar V}\omega\bigr)\Bigr)\dd\sigma.
 \end{equation}
-By Jensen's inequality for the orbit mean $\bar V$ and the flow-invariance of $\sigma$, the expression in the first pair of parentheses is a non-negative quadratic form in $V$. The second integral is concave in $V$ by the one-variable observation above. Thus $J_h$ is concave.
+By Jensen's inequality for the orbit mean $\bar V$ and the flow-invariance of $\sigma$, the expression in the first pair of parentheses is a nonnegative quadratic form in $V$. The second integral is concave in $V$ by the one-variable observation above. Thus $J_h$ is concave.
 
 For the Lipschitz bound, observe that the derivative of $y\mapsto\omega^2\mathsf B_2(\alpha-y/\omega)$ has modulus at most $\omega$, and $\omega\in L^2(\cZ,\sigma)$ by Lemma~\ref{lem:weight}. Together with $\int_\cZ\bar V^2\dd\sigma\le(2\pi)^d\int n_0V^2\dd x$, this gives uniform Lipschitz continuity on bounded subsets of $L^2(n_0\dd x)$. Since a concave continuous functional on a Hilbert space is weakly upper semicontinuous, and since $J_h(V)\le-\frac12\int n_0V^2\dd x+\frac1{12}\cA(\rho)$ is coercive, the supremum is attained. Finally, \eqref{eq:mbounds} follows directly from $-\frac1{12}\le\mathsf B_2\le\frac16$.
 \end{proof}
 
 \begin{remark}\label{rem:integer}
-The value $m_h(\rho)$ depends uniformly continuously on $1/h$. Indeed, by coercivity the supremum in \eqref{eq:J} may be restricted to a fixed bounded ball in $L^2(n_0\dd x)$, and for every $V$ we have
+The value $m_h(\rho)$ depends uniformly continuously on $1/h$. To see why, note that by coercivity the supremum in \eqref{eq:J} may be restricted to a fixed bounded ball in $L^2(n_0\dd x)$, and for every $V$ we have
 \[
- \abs{J_h(V)-J_{h'}(V)}\le(2\pi)^{-d}\int_\cZ\omega^2\min\Bigl\{1,\ \frac{\act}{2\pi}\,\Bigabs{\frac1h-\frac1{h'}}\Bigr\}\dd\sigma ,
+ \abs{J_h(V)-J_{h'}(V)}\le(2\pi)^{-d}\int_\cZ\omega^2\min\Bigl\{1,\ \frac{\act}{2\pi}\,\Bigabs{\frac1h-\frac1{h'}}\Bigr\}\dd\sigma,
 \]
 which tends to $0$ as $\abs{\frac1h-\frac1{h'}}\to0$ by dominated convergence. In this paper, $N=h^{-d}$ ranges over all positive real numbers. If one restricts attention to those $N$ for which the particle number $N\int\rho$ is an integer, the corresponding values $\frac1h=N^{1/d}$ have gaps that tend to $0$ because $d\ge2$. By Theorem~\ref{thm:expansion} below, the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ is therefore unchanged.
 \end{remark}
 
 Because $\mathsf B_2$ has corners at the integers, $J_h$ is not differentiable. For the proof of the asymptotic expansion in Section~\ref{sec:expansion}, it is convenient to work with a smoothed version whose maximizers satisfy an Euler--Lagrange equation. Let $\kappa^1\ge0$ be a smooth, even, rapidly decreasing function with $\int\kappa^1=1$ and compactly supported Fourier transform $\hat\kappa^1\in C_c^\infty(-1,1)$. For $0<\eta\le1$, set $\kappa^\eta(\eps)=\eta^{-1}\kappa^1(\eps/\eta)$ and define the smoothed Bernoulli functions
 \begin{equation}\label{eq:Beta}
- \mathsf B_i^{\eta,\omega}(x)=\int_\R\mathsf B_i(x-\eps/\omega)\,\kappa^\eta(\eps)\dd\eps ,\qquad i=1,2 .
+ \mathsf B_i^{\eta,\omega}(x)=\int_\R\mathsf B_i(x-\eps/\omega)\,\kappa^\eta(\eps)\dd\eps,\qquad i=1,2.
 \end{equation}
 These smoothed functions satisfy $(\mathsf B_2^{\eta,\omega})'=2\mathsf B_1^{\eta,\omega}$, the bound $\abs{\mathsf B_1^{\eta,\omega}}\le\frac12$, and the approximation estimate $\omega\abs{\mathsf B_2^{\eta,\omega}-\mathsf B_2}\le A\eta$.
 
 Let $J_h^\eta$ be the functional \eqref{eq:J} with $\mathsf B_2^{\eta,\omega}$ in place of $\mathsf B_2$. As an average of concave functionals of the same form, $J_h^\eta$ is again concave. In the periodic case, $\omega$ is bounded on $\cZ$ and $\sigma(\Sigma)<\infty$, so $\int_\cZ\omega\dd\sigma<\infty$ and we obtain the uniform approximation
 \begin{equation}\label{eq:Jeta}
- \abs{J_h^\eta(V)-J_h(V)}\le A\eta\qquad\text{for all }V\text{ and }h .
+ \abs{J_h^\eta(V)-J_h(V)}\le A\eta\qquad\text{for all }V\text{ and }h.
 \end{equation}
 
-In the next lemma, we use the Euler--Lagrange equation of $J_h^\eta$ to show that all of its maximizers—uniformly in $h$ and $\eta$—lie in a single compact subset of $L^2(\R^d/\Lambda\Z^d)$. Later, this compactness will let us approximate the maximizers by a finite net of smooth potentials independent of $h$.
+In the next lemma, we use the Euler--Lagrange equation of $J_h^\eta$ to show that all of its maximizers---uniformly in $h$ and $\eta$---lie in a single compact subset of $L^2(\R^d/\Lambda\Z^d)$. The key point is that the Euler--Lagrange equation expresses $n_0V(x)$ as a momentum average of a bounded, flow-invariant function $c$ on $\Sigma$. Because $c$ is constant along orbits, we can average it over a short time interval $[0,s]$ for free; that time-averaging smears $x$ out into a small neighborhood in polar coordinates, turning the map $c\mapsto V$ into a compact smoothing operator. Later, this compactness will let us approximate the maximizers by a finite net of smooth potentials independent of $h$.
 
 \begin{lemma}\label{lem:compact}
 In the periodic case, $J_h^\eta$ has a maximizer for all $h>0$ and $0<\eta\le1$. In addition, there is a compact set $\cK\subset L^2(\R^d/\Lambda\Z^d)$ that contains all maximizers of $J_h^\eta$ for all $h>0$ and $0<\eta\le1$.
@@ -217,9 +220,9 @@ Because $c$ is flow-invariant, for every $s>0$ we may average the right-hand sid
 \[
  (K_sc)(x)=\frac1s\int_0^s\int c(\Phi^t(x,p))\,\delta(H(x,p))\dd p\dd t.
 \]
-We claim that $K_s:L^2(\Sigma)\to L^2(\R^d/\Lambda\Z^d)$ is a compact operator when $s>0$ is small. To see this, compute $K_sK_s^*$:
+We claim that $K_s:L^2(\Sigma)\to L^2(\R^d/\Lambda\Z^d)$ is a compact operator when $s>0$ is small. To see why, compute $K_sK_s^*$:
 \[
- (K_sK_s^*u)(x)=\int\delta(H(x,p))\dd p\int_{-s}^s\frac{s-\abs t}{s^2}\,u\bigl(X(t,x,p)\bigr)\dd t .
+ (K_sK_s^*u)(x)=\int\delta(H(x,p))\dd p\int_{-s}^s\frac{s-\abs t}{s^2}\,u\bigl(X(t,x,p)\bigr)\dd t.
 \]
 For sufficiently small $s$, the map $(t,p)\mapsto X(t,x,p)$ on $(0,s)\times\Sigma_x$, where $\Sigma_x:=\{p:\abs p^2=W(x)\}$, gives a smooth system of polar coordinates around $x$ whose Jacobian is comparable to $t^{d-1}$ (and similarly for $-s<t<0$). As a result, the integral kernel of $K_sK_s^*$ is bounded by $A_s\abs{x-y}^{1-d}$ and vanishes for $\abs{x-y}\ge As$. Such a weakly singular integral operator on the compact torus $\R^d/\Lambda\Z^d$ is compact, and therefore $K_s$ is compact as well. Taking $\cK$ to be the closure of the image of $\{c\in L^\infty(\Sigma):\ \abs c\le A\}$ under $c\mapsto n_0^{-1}(2\pi)^{-d}K_sc$ yields the desired compact set.
 \end{proof}

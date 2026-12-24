@@ -1,6 +1,6 @@
 \section{Locality, and densities with fast decay}\label{sec:locality}
 
-The counterexample $\rho_\infty$ of Section~\ref{sec:counterexample} decays only polynomially at infinity. To show that the gradient expansion also fails within the benchmark class of smooth, strictly positive densities with Gaussian decay, we modify $\rho_\infty$ far from the origin and prove that the tail of a density has little influence on the excess energy $\Exc=T-B$, uniformly in the number of particles.
+The counterexample $\rho_\infty$ of Section~\ref{sec:counterexample} decays only polynomially at infinity. To show that the gradient expansion also fails within the benchmark class of smooth, strictly positive densities with Gaussian decay, we modify $\rho_\infty$ far from the origin and prove that the tail of a density has little effect on the excess energy $\Exc=T-B$, uniformly in the number of particles.
 
 Our locality argument relies on one external input, proved in the companion paper \cite{TwoSided} and verified in Lean~4.
 
@@ -8,89 +8,95 @@ Our locality argument relies on one external input, proved in the companion pape
 Let $d\ge2$. There is a constant $C_d<\infty$ such that $\abs{\Exc(\rho)}\le C_dP(\rho)$ for every $\rho\ge0$ with $\sqrt\rho\in H^1(\R^d)$.
 \end{theorem}
 
-Notice that Theorem~\ref{thm:twosided} does not require $\rho$ to be strictly positive; the density is allowed to vanish on open sets. This feature will be essential in the localization argument below.
+Notice that Theorem~\ref{thm:twosided} does not require $\rho$ to be strictly positive: the density is allowed to vanish on open sets. That flexibility will be essential below, because our localization argument punches a hole in the center of the density and applies Theorem~\ref{thm:twosided} to the remaining tail.
 
 \subsection{Four densities}
 
-To compare two densities that agree on a large ball, we first prove a general decoupling inequality for four densities arranged in a $2\times2$ pattern. The key analytic tool is a partition-of-unity identity for the Laplacian (often called the IMS localization formula).
+To compare two densities that agree on a large ball, we first prove a general decoupling inequality for four densities arranged in a $2\times2$ pattern. The key analytic tool is the IMS localization formula for the Laplacian.
 
-Let $\chi_1,\chi_2\ge0$ be Lipschitz functions on $\R^d$ with $\chi_1^2+\chi_2^2=1$, and set $S_a=\supp\chi_a$ for $a\in\{1,2\}$. For any $f\in H^1(\R^d)$, expanding $\nabla(\chi_af)=\chi_a\nabla f+f\nabla\chi_a$ and using $2\sum_a\chi_a\nabla\chi_a=\nabla(\chi_1^2+\chi_2^2)=0$ gives
+Let $\chi_1$ and $\chi_2$ be nonnegative Lipschitz functions on $\R^d$ with $\chi_1^2+\chi_2^2=1$, and set $S_a=\supp\chi_a$ for $a\in\{1,2\}$. For any $f\in H^1(\R^d)$, expanding $\nabla(\chi_af)=\chi_a\nabla f+f\nabla\chi_a$ and using $2\sum_a\chi_a\nabla\chi_a=\nabla(\chi_1^2+\chi_2^2)=0$ gives
 \[
- \sum_{a=1,2}\abs{\nabla(\chi_af)}^2=\abs{\nabla f}^2+\abs f^2\sum_{a=1,2}\abs{\nabla\chi_a}^2 .
+ \sum_{a=1,2}\abs{\nabla(\chi_af)}^2=\abs{\nabla f}^2+\abs f^2\sum_{a=1,2}\abs{\nabla\chi_a}^2.
 \]
-Integrating and summing over the spectral decomposition of any density matrix $0\le\gamma\le1$ with density $\rho$ and finite kinetic energy, we obtain
+Integrating and summing over the spectral decomposition of any density matrix $0\le\gamma\le1$ with density $\rho$ and finite kinetic energy yields
 \begin{equation}\label{eq:IMS}
  \Tr(-\Delta)\gamma=\sum_{a=1,2}\Tr(-\Delta)\chi_a\gamma\chi_a-G,\qquad\text{where}\qquad
- G:=\int_{\R^d}\bigl(\abs{\nabla\chi_1}^2+\abs{\nabla\chi_2}^2\bigr)\rho\dd x .
+ G:=\int_{\R^d}\bigl(\abs{\nabla\chi_1}^2+\abs{\nabla\chi_2}^2\bigr)\rho\dd x.
 \end{equation}
 
-The next lemma shows that if four densities factor across the two regions $S_1$ and $S_2$, then the alternating sum of their excess energies is controlled solely by the localization error $G$.
+The intuition for the next lemma is simple. Splitting the kinetic energy across $S_1$ and $S_2$ via \eqref{eq:IMS} decouples the excess energy into an inner contribution from $S_1$ and an outer contribution from $S_2$, up to an error bounded by the boundary localization cost $G$ on the overlap $S_1\cap S_2$. If four densities $\rho_{ij}$ factor across $S_1$ and $S_2$---meaning the choice on $S_1$ depends only on $i$ and the choice on $S_2$ depends only on $j$---then those unknown inner and outer contributions cancel completely in the alternating sum, leaving only $2G$.
 
 \begin{lemma}\label{lem:four}
 Let $\rho_{ij}\ge0$ (for $i,j\in\{1,2\}$) be four densities with $\sqrt{\rho_{ij}}\in H^1(\R^d)$. Suppose that on $S_1$ the function $\rho_{ij}$ depends only on $i$, and on $S_2$ it depends only on $j$. Then the quantity $G$ in \eqref{eq:IMS} is the same for all four densities, and
 \[
- \bigabs{\Exc(\rho_{11})-\Exc(\rho_{12})-\Exc(\rho_{21})+\Exc(\rho_{22})}\le2G .
+ \bigabs{\Exc(\rho_{11})-\Exc(\rho_{12})-\Exc(\rho_{21})+\Exc(\rho_{22})}\le2G.
 \]
 \end{lemma}
 
 \begin{proof}
-Almost everywhere outside $S_1\cap S_2$, one of $\chi_1,\chi_2$ vanishes and the other is identically $1$, so $\nabla\chi_1=\nabla\chi_2=0$. On $S_1\cap S_2$, all four densities $\rho_{ij}$ coincide. This proves the first claim.
+Almost everywhere outside $S_1\cap S_2$, one of $\chi_1$ and $\chi_2$ vanishes and the other is identically $1$, so $\nabla\chi_1=\nabla\chi_2=0$. On $S_1\cap S_2$, all four densities $\rho_{ij}$ coincide. This proves the first claim.
 
 Now set $p=1+\frac2d$, and define the localized variational energy on $S_1$ by
+\begin{align*}
+ \alpha_i&:=\inf\bigl\{\Tr(-\Delta)\chi_1\gamma\chi_1:\ 0\le\gamma\le1\text{ on }L^2(S_1)\text{ with density }\rho_{ij}|_{S_1}\bigr\}\\
+ &\qquad-\cTF\int_{\R^d}\chi_1^2\rho_{ij}^p\dd x.
+\end{align*}
+Here functions on $S_1$ are extended by $0$ to $\R^d$, and $\Tr(-\Delta)\chi_1\gamma\chi_1$ means $\sum_k\lambda_k\norm{\nabla(\chi_1f_k)}^2$ for $\gamma=\sum_k\lambda_k\ket{f_k}\bra{f_k}$, taken to be $+\infty$ if $\chi_1f_k\notin H^1(\R^d)$ for some $k$ with $\lambda_k>0$. By hypothesis, $\alpha_i$ depends only on $i$. Define $\beta_j$ in the same way using $\chi_2$ and $S_2$. Both $\alpha_i$ and $\beta_j$ are finite: since $\sqrt{\rho_{ij}}\in H^1(\R^d)$, Sobolev's inequality gives $B(\rho_{ij})<\infty$, and Theorem~\ref{thm:twosided} then gives $T(\rho_{ij})<\infty$. Notice also that the Thomas--Fermi energy splits additively as $B(\rho_{ij})=\cTF\int\chi_1^2\rho_{ij}^p+\cTF\int\chi_2^2\rho_{ij}^p$.
+
+For a lower bound on $\Exc(\rho_{ij})$, take any density matrix $0\le\gamma\le1$ on $L^2(\R^d)$ with density $\rho_{ij}$. Then $\ind_{S_1}\gamma\ind_{S_1}$ is admissible for $\alpha_i$ and $\ind_{S_2}\gamma\ind_{S_2}$ is admissible for $\beta_j$, so \eqref{eq:IMS} yields $\Exc(\rho_{ij})\ge\alpha_i+\beta_j-G$.
+
+For the reverse inequality, take any $\gamma_1$ admissible for $\alpha_i$ and $\gamma_2$ admissible for $\beta_j$, and glue them into $\gamma=\chi_1\gamma_1\chi_1+\chi_2\gamma_2\chi_2$. Then $0\le\gamma\le\chi_1^2+\chi_2^2=1$, the density of $\gamma$ is $(\chi_1^2+\chi_2^2)\rho_{ij}=\rho_{ij}$, and the kinetic energies add:
 \[
- \alpha_i=\inf\bigl\{\Tr(-\Delta)\chi_1\gamma\chi_1:\ 0\le\gamma\le1\text{ on }L^2(S_1)\text{ with density }\rho_{ij}|_{S_1}\bigr\}
- -\cTF\int_{\R^d}\chi_1^2\rho_{ij}^p\dd x .
+ \Tr(-\Delta)\gamma=\Tr(-\Delta)\chi_1\gamma_1\chi_1+\Tr(-\Delta)\chi_2\gamma_2\chi_2.
 \]
-Here functions on $S_1$ are extended by $0$ to $\R^d$, and $\Tr(-\Delta)\chi_1\gamma\chi_1$ means $\sum_k\lambda_k\norm{\nabla(\chi_1f_k)}^2$ for $\gamma=\sum_k\lambda_k\ket{f_k}\bra{f_k}$, taken to be $+\infty$ if $\chi_1f_k\notin H^1(\R^d)$ for some $k$ with $\lambda_k>0$. By hypothesis, $\alpha_i$ depends only on $i$. Define $\beta_j$ in the same way using $\chi_2$ and $S_2$. Both $\alpha_i$ and $\beta_j$ are finite: since $\sqrt{\rho_{ij}}\in H^1(\R^d)$, Sobolev's inequality implies $B(\rho_{ij})<\infty$, and then Theorem~\ref{thm:twosided} implies $T(\rho_{ij})<\infty$. Note also that the Thomas--Fermi energy splits additively as $B(\rho_{ij})=\cTF\int\chi_1^2\rho_{ij}^p+\cTF\int\chi_2^2\rho_{ij}^p$.
+Taking the infimum over $\gamma_1$ and $\gamma_2$ gives $\Exc(\rho_{ij})\le\alpha_i+\beta_j$.
 
-To prove a lower bound on $\Exc(\rho_{ij})$, let $0\le\gamma\le1$ be any density matrix on $L^2(\R^d)$ with density $\rho_{ij}$. Then $\ind_{S_1}\gamma\ind_{S_1}$ is admissible for $\alpha_i$ and $\ind_{S_2}\gamma\ind_{S_2}$ is admissible for $\beta_j$, so \eqref{eq:IMS} yields $\Exc(\rho_{ij})\ge\alpha_i+\beta_j-G$.
-
-For the reverse inequality, let $\gamma_1$ and $\gamma_2$ be admissible for $\alpha_i$ and $\beta_j$, respectively, and form the glued density matrix $\gamma=\chi_1\gamma_1\chi_1+\chi_2\gamma_2\chi_2$. Then $0\le\gamma\le\chi_1^2+\chi_2^2=1$, the density of $\gamma$ is $(\chi_1^2+\chi_2^2)\rho_{ij}=\rho_{ij}$, and the kinetic energies add up: $\Tr(-\Delta)\gamma=\Tr(-\Delta)\chi_1\gamma_1\chi_1+\Tr(-\Delta)\chi_2\gamma_2\chi_2$. Taking the infimum over $\gamma_1$ and $\gamma_2$ gives $\Exc(\rho_{ij})\le\alpha_i+\beta_j$.
-
-Combining both bounds, we may write $\Exc(\rho_{ij})=\alpha_i+\beta_j-\theta_{ij}G$ with $0\le\theta_{ij}\le1$. In the alternating sum $\Exc(\rho_{11})-\Exc(\rho_{12})-\Exc(\rho_{21})+\Exc(\rho_{22})$, the terms $\alpha_i$ and $\beta_j$ cancel completely, and $\abs{\theta_{11}-\theta_{12}-\theta_{21}+\theta_{22}}\le2$, which proves the lemma.
+Putting both bounds together, we may write $\Exc(\rho_{ij})=\alpha_i+\beta_j-\theta_{ij}G$ with $0\le\theta_{ij}\le1$. In the alternating sum $\Exc(\rho_{11})-\Exc(\rho_{12})-\Exc(\rho_{21})+\Exc(\rho_{22})$, all $\alpha_i$ and $\beta_j$ terms cancel out, and $\abs{\theta_{11}-\theta_{12}-\theta_{21}+\theta_{22}}\le2$, which proves the lemma.
 \end{proof}
 
 \subsection{Locality}
 
-We now apply Lemma~\ref{lem:four} to show that changing a density outside a ball of radius $2R$ changes $\frac1N\Exc(N\rho)$ by an amount controlled solely by the tail of the density. For $R>0$, define the tail functional
+We now apply Lemma~\ref{lem:four} to show that changing a density outside the ball of radius $2R$ alters $\frac1N\Exc(N\rho)$ by an amount controlled solely by the tail of the density. For $R>0$, define the tail functional
 \[
- \tail_R(\rho)=\int_{\abs x>R/2}\bigl(\abs{\nabla\sqrt\rho}^2+R^{-2}\rho\bigr)\dd x .
+ \tail_R(\rho)=\int_{\abs x>R/2}\bigl(\abs{\nabla\sqrt\rho}^2+R^{-2}\rho\bigr)\dd x.
 \]
 
 \begin{theorem}\label{thm:locality}
 Let $d\ge2$, and let $\rho,\tilde\rho\ge0$ satisfy $\sqrt\rho,\sqrt{\tilde\rho}\in H^1(\R^d)$ and $\rho=\tilde\rho$ for $\abs x<2R$. Then, for all $N>0$,
 \[
- \frac1N\bigabs{\Exc(N\rho)-\Exc(N\tilde\rho)}\le C_d'\bigl(\tail_R(\rho)+\tail_R(\tilde\rho)\bigr),\qquad\text{where}\qquad C_d'=8C_d+\frac52 .
+ \frac1N\bigabs{\Exc(N\rho)-\Exc(N\tilde\rho)}\le C_d'\bigl(\tail_R(\rho)+\tail_R(\tilde\rho)\bigr),
 \]
+where $C_d'=8C_d+\frac52$.
 \end{theorem}
 
+The heart of the proof is the hole we cut into the density around the origin. Using a cutoff $\eta$ that vanishes for $\abs x\le R/2$ and equals $1$ for $\abs x\ge R$, we pair $\rho$ and $\tilde\rho$ with the punctured densities $\eta^2\rho$ and $\eta^2\tilde\rho$ in Lemma~\ref{lem:four}. The unknown energies coming from the interior ball and the transition annulus $R<\abs x<2R$ cancel out in the alternating sum, while $\eta^2\rho$ and $\eta^2\tilde\rho$ live purely in the tail $\{\abs x>R/2\}$ and therefore have small excess energies by Theorem~\ref{thm:twosided}.
+
 \begin{proof}
-Since $\tail_R(N\rho)=N\tail_R(\rho)$, applying the $N=1$ case to the rescaled densities $N\rho$ and $N\tilde\rho$ immediately gives the bound for arbitrary $N>0$. It is therefore enough to treat $N=1$.
+Since $\tail_R(N\rho)=N\tail_R(\rho)$, applying the $N=1$ case to $N\rho$ and $N\tilde\rho$ immediately gives the bound for arbitrary $N>0$. It is therefore enough to treat $N=1$.
 
 Set $s(x)=\min\{1,(\abs x/R-1)_+\}$, and define the partition of unity $\chi_1=\cos(\frac\pi2s)$ and $\chi_2=\sin(\frac\pi2s)$. Then $S_1=\{\abs x\le2R\}$ and $S_2=\{\abs x\ge R\}$, while $\abs{\nabla\chi_1}^2+\abs{\nabla\chi_2}^2=\frac{\pi^2}4\abs{\nabla s}^2$, which equals $\frac{\pi^2}{4R^2}$ on the annulus $R<\abs x<2R$ and $0$ elsewhere. Next, define the cutoff $\eta(x)=\min\{1,(2\abs x/R-1)_+\}$, which vanishes for $\abs x\le R/2$, equals $1$ for $\abs x\ge R$, and satisfies $\abs{\nabla\eta}\le2/R$.
 
 Consider the four densities
 \[
- \rho_{11}=\tilde\rho,\qquad\rho_{12}=\rho,\qquad\rho_{21}=\eta^2\tilde\rho,\qquad\rho_{22}=\eta^2\rho .
+ \rho_{11}=\tilde\rho,\qquad\rho_{12}=\rho,\qquad\rho_{21}=\eta^2\tilde\rho,\qquad\rho_{22}=\eta^2\rho.
 \]
-They satisfy the hypothesis of Lemma~\ref{lem:four}: on $S_1$ we have $\rho=\tilde\rho$, so $\rho_{ij}$ depends only on $i$, and on $S_2$ we have $\eta=1$, so $\rho_{ij}$ depends only on $j$. Because $\eta^2\rho$ vanishes for $\abs x\le R/2$, Theorem~\ref{thm:twosided} and the pointwise bound $\abs{\nabla(\eta\sqrt\rho)}^2\le2\eta^2\abs{\nabla\sqrt\rho}^2+2\abs{\nabla\eta}^2\rho$ give
-\[
- \abs{\Exc(\eta^2\rho)}\le C_d\int_{\R^d}\abs{\nabla(\eta\sqrt\rho)}^2\dd x
- \le C_d\int_{\abs x>R/2}\bigl(2\abs{\nabla\sqrt\rho}^2+8R^{-2}\rho\bigr)\dd x\le8C_d\tail_R(\rho),
-\]
-and the same estimate holds for $\eta^2\tilde\rho$. Finally, because $\rho=\tilde\rho$ on the annulus $R<\abs x<2R$, the localization error satisfies
-\[
- 2G=\frac{\pi^2}{2R^2}\int_{R<\abs x<2R}\rho\dd x=\frac{\pi^2}{4R^2}\int_{R<\abs x<2R}(\rho+\tilde\rho)\dd x
- \le\frac{\pi^2}4\bigl(\tail_R(\rho)+\tail_R(\tilde\rho)\bigr).
-\]
-Combining these bounds with Lemma~\ref{lem:four} via the triangle inequality, and using $\frac{\pi^2}4<\frac52$, yields the theorem.
+They satisfy the hypothesis of Lemma~\ref{lem:four}: on $S_1$ we have $\rho=\tilde\rho$, so $\rho_{ij}$ depends only on $i$, and on $S_2$ we have $\eta=1$, so $\rho_{ij}$ depends only on $j$. Because $\eta^2\rho$ vanishes for $\abs x\le R/2$, Theorem~\ref{thm:twosided} together with the pointwise bound $\abs{\nabla(\eta\sqrt\rho)}^2\le2\eta^2\abs{\nabla\sqrt\rho}^2+2\abs{\nabla\eta}^2\rho$ gives
+\begin{align*}
+ \abs{\Exc(\eta^2\rho)}&\le C_d\int_{\R^d}\abs{\nabla(\eta\sqrt\rho)}^2\dd x\\
+ &\le C_d\int_{\abs x>R/2}\bigl(2\abs{\nabla\sqrt\rho}^2+8R^{-2}\rho\bigr)\dd x\le8C_d\tail_R(\rho),
+\end{align*}
+and the same bound holds for $\eta^2\tilde\rho$. Finally, because $\rho=\tilde\rho$ on the annulus $R<\abs x<2R$, the localization error satisfies
+\begin{align*}
+ 2G&=\frac{\pi^2}{2R^2}\int_{R<\abs x<2R}\rho\dd x
+ =\frac{\pi^2}{4R^2}\int_{R<\abs x<2R}(\rho+\tilde\rho)\dd x\\
+ &\le\frac{\pi^2}4\bigl(\tail_R(\rho)+\tail_R(\tilde\rho)\bigr).
+\end{align*}
+Combining these bounds with Lemma~\ref{lem:four} via the triangle inequality, and using $\frac{\pi^2}4<\frac52$, proves the theorem.
 \end{proof}
-
-The heart of the proof is the hole that $\eta$ cuts into the density. The auxiliary densities $\eta^2\rho$ and $\eta^2\tilde\rho$ carry only a small gradient energy, so Theorem~\ref{thm:twosided} forces their excess energies to be small, while the unknown energies coming from the transition annulus $R<\abs x<2R$ cancel out in the alternating sum.
 
 \subsection{Gaussian decay}\label{sec:gauss}
 
-We now construct an explicit family of smooth, strictly positive densities with Gaussian decay that agree with $\rho_\infty$ on a large ball $\abs x\le R$. Define $g(s)=0$ for $s\le1$ and $g(s)=s\,\ee^{-1/(s-1)}$ for $s>1$; this is a smooth function on $\R$. For $R\ge1$, set
+We now build an explicit family of smooth, strictly positive densities with Gaussian decay that agree with $\rho_\infty$ on a large ball $\abs x\le R$. We want a smooth function $g$ that vanishes identically for $s\le1$ (so $\rho_R=\rho_\infty$ on $\abs x\le R$) and grows linearly as $s\to\infty$ (so $\ee^{-g(\abs x^2/R^2)}$ produces Gaussian decay at infinity). The flat cutoff $g(s)=0$ for $s\le1$ and $g(s)=s\,\ee^{-1/(s-1)}$ for $s>1$ does both in a single formula. For $R\ge1$, set
 \begin{equation}\label{eq:rhoR}
  \rho_R(x)=\rho_\infty(x)\,\exp\bigl(-g(\abs x^2/R^2)\bigr).
 \end{equation}
@@ -109,38 +115,44 @@ for all $x\in\R^d$ and all multi-indices $\alpha$. In addition, there is a const
 \end{lemma}
 
 \begin{proof}
-We first note that $s-2\le g(s)\le s$ for all $s\ge0$. Indeed, for $s\ge2$ the lower bound follows from $\ee^{-1/(s-1)}\ge1-\frac1{s-1}$, since $s-\frac s{s-1}=s-1-\frac1{s-1}\ge s-2$; for $0\le s<2$ it is trivial because $g(s)\ge0$. Since $\rho_\infty(x)=2^dL_0(1+\abs x^2)^{-d}$ decays only polynomially, this implies the two-sided Gaussian bounds on $\rho_R$.
+We first check that $s-2\le g(s)\le s$ for all $s\ge0$. For $s\ge2$, the lower bound follows from $\ee^{-1/(s-1)}\ge1-\frac1{s-1}$, since $s-\frac s{s-1}=s-1-\frac1{s-1}\ge s-2$; for $0\le s<2$ it is immediate because $g(s)\ge0$. Since $\rho_\infty(x)=2^dL_0(1+\abs x^2)^{-d}$ decays only polynomially, this yields the two-sided Gaussian bounds on $\rho_R$.
 
-Next, every derivative $g^{(j)}$ of order $j\ge1$ is bounded on $\R$. As a result, the derivatives of order $j\ge1$ of $\log\rho_R=\text{const}-d\log(1+\abs x^2)-g(\abs x^2/R^2)$ are bounded by a constant multiple of $(1+\abs x)^j$. Differentiating $\rho_R=\ee^{\log\rho_R}$ repeatedly then yields the stated bound on $\partial^\alpha\rho_R$.
+Next, every derivative $g^{(j)}$ of order $j\ge1$ is bounded on $\R$. Hence the derivatives of order $j\ge1$ of $\log\rho_R=\log(2^dL_0)-d\log(1+\abs x^2)-g(\abs x^2/R^2)$ are bounded by a constant multiple of $(1+\abs x)^j$. Differentiating $\rho_R=\ee^{\log\rho_R}$ repeatedly then gives the stated bound on $\partial^\alpha\rho_R$.
 
 For the tail estimates in \eqref{eq:tails}, take $\abs x\ge R/4$ and write $s=\abs x^2/R^2$. Differentiating $\sqrt{\rho_R}=\sqrt{\rho_\infty}\,\ee^{-g(s)/2}$ gives
 \[
  \abs{\nabla\sqrt{\rho_R}}\le\sqrt{\rho_\infty}\Bigl(\frac d{\abs x}+\frac{s\,g'(s)}{\abs x}\Bigr)\ee^{-g(s)/2}\le A\,\abs x^{-d-1},
 \]
-because $\sqrt{\rho_\infty(x)}\lesssim\abs x^{-d}$ and the function $s\,g'(s)\,\ee^{-g(s)/2}$ is bounded on $[0,\infty)$. The same bound holds for $\abs{\nabla\sqrt{\rho_\infty}}$. Integrating the square over $\abs x>R/4$ gives a bound of order $R^{-d-2}$, and similarly $(R/2)^{-2}\int_{\abs x>R/4}\abs x^{-2d}\dd x$ is of order $R^{-d-2}$, which proves the first inequality in \eqref{eq:tails}. For the second inequality, recall that $\rho_R=\rho_\infty$ on $\abs x\le R$, so $\abs{P(\rho_R)-P(\rho_\infty)}\le\int_{\abs x>R}\bigl(\abs{\nabla\sqrt{\rho_R}}^2+\abs{\nabla\sqrt{\rho_\infty}}^2\bigr)\dd x\le AR^{-d-2}$.
+because $\sqrt{\rho_\infty(x)}\le2^{d/2}L_0^{1/2}\abs x^{-d}$ and the function $s\,g'(s)\,\ee^{-g(s)/2}$ is bounded on $[0,\infty)$. The same bound holds for $\abs{\nabla\sqrt{\rho_\infty}}$. Integrating the square over $\abs x>R/4$ gives a bound of order $R^{-d-2}$, and similarly $(R/2)^{-2}\int_{\abs x>R/4}\abs x^{-2d}\dd x$ is of order $R^{-d-2}$, proving the first inequality in \eqref{eq:tails}. For the second inequality, recall that $\rho_R=\rho_\infty$ on $\abs x\le R$, so
+\[
+ \abs{P(\rho_R)-P(\rho_\infty)}\le\int_{\abs x>R}\bigl(\abs{\nabla\sqrt{\rho_R}}^2+\abs{\nabla\sqrt{\rho_\infty}}^2\bigr)\dd x\le A\,R^{-d-2}. \qedhere
+\]
 \end{proof}
 
-Combining Theorem~\ref{thm:elementary}, Theorem~\ref{thm:locality}, and Lemma~\ref{lem:rhoR}, we deduce that the gradient expansion also fails for $\rho_R$ whenever $R$ is sufficiently large, and more generally for any density that agrees with $\rho_\infty$ on a large ball and has a small tail.
+Combining Theorem~\ref{thm:elementary}, Theorem~\ref{thm:locality}, and Lemma~\ref{lem:rhoR}, we see that the gradient expansion also fails for $\rho_R$ once $R$ is sufficiently large---and in fact for any density that agrees with $\rho_\infty$ on a large ball and has a small tail.
 
 \begin{corollary}\label{cor:gauss}
 Let $d\ge2$. There is a number $R_d$ such that for every $R\ge R_d$ the density $\rho_R$ satisfies
 \[
- \limsup_{N\to\infty}\frac{\Exc(N\rho_R)}{P(N\rho_R)}>\bd .
+ \limsup_{N\to\infty}\frac{\Exc(N\rho_R)}{P(N\rho_R)}>\bd.
 \]
 More generally, for every $K>0$ there is a number $R_{d,K}$ such that the same inequality holds for every density $\rho$ with $\sqrt\rho\in H^1(\R^d)$ that agrees with $\rho_\infty$ for $\abs x\le R$ and satisfies $\tail_{R/2}(\rho)\le K\,R^{-d-2}$, provided that $R\ge R_{d,K}$.
 \end{corollary}
 
 \begin{proof}
-By Theorem~\ref{thm:elementary} and the linearity of $P(N\rho_\infty)=NP(\rho_\infty)$, there exists a constant $c=c(d)>0$ such that $\limsup_{N\to\infty}\frac1N\Exc(N\rho_\infty)\ge(\bd+c)P(\rho_\infty)$. Let $R\ge2$. In the first statement we take $\rho=\rho_R$ and $K=0$, so $\tail_{R/2}(\rho)\le AR^{-d-2}\le(A+K)R^{-d-2}$ by \eqref{eq:tails}; in the second statement $\tail_{R/2}(\rho)\le KR^{-d-2}\le(A+K)R^{-d-2}$ by hypothesis. In both cases $\tail_{R/2}(\rho_\infty)\le AR^{-d-2}$ by \eqref{eq:tails}, and $\rho=\rho_\infty$ for $\abs x\le R$.
+The idea is straightforward: since $\rho$ matches $\rho_\infty$ on $\{\abs x\le R\}$, Theorem~\ref{thm:locality} keeps $\frac1N\Exc(N\rho)$ within $O(R^{-d-2})$ of $\frac1N\Exc(N\rho_\infty)$ uniformly in $N$, while $P(\rho)$ differs from $P(\rho_\infty)$ by at most $O(R^{-d-2})$. Taking $R$ large enough therefore preserves the strict gap above $\bd$.
 
-Applying Theorem~\ref{thm:locality} with $R/2$ in place of $R$, we obtain
+More precisely, by Theorem~\ref{thm:elementary} and the linearity $P(N\rho_\infty)=NP(\rho_\infty)$, there is a constant $c=c(d)>0$ such that $\limsup_{N\to\infty}\frac1N\Exc(N\rho_\infty)\ge(\bd+c)P(\rho_\infty)$. Let $R\ge2$. In the first statement we take $\rho=\rho_R$ and $K=0$, so $\tail_{R/2}(\rho)\le AR^{-d-2}\le(A+K)R^{-d-2}$ by \eqref{eq:tails}; in the second statement $\tail_{R/2}(\rho)\le KR^{-d-2}\le(A+K)R^{-d-2}$ by hypothesis. In both cases $\tail_{R/2}(\rho_\infty)\le AR^{-d-2}$ by \eqref{eq:tails}, and $\rho=\rho_\infty$ for $\abs x\le R$.
+
+Applying Theorem~\ref{thm:locality} with $R/2$ in place of $R$ gives
 \[
  \frac1N\bigabs{\Exc(N\rho)-\Exc(N\rho_\infty)}\le C_d'(2A+K)R^{-d-2}
 \]
 for all $N>0$. Also, because $\rho=\rho_\infty$ on $\abs x\le R$ and $\{\abs x>R\}\subset\{\abs x>R/4\}$, we have
-\[
- P(\rho)\le P(\rho_\infty)+\int_{\abs x>R}\abs{\nabla\sqrt\rho}^2\dd x\le P(\rho_\infty)+\tail_{R/2}(\rho)\le P(\rho_\infty)+(A+K)R^{-d-2}.
-\]
+\begin{align*}
+ P(\rho)&\le P(\rho_\infty)+\int_{\abs x>R}\abs{\nabla\sqrt\rho}^2\dd x\\
+ &\le P(\rho_\infty)+\tail_{R/2}(\rho)\le P(\rho_\infty)+(A+K)R^{-d-2}.
+\end{align*}
 Combining these two estimates shows that
 \[
  \limsup_{N\to\infty}\frac{\Exc(N\rho)}{P(N\rho)}
@@ -150,10 +162,10 @@ Combining these two estimates shows that
 which is strictly larger than $\bd$ once $R$ is sufficiently large.
 \end{proof}
 
-By \eqref{eq:scale}, Theorem~\ref{thm:elementary} and Corollary~\ref{cor:gauss} together prove Theorem~\ref{thm:main1}. The threshold $R_d$ obtained here is not explicit because we do not have an explicit numerical value for $C_d$. Later, Theorem~\ref{thm:fish} in Section~\ref{sec:examples} will show by different methods that every $R>1$ works, and it will determine all limit points of the quotient. Notice also that the exact form of the tail plays no role: Corollary~\ref{cor:gauss} applies in the same way to densities with exponential decay or with compact support.
+By \eqref{eq:scale}, Theorem~\ref{thm:elementary} and Corollary~\ref{cor:gauss} together prove Theorem~\ref{thm:main1}. The threshold $R_d$ obtained here is not explicit because we do not have an explicit numerical value for $C_d$. Later, Theorem~\ref{thm:fish} in Section~\ref{sec:examples} will show by different methods that every $R>1$ works, and it will determine all limit points of the quotient. Notice also that the exact form of the tail plays no role: Corollary~\ref{cor:gauss} applies just as well to densities with exponential decay or with compact support.
 
 \begin{remark}[Integer particle numbers, pure states, determinants]\label{rem:determinants}
-So far we have treated $N$ as a continuous positive parameter. For $d\ge3$, the results of Sections~\ref{sec:counterexample}--\ref{sec:locality} remain valid if the particle number $N\int_{\R^d}\rho\dd x$ is restricted to be an integer, or even an even integer. Indeed, if $0<N\le N'$ and $\gamma$ is an admissible density matrix for $N'\rho$, then $\frac N{N'}\gamma$ is admissible for $N\rho$, so $T(N\rho)\le\frac N{N'}T(N'\rho)$. Since $B(N\rho)=N^{1+2/d}B(\rho)$, this implies
+So far we have treated $N$ as a continuous positive parameter. For $d\ge3$, the results of Sections~\ref{sec:counterexample}--\ref{sec:locality} remain valid if the particle number $N\int_{\R^d}\rho\dd x$ is restricted to be an integer, or even an even integer. To see why, take $0<N\le N'$; if $\gamma$ is an admissible density matrix for $N'\rho$, then $\frac N{N'}\gamma$ is admissible for $N\rho$, so $T(N\rho)\le\frac N{N'}T(N'\rho)$. Since $B(N\rho)=N^{1+2/d}B(\rho)$, this implies
 \[
  \frac1{N'}\Exc(N'\rho)\ \ge\ \frac1N\Exc(N\rho)-\bigl(N'^{2/d}-N^{2/d}\bigr)B(\rho).
 \]

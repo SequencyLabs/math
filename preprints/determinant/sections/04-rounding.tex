@@ -1,6 +1,6 @@
 \section{Rounding a matrix to a projection}\label{sec:rounding}
 
-In this section we prove a finite-dimensional rounding lemma that converts a symmetric matrix $C_0$ satisfying $0\le C_0\le 1$ and $\Tr C_0=N\in\N$ into an orthogonal projection $\Pi$ of rank $N$, while simultaneously controlling a linear energy functional and finitely many higher moments of bilinear forms. For a real symmetric $n\times n$ matrix $M$, we write $X_M=M-M^2$ for its slack matrix, which is positive semidefinite when $0\le M\le 1$ and vanishes precisely when $M$ is an orthogonal projection. Throughout this section, we denote the Hilbert--Schmidt inner product by $\langle L,M\rangle=\Tr(LM)$.
+In this section, we prove a finite-dimensional rounding lemma that converts a symmetric matrix $C_0$ satisfying $0\le C_0\le 1$ and $\Tr C_0=N\in\N$ into an orthogonal projection $\Pi$ of rank $N$, while simultaneously controlling a linear energy functional and finitely many higher moments of bilinear forms. For a real symmetric $n\times n$ matrix $M$, we write $X_M=M-M^2$ for its slack matrix; when $0\le M\le 1$, the matrix $X_M$ is positive semidefinite and vanishes precisely when $M$ is an orthogonal projection. Throughout this section, we denote the Hilbert--Schmidt inner product by $\langle L,M\rangle=\Tr(LM)$.
 
 \begin{lemma}[Rounding]\label{lem:rounding}
 For every integer $r_*\ge 1$ there is a constant $C=C(r_*)$ such that the following holds. Let $C_0$ be a real symmetric $n\times n$ matrix with $0\le C_0\le 1$ and integer trace $N\ge 1$, and set $X_0=X_{C_0}$ and $V_0=\Tr X_0>0$. Let $L\ge 0$ be a symmetric $n\times n$ matrix. For $i$ in a finite index set, let $\nu_i$ be a measure on a measurable space $\Omega_i$, let $y_i,y_i':\Omega_i\to\R^n$ be measurable maps, and let $r_i\in\{1,\dots,r_*\}$ be integers satisfying $\int(\abs{y_i}\abs{y_i'})^{2r_i}\dd\nu_i<\infty$. Then there exists an orthogonal projection $\Pi$ of rank $N$ such that
@@ -10,14 +10,14 @@ For every integer $r_*\ge 1$ there is a constant $C=C(r_*)$ such that the follow
 \end{multline}
 \end{lemma}
 
-The orthogonal projections of rank $N$ form a compact subset of the space of $n\times n$ symmetric matrices, and the left-hand side of \eqref{eq:rounding} depends continuously on $\Pi$ by dominated convergence. It therefore suffices to prove \eqref{eq:rounding} with an arbitrary additional error $\eps>0$ on the right-hand side.
+Because the orthogonal projections of rank $N$ form a compact subset of the space of $n\times n$ symmetric matrices, and the left-hand side of \eqref{eq:rounding} depends continuously on $\Pi$ by dominated convergence, it suffices to prove \eqref{eq:rounding} with an arbitrary additional error $\eps>0$ on the right-hand side.
 
-Our strategy has two steps. First, using a variational argument on the set $\{M=M^T : 0\le M\le 1,\ \Tr M=N\}$, we replace $C_0$ by a matrix $M$ whose slack trace $V(M)=\Tr X_M$ is at most $A_*=8r_*$ (Lemma~\ref{lem:reduce}). Second, we round this low-slack matrix $M$ to a rank-$N$ projection using independent random signs (Lemma~\ref{lem:signs}). To streamline the notation, we set
+Our strategy splits into two steps. A direct randomized rounding of $C_0$ would incur errors of size $\langle L,X_0\rangle$ and $g_{i,C_0}^{r_i}$, without the $V_0^{-1/2}$ and $V_0^{-r_i}$ savings on the right-hand side of \eqref{eq:rounding}. To earn those savings, we first use a variational argument on $\{M=M^T : 0\le M\le 1,\ \Tr M=N\}$ to drive the slack trace $V(M)=\Tr X_M$ down from $V_0$ to the constant threshold $A_*=8r_*$ while keeping the renormalized energy and moment functionals nonincreasing (Lemma~\ref{lem:reduce}). Once the slack is bounded by $A_*$, the second step rounds $M$ to an exact rank-$N$ projection using independent random signs, paying only a constant factor depending on $r_*$ (Lemma~\ref{lem:signs}). To streamline the notation, we set
 \[
  A_*=8r_*,\qquad m_{i,M}=y_i\cdot(M-C_0)y_i',\qquad g_{i,M}=(y_i\cdot X_M y_i)(y_i'\cdot X_M y_i'),\qquad V(M)=\Tr X_M .
 \]
 
-The next lemma carries out the slack-reduction step.
+We start with the slack-reduction step.
 
 \begin{lemma}[Reduction]\label{lem:reduce}
 Let $K\ge 1$ and $\eps>0$. In the situation of Lemma~\ref{lem:rounding}, there exists a symmetric matrix $M$ with $0\le M\le 1$, trace $\Tr M=N$, and slack $V(M)\le A_*$ such that
@@ -42,7 +42,7 @@ where
 \]
 Because $q_{i,M}\le C(\abs{y_i}\abs{y_i'})^2$ uniformly on $\mathcal K$, dominated convergence implies that $\Psi$ is continuous on $\mathcal K$. Let $M\in\mathcal K$ be a minimizer of $\Psi$.
 
-\emph{Claim: $V(M)=A_*$.} We argue by contradiction. Suppose that $V:=V(M)>A_*$. The idea is to perturb $M$ along rank-two off-diagonal directions that preserve the trace and the operator bounds $0\le M\le 1$, and to show that the sum of the second variations of $\Psi$ over all such directions is strictly negative.
+\emph{Claim: $V(M)=A_*$.} Suppose to the contrary that $V:=V(M)>A_*$. The key point is that on the interior $\{V(M)>A_*\}$, the functional $\Psi$ has no local minimum: we can perturb $M$ along symmetric rank-two off-diagonal directions in its eigenbasis that preserve the trace and stay inside $0\le M\le 1$, and the sum of the second variations of $\Psi$ over all such directions turns out to be strictly negative. Intuitively, these off-diagonal moves push eigenvalues apart and shrink the slack $V$ quadratically in the step size $s$, with no linear term; whenever $V>A_*=8r_*$, the resulting drop in $X_M$ outweighs both the linear drift in $m_{i,M}$ and the shrinking denominator $V(s)$.
 
 Choose an orthonormal basis $e_1,\dots,e_n$ of $\R^n$ such that $Me_k=\lambda_k e_k$, and set $x_k=\lambda_k(1-\lambda_k)$, so that $V=\sum_{k=1}^n x_k$. For each pair of indices $k<l$, define the symmetric rank-two perturbation
 \[
@@ -55,7 +55,7 @@ Fix an index $i$ and drop it from the notation for the moment. Set $u_k=x_k^{1/2
  m(s)=m+s\delta,\quad \delta=u_k u_l'+u_l u_k';\qquad V(s)=V-s^2\tau,\quad \tau=2x_k x_l;\\
  \pi(s)=\pi+s\alpha-s^2\beta,\quad \alpha=2u_k u_l(1-\lambda_k-\lambda_l),\quad \beta=x_k x_l\bigl((y\cdot e_k)^2+(y\cdot e_l)^2\bigr),
 \end{gather*}
-and the analogous formula holds for $\pi'(s)$ with $\alpha'$ and $\beta'$. Notice that $V(s)$ has no linear term in $s$. Since $V>A_*$, it follows that $V(s)\ge A_*$ for all sufficiently small $\abs{s}$, so $M+sZ_{kl}\in\mathcal K$.
+and the analogous formula holds for $\pi'(s)$ with $\alpha'$ and $\beta'$. Notice that $V(s)$ has no linear term in $s$. Since $V>A_*$, we still have $V(s)\ge A_*$ for all sufficiently small $\abs{s}$, so $M+sZ_{kl}$ stays inside $\mathcal K$.
 
 Summing these perturbation coefficients over all pairs $k<l$, and using $\abs{1-\lambda_k-\lambda_l}\le 1$ together with $x_k\le\frac14$, we obtain the collection of bounds
 \begin{equation}\label{eq:sums}
@@ -74,13 +74,12 @@ Using \eqref{eq:sums} and the assumption $V\ge A_*$, we bound the sums of $\delt
  \sum_{k<l}\delta_2&\le g\Bigl(2+\frac{2A_*}{V}-\frac{2A_*}{V}\bigl(V-\tfrac14\bigr)+A_*\Bigr)\le g\bigl(\tfrac92-A_*\bigr),\\
  \sum_{k<l}\delta_1^2&\le 16m^2 g+16\frac{A_*^2}{V^2}g^2\le 16gq .
 \end{align*}
-Hence, for every integer $r$ with $1\le r\le r_*$, the sum of the $s^2$-coefficients in the expansions of $q(s)^r$ satisfies
+Thanks to our choice $A_*=8r_*$, we have $\frac92-A_*+8(r-1)\le-\frac72<0$ for every integer $r$ with $1\le r\le r_*$. Thus the sum of the $s^2$-coefficients in the expansions of $q(s)^r$ is nonpositive:
 \[
- \sum_{k<l}\Bigl(r q^{r-1}\delta_2+\frac{r(r-1)}{2}q^{r-2}\delta_1^2\Bigr)\le r q^{r-1}g\bigl(\tfrac92-A_*+8(r-1)\bigr)\le 0,
+ \sum_{k<l}\Bigl(r q^{r-1}\delta_2+\frac{r(r-1)}{2}q^{r-2}\delta_1^2\Bigr)\le r q^{r-1}g\bigl(\tfrac92-A_*+8(r-1)\bigr)\le 0 .
 \]
-because $A_*=8r_*$ implies $\frac92-A_*+8(r-1)\le-\frac72<0$.
 
-Next we compute the second-order contribution of the term $\langle L,X_M\rangle V(M)^{-1/2}$ in $\Psi$. Along $M+sZ_{kl}$, we have $X_{M+sZ_{kl}}=X_M+s(\cdot)-s^2 Z_{kl}^2$ and $V(s)^{-1/2}=V^{-1/2}(1+\frac{s^2\tau}{2V}+O(s^4))$. Since $Z_{kl}^2=x_k x_l(e_k e_k^T+e_l e_l^T)$, summing over $k<l$ gives
+Next, we check the second-order contribution of $\langle L,X_M\rangle V(M)^{-1/2}$ in $\Psi$. Along $M+sZ_{kl}$, we have $X_{M+sZ_{kl}}=X_M+s(\cdot)-s^2 Z_{kl}^2$ and $V(s)^{-1/2}=V^{-1/2}(1+\frac{s^2\tau}{2V}+O(s^4))$. Since $Z_{kl}^2=x_k x_l(e_k e_k^T+e_l e_l^T)$, summing over $k<l$ gives
 \[
  \sum_{k<l}\langle L,Z_{kl}^2\rangle=\sum_{k=1}^n x_k(e_k\cdot L e_k)(V-x_k)\ge\bigl(V-\tfrac14\bigr)\langle L,X_M\rangle .
 \]
@@ -96,10 +95,10 @@ Finally, $\langle L,M+sZ_{kl}\rangle$ is affine in $s$, while the penalty term $
 \]
 for all sufficiently small $s>0$. Because $V>A_*\ge 8$ and $\eps'>0$, this is a contradiction. Thus $V(M)=A_*$.
 
-To finish the proof, observe that since $V(M)=A_*$, the left-hand side of the asserted inequality is at most $\Psi(M)$. By minimality we have $\Psi(M)\le\Psi(C_0)$, and because $m_{i,C_0}=0$, while $\eps' V_0=\eps$ and $A_*^{r_i}\le A_*^{r_*}$, the value $\Psi(C_0)$ is at most the right-hand side of the asserted inequality.
+With $V(M)=A_*$ in hand, the left-hand side of the asserted inequality is at most $\Psi(M)$. By minimality we have $\Psi(M)\le\Psi(C_0)$. Because $m_{i,C_0}=0$, while $\eps' V_0=\eps$ and $A_*^{r_i}\le A_*^{r_*}$, the value $\Psi(C_0)$ is at most the right-hand side of the asserted inequality.
 \end{proof}
 
-We now turn to the second step: rounding a symmetric matrix $M$ with $0\le M\le 1$ and $\Tr M=N$ to a rank-$N$ projection by randomizing the small eigenvalues with independent signs.
+In the second step, we round a symmetric matrix $M$ with $0\le M\le 1$ and $\Tr M=N$ to an exact rank-$N$ projection. The idea is straightforward. Eigenvectors with $\lambda_j\ge\frac12$ are already close to being occupied, so we keep all of them (assuming there are at most $N$; otherwise we pass to $1-M$). To supply the remaining $k=N-\abs{H}$ dimensions, we bundle the small eigenvalues $\lambda_j<\frac12$ into $k$ disjoint groups of total weight in $[\frac12,1)$ and superpose the eigenvectors in each group with independent random signs $\epsilon_j\in\{-1,1\}$. Disjoint supports make the resulting $k$ unit vectors orthonormal and orthogonal to the kept eigenvectors, so $\Pi$ is always a rank-$N$ projection; the random signs kill all cross-terms in expectation, keeping $\bE\Pi$ within $2X_M$ of $M$, while Khinchin's inequality bounds the $2r$-th moments of every bilinear form in terms of $X_M$.
 
 \begin{lemma}[Random signs]\label{lem:signs}
 Let $M$ be a real symmetric $n\times n$ matrix with $0\le M\le 1$ and $\Tr M=N\in\N$. There exist finitely many orthogonal projections of rank $N$ and a probability measure on them such that the expectation satisfies $-2X_M\le\bE\Pi-M\le 2X_M$, and
@@ -139,7 +138,7 @@ Combining the deterministic and random bounds yields $\bE\abs{y\cdot(\Pi-M)y'}^{
 Finally, if $\abs{H}>N$, we apply the preceding construction to the complementary matrix $1-M$, with rank $n-N$ and index set $H$ in place of $H^{\mathrm c}$, and replace $\Pi$ by $1-\Pi$. Here $\abs{H}-N=\sum_{j\in H}(1-\lambda_j)-\sum_{j\in H^{\mathrm c}}\lambda_j\le\sum_{j\in H}(1-\lambda_j)$ and $1-\lambda_j\le\frac12$ for $j\in H$, so the greedy groups again have sums in $[\frac12,1)$, and $X_{1-M}=X_M$.
 \end{proof}
 
-We can now assemble the proof of Lemma~\ref{lem:rounding} from Lemmas~\ref{lem:reduce} and~\ref{lem:signs}.
+With Lemmas~\ref{lem:reduce} and~\ref{lem:signs} in hand, we can now assemble the proof of Lemma~\ref{lem:rounding}.
 
 \begin{proof}[Proof of Lemma~\ref{lem:rounding}]
 Fix $\eps>0$ and set $K=2^{2r_*}\max_{1\le r\le r_*}(1+C_r)$, where $C_r$ is the constant from Lemma~\ref{lem:signs}. Apply Lemma~\ref{lem:reduce} with this choice of $K$ to obtain a matrix $M$ satisfying $0\le M\le 1$, trace $\Tr M=N$, and slack $V(M)\le A_*$, and then apply Lemma~\ref{lem:signs} to $M$ to obtain a random rank-$N$ projection $\Pi$.

@@ -4,20 +4,23 @@ The numbers in this appendix are an illustration, not a proof. Apart from the fi
 
 \subsection*{The densities and the dual value}
 
-Let $\rho_\infty=L_0W^{d/2}=2^dL_0(1+\abs x^2)^{-d}$ be the fish-eye density \eqref{eq:fish}, and let $\rho_R$ be the cutoff density \eqref{eq:rhoR} with $R=3$. The density $\rho_R$ is smooth and positive, coincides with $\rho_\infty$ for $\abs x\le R$, and decays like a Gaussian at infinity. For $\rho=\rho_\infty$ or $\rho=\rho_R$, set $W=(\rho/L_0)^{2/d}$ and $H=-h^2\Delta-W$, and let $H_-=\max\{-H,0\}$. We study the quotient $\Exc/P$ at the rescaled density $h^{-d}\rho$, which by scaling equals $(T_h(\rho)-B(\rho))/(h^2P(\rho))$. If a density matrix $0\le\gamma\le1$ satisfies $\Tr(-\Delta)\gamma<\infty$ and $h^d\diag\gamma=\rho$, then $h^d\Tr(-h^2\Delta)\gamma=\int W\rho\dd x+h^d\Tr H\gamma\ge\int W\rho\dd x-h^d\Tr H_-$. As a result,
+Let $\rho_\infty=L_0W^{d/2}=2^dL_0(1+\abs x^2)^{-d}$ be the fish-eye density \eqref{eq:fish}, and let $\rho_R$ be the cutoff density \eqref{eq:rhoR} with $R=3$. Recall that $\rho_R$ is smooth and positive, coincides with $\rho_\infty$ for $\abs x\le R$, and decays like a Gaussian at infinity. For $\rho=\rho_\infty$ or $\rho=\rho_R$, set $W=(\rho/L_0)^{2/d}$ and $H=-h^2\Delta-W$, and let $H_-=\max\{-H,0\}$. We study the quotient $\Exc/P$ at the rescaled density $h^{-d}\rho$, which by scaling equals $(T_h(\rho)-B(\rho))/(h^2P(\rho))$.
+
+To bound this quotient from below without solving the constrained problem directly, observe that any density matrix $0\le\gamma\le1$ with $\Tr(-\Delta)\gamma<\infty$ and $h^d\diag\gamma=\rho$ satisfies $h^d\Tr(-h^2\Delta)\gamma=\int W\rho\dd x+h^d\Tr H\gamma\ge\int W\rho\dd x-h^d\Tr H_-$. As a result,
 \begin{equation}\label{eq:num-dual}
- \frac{\Exc(h^{-d}\rho)}{P(h^{-d}\rho)}\ \ge\ D_h(\rho):=\frac{\int W\rho\dd x-h^d\Tr H_--B(\rho)}{h^2P(\rho)} .
+ \frac{\Exc(h^{-d}\rho)}{P(h^{-d}\rho)}\ \ge\ D_h(\rho):=\frac{\int W\rho\dd x-h^d\Tr H_--B(\rho)}{h^2P(\rho)}.
 \end{equation}
+In other words, $D_h(\rho)$ is the dual lower bound obtained by setting $V=0$ in \eqref{eq:J}.
 
 Let $q_d$ and $\theta_R$ be the constants from \eqref{eq:qd}, with $\theta_\infty=1$. For $d=3$ and $R=3$, we have $\theta_R\approx0.9184$. Below the first row, the final column of Table~\ref{tab:dual} lists the values
 \begin{equation}\label{eq:num-limits}
- \bd+q_d\theta_R\quad\text{if }\tfrac1h-\tfrac{d-1}2\in\N,\qquad\qquad \bd-\tfrac12q_d\theta_R\quad\text{if }\tfrac1h-\tfrac d2\in\N .
+ \bd+q_d\theta_R\quad\text{if }\tfrac1h-\tfrac{d-1}2\in\N,\qquad\qquad \bd-\tfrac12q_d\theta_R\quad\text{if }\tfrac1h-\tfrac d2\in\N.
 \end{equation}
-These are the limiting values of $\Exc/P$ along the two sequences of $h$. To see why, recall from the proof of Theorem~\ref{thm:fish} that $\act=2\pi$ and that $\mas\in\{0,1\}$ is constant almost everywhere on $\cZ$, taking the same value for $\rho_\infty$ and $\rho_R$. Hence the phase $\ph=-\frac1h+\frac\mas2$ is constant on $\cZ$. By the proof of Corollary~\ref{cor:onephase}, the limit is $\bd+q_d\theta_R$ when $\ph\in\Z$ and $\bd-\frac12q_d\theta_R$ when $\ph\in\frac12+\Z$. When $\frac1h-\frac{d-1}2\in\N$, we have $\ph\in\frac12\Z$, and the case $\ph\in\frac12+\Z$ is ruled out because the proof of Theorem~\ref{thm:elementary} uses such values of $h$ (for $d=2$, up to an $O(h)$ shift in $\frac1h$) and gives a lower limit strictly larger than $\bd$. Thus $\ph\in\Z$ in the first case of \eqref{eq:num-limits} and $\ph\in\frac12+\Z$ in the second. In both cases $V=0$ is optimal in \eqref{eq:J}. Because $D_h$ is the dual value for $V=0$, we expect $D_h$ to converge to the same limits, although we have not written out a proof.
+These are the limiting values of $\Exc/P$ along the two sequences of $h$, corresponding to the upper and lower extremes of the oscillation. To see why, recall from the proof of Theorem~\ref{thm:fish} that $\act=2\pi$ and that $\mas\in\{0,1\}$ is constant almost everywhere on $\cZ$, taking the same value for $\rho_\infty$ and $\rho_R$. Hence the phase $\ph=-\frac1h+\frac\mas2$ is constant on $\cZ$. By the proof of Corollary~\ref{cor:onephase}, the limit is $\bd+q_d\theta_R$ when $\ph\in\Z$ and $\bd-\frac12q_d\theta_R$ when $\ph\in\frac12+\Z$. When $\frac1h-\frac{d-1}2\in\N$, we have $\ph\in\frac12\Z$, and the case $\ph\in\frac12+\Z$ is ruled out because the proof of Theorem~\ref{thm:elementary} uses such values of $h$ (for $d=2$, up to an $O(h)$ shift in $\frac1h$) and gives a lower limit strictly larger than $\bd$. Thus $\ph\in\Z$ in the first case of \eqref{eq:num-limits} and $\ph\in\frac12+\Z$ in the second. In both cases $V=0$ is optimal in \eqref{eq:J}. Because $D_h$ is the dual value for $V=0$, we expect $D_h$ to converge to the same limits, although we have not written out a proof.
 
 \subsection*{Numerical method}
 
-We decompose $H$ into partial waves, yielding one radial operator for each angular momentum $l$. Since $\max\abs x^2W\le1$, Hardy's inequality implies that only angular momenta with $l+\frac{d-2}2<\frac1h$ can have negative eigenvalues. We discretize each radial operator as a finite matrix in two independent ways: first in the basis of spherical harmonics on $\Sph^d$ pulled back via stereographic projection, and second using degree-$10$ finite elements in the radial variable. To estimate the numerical error, we compared two basis sizes in the first method (roughly $4/h+60$ and $6/h+90$ basis functions) against the finite-element method; across all entries of Table~\ref{tab:dual}, the three values of $D_h$ agree to within $2\cdot10^{-6}$.
+Because $W$ is radial, we decompose $H$ into partial waves, yielding one radial operator for each angular momentum $l$. Since $\max\abs x^2W\le1$, Hardy's inequality implies that the centrifugal barrier dominates $W/h^2$ once $l+\frac{d-2}2\ge\frac1h$, so only angular momenta with $l+\frac{d-2}2<\frac1h$ can have negative eigenvalues. We discretize each radial operator as a finite matrix in two independent ways: first in the basis of spherical harmonics on $\Sph^d$ pulled back via stereographic projection, and second using degree-$10$ finite elements in the radial variable. To estimate the numerical error, we compared two basis sizes in the first method (roughly $4/h+60$ and $6/h+90$ basis functions) against the finite-element method; across all entries of Table~\ref{tab:dual}, the three values of $D_h$ agree to within $2\cdot10^{-6}$.
 
 \begin{table}[ht]
 \caption{Lower bounds on $\Exc/P$ at the density $h^{-d}\rho$. The first row gives the elementary bound \eqref{eq:d3}, exact and rounded; the remaining rows give $D_h(\rho)$. The expected coefficient $\bd$ is $0.1111$ for $d=3$ and $0$ for $d=2$.}\label{tab:dual}
@@ -42,11 +45,11 @@ For $d=3$ and $1/h=10$, the density $h^{-3}\rho_R$ has about $326$ particles, an
 
 \subsection*{The kinetic energy for few particles}
 
-Because $D_h$ is only a lower bound, the rows with $1/h=n+\frac12$ in Table~\ref{tab:dual} do not by themselves show that $\Exc/P$ is small there. To get a fuller picture for $d=3$, we also approximated $T_h(\rho)$ directly. By the same argument that gave \eqref{eq:num-dual}, we may replace $W$ by $W+U$ for any bounded radial function $U$ of compact support, obtaining
+Because $D_h$ is only a lower bound, the rows with $1/h=n+\frac12$ in Table~\ref{tab:dual} do not by themselves show that $\Exc/P$ is small there. To get a fuller picture for $d=3$, we also approximated $T_h(\rho)$ directly by optimizing the dual potential. By the same argument that gave \eqref{eq:num-dual}, we may replace $W$ by $W+U$ for any bounded radial function $U$ of compact support, obtaining
 \begin{equation}\label{eq:num-G}
- T_h(\rho)\ \ge\ \int(W+U)\rho\dd x-h^3\Tr(-h^2\Delta-W-U)_- .
+ T_h(\rho)\ \ge\ \int(W+U)\rho\dd x-h^3\Tr(-h^2\Delta-W-U)_-.
 \end{equation}
-The right-hand side is concave in $U$. We maximized it over cubic splines $U$ in the variable $2\arctan\abs x$, applying Newton's method to a version smoothed with a small temperature. Table~\ref{tab:T} reports the resulting maxima of \eqref{eq:num-G}, converted to units of $\Exc/P$, using $40$ splines and matrices of size $220$; reducing to $20$ splines or matrices of size $140$ changes the values by at most $10^{-4}$.
+The right-hand side is concave in $U$, so we can maximize it reliably. We maximized it over cubic splines $U$ in the compactified radial variable $2\arctan\abs x$, applying Newton's method to a version smoothed with a small temperature. Table~\ref{tab:T} reports the resulting maxima of \eqref{eq:num-G}, converted to units of $\Exc/P$, using $40$ splines and matrices of size $220$; reducing to $20$ splines or matrices of size $140$ changes the values by at most $10^{-4}$.
 
 Up to numerical error, the entries of Table~\ref{tab:T} are lower bounds on $\Exc/P$. The state produced by the algorithm has an energy within $0.002$ of the maximum in the same units. On the region where $U$ is allowed to be nonzero, its density matches $h^{-3}\rho$ to within a relative $L^1$ error below $0.003$. Outside that region, however, it carries between $2$ and $19$ extra slow particles (depending on the matrix size), which are an artifact of the small temperature and contribute very little energy. Because of these extra particles, the state is not admissible and does not furnish a rigorous upper bound on $T$. Still, we expect (without proof) that Table~\ref{tab:T} reflects $\Exc/P$ itself to within about $0.002$.
 
@@ -63,7 +66,7 @@ $\rho_R$, $R=3$ & $0.2346$ & $0.2317$ & $0.2305$ & $0.2291$ & $0.2281$ & $0.0525
 \end{tabular}
 \end{table}
 
-Thus the quotient appears to oscillate between roughly $0.23$ and $0.05$ already for a small number of particles, and at none of these values of $h$ is it close to the expected coefficient $\frac19\approx0.111$.
+In short, the quotient appears to oscillate between roughly $0.23$ and $0.05$ already for a small number of particles, and at none of these values of $h$ is it close to the expected coefficient $\frac19\approx0.111$.
 
 \subsection*{The figure}
 

@@ -1,6 +1,6 @@
 \section{Consequences and examples}\label{sec:examples}
 
-Throughout this section and the next, we assume that $\rho>0$ is smooth, non-constant, and either periodic or bounded with $\sqrt\rho\in H^1(\R^d)$. (When $\rho$ is constant, we have $P(\rho)=0$, and averaging $\gamma$ over translations gives $T(\rho)=B(\rho)$.) Under these hypotheses, Theorem~\ref{thm:expansion} can be written as
+Throughout this section and the next, we assume that $\rho>0$ is smooth, nonconstant, and either periodic or bounded with $\sqrt\rho\in H^1(\R^d)$. (When $\rho$ is constant, we have $P(\rho)=0$, and averaging $\gamma$ over translations gives $T(\rho)=B(\rho)$.) Under these hypotheses, Theorem~\ref{thm:expansion} can be rewritten as
 \begin{equation}\label{eq:quotient}
  \frac{\Exc(\rho_N)}{P(\rho_N)}=\bd+\frac{m_h(\rho)}{P(\rho)}+o(1)\qquad\text{as }h=N^{-1/d}\to0.
 \end{equation}
@@ -22,7 +22,7 @@ Combine \eqref{eq:quotient} with the bounds \eqref{eq:mbounds} on $m_h(\rho)$ an
 The endpoints of the larger interval in Corollary~\ref{cor:bounds} are $\frac{d^2-3d+1}{3d^2}$ and $\frac13-\frac2{3d^2}$. Thus, for each fixed $\rho$ as above, we have $T(\rho_N)\le B(\rho_N)+\frac13P(\rho_N)$ for all sufficiently large $N$, and for $d\ge3$ we also have $T(\rho_N)>B(\rho_N)$ for all sufficiently large $N$. This is consistent with two conjectures for general densities: the upper bound $T\le B+P$ proposed by March and Young (see \cite[(13)]{GN} and \cite{LLS20}), and the Lieb--Thirring conjecture $T\ge B$ for $d\ge3$ (see \cite{FrankLT}; a proof for all sufficiently large $d$ was announced in \cite{Peteranderl}). Because the threshold on $N$ depends on $\rho$, nothing follows directly for these conjectures.
 \end{remark}
 
-When all closed orbits share the same action and Maslov index, the phase $\ph$ is constant on $\cZ$, and the full interval in Corollary~\ref{cor:bounds} is attained.
+When all closed orbits share the same action and Maslov index, they oscillate in lockstep as $h\to0$. In that case, the phase $\ph$ is constant on $\cZ$, and the full interval in Corollary~\ref{cor:bounds} is attained.
 
 \begin{corollary}\label{cor:onephase}
 Suppose that $\sigma(\cZ)>0$ and that the functions $\act$ and $\mas$ are constant $\sigma$-almost everywhere on $\cZ$. Then the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ as $N\to\infty$ is precisely the interval
@@ -32,9 +32,12 @@ Suppose that $\sigma(\cZ)>0$ and that the functions $\act$ and $\mas$ are consta
 \end{corollary}
 
 \begin{proof}
-By assumption, the phase $\ph=-\frac{\act}{2\pi h}+\frac{\mas}2$ is constant on $\cZ$ and takes every value modulo $1$ infinitely often as $h\to0$. When $\ph\equiv0\pmod1$, we have $J_h(0)=\frac12\cA(\rho)\mathsf B_2(0)=\frac1{12}\cA(\rho)$, which matches the upper bound in \eqref{eq:mbounds} and therefore equals $m_h(\rho)$. When $\ph\equiv\frac12\pmod1$, we have $\mathsf B_1(\ph)=0$, so the derivative of $J_h$ at $V=0$ vanishes. Since $J_h$ is concave, its maximum is attained at $V=0$, giving $m_h(\rho)=J_h(0)=\frac12\cA(\rho)\mathsf B_2(\frac12)=-\frac1{24}\cA(\rho)$.
-
-Thus both endpoints of the interval are limit points of $\Exc(\rho_N)/P(\rho_N)$. In addition, the function $N\mapsto T(N\rho)$ is convex and finite, hence continuous. Using \eqref{eq:scaling} and the intermediate value theorem, we see that every number between the two endpoints is also a limit point. By Corollary~\ref{cor:bounds}, there are no others.
+By assumption, the phase $\ph=-\frac{\act}{2\pi h}+\frac{\mas}2$ is constant on $\cZ$ and takes every value modulo $1$ infinitely often as $h\to0$. To see why both endpoints are attained, evaluate $J_h$ at $V=0$ when all orbits simultaneously hit the maximum or minimum of $\mathsf B_2$:
+\begin{itemize}[leftmargin=1.5em]
+\item When $\ph\equiv0\pmod1$, we have $J_h(0)=\frac12\cA(\rho)\mathsf B_2(0)=\frac1{12}\cA(\rho)$, which already matches the upper bound in \eqref{eq:mbounds} and therefore equals $m_h(\rho)$.
+\item When $\ph\equiv\frac12\pmod1$, we have $\mathsf B_1(\ph)=0$, so the derivative of $J_h$ at $V=0$ vanishes. Because $J_h$ is concave, its maximum is attained at $V=0$, giving $m_h(\rho)=J_h(0)=\frac12\cA(\rho)\mathsf B_2(\frac12)=-\frac1{24}\cA(\rho)$.
+\end{itemize}
+Thus both endpoints of the interval are limit points of $\Exc(\rho_N)/P(\rho_N)$. On the other hand, the function $N\mapsto T(N\rho)$ is convex and finite, hence continuous. Using \eqref{eq:scaling} and the intermediate value theorem, we see that every number between the two endpoints is also a limit point. By Corollary~\ref{cor:bounds}, there are no others.
 \end{proof}
 
 \begin{remark}[Atomic units]\label{rem:atomic}
@@ -47,19 +50,19 @@ where $m_h(\rho/2)$ corresponds to the potential $W=(3\pi^2\rho)^{2/3}$ and sati
 
 \subsection{Radial densities}\label{sec:radial}
 
-In the radial setting, we can decide whether an orbit is closed by computing a single one-dimensional integral. Let $W$ be a radial function on $\R^d$. Set $r=\abs x$ and $u=\log r$, and define $\phi$ by $\ee^{\phi(u)}=rW^{1/2}$. Suppose that $\phi$ is smooth, that $\phi'>0$ to the left of a unique critical point and $\phi'<0$ to its right, and that $\phi(u)\to-\infty$ as $u\to\pm\infty$. Let $L_{\max}=\max\ee^\phi$.
+In the radial setting, conservation of angular momentum reduces the closed-orbit question to a single one-dimensional integral. Let $W$ be a radial function on $\R^d$. Set $r=\abs x$ and $u=\log r$, and define $\phi$ by $\ee^{\phi(u)}=rW^{1/2}$. Suppose that $\phi$ is smooth, that $\phi'>0$ to the left of a unique critical point and $\phi'<0$ to its right, and that $\phi(u)\to-\infty$ as $u\to\pm\infty$. Let $L_{\max}=\max\ee^\phi$.
 
-Every orbit in $\Sigma$ lies in a plane through the origin. Its angular momentum $L\ge0$ satisfies $L\le\ee^\phi$ along the orbit, with equality at the extremal radii. For $0<L<L_{\max}$, the radius oscillates between two turning points $r_1<r_2$, and the polar angle advances between a minimum and the next maximum of $r$ by
+Every orbit in $\Sigma$ lies in a plane through the origin, and its angular momentum $L\ge0$ satisfies $L\le\ee^\phi$ along the orbit, with equality at the extremal radii. For $0<L<L_{\max}$, the radius oscillates periodically between two turning points $r_1<r_2$, and the polar angle advances between a minimum and the next maximum of $r$ by
 \begin{equation}\label{eq:Theta}
  \Theta(L)=\int_{\log r_1}^{\log r_2}\frac{L}{(\ee^{2\phi(u)}-L^2)^{1/2}}\dd u.
 \end{equation}
-Thus, the orbit is closed if and only if $\Theta(L)\in\pi\Q$. For any fixed value of $L$, the set of points in $\Sigma$ with angular momentum $L$ has $\sigma$-measure $0$. This gives a simple criterion for ruling out closed orbits of positive measure:
+In other words, the orbit is closed if and only if $\Theta(L)\in\pi\Q$. Because the set of points in $\Sigma$ with any fixed angular momentum $L$ has $\sigma$-measure $0$, we obtain a simple criterion for ruling out closed orbits of positive measure:
 \begin{equation}\label{eq:analyticTheta}
 \begin{minipage}{0.82\linewidth}
-if $\Theta$ is real analytic and not constant on an interval $I$, then almost no orbit with $L\in I$ is closed,
+if $\Theta$ is real analytic and nonconstant on an interval $I$, then almost no orbit with $L\in I$ is closed,
 \end{minipage}
 \end{equation}
-since a non-constant real analytic function takes values in the countable set $\pi\Q$ at countably many points only.
+since a nonconstant real analytic function takes values in the countable set $\pi\Q$ at countably many points only.
 
 \begin{theorem}\label{thm:power}
 The expected term holds for the Gaussian density $\rho(x)=\ee^{-a\abs x^2}$ with $a>0$, and for the power-law density $\rho(x)=(1+\abs x^2)^{-s}$ with $s>\frac d2$ and $s\ne d$.
@@ -68,11 +71,11 @@ The expected term holds for the Gaussian density $\rho(x)=\ee^{-a\abs x^2}$ with
 \begin{proof}
 By Corollary~\ref{cor:bounds}, it suffices to show that $\sigma(\cZ)=0$. For $\ee^{-a\abs x^2}$ we may set $a=1$ by a dilation. In both families, $\ee^{2\phi}$ is real analytic, $\phi''<0$, and $\phi(u)\to-\infty$ as $u\to\pm\infty$. Writing \eqref{eq:Theta} as half of a contour integral around the segment $[\log r_1,\log r_2]$ shows that $\Theta$ is real analytic on $(0,L_{\max})$.
 
-We next compute the limits of $\Theta(L)$ at the two endpoints of $(0,L_{\max})$. As $L\to L_{\max}$, the radial motion approaches that of a harmonic oscillator, so $\Theta(L)\to\pi\abs{\phi''}^{-1/2}$, where $\phi''$ is evaluated at the maximum of $\phi$. As $L\to0$, the contribution near the pericenter, where $\ee^\phi\approx\text{const}\cdot r$, tends to $\frac\pi2$, while the contribution near the apocenter tends to $\frac\pi{2\abs{\phi'(+\infty)}}$ (which is $0$ when $\phi'(+\infty)=-\infty$).
+Thanks to real analyticity, we only need to check that the limits of $\Theta(L)$ at the two endpoints of $(0,L_{\max})$ disagree. As $L\to L_{\max}$, the radial motion approaches a harmonic oscillator around the maximum of $\phi$, so $\Theta(L)\to\pi\abs{\phi''}^{-1/2}$, where $\phi''$ is evaluated at that maximum. As $L\to0$, the orbit becomes nearly radial: the contribution near the pericenter, where $\ee^\phi\approx\text{const}\cdot r$, tends to $\frac\pi2$, while the contribution near the apocenter tends to $\frac\pi{2\abs{\phi'(+\infty)}}$ (which is $0$ when $\phi'(+\infty)=-\infty$).
 
-For $\rho(x)=\ee^{-\abs x^2}$, we have $\phi(u)=u-\frac1d\ee^{2u}+\text{const}$. Hence $\phi'(+\infty)=-\infty$, and at the maximum $\phi''=-2$. The two limits $\frac\pi2$ and $\frac\pi{\sqrt2}$ are unequal, so $\Theta$ is not constant.
+For $\rho(x)=\ee^{-\abs x^2}$, we have $\phi(u)=u-\frac1d\ee^{2u}+\text{const}$. Hence $\phi'(+\infty)=-\infty$, and at the maximum $\phi''=-2$. The two limits $\frac\pi2$ and $\frac\pi{\sqrt2}$ are unequal, so $\Theta$ is nonconstant.
 
-For $\rho(x)=(1+\abs x^2)^{-s}$, let $b=\frac{2s}d>1$. Then $\phi(u)=u-\frac b2\log(1+\ee^{2u})+\text{const}$, which gives $\phi'(+\infty)=1-b$ and $\phi''=-\frac{2(b-1)}b$ at the maximum. Setting $\beta=\frac b{2(b-1)}$, the limits are $\frac\pi2+\frac\pi{2(b-1)}=\pi\beta$ as $L\to0$ and $\pi\beta^{1/2}$ as $L\to L_{\max}$. These coincide if and only if $\beta=1$, that is, $b=2$ and $s=d$. In all remaining cases $\Theta$ is non-constant, and \eqref{eq:analyticTheta} yields $\sigma(\cZ)=0$.
+For $\rho(x)=(1+\abs x^2)^{-s}$, let $b=\frac{2s}d>1$. Then $\phi(u)=u-\frac b2\log(1+\ee^{2u})+\text{const}$, which gives $\phi'(+\infty)=1-b$ and $\phi''=-\frac{2(b-1)}b$ at the maximum. Setting $\beta=\frac b{2(b-1)}$, the limits are $\frac\pi2+\frac\pi{2(b-1)}=\pi\beta$ as $L\to0$ and $\pi\beta^{1/2}$ as $L\to L_{\max}$. These coincide if and only if $\beta=1$, that is, $b=2$ and $s=d$. In all remaining cases $\Theta$ is nonconstant, and \eqref{eq:analyticTheta} yields $\sigma(\cZ)=0$.
 \end{proof}
 
 \subsection{The density \texorpdfstring{$(1+|x|^2)^{-d}$}{(1+|x|\textasciicircum 2)\textasciicircum(-d)} and its variants with Gaussian decay}\label{sec:fish}
@@ -103,7 +106,7 @@ In atomic units with two spin states (Remark~\ref{rem:units}), the coefficient o
 \begin{proof}
 \emph{(a)} Up to scaling, we may take $W(x)=\frac4{(1+\abs x^2)^2}$. By Maupertuis' principle, the orbits of $H$ on $\Sigma$ are, up to parameterization, the geodesics of the metric $W\abs{\dd x}^2$. Under stereographic projection \eqref{eq:stereo}, this is the round metric on the unit sphere $\Sph^d$ punctured at the pole corresponding to $\abs x=\infty$. Hence the orbits are great circles, and all of them are closed except those passing through the pole, which form a set of measure $0$.
 
-The arc length $s$ along a great circle satisfies $\dd s=W^{1/2}\abs{\dot x}\dd t=2W\dd t$, so every closed orbit has the same action $\act=\int2W\dd t=2\pi$. Also, the great circles avoiding the pole form a connected set (for $d=2$, two connected components exchanged by a reflection). On this set, the period $\per$, the matrix $K_0(\per)$, and the differential $\dif\Phi^\per$ depend continuously on $z$, and therefore so does $Q$ by Lemma~\ref{lem:monodromy}. By \eqref{eq:mu}, the sign $(-1)^\mas$ is locally constant, hence constant. Corollary~\ref{cor:onephase} therefore applies, and it remains to compute $\cA(\rho_\infty)$.
+The arc length $s$ along a great circle satisfies $\dd s=W^{1/2}\abs{\dot x}\dd t=2W\dd t$, so every closed orbit has the same action $\act=\int2W\dd t=2\pi$. Also, the great circles avoiding the pole form a connected set (for $d=2$, two connected components exchanged by a reflection). On this set, the period $\per$, the matrix $K_0(\per)$, and the differential $\dif\Phi^\per$ depend continuously on $z$, and therefore so does $Q$ by Lemma~\ref{lem:monodromy}. By \eqref{eq:mu}, the sign $(-1)^\mas$ is locally constant, hence constant. Corollary~\ref{cor:onephase} therefore applies, and all that remains is to compute $\cA(\rho_\infty)$ by averaging over the space of great circles.
 
 Let $\ell_0\in[0,1)$ be the length of the orthogonal projection of the pole onto the plane of a great circle. In \eqref{eq:stereo} the pole $\abs x=\infty$ corresponds to $\zeta_0=-1$, so with a suitable origin for $s$ we have $W^{1/2}=1+\zeta_0=1-\ell_0\cos s$ along the circle. The period is therefore
 \begin{equation}\label{eq:period-fish}
@@ -118,23 +121,29 @@ For a uniformly random $2$-plane in $\R^{d+1}$, the variable $\ell_0^2$ has dens
  \cA(\rho_\infty)=\frac{4}{(d-1)!}\cdot\frac{d-1}{d+2}\qquad\text{and}\qquad\frac{\cA(\rho_\infty)}{12P(\rho_\infty)}=\frac{4(d-1)}{(d-1)!\,(d+2)}\cdot\frac{2(d+1)!}{12\,d^3}=q_d.
 \]
 
-\emph{(b)} Now let $W$ be the potential associated with $\rho_R$, and set $L_R=\frac{2R}{1+R^2}<1$. Writing $s=r^2/R^2$, we have
+\emph{(b)} Now let $W$ be the potential associated with $\rho_R$, and set $L_R=\frac{2R}{1+R^2}<1$. The key point is that orbits with angular momentum $L>L_R$ stay trapped inside the ball $\{r<R\}$ where $\rho_R$ agrees with $\rho_\infty$, so they remain closed great circles with the same action and Maslov index as in part~(a), whereas orbits with $L<L_R$ enter the outer region $\{r>R\}$ where the Gaussian cutoff breaks the spherical symmetry.
+
+To check the trapping threshold, write $s=r^2/R^2$ and compute
 \[
  \phi'(u)=\frac{1-r^2}{1+r^2}-\frac2d\,s\,g'(s),\qquad g'\ge0.
 \]
-Hence $\phi$ increases for $r<1$ and decreases for $r>1$, and $\ee^\phi\le\frac{2r}{1+r^2}\le L_R$ for all $r\ge R$. Every orbit with angular momentum $L>L_R$ therefore stays inside $\{r<R\}$. On this ball $W$ agrees with the potential from part (a), so these orbits are great circles; their angular momentum is $L=(1-\ell_0^2)^{1/2}$, because the largest radius $r_2$ satisfies $1-\ell_0=\frac2{1+r_2^2}$ and $L=\frac{2r_2}{1+r_2^2}$. They are all closed with $\act=2\pi$ and the same constant $\mas$ as in (a), since $\mas$ depends only on $W$ in a neighborhood of the orbit.
+Hence $\phi$ increases for $r<1$ and decreases for $r>1$, and $\ee^\phi\le\frac{2r}{1+r^2}\le L_R$ for all $r\ge R$. Every orbit with angular momentum $L>L_R$ therefore stays inside $\{r<R\}$. On this ball $W$ agrees with the potential from part~(a), so these orbits are great circles; their angular momentum is $L=(1-\ell_0^2)^{1/2}$, because the largest radius $r_2$ satisfies $1-\ell_0=\frac2{1+r_2^2}$ and $L=\frac{2r_2}{1+r_2^2}$. They are all closed with $\act=2\pi$ and the same constant $\mas$ as in (a), since $\mas$ depends only on $W$ in a neighborhood of the orbit.
 
-We next show that almost no orbit with $L<L_R$ is closed. For $0<L<L_R$, split the integral \eqref{eq:Theta} at $r=R$. On $r\le R$ we have $\ee^\phi=\frac1{\cosh u}$, which evaluates explicitly to
+We next show that almost no orbit with $L<L_R$ is closed by splitting the angle integral \eqref{eq:Theta} at $r=R$. On $r\le R$ we have $\ee^\phi=\frac1{\cosh u}$, which evaluates explicitly to
 \[
  \Theta_1(L)=\frac\pi2+\arcsin\frac{L(R^2-1)}{2R\sqrt{1-L^2}}.
 \]
-On $r\ge R$ we change variables to $w=\ee^\phi$. Its inverse $u(w)$ is real analytic on $(0,L_R)$, and $\abs{u'(w)}=\frac1{w\abs{\phi'}}$ is bounded near $w=L_R$. Fixing any $c\in(L,L_R)$ and substituting $w^2=L^2+(c^2-L^2)\nu^2$ in the lower piece gives
+On $r\ge R$ we change variables to $w=\ee^\phi$. Its inverse $u(w)$ is real analytic on $(0,L_R)$, and $\abs{u'(w)}=\frac1{w\abs{\phi'}}$ is bounded near $w=L_R$. Fixing any $c\in(L,L_R)$ and substituting $w^2=L^2+(c^2-L^2)\nu^2$ in the lower piece removes the square-root singularity at $w=L$ and gives
 \[
  \Theta_2(L)=\int_L^{L_R}\frac{L\,\abs{u'(w)}}{(w^2-L^2)^{1/2}}\dd w=\int_0^1\frac{L(c^2-L^2)^{1/2}\abs{u'(w)}}{w}\dd\nu+\int_c^{L_R}\frac{L\,\abs{u'(w)}}{(w^2-L^2)^{1/2}}\dd w.
 \]
-This representation shows that $\Theta=\Theta_1+\Theta_2$ is real analytic on $(0,L_R)$. To see that $\Theta$ is not constant, compare its endpoint limits: as $L\to L_R$, we have $\Theta_1(L)\to\pi$ and $\Theta_2(L)\ge0$; as $L\to0$, we have $\Theta_1(L)\to\frac\pi2$ and $\Theta_2(L)\to0$, since the region $w<\delta$ contributes at most $\frac\pi2\sup_{\ee^\phi<\delta,\,r>R}\abs{\phi'}^{-1}$ (which is small for small $\delta$) while the remainder is $O(L)$. By \eqref{eq:analyticTheta}, almost no orbit with $L<L_R$ is closed.
+This representation shows that $\Theta=\Theta_1+\Theta_2$ is real analytic on $(0,L_R)$. To see that $\Theta$ is nonconstant, compare its endpoint limits: as $L\to L_R$, we have $\Theta_1(L)\to\pi$ and $\Theta_2(L)\ge0$; as $L\to0$, we have $\Theta_1(L)\to\frac\pi2$ and $\Theta_2(L)\to0$, because the region $w<\delta$ contributes at most $\frac\pi2\sup_{\ee^\phi<\delta,\,r>R}\abs{\phi'}^{-1}$ (which is small for small $\delta$) while the remainder is $O(L)$. By \eqref{eq:analyticTheta}, almost no orbit with $L<L_R$ is closed.
 
-Corollary~\ref{cor:onephase} therefore applies again. To compute $\cA(\rho_R)$, we restrict the integral from part (a) to $L>L_R$: in terms of $t=1-\ell_0^2=L^2$, the integrand is proportional to $t^{3/2}\,t^{(d-3)/2}=t^{d/2}$, and $\int_{L_R^2}^1t^{d/2}\dd t\big/\int_0^1t^{d/2}\dd t=1-L_R^{d+2}$. Thus $\cA(\rho_R)=(1-L_R^{d+2})\cA(\rho_\infty)=12\,q_d\,\theta_R\,P(\rho_R)$. Finally, $\theta_R\to1$ as $R\to\infty$ by \eqref{eq:tails}.
+Corollary~\ref{cor:onephase} therefore applies again. To compute $\cA(\rho_R)$, we simply restrict the integral from part~(a) to $L>L_R$: in terms of $t=1-\ell_0^2=L^2$, the integrand is proportional to $t^{3/2}\,t^{(d-3)/2}=t^{d/2}$, so the surviving fraction is
+\[
+ \frac{\int_{L_R^2}^1t^{d/2}\dd t}{\int_0^1t^{d/2}\dd t}=1-L_R^{d+2}.
+\]
+Thus $\cA(\rho_R)=(1-L_R^{d+2})\cA(\rho_\infty)=12\,q_d\,\theta_R\,P(\rho_R)$. Finally, $\theta_R\to1$ as $R\to\infty$ by \eqref{eq:tails}.
 \end{proof}
 
 \begin{remark}[Uniform inequalities]\label{rem:uniform}
