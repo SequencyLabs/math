@@ -1,0 +1,90 @@
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Main results}
+Fix integers $d\ge2$ and $q\ge1$, representing the spatial dimension and the number of internal spin states. Let $\rho\ge0$ be a measurable function on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$ and integer total mass $N=\int_{\R^d}\rho(x)\dd x\ge1$.
+
+In quantum mechanics, a state of $N$ identical fermions is described by a normalized antisymmetric wave function of $N$ space--spin variables. The simplest such states are \emph{Slater determinants}, formed as normalized wedge products of $N$ orthonormal single-particle functions $\varphi_1,\dots,\varphi_N\in H^1(\R^d;\C^q)$, called \emph{orbitals}. A Slater determinant with orbitals $\varphi_1,\dots,\varphi_N$ has spatial density $\sum_{j=1}^N\abs{\varphi_j(x)}^2$ and total kinetic energy $\sum_{j=1}^N\int_{\R^d}\abs{\nabla\varphi_j(x)}^2\dd x$. We study the lowest kinetic energy among all Slater determinants with prescribed density $\rho$, defined by
+\begin{align*}
+ \TS(\rho)=\inf\Bigl\{\sum_{j=1}^N\int_{\R^d}\abs{\nabla\varphi_j(x)}^2\dd x:\ &\varphi_1,\dots,\varphi_N\in H^1(\R^d;\C^q)\text{ orthonormal in }L^2(\R^d;\C^q),\\
+ &\sum_{j=1}^N\abs{\varphi_j}^2=\rho\Bigr\}.
+\end{align*}
+To state our upper bounds, we introduce the semiclassical Thomas--Fermi functional and the gradient (von Weizs\"acker) functional,
+\[
+ B=B(\rho)=\cTF\int_{\R^d}\rho(x)^{1+2/d}\dd x,\quad P=P(\rho)=\int_{\R^d}\abs{\nabla\sqrt{\rho(x)}}^2\dd x,\quad \cTF=\frac{d}{d+2}\,\frac{(2\pi)^2}{\abs{B_1}^{2/d}},
+\]
+where $\abs{B_1}$ denotes the Lebesgue measure of the unit ball in $\R^d$. The quantity $q^{-2/d}B$ is the Thomas--Fermi (semiclassical) kinetic energy for $q$ spin states, while $P$ measures the spatial variation of $\rho$ and coincides with the kinetic energy of $N$ identical bosons (or a single orbital) with density $\rho$. Throughout this paper, the one-particle kinetic operator is $-\Delta$; if one uses $-\frac12\Delta$, all energies are divided by two.
+
+Our first main theorem gives a sharp upper bound on $\TS(\rho)$ in terms of $q^{-2/d}B$ and $P$. In dimensions $d\ge3$, the error is a pure multiple of $P$.
+
+\begin{theorem}[Sharp bound]\label{thm:main}
+For every $d\ge2$ there is a constant $C_d<\infty$ such that for all $q\ge1$ and all $\rho$ as above,
+\begin{align}
+ \TS(\rho)&\le q^{-2/d}B+C_d\Bigl(P+\Bigl(\frac qN\Bigr)^{2/3}q^{-2/d}B\Bigr),\label{eq:main}\\
+ \TS(\rho)&\le q^{-2/d}B+C_dP\qquad\text{if }d\ge3.\label{eq:d3}
+\end{align}
+\end{theorem}
+
+As a direct consequence, we obtain a uniform upper bound with a prefactor $(1+\eps)$ on the Thomas--Fermi term in every dimension $d\ge2$.
+
+\begin{theorem}[Uniform bound]\label{thm:uniform}
+For every $d\ge2$ and $\eps>0$ there is $C_{d,\eps}<\infty$ such that for all $q\ge1$ and all $\rho$ as above,
+\begin{equation}\label{eq:eps}
+ \TS(\rho)\le(1+\eps)\,q^{-2/d}B+C_{d,\eps}P.
+\end{equation}
+\end{theorem}
+
+The constants $C_d$ and $C_{d,\eps}$ do not depend on the particle number $N$, the spin multiplicity $q$, or the density $\rho$. In dimensions $d\ge3$, Theorem~\ref{thm:uniform} is strictly weaker than \eqref{eq:d3}. In dimension $d=2$, Theorem~\ref{thm:uniform} follows from \eqref{eq:main} with $C_{2,\eps}=C(1+\eps^{-1/2})$; we carry out this deduction in Section~\ref{sec:spin}. Recall that the opposite inequality $\TS(\rho)\ge q^{-2/d}B-C_dP$ holds for all $d\ge2$ and $q\ge1$, even for mixed states \cite[Theorem~1.2]{Mixed}. For $d\ge3$, the difference $\TS(\rho)-q^{-2/d}B$ is therefore bounded in absolute value by $C_dP$. For slowly varying densities, this determines the leading asymptotics of $\TS(\rho)$ with an explicit error rate; see Corollary~\ref{cor:leading}.
+
+Our proof relies on the corresponding semiclassical bounds for \emph{one-body density matrices} (also called \emph{mixed states}). Recall that a one-body density matrix on $L^2(\R^d)$ is a self-adjoint trace-class operator $\gamma$ satisfying $0\le\gamma\le 1$ in the sense of quadratic forms. By the spectral theorem, $\gamma$ admits a decomposition
+\[
+ (\gamma f)(x)=\sum_{j\ge1}\lambda_j\Bigl(\int_{\R^d}\overline{\psi_j(y)}f(y)\dd y\Bigr)\psi_j(x)
+\]
+with orthonormal eigenfunctions $\psi_j\in L^2(\R^d)$ and eigenvalues (occupation numbers) $\lambda_j\in(0,1]$ satisfying $\sum_{j\ge1}\lambda_j=\Tr\gamma<\infty$. Its density is the nonnegative function $\rho_\gamma=\sum_{j\ge1}\lambda_j\abs{\psi_j}^2\in L^1(\R^d)$, and its kinetic energy is defined by
+\[
+ \Tr(-\Delta)\gamma=\sum_{j\ge1}\lambda_j\int_{\R^d}\abs{\nabla\psi_j(x)}^2\dd x\in[0,\infty],
+\]
+where the $j$-th integral is taken to be $\infty$ if $\psi_j\notin H^1(\R^d)$. A Slater determinant with $q=1$ corresponds to the special case in which $\gamma$ is an orthogonal projection of rank $N$, meaning that $\gamma^2=\gamma$ and $\Tr\gamma=N$.
+
+The starting point of our argument is the following sharp mixed-state theorem from \cite{Mixed}.
+
+\begin{theoremM}[\cite{Mixed}]
+For every $d\ge2$ there is $C<\infty$ such that for every $\rho\ge0$ with $\sqrt\rho\in H^1(\R^d)$, not necessarily of integer mass,
+\begin{enumerate}
+\item every operator $0\le\gamma\le1$ on $L^2(\R^d)$ with density $\rho$ satisfies $\Tr(-\Delta)\gamma\ge B(\rho)-CP(\rho)$;
+\item there exists an operator $0\le\gamma\le1$ on $L^2(\R^d)$ with density $\rho$ such that $\Tr(-\Delta)\gamma\le B(\rho)+CP(\rho)$.
+\end{enumerate}
+\end{theoremM}
+
+Theorem~M is proved in \cite{Mixed}, together with a formal verification in Lean~4. In addition to the statement of Theorem~M itself, our proof uses two ingredients from the proof of part~(i): a localized kinetic energy inequality and a partition of the density into geometric layers, summarized in Proposition~\ref{prop:effpot}.
+
+\subsection{Background}
+For mixed states, a bound of the form \eqref{eq:eps} was first proved by Lewin, Lieb, and Seiringer \cite[Theorem~3]{LLS20}. In their survey \cite[Section~4.3]{LLS}, they described it as ``an important open problem to obtain a bound similar to'' \eqref{eq:eps} for $\TS(\rho)$ and for the infimum of the kinetic energy over all antisymmetric wave functions.
+
+For Slater determinants with an arbitrary density in dimensions $d\ge2$, the previously known general upper bound was $\TS(\rho)\le CN^{2/d}P$, obtained by deforming plane waves; this bound is due to Zumbach and Maschke and to Bokanowski and Gr\'ebert (see \cite[(46)]{LLS}). In a periodic box in dimension $d=3$, for densities close to a constant in a scale-invariant H\"older norm, Bokanowski, Gr\'ebert, and Mauser \cite{BGM} used the same method to prove the upper bound $P+(1+\delta)\cTF\int\rho^{5/3}$, where $\delta$ is small when the H\"older norm is small and $N$ is large. More recently, Qian \cite{QianUniform} proved \eqref{eq:eps} for Slater determinants whose density is a sum of functions with disjoint supports, each a rotated product of one-variable log-concave functions with comparable maxima.
+
+For general antisymmetric wave functions, a proof of \eqref{eq:eps} was posted by Nilsson \cite{Nilsson} in December 2026. That argument relies on a theorem of Reuvers \cite{Reuvers} characterizing the possible occupation numbers of pure fermionic states, which has no analog for Slater determinants. In dimension $d=1$, a sharp bound with constant $1$ in front of the Thomas--Fermi term is classical; see Lemma~\ref{lem:one}. Consequences of Theorem~\ref{thm:main} for slowly varying densities, together with earlier work in that regime, are discussed in Section~\ref{sec:leading}.
+
+\subsection{Proof outline}\label{sec:idea}
+To explain the main mechanism, consider the spinless case $q=1$ and write $h=\sqrt\rho$. We represent a finite-rank operator $\gamma\ge0$ with a real integral kernel by a vector field $W:\R^d\to\R^n$ whose components determine the kernel $\gamma(x,y)=W(x)\cdot W(y)$. In this representation, the density of $\gamma$ is $\abs W^2$, the kinetic energy is $\int_{\R^d}\abs{\nabla W}^2\dd x$, and the operator bound $\gamma\le 1$ holds if and only if the $n\times n$ Gram matrix $G=\int_{\R^d}WW^T\dd x$ satisfies $G\le 1$.
+
+Theorem~M(ii) essentially provides such a field with exact density $\rho$ and kinetic energy at most $B+CP$ (see Lemma~\ref{lem:mixed}). To construct a Slater determinant, however, we need $N$ orthonormal orbitals, which means replacing $\gamma$ by a rank-$N$ orthogonal projection. Our proof achieves this by alternating between two classes of fields:
+\begin{itemize}
+\item \emph{states}, whose density is identically $\rho$, while the underlying operator $\gamma$ may have fractional eigenvalues in $(0,1)$;
+\item \emph{orthonormal fields} $S:\R^d\to\R^N$ satisfying $\int_{\R^d}SS^T\dd x=1$, whose density $\rho(1+e)$ agrees with $\rho$ only up to a relative error $e$.
+\end{itemize}
+
+\paragraph{From a state to an orthonormal field.}
+Given a state with Gram matrix $G$, we replace $G$ by a rank-$N$ orthogonal projection $\Pi$ (Section~\ref{sec:rounding}). When the slack $V=\Tr(G-G^2)$ is large, we can choose $\Pi$ so that quadratic expressions such as $y\cdot(\Pi-G)y'$ are smaller than their naive size by a factor of roughly $V^{-1/2}$. We obtain this cancellation simultaneously for finitely many averaged quantities using a variational argument: a suitable functional on the convex set $\{0\le M\le 1:\ \Tr M=N\}$ cannot attain a minimizer with large $\Tr(M-M^2)$, because its second variation along a two-dimensional perturbation would be negative there.
+
+\paragraph{From an orthonormal field back to a state.}
+Given an orthonormal field $S$ with density error $e$, we restore the exact density $\rho$ by mixing the normalized field $h\,S/\abs S$ with a second field $Y$ that has a small Gram matrix and nearly optimal kinetic energy (Section~\ref{sec:round}). Specifically, we form the combined state $(\cos\alpha\,h\,S/\abs S,\,\sin\alpha\,Y)$, choosing the mixing angle $\alpha(x)$ to be large where $\abs{e(x)}$ is large. By balancing the size of $\alpha$ against the error budget, we incur only an admissible increase in kinetic energy.
+
+\paragraph{Controlling the slack of almost optimal states.}
+Each round trip from a state to an orthonormal field and back improves a high moment of the relative density error $e$ by a factor of $N^{-2}$. To establish this gain, we must know where the slack operator $\gamma-\gamma^2$ of an almost optimal state is concentrated. In Section~\ref{sec:slack}, we deduce from the proof of Theorem~M that the density of $\gamma-\gamma^2$ is small and that $\gamma$ barely couples spatial points where $\rho$ takes very different values.
+
+\paragraph{The final complex-phase correction.}
+After four roundings, the density error is so small that the rescaled field $U=\cos\alpha\,h\,S/\abs S$ has Gram matrix $1-c+O(N^{-3/4})$, where $c\approx 16N^{-2/3}$. We then seek the final orbitals in the complex form $U+\ii\sin\alpha\,h\,y$, where $y:\R^d\to\R^N$ is a real unit vector field. Because $\abs y=1$ pointwise, the density of $U+\ii\sin\alpha\,h\,y$ is automatically equal to $\rho$. Orthonormality of the $N$ complex orbitals reduces to prescribed values for the Gram matrix of $y$ with itself and the cross-Gram matrix of $y$ with $U$. In Section~\ref{sec:correction}, we construct such a field $y$ by combining a randomized initial choice with a contraction-mapping argument.
+
+The extra error term $N^{-2/3}B$ in \eqref{eq:main} arises from two places: the final angle choice $\alpha\approx 4N^{-1/3}$, and the initial state, for which we ensure $\Tr(G-G^2)\ge N^{2/3}/2$. In dimensions $d\ge3$, this extra term is bounded by $CP$, which gives \eqref{eq:d3}.
+
+Theorem~M, Theorem~\ref{thm:main}, and Theorem~\ref{thm:uniform} have been formally verified in Lean~4; see Section~\ref{sec:lean} for details.

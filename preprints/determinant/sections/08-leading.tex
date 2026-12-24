@@ -1,0 +1,112 @@
+\section{Slowly varying densities}\label{sec:leading}
+
+In this section we allow all dimensions $d\ge1$, extend the definitions of Section~\ref{sec:intro} directly to $d=1$, and repurpose the letters $p,h,\kappa,V$ for the many-body setting below. Our goal is to extract the leading-order asymptotics of the Kohn--Sham kinetic energy $\TS(\sigma)$ for slowly varying densities and to deduce Conjecture~1 of Gottschling and Nam \cite{GN}.
+
+Theorem~\ref{thm:uniform} provides the upper bound needed for the leading-order behavior of $\TS(\sigma)$ whenever $d\ge2$. For the matching lower bound in every dimension $d\ge1$, we recall an inequality of Nam \cite[(4)]{Nam}: for every $d\ge1$ and every $\eps\in(0,1)$, there is a constant $C'$ depending only on $d$ and $\eps$ such that for all $q\ge1$ and all densities $\sigma$ as in Theorem~\ref{thm:uniform},
+\begin{equation}\label{eq:nam}
+ \TS(\sigma)\ge(1-\eps)q^{-2/d}B(\sigma)-C'P(\sigma).
+\end{equation}
+In dimension $d=1$, the corresponding upper bound is classical and holds even with $\eps=0$ and unit coefficient in front of $P(\sigma)$. We include its short proof so that the leading-order corollary below covers all $d\ge1$ uniformly.
+
+\begin{lemma}[March and Young \cite{MY}, see {\cite[(42)]{LLS}}]\label{lem:one}
+Let $d=1$ and $q\ge1$. For every $\sigma\ge0$ with $\sqrt\sigma\in H^1(\R)$ and integer mass $n=\int\sigma\ge1$, we have $\TS(\sigma)\le q^{-2}B(\sigma)+P(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+We first treat the spinless case $q=1$ by mapping $\sigma\dd x$ to the uniform measure on $[0,1]$ via its cumulative distribution function and pulling back plane waves. Define
+\[
+ F(x)=\frac1n\int_{-\infty}^x\sigma(t)\dd t,
+\]
+and for the $n$ values $k=-\frac{n-1}{2},-\frac{n-3}{2},\dots,\frac{n-1}{2}$, set
+\[
+ u_k(x)=\Bigl(\frac{\sigma(x)}{n}\Bigr)^{1/2}\ee^{2\pi\ii k F(x)}.
+\]
+Since $\sqrt\sigma\in H^1(\R)$ in dimension one, the Sobolev embedding implies that $\sqrt\sigma$ is bounded and continuous, and therefore $\sigma$ is bounded and continuous as well. Hence $F$ is continuously differentiable with $F'=\sigma/n$, and each $u_k$ belongs to $H^1(\R)$. Because the difference $k'-k$ of any two distinct indices is a nonzero integer, the change of variables $y=F(x)$ (with $\dd y=(\sigma/n)\dd x$) shows that the orbitals $u_k$ are orthonormal in $L^2(\R)$. Their total density is $\sum_k\abs{u_k}^2=\sigma$.
+
+To compute the kinetic energy, differentiate $u_k=n^{-1/2}\sqrt\sigma\,\ee^{2\pi\ii kF}$ and note that the real derivative $(\sqrt\sigma)'$ and the purely imaginary term $2\pi\ii k\sqrt\sigma\,(\sigma/n)$ are pointwise orthogonal. Using $\sum_k k^2=n(n^2-1)/12$ together with the one-dimensional Thomas--Fermi constant $\cTF=\pi^2/3$, we obtain
+\[
+ \sum_k\int_{\R}\abs{u_k'}^2\dd x
+ =P(\sigma)+\frac{4\pi^2}{n^3}\sum_k k^2\int_{\R}\sigma^3\dd x
+ =P(\sigma)+\Bigl(1-\frac{1}{n^2}\Bigr)B(\sigma).
+\]
+
+Now suppose $q>1$. We distribute the $n$ particles as evenly as possible across the $q$ spin states: write $n=n_1+\dots+n_q$ with integers $n_i\ge0$ that differ by at most one. For each spin index $i$ with $n_i\ge1$, we apply the spinless construction above to the rescaled density $(n_i/n)\sigma$ (which has integer mass $n_i$) and place the resulting $n_i$ orbitals in the $i$-th spin component; if $n_i=0$, we place no orbitals in that component. Orbitals in different spin components are orthogonal, their combined density is $\sum_{i=1}^q(n_i/n)\sigma=\sigma$, and their total kinetic energy is
+\[
+ P(\sigma)+\frac{1}{n^3}\sum_{i=1}^q(n_i^3-n_i)B(\sigma).
+\]
+Write $n/q=m+t$ with an integer $m\ge0$ and $0\le t<1$. Then a fraction $1-t$ of the integers $n_i$ equals $m$ and a fraction $t$ equals $m+1$. Averaging over $i$ and expanding directly, we obtain
+\[
+ \frac{1}{q}\sum_{i=1}^q(n_i^3-n_i)
+ =(m+t)^3-m(1-3t+3t^2)-t^3
+ \le\Bigl(\frac{n}{q}\Bigr)^3,
+\]
+because $1-3t+3t^2=\frac14+3(t-\frac12)^2>0$ and $m\ge0$. Multiplying by $q/n^3$ gives $\TS(\sigma)\le P(\sigma)+q^{-2}B(\sigma)$.
+\end{proof}
+
+Combining our upper bounds with Nam's lower bound \eqref{eq:nam} determines the leading order of $\TS(\sigma)$ whenever the gradient energy $P(\sigma)$ is negligible compared to $B(\sigma)$. In particular, this applies to large-$N$ spatial dilations of a fixed profile, and in dimensions $d\ge3$ the sharp two-sided bounds yield an explicit rate of convergence.
+
+\begin{corollary}[Leading order]\label{cor:leading}
+Let $d,q\ge1$.
+\begin{enumerate}
+\item Let $\sigma_1,\sigma_2,\dots\ge0$ have integer masses $\int\sigma_j\ge1$ and $\sqrt{\sigma_j}\in H^1(\R^d)$. If $P(\sigma_j)/B(\sigma_j)\to0$, then $\TS(\sigma_j)/B(\sigma_j)\to q^{-2/d}$.
+\item Let $\rho\ge0$ be a nonzero function with $\sqrt\rho\in H^1(\R^d)$, and define the dilated density $\rho_N(x)=\rho(N^{-1/d}x)$. If $N\to\infty$ in $\R$ with $N\int\rho\in\N$, then $N^{-1}\TS(\rho_N)\to q^{-2/d}B(\rho)$.
+\item Let $d\ge3$. In the situation of \textup{(ii)}, we have $\bigabs{N^{-1}\TS(\rho_N)-q^{-2/d}B(\rho)}\le C_dN^{-2/d}P(\rho)$, with $C_d$ depending on $d$ only.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For \textup{(i)}, observe first that $B(\sigma_j)>0$ because $\int\sigma_j\ge1$, and that $B(\sigma_j)<\infty$ by the Gagliardo--Nirenberg--Sobolev inequality (since $\sqrt{\sigma_j}\in H^1(\R^d)$ implies $\sigma_j\in L^1(\R^d)\cap L^{1+2/d}(\R^d)$). Fix $\eps\in(0,1)$ and divide both \eqref{eq:nam} and the upper bound of Theorem~\ref{thm:uniform} (or Lemma~\ref{lem:one} when $d=1$) by $B(\sigma_j)$. Letting $j\to\infty$ and using $P(\sigma_j)/B(\sigma_j)\to0$, we see that every limit point of $\TS(\sigma_j)/B(\sigma_j)$ lies between $(1-\eps)q^{-2/d}$ and $(1+\eps)q^{-2/d}$. Since $\eps\in(0,1)$ is arbitrary, the limit is $q^{-2/d}$.
+
+For \textup{(ii)}, a change of variables gives the scaling relations $\int\rho_N=N\int\rho$, together with $B(\rho_N)=N\,B(\rho)$ and $P(\rho_N)=N^{1-2/d}P(\rho)$. Thus $P(\rho_N)/B(\rho_N)=N^{-2/d}P(\rho)/B(\rho)\to0$ as $N\to\infty$. Applying \textup{(i)} to $\rho_N$ gives $N^{-1}\TS(\rho_N)=\bigl(\TS(\rho_N)/B(\rho_N)\bigr)B(\rho)\to q^{-2/d}B(\rho)$.
+
+For \textup{(iii)}, combining the upper bound \eqref{eq:d3} with the matching lower bound from \cite[Theorem~1.2]{Mixed} gives
+\[
+ \abs{\TS(\rho_N)-q^{-2/d}B(\rho_N)}\le C_dP(\rho_N)=C_dN^{1-2/d}P(\rho).
+\]
+Dividing both sides by $N$ yields the stated estimate.
+\end{proof}
+
+For $d\ge2$, Corollary~\ref{cor:leading} is also formally verified in Lean~4 (see Section~\ref{sec:lean}), as \texttt{Determinant.leadingOrder}, \texttt{Determinant.leadingOrder\_dilate}, and, for part~\textup{(iii)}, \texttt{Determinant.abs\_slaterInf\_sub\_le} and \texttt{Determinant.leadingOrder\_rate}. The one-dimensional case $d=1$ and Corollary~\ref{cor:GN} below are not part of the formalization.
+
+In part~\textup{(ii)}, the regularity condition $\sqrt\rho\in H^1(\R^d)$ is necessary whenever $\rho\in L^1(\R^d)$ and $B(\rho)<\infty$: if $\sqrt\rho\notin H^1(\R^d)$, then no Slater determinant (and indeed no antisymmetric wave function) of finite kinetic energy has density $\rho_N$, by the Hoffmann-Ostenhof inequality \cite{HO} (see \cite[(10)]{GN}).
+
+\subsection*{The conjecture of Gottschling and Nam}
+We now apply Corollary~\ref{cor:leading}\textup{(ii)} to the semiclassical limit of interacting fermions with a prescribed density profile. Following Gottschling and Nam \cite{GN}, consider the $N$-fermion Hamiltonian
+\[
+ H_N=\sum_{i=1}^N\bigl(-h^2\Delta_{x_i}+V(x_i)\bigr)+\kappa\sum_{1\le i<j\le N}w(x_i-x_j)
+\]
+acting on antisymmetric wave functions of $N$ fermions with $q$ spin states, where $h>0$ is the semiclassical parameter and $\kappa>0$ is the coupling constant (denoted $\lambda$ in \cite{GN}). Assume that the external potential $V$ and pair interaction $w$ are real-valued functions in $L^{p}(\R^d)+L^{p'}(\R^d)$ for some exponents $p$ and $p'$ in $[1+\frac d2,\infty)$, and that $w$ has the positive-type representation
+\[
+ w=\int_0^\infty\chi_a*\chi_a\dd a,
+\]
+where each $\chi_a\ge0$ is a radial function in $L^{p}(\R^d)+L^{p'}(\R^d)$ for some exponents $p$ and $p'$ in $[2+d,\infty)$. In particular, repulsive Coulomb potentials in $\R^3$ satisfy these hypotheses. For a normalized density $f\ge0$ with $\int f=1$, define the constrained $N$-body energy and its Thomas--Fermi counterpart by
+\begin{gather*}
+ \cE_N(f)=\inf\bigl\{N^{-1}\langle\Psi,H_N\Psi\rangle:\ \norm\Psi=1,\ \rho_\Psi=Nf\bigr\},\\
+ \cE^{\mathrm{TF}}(f)=q^{-2/d}B(f)+\int_{\R^d} Vf\dd x+\frac12\iint_{\R^d\times\R^d} f(x)f(y)w(x-y)\dd x\dd y,
+\end{gather*}
+where the infimum runs over antisymmetric wave functions $\Psi$ in the form domain of $H_N$ with one-particle density $\rho_\Psi=Nf$. Gottschling and Nam proved that $\cE_N$ Gamma-converges to $\cE^{\mathrm{TF}}$ \cite[Theorem~2]{GN}, and conjectured pointwise convergence at every fixed density $f$ (\cite[Conjecture~1]{GN}). As explained in \cite[(12)--(14)]{GN}, the only missing ingredient in dimensions $d\ge2$ was the kinetic-energy upper bound for a fixed density, which Corollary~\ref{cor:leading} now supplies.
+
+\begin{corollary}[Conjecture~1 of \cite{GN}]\label{cor:GN}
+Let $V$ and $w$ satisfy the conditions above, and let $f\ge0$ satisfy $\int f=1$ and $\sqrt f\in H^1(\R^d)$. If $N\to\infty$ while $hN^{1/d}\to1$ and $\kappa N\to1$, then $\cE_N(f)\to\cE^{\mathrm{TF}}(f)$. The limit is the same if $\Psi$ is restricted to Slater determinants.
+\end{corollary}
+
+\begin{proof}
+We establish matching lower and upper bounds on $\cE_N(f)$. Because $\sqrt f\in H^1(\R^d)$, the Sobolev inequality implies $f\in L^1(\R^d)\cap L^{1+2/d}(\R^d)$. Applying the Gamma-liminf inequality of \cite[Theorem~2(i)]{GN} to the constant sequence $f$ therefore yields $\liminf_{N\to\infty}\cE_N(f)\ge\cE^{\mathrm{TF}}(f)$.
+
+For the upper bound, choose a Slater determinant $\Psi$ with density $Nf$ whose kinetic energy is at most $\TS(Nf)+1$. Because $\chi_a\ge0$, we have $w\ge0$ pointwise, and since $\kappa>0$, the non-positive exchange contribution to the interaction energy of a Slater determinant can be dropped, as in \cite[(41)]{GN}. By the inequalities of H\"older and Young, the potential and direct interaction integrals are finite, and we obtain
+\[
+ \cE_N(f)\le\frac{h^2}{N}\bigl(\TS(Nf)+1\bigr)+\int_{\R^d} Vf\dd x+\frac{\kappa N}{2}\iint_{\R^d\times\R^d} f(x)f(y)w(x-y)\dd x\dd y.
+\]
+Let $f_N(x)=f(N^{-1/d}x)$ be the dilated density. Rescaling orbitals by $\varphi(x)\mapsto N^{1/2}\varphi(N^{1/d}x)$ preserves orthonormality, sends density $f_N$ to $Nf$, and multiplies the kinetic energy by $N^{2/d}$, so $\TS(Nf)=N^{2/d}\TS(f_N)$. Rewriting the kinetic term as $(hN^{1/d})^2 N^{-1}\TS(f_N)+h^2/N$ and applying Corollary~\ref{cor:leading}\textup{(ii)} together with $hN^{1/d}\to1$ and $\kappa N\to1$, we see that $\limsup_{N\to\infty}\cE_N(f)\le\cE^{\mathrm{TF}}(f)$. Because the trial state $\Psi$ is a Slater determinant, the same limit holds when $\Psi$ is restricted to Slater determinants.
+\end{proof}
+
+\subsection*{Earlier work}
+In their survey (originally 2019, last revised 2022), Lewin, Lieb, and Seiringer noted that the limit in Corollary~\ref{cor:leading}\textup{(ii)} ``does not seem to be known at present'' for Slater determinants or for general antisymmetric wave functions \cite[end of Section~4.4]{LLS}. The bound $\TS(\sigma)\le Cn^{2/d}P(\sigma)$ (where $n=\int\sigma$) recalled in Section~\ref{sec:intro} has the right scaling in $N$ for $\rho_N$, but not the sharp constant. For mixed states the limit was already known \cite{Nam,LLS20}, and for Slater determinants whose densities merely converge to the target density it was proved by Gottschling and Nam \cite[Theorem~4]{GN}. For general antisymmetric wave functions in dimensions $d\ge2$ (and hence for the first assertion of Corollary~\ref{cor:GN} when $w=0$), the limit follows from an argument of Nilsson \cite{Nilsson} combined with a theorem of Reuvers \cite{Reuvers}.
+
+For dimensions $d\ge2$, the first public proof of the limit in Corollary~\ref{cor:leading}\textup{(ii)} requiring no symmetry of the density is, to our knowledge, that of Qian \cite{Qian}, who treats $d=3$ and $q=2$ for smooth, positive densities $\rho$ with Gaussian bounds on $\rho$ and its derivatives and $\sqrt\rho\in H^1(\R^3)$. Qian transports $\rho\dd x$ to Lebesgue measure on a cube by a map $F$ and uses eigenfunctions of an operator $-\dv(G^{-1}\nabla)$ with $\det G=1$ in place of plane waves. Corollary~\ref{cor:leading} encompasses this result by a different method, and for the densities of \cite{Qian}, Corollary~\ref{cor:GN} follows from Qian's theorem in the same way.
+
+In a second post \cite{QianUniform}, Qian claims the bound of Theorem~\ref{thm:uniform} for sums of functions with disjoint supports, each a rotated product of one-variable log-concave functions with comparable maxima. That post also remarks that the proof extends to families of densities for which the matrices $DF\,DF^T$ are bounded and precompact in a suitable sense, with a constant depending on the family. As we read it, for a single density this gives the upper bound in Corollary~\ref{cor:leading}\textup{(ii)} for all $d\ge2$ and $q\ge1$ whenever $DF$ is bounded. By contrast, Corollary~\ref{cor:leading} imposes no condition on $DF$ and requires no smoothness, positivity, or decay assumptions, and the constant in Theorem~\ref{thm:uniform} is independent of the density.
+
+On the same day (23 December 2026), before \cite{Qian}, Damb\"ock committed constructions of Slater determinants with exactly prescribed radial densities in $d=3$: at 12:33~UTC for $q=1$ and small radial perturbations of a Gaussian, obtaining $\TS(\rho_N)\le N\,B(\rho)+O(N^{2/3})$ \cite{DamboeckRadial}, and at 17:07~UTC for $q=2$ and two radial classes (including all spherical Gaussians), also capturing the next-order term of size $N^{1/3}$ \cite{Damboeck}.
+
+Nilsson's argument was confirmed in a review on the same platform by Zhang and Cui. Qian's first post was accepted there as ``AI-checked,'' while the second is under review. None of these posts has been refereed by a journal. We have read \cite{Qian} and found no error, whereas we have not checked \cite{QianUniform} or the work of Damb\"ock.

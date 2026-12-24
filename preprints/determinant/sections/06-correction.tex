@@ -1,0 +1,145 @@
+\section{A unit vector field with prescribed Gram matrices}\label{sec:correction}
+
+In Section~\ref{sec:end}, we will construct $N$ complex orthonormal orbitals of the form $U + \ii\,c^{1/2}\sqrt\sigma\,y$, where $U:\R^d\to\R^N$ is a real field whose Gram matrix is close to $(1-c)$ times the identity and $y:\R^d\to\R^N$ is a real unit vector field. For these orbitals to have the exact target density, we require $\abs y=1$; for them to be orthonormal, we need the Gram matrix of $y$ against the weight $\sigma$ to equal a prescribed symmetric matrix $D$ close to the identity, and its cross-Gram matrix with a given field $v$ (proportional to $U$) to vanish, while keeping the kinetic energy of $\sqrt\sigma\,y$ under control.
+
+The next proposition constructs such a field $y$ whenever we have an auxiliary field $Z:\R^d\to\R^n$ with density $\sigma$ and small Gram matrix.
+
+\begin{proposition}\label{prop:correction}
+There exist universal constants $\eta\in(0,1]$ and $c_0>0$, together with $C>0$ and an integer $N_1\ge1$, such that the following holds for all $N\ge N_1$ and all $d\ge1$. Let $\sigma\ge0$ be an integrable function on $\R^d$ with $\int\sigma\dd x=N$, and set $\dd\nu=\sigma\dd x$. Let $Z:\R^d\to\R^n$ be a field with $\abs Z^2=\sigma$ and $G_Z\le\eta$. Let $v:\R^d\to\R^N$ be a measurable map with $\abs v\le1$ and $\frac12\le\int vv^T\dd\nu\le2$. Let $D$ be a symmetric $N\times N$ matrix with $\Tr D=N$ and $\norm{D-1}\le c_0$. Then there exists a measurable map $y:\R^d\to\R^N$ with $\abs y=1$ such that
+\[
+ \int yy^T\dd\nu=D,\qquad\int yv^T\dd\nu=0,\qquad T(\sqrt\sigma\,y)\le C\bigl(T(Z)+T(\sqrt\sigma\,v)\bigr).
+\]
+\end{proposition}
+
+Throughout this section, we denote the norm in $L^2(\nu;\R^m)$ by $\norm\cdot_\nu$, where the dimension $m$ is clear from context. On the set $\{\sigma>0\}$, we factor $Z=\sqrt\sigma\,\zeta$ with $\abs\zeta=1$. The Gram matrix bound $G_Z\le\eta$ then reads $\int(b\cdot\zeta)^2\dd\nu\le\eta\abs b^2$ for every $b\in\R^n$. All integrals with respect to $\nu$ are taken over $\{\sigma>0\}$.
+
+The proof proceeds in two stages. First, we project $\zeta$ by a random Gaussian matrix and normalize to obtain a unit vector field $u$ that already satisfies the Gram matrix conditions approximately and enjoys strong concentration of quadratic forms. Second, we deform $u$ into $y$ by a Banach fixed-point argument.
+
+\subsection{A random field}
+
+The following lemma constructs the initial random unit vector field $u$. Beyond approximate isotropy, approximate orthogonality to $v$, and the energy bound, it provides the last two weighted quadratic-form estimates, which will allow us to neglect the radial normalization step at first order in the fixed-point argument.
+
+\begin{lemma}\label{lem:random}
+For every $\beta>0$, there exist $\eta\in(0,1]$ and $N_1\ge1$ such that in the situation of Proposition~\ref{prop:correction}, there is a measurable map $u:\R^d\to\R^N$ with $\abs u=1$ and $T(\sqrt\sigma\,u)\le CT(Z)$ for a universal constant $C$, satisfying
+\begin{gather*}
+ \Bigabs{\int(b\cdot u)^2\dd\nu-1}\le\beta,\qquad\Bigabs{\int(b\cdot u)(b'\cdot v)\dd\nu}\le\beta,\\
+ \int(b\cdot u)^2\,\abs{u\cdot Hu}\dd\nu\le\beta,\qquad\int(b\cdot u)^2\,\abs{u\cdot Ev}\dd\nu\le\beta
+\end{gather*}
+for all unit vectors $b$ and $b'$ in $\R^N$, all symmetric $N\times N$ matrices $H$ with $\Tr H=0$ and $\norm H\le1$, and all $N\times N$ matrices $E$ with $\norm E\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma$ be an $N\times n$ random matrix whose entries are independent standard Gaussian variables, and define $X(x)=N^{-1/2}\Gamma\zeta(x)$ on $\{\sigma>0\}$. Because $\abs{\zeta(x)}=1$, for each fixed $x\in\{\sigma>0\}$ the vector $N^{1/2}X(x)$ is standard Gaussian in $\R^N$. In particular, $X(x)\ne0$ almost surely for almost every $x$, so we may define $u=X/\abs X$ wherever $X\ne0$ and $\sigma>0$, and set $u$ equal to a fixed constant unit vector on the remaining set.
+
+\emph{Concentration.} We first show that the small Gram matrix assumption $G_Z\le\eta$ gives sharp concentration for Lipschitz functionals of $X$. Denoting the rows of $\Gamma$ by $\Gamma_1,\dots,\Gamma_N\in\R^n$, we have
+\[
+ \norm{N^{-1/2}\Gamma\zeta}_\nu^2=\frac1N\sum_{i=1}^N\int(\Gamma_i\cdot\zeta)^2\dd\nu\le\frac\eta N\sum_{i=1}^N\abs{\Gamma_i}^2=\frac\eta N\abs\Gamma^2.
+\]
+Thus, if a functional $\Phi:L^2(\nu;\R^N)\to\R$ has Lipschitz constant $\ell$ with respect to $\norm\cdot_\nu$, then the map $\Gamma\mapsto\Phi(X)$ has Lipschitz constant at most $\ell(\eta/N)^{1/2}$ with respect to the Hilbert--Schmidt norm on $\R^{N\times n}$. By Gaussian concentration \cite[Section~5.4]{BLM}, we obtain
+\begin{equation}\label{eq:conc}
+ \bP\bigl(\abs{\Phi(X)-\bE\Phi(X)}>t\bigr)\le2\exp\Bigl(-\frac{cNt^2}{\eta\ell^2}\Bigr),\qquad\mathrm{Var}\,\Phi(X)\le\frac{C\eta\ell^2}N .
+\end{equation}
+
+\emph{Exceptional events.} Before passing from $X$ to its normalization $u$, we isolate five high-probability events for $X$. Let $0<s\le\frac14$ be a small parameter to be chosen in terms of $\beta$ at the end of the proof, and define the truncated field $X^c=X/\max(1,\frac12\abs X)$, which satisfies $\abs{X^c}\le2$. We claim that there exist $M_0=M_0(s)\ge1$, a threshold $\eta=\eta(s)\in(0,1]$, and an integer $N_1=N_1(s)\ge1$ such that, with $\tau=s^2/M_0^2$, the following five properties hold simultaneously with probability at least $\frac34$:
+\begin{enumerate}[label=\textup{(E\arabic*)},leftmargin=2.9em]
+\item for every unit vector $b\in\R^N$, we have $\bigabs{\norm{b\cdot X}_\nu-1}\le s$;
+\item for all unit vectors $b$ and $b'$ in $\R^N$, we have $\bigabs{\int(b\cdot X)(b'\cdot v)\dd\nu}\le s$;
+\item for every unit vector $b\in\R^N$, we have $\bignorm{(\abs{b\cdot X}-M_0N^{-1/2})_+}_\nu\le s$;
+\item for every symmetric $N\times N$ matrix $H$ with $\norm H\le1$ and every $N\times N$ matrix $E$ with $\norm E\le1$, we have
+\[
+ \int\Bigl(\Bigabs{X^c\cdot HX^c-\frac1N\Tr H}+\abs{X^c\cdot Ev}\Bigr)\dd\nu\le\tau N ;
+\]
+\item the small-norm region satisfies $\nu\bigl(\{\abs X\le\frac12\}\bigr)\le s^2$.
+\end{enumerate}
+
+By a union bound, it suffices to show that each of (E1)--(E5) fails with probability at most $\frac1{20}$ when $\eta$ is sufficiently small and $N$ is sufficiently large. In (E1) and (E3), the functionals $X\mapsto\norm{b\cdot X}_\nu$ and $X\mapsto\bignorm{(\abs{b\cdot X}-M_0N^{-1/2})_+}_\nu$ each have Lipschitz constant $1$ on $L^2(\nu;\R^N)$. Since $N^{1/2}(b\cdot X(x))$ is standard Gaussian for every $x$ and $\nu(\R^d)=N$, we have $\bE\norm{b\cdot X}_\nu^2=1$, and the variance bound in \eqref{eq:conc} gives $1-C\eta/N\le(\bE\norm{b\cdot X}_\nu)^2\le1$. For (E3), letting $g$ be a standard Gaussian random variable, Jensen's inequality shows that the expectation is at most $(\bE(\abs g-M_0)_+^2)^{1/2}$, which is at most $\frac s4$ for a suitable choice of $M_0=M_0(s)$. In (E2), the functional $X\mapsto\int(b\cdot X)(b'\cdot v)\dd\nu$ is linear with mean zero, and by the Cauchy--Schwarz inequality and $\int vv^T\dd\nu\le2$ its Lipschitz constant is at most $\sqrt2$. For any fixed unit vector $b$ (or pair $b$ and $b'$), the tail bound \eqref{eq:conc} bounds the probability of a deviation exceeding $\frac s4$ by $2\ee^{-cNs^2/\eta}$. The unit sphere of $\R^N$ admits an $\frac s{16}$-net of cardinality at most $(C/s)^N$. When $\eta$ is small enough depending on $s$, the sum of the failure probabilities over the net (and over pairs of net points for (E2)) is at most $\frac1{20}$. Once (E1) holds on the net, the left-hand sides of (E1)--(E3) are Lipschitz functions of $b$ and $b'$ with constants at most $4$, so the inequalities extend from the net to all unit vectors.
+
+In (E4), the truncation map $X\mapsto X^c$ is $2$-Lipschitz pointwise and satisfies $\abs{X^c}\le2$, while $\abs v\le1$ and $\int\abs f\dd\nu\le N^{1/2}\norm f_\nu$ by the Cauchy--Schwarz inequality. Combining these estimates shows that the functional on the left-hand side of (E4) has Lipschitz constant at most $CN^{1/2}$ on $L^2(\nu;\R^N)$. To bound its expectation, note that for each $x$ the Gaussian vector $N^{1/2}X(x)$ satisfies
+\[
+ \bE\Bigl(X\cdot HX-\frac1N\Tr H\Bigr)^2=\frac{2\abs H^2}{N^2}\le\frac2N,\qquad\bE\abs{X\cdot Ev}\le N^{-1/2}\abs{Ev}\le N^{-1/2},
+\]
+and $\bE\abs X^2\ind_{\{\abs X>2\}}\le CN^{-1}$ (which controls the difference between $X$ and $X^c$). Integrating against $\nu$ yields an expectation of at most $CN^{1/2}$, which is at most $\frac\tau4N$ for large $N$. Applying \eqref{eq:conc}, we find that for fixed $H$ and $E$ the probability of a deviation exceeding $\frac\tau4N$ is at most $2\ee^{-c\tau^2N^2/\eta}$. The unit ball in the space of matrix pairs $(H,E)$ admits a $c\tau$-net of size at most $(C/\tau)^{2N^2}$, and the left-hand side of (E4) is Lipschitz in $(H,E)$ with constant $CN$. Taking $\eta$ small enough therefore gives (E4) with failure probability at most $\frac1{20}$. Finally, for (E5), let $e\in\R^n$ be a unit vector; because $\abs{\Gamma\zeta(x)}$ has the same distribution as $\abs{\Gamma e}$, we have
+\[
+ \bE\,\nu\bigl(\{\abs X\le\tfrac12\}\bigr)=N\,\bP\bigl(\abs{\Gamma e}^2\le\tfrac N4\bigr)\le N\ee^{-cN},
+\]
+so (E5) fails with probability at most $\frac1{20}$ for large $N$ by Markov's inequality.
+
+\emph{From $X$ to $u$.} Assume now that (E1)--(E5) hold. We first record a truncation inequality that bounds $\int(b\cdot X)^2f\dd\nu$ for any bounded weight $f$ with small integral. For any measurable function $f$ satisfying $0\le f\le f_{\max}$ and $\int f\dd\nu\le\tau'N$, splitting $\abs{b\cdot X}\le M_0N^{-1/2}+(\abs{b\cdot X}-M_0N^{-1/2})_+$ and applying (E3) gives
+\begin{equation}\label{eq:weights}
+ \int(b\cdot X)^2f\dd\nu\le2\frac{M_0^2}N\int f\dd\nu+2f_{\max}\bignorm{(\abs{b\cdot X}-M_0N^{-1/2})_+}_\nu^2\le2M_0^2\tau'+2f_{\max}s^2 .
+\end{equation}
+
+We now compare $u$ with $X$. Setting $H=1$ and $E=0$ in (E4) gives $\int\bigabs{\abs{X^c}^2-1}\dd\nu\le\tau N$. On the region $\{\abs X\ge\frac12\}$, we have
+\[
+ \abs{b\cdot u-b\cdot X}=\abs{b\cdot X}\,\bigabs{\abs X^{-1}-1}\le2f\abs{b\cdot X},
+\]
+where $f:=\min(1,\abs{\abs X-1})\le\bigabs{\abs{X^c}^2-1}$. Applying \eqref{eq:weights} to $f^2$ (with $f^2\le f\le1$ and $\tau'=\tau=s^2/M_0^2$) on $\{\abs X\ge\frac12\}$, and using $\abs{b\cdot(u-X)}\le\frac32$ together with (E5) on $\{\abs X<\frac12\}$, we obtain
+\[
+ \norm{b\cdot(u-X)}_\nu^2\le4(2s^2+2s^2)+\Bigl(\frac32\Bigr)^2s^2\le25s^2 .
+\]
+Hence $\norm{b\cdot(u-X)}_\nu\le5s$. Combining this estimate with (E1) and (E2) yields the first two assertions of Lemma~\ref{lem:random} with $\beta=Cs$.
+
+For the third assertion, let $H$ be symmetric with $\Tr H=0$ and $\norm H\le1$. On $\{\abs X\ge\frac12\}$, we have $(b\cdot u)^2\le4(b\cdot X)^2$ and
+\[
+ \abs{u\cdot Hu}\le\abs{X^c\cdot HX^c}+\bigabs{\abs{X^c}^2-1}=:f .
+\]
+Here $0\le f\le8$ and $\int f\dd\nu\le2\tau N$ by (E4) applied to $H$ and to $1$. Using \eqref{eq:weights} on $\{\abs X\ge\frac12\}$ and (E5) on $\{\abs X<\frac12\}$ gives the third assertion with $\beta=Cs$. The fourth assertion is proved in the same way, using $\abs{u\cdot Ev-X^c\cdot Ev}\le\bigabs{\abs{X^c}-1}\le\bigabs{\abs{X^c}^2-1}$ on $\{\abs X\ge\frac12\}$ and (E5) on $\{\abs X<\frac12\}$. Choosing $s$ small enough relative to $\beta$ gives all four bounds.
+
+\emph{Energy.} It remains to control the kinetic energy $T(\sqrt\sigma\,u)$. Fix two vectors $\zeta_1$ and $\zeta_2$ in $\R^n$, not both zero, with $\abs{\zeta_2}\le\abs{\zeta_1}$. Set $e_i=\zeta_i/\abs{\zeta_i}$ and $u_i=\Gamma\zeta_i/\abs{\Gamma\zeta_i}$ (when $\zeta_2=0$, the inequality below is immediate). Since $\abs{\zeta_2}\abs{e_1-e_2}\le\abs{\zeta_1-\zeta_2}$, the triangle inequality gives
+\[
+ \bigabs{\abs{\zeta_1}u_1-\abs{\zeta_2}u_2}\le\abs{\zeta_1-\zeta_2}+\abs{\zeta_2}\abs{u_1-u_2}\le\abs{\zeta_1-\zeta_2}+\abs{\zeta_2}\,\frac{2\abs{\Gamma(e_1-e_2)}}{\abs{\Gamma e_1}} .
+\]
+For $N\ge5$, the Gaussian moments satisfy $\bE\abs{\Gamma e}^4\le CN^2$ for every unit vector $e\in\R^n$ and $\bE\abs{\Gamma e_1}^{-4}\le CN^{-2}$. By the Cauchy--Schwarz inequality, the expectation of the square of the right-hand side is at most $C\abs{\zeta_1-\zeta_2}^2$. We apply this bound to $\zeta_1=Z(x)$ and $\zeta_2=Z(x+te_j)$, integrate over $x$, and sum over $j$. By the difference-quotient characterization \eqref{eq:quot} and Fatou's lemma, we obtain $\bE T(\sqrt\sigma\,u)\le CT(Z)$. By Markov's inequality, $T(\sqrt\sigma\,u)\le4CT(Z)$ holds with probability at least $\frac34$. Since both this event and (E1)--(E5) have probability at least $\frac34$, they intersect, which completes the proof.
+\end{proof}
+
+\subsection{A contraction}
+
+We now complete the proof of Proposition~\ref{prop:correction} by perturbing the random field $u$ of Lemma~\ref{lem:random} into $y_{H,E}=(u+Hu+Ev)/\abs{u+Hu+Ev}$ and solving for the matrix pair $(H,E)$ by Banach's fixed-point theorem.
+
+\begin{proof}[Proof of Proposition~\ref{prop:correction}]
+Let $0<r\le\frac18$ and $\beta\in(0,1]$ be small universal constants, chosen sequentially: first $r$, then $\beta$ depending on $r$, and finally $c_0$. Take the unit vector field $u$ provided by Lemma~\ref{lem:random} for this value of $\beta$. We search for $y$ in the form
+\[
+ y_{H,E}=\frac{u+\xi}{\abs{u+\xi}},\qquad\xi=Hu+Ev,
+\]
+where $(H,E)$ belongs to the closed set $\cR$ of all pairs of $N\times N$ matrices satisfying $H=H^T$ with $\Tr H=0$ and $\abs{(H,E)}_\cR:=\max(\norm H,\norm E)\le r$. Then $\abs\xi\le2r\le\frac14$, so $\abs{u+\xi}\ge\frac34$ and $y_{H,E}$ is well defined.
+
+To track remainders cleanly, for any measurable map $f:\R^d\to\R^N$ we write $f=O_*(K)$ if $\sup_{\abs b=1}\norm{b\cdot f}_\nu\le K$. From Lemma~\ref{lem:random} and the hypothesis $\int vv^T\dd\nu\le2$, we have $u=O_*(2)$ and $v=O_*(2)$, and therefore $\xi=O_*(4r)$.
+
+\emph{Differences.} We first show that $y_{H,E}$ depends on $(H,E)$ linearly up to a small error in the $O_*$-norm. Let $(H,E)$ and $(H',E')$ belong to $\cR$, set $\Delta=\abs{(H-H',E-E')}_\cR$, and let $\xi'$ and $y'$ denote the fields corresponding to $(H',E')$. We claim that
+\begin{equation}\label{eq:ydiff}
+ y-y'=(H-H')u+(E-E')v+O_*\bigl(C(r+\sqrt\beta)\Delta\bigr).
+\end{equation}
+To prove \eqref{eq:ydiff}, set $\kappa=\abs{u+\xi}^{-1}$ and $\kappa'=\abs{u+\xi'}^{-1}$. Because $\abs u=1$ and $\abs\xi\le2r\le\frac14$ (with the same bound for $\xi'$), elementary Taylor estimates give $\abs{\kappa-1}\le Cr$ and $\kappa-\kappa'=-u\cdot(\xi-\xi')+O(r\abs{\xi-\xi'})$. In the decomposition
+\[
+ y-y'=\kappa(\xi-\xi')+(\kappa-\kappa')(u+\xi'),
+\]
+the first term equals $\xi-\xi'+O_*(Cr\Delta)$, and the second equals $-(u\cdot(\xi-\xi'))u+O_*(Cr\Delta)$. It remains to bound the radial term $(u\cdot(\xi-\xi'))u$. Since $\abs{u\cdot(\xi-\xi')}\le2\Delta$ and $\Tr(H-H')=0$, Lemma~\ref{lem:random} gives, for every unit vector $b\in\R^N$,
+\begin{align*}
+ \int(b\cdot u)^2\bigl(u\cdot(\xi-\xi')\bigr)^2\dd\nu
+ &\le2\Delta\int(b\cdot u)^2\bigl(\abs{u\cdot(H-H')u}+\abs{u\cdot(E-E')v}\bigr)\dd\nu\\
+ &\le4\beta\Delta^2 .
+\end{align*}
+Taking square roots yields \eqref{eq:ydiff}. Setting $(H',E')=0$ gives in particular $y=u+O_*(Cr)$.
+
+\emph{Gram matrices.} Next, we translate \eqref{eq:ydiff} into difference formulas for the Gram matrices $C_y=\int yy^T\dd\nu$ and $C_{yv}=\int yv^T\dd\nu$. Set $C_v=\int vv^T\dd\nu$. By Lemma~\ref{lem:random}, the Gram matrices of $u$ satisfy $\norm{C_u-1}\le\beta$ and $\norm{C_{uv}}\le\beta$. Substituting \eqref{eq:ydiff} and $y=u+O_*(Cr)$ (and similarly for $y'$) into the identities $C_y-C_{y'}=\int(y-y')y^T\dd\nu+\int y'(y-y')^T\dd\nu$ and $C_{yv}-C_{y'v}=\int(y-y')v^T\dd\nu$, we obtain, in operator norm,
+\begin{align*}
+ C_y-C_{y'}&=2(H-H')+O\bigl((r+\sqrt\beta)\Delta\bigr),\\
+ C_{yv}-C_{y'v}&=(E-E')C_v+O\bigl((r+\sqrt\beta)\Delta\bigr).
+\end{align*}
+
+\emph{Fixed point.} We now define a map $\Psi$ on $\cR$ whose fixed point satisfies the desired Gram matrix equations:
+\[
+ \Psi(H,E)=\bigl(H+\tfrac12(D-C_y),\ E-\tfrac12C_{yv}\bigr).
+\]
+The first component $H+\frac12(D-C_y)$ is symmetric, and its trace is zero because $\Tr C_y=\int\abs y^2\dd\nu=\nu(\R^d)=N=\Tr D$. Since $\frac12\le C_v\le2$, we have $\norm{1-\frac12C_v}\le\frac34$. Combined with the Gram matrix difference bounds above, this implies that $\Psi$ has Lipschitz constant at most $\frac34+C(r+\sqrt\beta)$, which is at most $\frac78$ once $r$ and $\beta$ are chosen sufficiently small. At the origin, where $y=u$, we have $\abs{\Psi(0,0)}_\cR\le\frac12(c_0+\beta)$, which is at most $\frac r8$ once $c_0$ and $\beta$ are sufficiently small. Hence $\Psi$ maps the closed ball $\cR$ into itself and is a contraction, so it admits a fixed point $(H,E)\in\cR$. At this fixed point, $C_y=D$ and $C_{yv}=0$.
+
+\emph{Energy.} Finally, we verify the kinetic energy bound for the resulting field $y$. Set $\hat z=\sqrt\sigma\,(u+Hu+Ev)$. Then $\sqrt\sigma\,y=\sqrt\sigma\,\hat z/\abs{\hat z}$ on $\{\sigma>0\}$, and because $\abs{u+\xi}\ge\frac12$ we have $\sqrt\sigma\le2\abs{\hat z}$. For any two points (using primes for values at the second point), the triangle inequality implies
+\[
+ \abs{\sqrt\sigma\,y-\sqrt{\sigma'}\,y'}\le\abs{\sqrt\sigma-\sqrt{\sigma'}}+4\abs{\hat z-\hat z'}.
+\]
+Because $\sqrt\sigma=\abs Z$ and $\norm H\le1$ as well as $\norm E\le1$, integrating and applying \eqref{eq:quot} yields
+\[
+ T(\sqrt\sigma\,y)\le C\bigl(T(Z)+T(\sqrt\sigma\,u)+T(\sqrt\sigma\,v)\bigr),
+\]
+and the energy bound $T(\sqrt\sigma\,u)\le CT(Z)$ from Lemma~\ref{lem:random} finishes the proof. On the set $\{\sigma=0\}$, we choose $y$ to be a constant unit vector.
+\end{proof}

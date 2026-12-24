@@ -1,0 +1,316 @@
+\section{From a state to an orthonormal field, and back}\label{sec:round}
+
+In this section we develop an iterative round-trip procedure that drives down the $12$th moment of the slack density of an almost optimal state. Starting from a state $W$, we first round its Gram matrix to a rank-$N$ projection to obtain an orthonormal field $S$ with a controlled relative density error $e$. Next, we introduce a smooth angle function $\alpha$ to split the density into a truncated version $U$ of $S$ and a complementary low-occupation field $\sin\alpha\,Y$, and we recombine them into a new state $\hat W = (U, \sin\alpha\,Y)$ whose $12$th slack moment improves by a factor of $CN^{-2}$. Repeating this round trip three times sets up a fourth and final rounding in Section~\ref{sec:end}.
+
+Throughout this section, $A \ge 1$ is a fixed parameter, and the constant $C$ may depend on $d$ and $A$. Let $W$ be a state with total slack $V = V(W) \ge 1$, and recall from Definition~\ref{def:state} that $z = \abs{\Ws}^2/\rho \in [0,1]$ is its relative slack density (with $z = 0$ where $\rho = 0$). We define
+\begin{gather*}
+ \kappa = V(W)^{-1/2} \le 1, \qquad k = \kappa z = \kappa\frac{\abs{\Ws}^2}{\rho} \in [0,1], \qquad \varphi = k + a^2,\\
+ X(W) = \int k^{12}\dd\mu = \kappa^{12}\int z^{12}\dd\mu .
+\end{gather*}
+Here $\kappa$ is the variance-reduction factor from the matrix rounding inequality~\eqref{eq:rounding}, so $k = \kappa z$ measures the expected size of the relative density error after rounding, $\varphi = k + a^2$ regularizes $k$ from below at the scale $a^2 = N^{-2/3}$, and $X(W)$ tracks the $12$th moment of $k$ under $\dd\mu = \rho\dd x$.
+
+\subsection{From a state to an orthonormal field}
+
+Our first step rounds an almost optimal state $W$ to an orthonormal field $S : \R^d \to \R^N$. Rounding preserves the kinetic energy up to $CJ$ and introduces a relative density error $e$, which Proposition~\ref{prop:round} controls in a weighted $L^2$ norm, an $L^{12}$ norm, and a discrete gradient norm.
+
+\begin{proposition}\label{prop:round}
+Let $W$ be a state satisfying
+\begin{equation}\label{eq:good}
+ T(W)\le B+AJ,\qquad V(W)\ge1,\qquad\kappa\bigl(\cS(W)+T(\Ws)\bigr)\le AJ .
+\end{equation}
+There exist a field $S:\R^d\to\R^N$ with $\int SS^T\dd x=1$ and a measurable function $e\ge-1$ with $\abs S^2=\rho(1+e)$ and $e=0$ where $\rho=0$ such that
+\begin{enumerate}
+\item the kinetic energy satisfies $T(S)\le B+CJ$,
+\item the weighted $L^2$ error satisfies $\int\theta\,\frac{e^2}{\varphi}\dd\mu\le CJ$,
+\item the $12$th moment satisfies $\int\abs e^{12}\dd\mu\le C\,X(W)$,
+\item for all $t$ in a sequence tending to zero, the difference quotients satisfy
+\begin{equation}\label{eq:etest}
+ \sum_{j=1}^d\int hh'\,\frac{(e-e')^2}{\max(\varphi,\varphi')}\dd x\le CJt^2,\qquad\text{where }f'(x)=f(x+te_j).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By applying an orthogonal transformation in $\R^n$, which leaves $\abs W$ and $T(W)$ unchanged, we may assume that $G_W = C_0 = \mathrm{diag}(\lambda_i)$ with $\lambda_i > 0$: any component with $\lambda_i = 0$ vanishes almost everywhere and may be omitted after modifying $W$ on a null set. Define the orthonormalized field $F_i = \lambda_i^{-1/2}W_i$, so that $\int FF^T\dd x = 1$ and $F\cdot C_0 F = \rho$. Let $X_0 = C_0 - C_0^2$. Then $\Tr X_0 = V$ and $F\cdot X_0 F = \abs{\Ws}^2 = \rho z$.
+
+Given any orthogonal projection $\Pi$ of rank $N$ on $\R^n$, we write $\Pi = R^T R$ for an $N\times n$ matrix $R$ with $RR^T = 1$, and set $S = RF$. This field satisfies
+\[
+ \int SS^T\dd x = 1, \qquad \rho e = \abs S^2 - \rho = F\cdot(\Pi - C_0)F .
+\]
+Introducing the kinetic energy matrix $L_{ii'} = \int\nabla F_i\cdot\nabla F_{i'}\dd x$, we have $T(S) = \langle L,\Pi\rangle$, while $T(W) = \langle L,C_0\rangle$ and $T(\Ws) = \langle L,X_0\rangle$.
+
+\emph{Step 1: the tests.} We first fix a shift $t \ne 0$ and apply the matrix rounding bound of Lemma~\ref{lem:rounding} with $r_* = 6$ to $L$ together with three test functionals corresponding to~(ii), (iii), and~(iv):
+\begin{enumerate}[label=\textup{(t\arabic*)}]
+\item The weighted $L^2$ error $2\int\theta\frac{e^2}{\varphi}\dd\mu$: here $y = y' = F$ and $r = 1$, with weight $2\theta/(\rho\varphi)$.
+\item The $12$th moment $c_*\int e^{12}\dd\mu$ with $c_* = J/X(W)$: here $y = y' = F$ and $r = 6$, with weight $c_*\rho^{-11}$.
+\item The difference quotient $t^{-2}\sum_{j=1}^d\int hh'\frac{(e-e')^2}{\max(\varphi,\varphi')}\dd x$: here, for each $j\in\{1,\dots,d\}$, we take the test vectors $y_- = \frac{F}{h} - \frac{F'}{h'}$ and $y_+ = \frac{F}{h} + \frac{F'}{h'}$ with $r = 1$ and weight $t^{-2}hh'/\max(\varphi,\varphi')$.
+\end{enumerate}
+All weights are set to zero wherever a denominator vanishes. In test~(t3), we indeed have $y_-\cdot\Pi y_+ = \abs S^2/\rho - \abs{S'}^2/\rho' = e - e'$ and $y_-\cdot C_0 y_+ = 1 - 1 = 0$. The moment finiteness assumptions of Lemma~\ref{lem:rounding} hold because $\abs F^2 \le \rho/\min_i\lambda_i$, while $\varphi \ge a^2$ and $B < \infty$. Note also that $0 < X(W) < \infty$, since $V(W) \ge 1$ and $z \le 1$.
+
+We now estimate the right-hand side of~\eqref{eq:rounding} term by term. Test~(t1) contributes at most $C\kappa^2\int\theta\frac{z^2}{\varphi}\dd\mu \le C\kappa\,\cS(W) \le CJ$, since $\kappa z = k \le \varphi$. Test~(t2) contributes at most $Cc_*\kappa^{12}\int z^{12}\dd\mu = CJ$ by the definition of $c_*$. For test~(t3), note that $y_-\cdot X_0 y_- = \abs{\frac{\Ws}{h} - \frac{\Ws'}{h'}}^2$ and $y_+\cdot X_0 y_+ \le 2(z + z') \le 4\max(z,z')$. We also use the elementary quotient inequality
+\begin{equation}\label{eq:quotient}
+ hh'\Bigabs{\frac{w}{h} - \frac{w'}{h'}}^2 \le 2\bigl(\abs{w - w'}^2 + (h - h')^2\bigr)
+ \qquad\text{if }\abs w \le h\text{ and }\abs{w'} \le h' .
+\end{equation}
+To verify~\eqref{eq:quotient}, assume by symmetry that $h \ge h'$. Writing $\frac{w}{h} - \frac{w'}{h'} = \frac{w - w'}{h} + \frac{w'}{h'}\cdot\frac{h' - h}{h}$ and using $(u + v)^2 \le 2(u^2 + v^2)$ together with $\abs{w'}/h' \le 1$ and $h'/h \le 1$ yields~\eqref{eq:quotient}. Applying~\eqref{eq:quotient} to $w = \Ws$ (which satisfies $\abs{\Ws} \le h$) and using $\kappa\max(z,z') \le \max(\varphi,\varphi')$, we find that test~(t3) contributes at most
+\[
+ \frac{C\kappa^2}{t^2}\sum_{j=1}^d\int hh'\Bigabs{\frac{\Ws}{h} - \frac{\Ws'}{h'}}^2\frac{\max(z,z')}{\max(\varphi,\varphi')}\dd x \le C\kappa\bigl(T(\Ws) + P\bigr) \le CJ,
+\]
+where we used~\eqref{eq:quot} for $\Ws$ and $h$ together with $P \le J$ from~\eqref{eq:J}. Finally, the term involving $L$ in~\eqref{eq:rounding} is $C\kappa T(\Ws) \le CJ$. Combining these bounds, we obtain a rank-$N$ projection $\Pi_t$ whose associated field $S$ satisfies
+\begin{equation}\label{eq:allin}
+ T(S) + (\mathrm{t1}) + (\mathrm{t2}) + (\mathrm{t3}) \le B + CJ .
+\end{equation}
+
+\emph{Step 2: the lower bound.} To separate the nonnegative test terms in~\eqref{eq:allin} from the kinetic energy $T(S)$, we use the lower bound of Proposition~\ref{prop:lower}. Since $G_S = 1$ and $(\rho - \abs S^2)_+ \le \rho\abs e$, let $C_1$ denote the constant in Proposition~\ref{prop:lower}. By Young's inequality, $C_1\abs e \le \frac{e^2}{\varphi} + \frac{C_1^2}{4}\varphi$, so Proposition~\ref{prop:lower} yields
+\[
+ T(S) \ge B - C_1 P - \int\theta\frac{e^2}{\varphi}\dd\mu - C\int\theta\varphi\dd\mu .
+\]
+Using $\int\theta\dd\mu = B/\cTF$ and~\eqref{eq:good}, we have $\int\theta\varphi\dd\mu = \kappa\,\cS(W) + a^2 B/\cTF \le CJ$, and hence $T(S) \ge B - CJ - \frac{1}{2}(\mathrm{t1})$. Combining this lower bound with~\eqref{eq:allin} cancels $B$ and gives $\frac{1}{2}(\mathrm{t1}) + (\mathrm{t2}) + (\mathrm{t3}) \le CJ$. We have thus proved~(i), (ii), (iii), and~\eqref{eq:etest} for the single shift $t$ and the projection $\Pi_t$.
+
+\emph{Step 3: one projection for a sequence.} It remains to pass from a family of projections $\Pi_t$ to a single projection $\Pi$ that works along a sequence tending to zero. The orthogonal projections of rank $N$ on $\R^n$ form a compact set, so taking a sequence of nonzero numbers $t_m \to 0$ and passing to a subsequence, we obtain a rank-$N$ projection $\Pi$ with $\Pi_{t_m} \to \Pi$. Bounds~(i)--(iii) hold for $\Pi$ by continuity.
+
+For any symmetric $n\times n$ matrix $M$, let $q_t(M)$ denote the expression~(t3) with $y_-\cdot M y_+$ in place of $e - e'$. Applying~\eqref{eq:quotient} to the field $(\min_i\lambda_i)^{1/2}F$, whose norm is at most $h$, and using $T(F) < \infty$ together with $\max(\varphi,\varphi') \ge a^2$, we obtain a constant $C(W)$ independent of $t$ such that $q_t(M) \le C(W)\abs M^2$ for all $t \ne 0$. Since $q_t^{1/2}$ is a seminorm on symmetric matrices, the triangle inequality gives
+\[
+ q_{t_m}(\Pi - C_0)^{1/2} \le q_{t_m}(\Pi_{t_m} - C_0)^{1/2} + C(W)^{1/2}\abs{\Pi - \Pi_{t_m}} \le (CJ)^{1/2}
+\]
+for all sufficiently large $m$, with a larger constant $C$ in the final expression. This establishes~\eqref{eq:etest} for $\Pi$.
+\end{proof}
+
+\subsection{The angle}\label{sec:angle}
+
+The orthonormal field $S$ from Proposition~\ref{prop:round} has density $\rho(1+e)$ rather than $\rho$. To build a new state with exact density $\rho$, we will scale $S$ down by a factor $\cos\alpha$ so that its density lies below $\rho(1+e)$, and supply the missing density $\rho\sin^2\alpha$ using an auxiliary low-occupation field.
+
+Let $S$ be as in Proposition~\ref{prop:round}, and assume $4a \le \frac{\pi}{4}$ for the remainder of this section. We define the angle function $\alpha$ and the auxiliary quantities
+\begin{gather*}
+ \alpha = \min\bigl(\tfrac{\pi}{2},\, 4(\abs e + \varphi)^{1/2}\bigr), \qquad \delta = \sin^2\alpha, \qquad w = e + \delta,\\
+ m_0 = \sin^2(4a), \qquad \omega = \abs e + k,
+\end{gather*}
+so that $\abs e + \varphi = \omega + a^2$. Here $\delta = \sin^2\alpha$ is the fraction of the density shifted to the auxiliary field, while $w = (1 + e) - \cos^2\alpha$ measures the excess density of $S$ over the truncated field.
+
+We first collect the pointwise bounds on the angle $\alpha$, the density fraction $\delta$, and the excess $w$, together with a two-point estimate on $\alpha$ that will control its gradient cost.
+
+\begin{lemma}\label{lem:angle}
+At every point of $\R^d$,
+\begin{enumerate}
+\item we have $\delta \le 16(\omega + a^2)$, and either $\delta = 1$ or $\delta \ge 6(\omega + a^2)$;
+\item we have $\cos^2\alpha \le 1 + e$ and $0 \le w \le 17(\omega + a^2)$;
+\item we have $\alpha \ge 4a$, the bounds $6a^2 \le m_0 \le \delta \le m_0 + 16\omega$, and $\abs{w - m_0(1+e)} \le 17\omega$.
+\end{enumerate}
+For any two points $x$ and $y$ in $\R^d$,
+\begin{equation}\label{eq:angle2}
+ hh'(\alpha - \alpha')^2 \le 32\,hh'\frac{(e - e')^2}{\max(\varphi,\varphi')} + 256\,\kappa\bigl(\abs{\Ws - \Ws'}^2 + (h - h')^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For~(i), note that $\delta = \sin^2\alpha \le \alpha^2 \le 16(\omega + a^2)$. If $\alpha < \frac{\pi}{2}$, then $\sin\alpha \ge \frac{2}{\pi}\alpha$ yields $\delta \ge \frac{64}{\pi^2}(\omega + a^2) \ge 6(\omega + a^2)$, whereas $\alpha = \frac{\pi}{2}$ gives $\delta = 1$.
+
+For~(ii), if $\delta < 1$, then part~(i) implies $\abs e \le \omega + a^2 \le \frac{\delta}{6}$, so $1 + e \ge 1 - \delta = \cos^2\alpha$ and $w = e + \delta \ge 0$. If $\delta = 1$, then $\cos\alpha = 0$ and $w = 1 + e \ge 0$. The upper bound $w \le 17(\omega + a^2)$ follows from $e \le \omega$ and part~(i).
+
+For~(iii), consider the function $s \mapsto \sin^2(\min(\frac{\pi}{2}, 4\sqrt s))$ for $s \ge 0$. It is nondecreasing and has Lipschitz constant $16$, because its derivative is $2\sin(8\sqrt s)/\sqrt s \le 16$ where $4\sqrt s < \frac{\pi}{2}$ and zero for larger $s$. Evaluating it at $a^2$ and at $\omega + a^2$ gives $m_0$ and $\delta$, which implies $m_0 \le \delta \le m_0 + 16\omega$. Since $4a \le \frac{\pi}{4}$, we also have $\alpha \ge 4a$ and $m_0 \ge \frac{4}{\pi^2}(4a)^2 \ge 6a^2$. Writing $w - m_0(1+e) = (1 - m_0)e + (\delta - m_0)$ then gives $\abs{w - m_0(1+e)} \le \abs e + 16\omega \le 17\omega$.
+
+To prove~\eqref{eq:angle2}, set $r = \abs e + \varphi$. Using the Lipschitz property of $t \mapsto \min(\frac{\pi}{2}, 4t)$ and $(\sqrt r - \sqrt{r'})^2 \le (r - r')^2/\max(r,r')$, we obtain
+\[
+ (\alpha - \alpha')^2 \le 16(\sqrt r - \sqrt{r'})^2 \le 16\frac{(r - r')^2}{\max(r,r')} \le 32\frac{(e - e')^2 + (\varphi - \varphi')^2}{\max(\varphi,\varphi')} .
+\]
+For the second term, put $u = \abs{\Ws}/h$ (with $u = 0$ where $h = 0$), so that $z = u^2$. Then $\abs{z - z'} = (u + u')\abs{u - u'} \le 2\max(z,z')^{1/2}\abs{u - u'}$, and since $\kappa\max(z,z') \le \max(\varphi,\varphi')$, we find
+\[
+ hh'(\varphi - \varphi')^2 = \kappa^2 hh'(z - z')^2 \le 4\kappa\max(\varphi,\varphi')\,hh'\abs{u - u'}^2 .
+\]
+Applying~\eqref{eq:quotient} to the scalar function $\abs{\Ws}$ and using $\abs{\abs{\Ws} - \abs{\Ws'}} \le \abs{\Ws - \Ws'}$ yields the second term in~\eqref{eq:angle2}.
+\end{proof}
+
+Next, we bound the kinetic energy cost of multiplying any field of length at most $h$ by $\cos\alpha$ and $\sin\alpha$. Because $\alpha$ satisfies~\eqref{eq:angle2} and the difference-quotient bound~\eqref{eq:etest}, this splitting incurs an error of at most $CJ$.
+
+\begin{lemma}[Price of the angle]\label{lem:price}
+For every field $f$ with $\abs f \le h$, we have
+\[
+ T(\cos\alpha\,f) + T(\sin\alpha\,f) \le T(f) + CJ .
+\]
+\end{lemma}
+
+\begin{proof}
+For any two points $x$ and $y$ in $\R^d$, expanding the squares and using the addition formula for the cosine gives
+\begin{align*}
+ \abs{\cos\alpha\,f - \cos\alpha'\,f'}^2 + \abs{\sin\alpha\,f - \sin\alpha'\,f'}^2
+ &= \abs{f - f'}^2 + 2\bigl(1 - \cos(\alpha - \alpha')\bigr)\,f\cdot f'\\
+ &\le \abs{f - f'}^2 + (\alpha - \alpha')^2 hh',
+\end{align*}
+since $1 - \cos\beta \le \frac{1}{2}\beta^2$ and $\abs{f\cdot f'} \le hh'$. We set $y = x + te_j$, sum over $j = 1, \dots, d$, and integrate over $x \in \R^d$. By~\eqref{eq:angle2}, \eqref{eq:etest}, and~\eqref{eq:good} (together with~\eqref{eq:quot} for $\Ws$ and $h$), the last term contributes at most $CJt^2$ along a sequence $t \to 0$. Applying~\eqref{eq:quot} to the combined field $(\cos\alpha\,f, \sin\alpha\,f)$ completes the proof.
+\end{proof}
+
+We now construct the main component $U$ of our new state by rescaling $S$ to length $h\cos\alpha$. Set $v = S/\abs S$ where $S \ne 0$ and $v = 0$ where $S = 0$, and define
+\[
+ U = \cos\alpha\,h\,v : \R^d \to \R^N .
+\]
+Wherever $\rho > 0$ and $S = 0$, we have $e = -1$, so $\cos\alpha = 0$ by Lemma~\ref{lem:angle}(ii). Hence $\abs U = h\cos\alpha$ everywhere.
+
+The next lemma establishes the kinetic energy bound for $U$, expresses the Gram matrix defect $1 - G_U$ in terms of $w$, and provides a Bessel-type $L^2$ bound for the unit directions $v$ under $\dd\mu$ when the $12$th moment of $e$ is small.
+
+\begin{lemma}\label{lem:U}
+The field $U$ and the direction field $v$ satisfy the following properties:
+\begin{enumerate}
+\item the kinetic energy satisfies $T(U) \le B + CJ$;
+\item the Gram matrix satisfies $1 - G_U = \int w\,vv^T\dd\mu$;
+\item if $\int\abs e^{12}\dd\mu \le 2^{-12}$, then for every $b \in \R^N$ and every measurable function $f \ge 0$,
+\[
+ \int(b\cdot v)^2\dd\mu \le 3\abs b^2, \qquad \int f(b\cdot v)^2\dd\mu \le 3\Bigl(\int f^{12}\dd\mu\Bigr)^{1/12}\abs b^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), Lemma~\ref{lem:angle}(ii) implies $\abs U = h\cos\alpha \le h(1 + e)^{1/2} = \abs S$. For any two vectors $U = fv$ and $S = sv$ with $0 \le f \le s$ and unit vectors $v$ and $v'$, we have
+\[
+ \abs{U - U'}^2 = (f - f')^2 + ff'\abs{v - v'}^2 \le (f - f')^2 + \abs{S - S'}^2,
+\]
+and the same inequality holds when $S = 0$ or $S' = 0$. Integrating this two-point bound and applying~\eqref{eq:quot} together with Proposition~\ref{prop:round}(i) and Lemma~\ref{lem:price} for $f = h$ (recall that $T(h) = P \le J$), we obtain $T(U) \le T(S) + T(h\cos\alpha) \le B + CJ$.
+
+For~(ii), recall that $\cos^2\alpha = 1 + e - w$ and $\int(1 + e)\,vv^T\dd\mu = \int SS^T\dd x = 1$. Subtracting $G_U = \int\cos^2\alpha\,vv^T\dd\mu$ from $1$ gives $1 - G_U = \int w\,vv^T\dd\mu$.
+
+For~(iii), by homogeneity we may assume $\abs b = 1$. Set $I = \int(b\cdot v)^2\dd\mu$. Since $\int(1 + e)(b\cdot v)^2\dd\mu = 1$ and $(b\cdot v)^2 \le 1$, we have
+\begin{align*}
+ I &\le 1 + \int\abs e(b\cdot v)^2\dd\mu
+ \le 1 + \tfrac{1}{2}I + \int_{\{\abs e > 1/2\}}\abs e\dd\mu\\
+ &\le 1 + \tfrac{1}{2}I + 2^{11}\int\abs e^{12}\dd\mu
+ \le \tfrac{3}{2} + \tfrac{1}{2}I,
+\end{align*}
+which yields $I \le 3$. The second inequality follows from H\"older's inequality with exponents $12$ and $\frac{12}{11}$, using $(b\cdot v)^2 \le 1$ and $3^{11/12} \le 3$.
+\end{proof}
+
+To restore the missing density $\rho\sin^2\alpha$ without exceeding the operator bound $G_{\hat W} \le 1$, we now construct an auxiliary field $Y$ with exact density $\rho$ and a small Gram matrix $G_Y \le \eta$ whose piece $\sin\alpha\,Y$ has kinetic energy at most $C_\eta J$. The key cancellation in the proof comes from comparing $T(Y)$ with the lower bound for $\cos\alpha\,Y$.
+
+\begin{lemma}\label{lem:Y}
+Let $0 < \eta \le \frac{1}{16}$ and $a^2 \le \frac{\eta}{2}$. There exists a field $Y$ with $\abs Y = h$ and $G_Y \le \eta$ such that $T(\sin\alpha\,Y) \le C_\eta J$, where $C_\eta$ depends only on the dimension $d$, the parameter $A$, and $\eta$.
+\end{lemma}
+
+\begin{proof}
+Applying Lemma~\ref{lem:mixed}(ii) with $\vartheta = \eta - a^2$ and $\tau = a^2$ yields a field $Y$ with $\abs Y = h$, Gram matrix $G_Y \le \eta$, and kinetic energy
+\[
+ T(Y) \le (\eta - a^2)^{-2/d}B + CP \le \eta^{-2/d}B + C_\eta J,
+\]
+where we used $a^2 \le \frac{\eta}{2}$ and $a^2 B \le J$. Next, we apply Proposition~\ref{prop:lower} to the rescaled field $\eta^{-1/2}\cos\alpha\,Y$ and the rescaled density $\rho/\eta$. Since $G_Y \le \eta$, this field has Gram matrix at most~$1$, and its density deficit is $(\rho/\eta)\delta$. Multiplying the resulting lower bound by $\eta$, we obtain
+\[
+ \eta^{-2/d}B \le T(\cos\alpha\,Y) + C_\eta P + C_\eta\int\theta\,\delta\dd\mu .
+\]
+By Lemma~\ref{lem:angle}(i) and Young's inequality $\abs e \le \frac{e^2}{2\varphi} + \frac{\varphi}{2}$, together with Proposition~\ref{prop:round}(ii) and $\int\theta\varphi\dd\mu \le CJ$, we have $\int\theta\,\delta\dd\mu \le C\int\theta(\abs e + \varphi)\dd\mu \le CJ$. Combining this estimate with Lemma~\ref{lem:price} for $f = Y$ gives
+\[
+ T(\sin\alpha\,Y) \le T(Y) + CJ - T(\cos\alpha\,Y) \le C_\eta J .
+\]
+The two large terms $\eta^{-2/d}B$ cancel because $Y$ is almost optimal among all fields with Gram matrix at most $\eta$.
+\end{proof}
+
+We record for later use the potential-energy bound established in the preceding proof:
+\begin{equation}\label{eq:potential}
+ \int\theta(\omega + a^2)\dd\mu \le CJ .
+\end{equation}
+
+\subsection{Back to a state}
+
+We now assemble the truncated field $U$ and the auxiliary field $\sin\alpha\,Y$ into a new state $\hat W = (U, \sin\alpha\,Y)$. Proposition~\ref{prop:back} shows that this round trip preserves the kinetic energy bound up to $CJ$, generates a large total slack $V(\hat W) \ge N^{1/3}$, keeps the potential energy of the slack bounded by $CN^{1/6}J$, and shrinks the $12$th slack moment $X(\hat W)$ by a factor of $CN^{-2}$ down to the floor $N^{-7}$.
+
+\begin{proposition}\label{prop:back}
+There exists $N_0$ depending on $d$ and $A$ such that for all $N \ge N_0$ the following holds. Let $W$ be a state satisfying~\eqref{eq:good} and $X(W) \le AN^{-3}$. Then there exists a state $\hat W$ such that
+\begin{gather*}
+ T(\hat W)\le B+CJ,\qquad V(\hat W)\ge N^{1/3},\qquad X(\hat W)\le CN^{-2}\bigl(X(W)+N^{-7}\bigr),\\
+ \cS(\hat W)\le CN^{1/6}J .
+\end{gather*}
+\end{proposition}
+
+\begin{proof}
+We choose $N_0$ (depending on $d$ and $A$) so that for all $N \ge N_0$ we have $4a \le \frac{\pi}{4}$, the bound $a^2 \le \frac{1}{32}$, the inequality $4N^{-1/12} \le \frac{\pi}{4}$, and such that the $12$th moment bound in Proposition~\ref{prop:round}(iii) implies $\int\abs e^{12}\dd\mu \le 2^{-12}$. Take $S$ from Proposition~\ref{prop:round}, take $Y$ from Lemma~\ref{lem:Y} with $\eta = \frac{1}{16}$, and define
+\[
+ \hat W = (U,\ \sin\alpha\,Y) : \R^d \to \R^{N + n'} .
+\]
+We verify the properties of $\hat W$ in turn.
+
+\emph{Admissibility of $\hat W$.} The density of $\hat W$ is $\abs{\hat W}^2 = \rho\cos^2\alpha + \rho\sin^2\alpha = \rho$. To check that $G_{\hat W} \le 1$, set $c = \abs U/\abs S$ where $S \ne 0$ and $c = 0$ where $S = 0$. We claim that $c^2 + \frac{\delta}{2} \le 1$: if $\delta = 1$, then $c = 0$, while if $\delta < 1$, then Lemma~\ref{lem:angle}(i) gives $\abs e \le \frac{\delta}{6}$ and hence
+\[
+ c^2 = \frac{1 - \delta}{1 + e} \le \frac{1 - \delta}{1 - \delta/6} \le 1 - \frac{\delta}{2} .
+\]
+Since $\eta = \frac{1}{16} < \frac{1}{2}$, we have $c^2 + \eta\delta \le 1$. By the Cauchy--Schwarz inequality, for all $b \in \R^N$ and $b' \in \R^{n'}$,
+\begin{align*}
+ (b\cdot U + b'\cdot\sin\alpha\,Y)^2
+ &= \bigl(c\,(b\cdot S) + \sin\alpha\,(b'\cdot Y)\bigr)^2\\
+ &\le (c^2 + \eta\delta)\Bigl((b\cdot S)^2 + \frac{(b'\cdot Y)^2}{\eta}\Bigr)
+ \le (b\cdot S)^2 + \frac{(b'\cdot Y)^2}{\eta} .
+\end{align*}
+Integrating over $\R^d$ and using $G_S = 1$ and $G_Y \le \eta$, we find that the integral of the right-hand side is at most $\abs b^2 + \abs{b'}^2$. Thus $G_{\hat W} \le 1$, so $\hat W$ is a state.
+
+\emph{Kinetic energy.} Combining Lemmas~\ref{lem:U}(i) and~\ref{lem:Y} gives $T(\hat W) = T(U) + T(\sin\alpha\,Y) \le B + CJ$.
+
+\emph{Total slack.} Because $0 \le G_{\hat W} \le 1$, the diagonal entries of $G_{\hat W} - G_{\hat W}^2$ are nonnegative. Retaining only those corresponding to the components of $\sin\alpha\,Y$ and applying Bessel's inequality~\eqref{eq:bessel} to $Y$ with the functions $f_l = \sin\alpha\,\hat W_l$, we obtain
+\begin{align*}
+ V(\hat W)
+ &\ge \int\delta\rho\dd x - \sum_l\sum_k\Bigl(\int\sin\alpha\,\hat W_l\,Y_k\dd x\Bigr)^2\\
+ &\ge \int\delta\rho\dd x - \eta\sum_l\int\delta\,\hat W_l^2\dd x
+ = (1 - \eta)\int\delta\dd\mu .
+\end{align*}
+Since $\delta \ge 6a^2$ by Lemma~\ref{lem:angle}(iii) and $\eta = \frac{1}{16}$, this gives $V(\hat W) \ge 5a^2 N = 5N^{1/3} \ge N^{1/3}$.
+
+\emph{Pointwise bound on the slack.} Let $\hat z = \abs{\hat W^{\mathrm s}}^2/\rho$ be the relative slack density of $\hat W$. By~\eqref{eq:slackdens}, $\rho\hat z = Q(\hat W)$ for the nonnegative quadratic form $Q(\zeta) = \zeta\cdot(1 - G_{\hat W})\zeta \ge 0$. Using the inequality $Q(\zeta_1 + \zeta_2) \le 2Q(\zeta_1) + 2Q(\zeta_2)$ together with Lemma~\ref{lem:U}(ii) for $(U, 0)$ and $1 - G_{\hat W} \le 1$ for $(0, \sin\alpha\,Y)$, we obtain
+\begin{equation}\label{eq:zpoint}
+ \rho(x)\hat z(x) \le 2\int w(y)\,(U(x)\cdot v(y))^2\dd\mu(y) + 2\delta(x)\rho(x) .
+\end{equation}
+Without this use of positivity, expanding $Q(\hat W)$ would produce a cross term of order $\sin\alpha$ instead of $\sin^2\alpha$.
+
+\emph{The $12$th slack moment.} Put $r = \omega + a^2$. Since $a^{24}N = N^{-7}$ and $\omega = \abs e + k$, Proposition~\ref{prop:round}(iii) implies
+\begin{equation}\label{eq:rmoment}
+ \int\omega^{12}\dd\mu \le C\,X(W), \qquad \int r^{12}\dd\mu \le C\bigl(X(W) + N^{-7}\bigr).
+\end{equation}
+In particular, $\int\abs e^{12}\dd\mu \le 2^{-12}$ for $N \ge N_0$, so Lemma~\ref{lem:U}(iii) applies. Dividing~\eqref{eq:zpoint} by $\rho(x)$ and using $\abs{U(x)} \le h(x)$ together with the bounds $\delta \le 16r$ and $w \le 17r$ from Lemma~\ref{lem:angle}(i)--(ii), we find
+\[
+ \hat z(x) \le 32\,r(x) + 34\int r(y)\,(v(x)\cdot v(y))^2\dd\mu(y) .
+\]
+The kernel $(v(x)\cdot v(y))^2$ is symmetric, and by Lemma~\ref{lem:U}(iii) its integral over $y$ against $\dd\mu(y)$ is at most~$3$ for every $x$. By H\"older's inequality, the $12$th moment of the integral term is at most $3^{12}\int r^{12}\dd\mu$, so $\int\hat z^{12}\dd\mu \le C\bigl(X(W) + N^{-7}\bigr)$. Since $V(\hat W)^{-6} \le N^{-2}$, multiplying by $V(\hat W)^{-6}$ yields the claimed bound on $X(\hat W)$.
+
+\emph{Potential energy of the slack.} We multiply~\eqref{eq:zpoint} by $\theta(x)$ and integrate over $x \in \R^d$. By Lemma~\ref{lem:angle}(i) and~\eqref{eq:potential}, the second term contributes at most $2\int\theta\delta\dd\mu \le CJ$. To bound the first term, set $b_1 = N^{-1/6}$, noting that $4b_1^{1/2} = 4N^{-1/12} \le \frac{\pi}{4}$ for $N \ge N_0$. We split the double integral
+\[
+ \iint\theta(x)\,w(y)\,(U(x)\cdot v(y))^2\dd\mu(y)\dd x
+\]
+into three parts:
+\begin{itemize}
+\item The region where $r(y) > b_1$. Here $w(y) \le 17r(y) \le 17b_1^{-11}r(y)^{12}$ and $(U(x)\cdot v(y))^2 \le \rho(x)$. Integrating in $x$ gives $\int\theta\rho\dd x = B/\cTF$. Using~\eqref{eq:rmoment}, the assumption $X(W) \le AN^{-3}$, and $B \le N^{2/3}J$ from~\eqref{eq:J}, we bound this part by
+\[
+ CN^{11/6}\bigl(X(W) + N^{-7}\bigr)B \le CN^{-7/6}B \le CJ .
+\]
+\item The region where $r(y) \le b_1$ and $\theta(x) < 2\theta(y)$. Since $G_U \le 1$ and $\abs{v(y)} \le 1$, the integral of $(U(x)\cdot v(y))^2$ over $x$ is at most~$1$. Replacing $\theta(x)$ by $2\theta(y)$ and applying Lemma~\ref{lem:angle}(ii) and~\eqref{eq:potential}, we bound this part by $2\int\theta w\dd\mu \le 34\int\theta r\dd\mu \le CJ$.
+\item The region where $r(y) \le b_1$ and $\theta(x) \ge 2\theta(y)$. On this region $\alpha(y) \le 4b_1^{1/2} \le \frac{\pi}{4}$, so $\cos^2\alpha(y) \ge \frac{1}{2}$. Using $U(y) = h(y)\cos\alpha(y)\,v(y)$ and $U(x)\cdot U(y) = \hat W(x)\cdot\hat W(y) - \sin\alpha(x)\sin\alpha(y)\,Y(x)\cdot Y(y)$, we obtain
+\begin{align*}
+ \rho(y)(U(x)\cdot v(y))^2
+ &\le 2(U(x)\cdot U(y))^2\\
+ &\le 4(\hat W(x)\cdot\hat W(y))^2 + 4\,\delta(x)\delta(y)(Y(x)\cdot Y(y))^2 .
+\end{align*}
+Using $w(y) \le 17b_1$, the bound $\delta(y) \le 1$, and Bessel's inequality $\int(Y(x)\cdot Y(y))^2\dd y \le \eta\rho(x)$, we see that this part is at most
+\[
+ 17b_1\Bigl(4\Far(\hat W) + 4\eta\int\theta\delta\dd\mu\Bigr) \le CN^{-1/6}\bigl((JB)^{1/2} + J\bigr) \le CN^{1/6}J .
+\]
+\end{itemize}
+In the last line we applied Proposition~\ref{prop:far} to $\hat W$, using $j(\hat W) \le CJ$ and $B \le N^{2/3}J$ from~\eqref{eq:J}. Adding the three contributions gives $\cS(\hat W) \le CN^{1/6}J$.
+\end{proof}
+
+\subsection{Four roundings}
+
+We now iterate Proposition~\ref{prop:back} starting from the initial state $W_0$ of Lemma~\ref{lem:start}. Each round trip improves the bound on the $12$th slack moment $X$ by a factor of $CN^{-2}$, so three round trips bring $X(W)$ down to $O(N^{-9})$.
+
+\begin{proposition}\label{prop:four}
+There exist constants $A$ and $N_0$, depending only on $d$, such that for every $N \ge N_0$ there is a state $W$ satisfying~\eqref{eq:good} and $X(W) \le AN^{-9}$.
+\end{proposition}
+
+\begin{proof}
+Let $W_0$ be the initial state provided by Lemma~\ref{lem:start} for $N \ge 3$, which satisfies $T(W_0) \le B + CJ$ and $V(W_0) \ge \frac{1}{2}N^{2/3}$. By Proposition~\ref{prop:slack} and the bound $B \le N^{2/3}J$ from~\eqref{eq:J},
+\[
+ \cS(W_0) + T(W_0^{\mathrm s}) \le C\bigl((JB)^{1/2} + J\bigr) \le CN^{1/3}J, \qquad \kappa_0 = V(W_0)^{-1/2} \le \sqrt2\,N^{-1/3} .
+\]
+Thus $W_0$ satisfies~\eqref{eq:good} with a constant $A_0$ depending only on $d$. Since $z \le 1$ and $\mu(\R^d) = N$, we also have $X(W_0) \le \kappa_0^{12}N \le 64N^{-3}$.
+
+We apply Proposition~\ref{prop:back} three times in succession to obtain states $W_1, W_2, W_3$. At each step, the new state $\hat W$ again satisfies~\eqref{eq:good} with an updated constant: by Proposition~\ref{prop:slack} and Proposition~\ref{prop:back},
+\[
+ T(\hat W^{\mathrm s}) \le C\bigl(\cS(\hat W) + J\bigr) \le CN^{1/6}J, \qquad V(\hat W)^{-1/2} \le N^{-1/6},
+\]
+so $\kappa(\hat W)\bigl(\cS(\hat W) + T(\hat W^{\mathrm s})\bigr) \le CJ$. The bound on $X$ improves by a factor of $CN^{-2}$ at each step, yielding $X(W_i) \le CN^{-3 - 2i}$ for $i = 0, 1, 2, 3$, because $N^{-7} \le N^{-3 - 2i}$ for $i \le 2$.
+
+We take $W = W_3$. The constants are chosen in order: $A_0$ depends only on $d$, each constant $A_{i+1}$ for $W_{i+1}$ depends only on $d$ and $A_i$, the final constant $A$ is the largest of them (together with the prefactor in $X(W_3) \le CN^{-9}$), and $N_0$ is the largest of the three thresholds from Proposition~\ref{prop:back} and~$3$. Hence both $A$ and $N_0$ depend only on $d$.
+\end{proof}
+
+The fourth rounding is the application of Proposition~\ref{prop:round} to this state $W$ in Section~\ref{sec:end}. One rounding fewer would not be enough there.

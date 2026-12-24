@@ -1,0 +1,157 @@
+\section{Rounding a matrix to a projection}\label{sec:rounding}
+
+In this section we prove a finite-dimensional rounding lemma that converts a symmetric matrix $C_0$ satisfying $0\le C_0\le 1$ and $\Tr C_0=N\in\N$ into an orthogonal projection $\Pi$ of rank $N$, while simultaneously controlling a linear energy functional and finitely many higher moments of bilinear forms. For a real symmetric $n\times n$ matrix $M$, we write $X_M=M-M^2$ for its slack matrix, which is positive semidefinite when $0\le M\le 1$ and vanishes precisely when $M$ is an orthogonal projection. Throughout this section, we denote the Hilbert--Schmidt inner product by $\langle L,M\rangle=\Tr(LM)$.
+
+\begin{lemma}[Rounding]\label{lem:rounding}
+For every integer $r_*\ge 1$ there is a constant $C=C(r_*)$ such that the following holds. Let $C_0$ be a real symmetric $n\times n$ matrix with $0\le C_0\le 1$ and integer trace $N\ge 1$, and set $X_0=X_{C_0}$ and $V_0=\Tr X_0>0$. Let $L\ge 0$ be a symmetric $n\times n$ matrix. For $i$ in a finite index set, let $\nu_i$ be a measure on a measurable space $\Omega_i$, let $y_i,y_i':\Omega_i\to\R^n$ be measurable maps, and let $r_i\in\{1,\dots,r_*\}$ be integers satisfying $\int(\abs{y_i}\abs{y_i'})^{2r_i}\dd\nu_i<\infty$. Then there exists an orthogonal projection $\Pi$ of rank $N$ such that
+\begin{multline}\label{eq:rounding}
+ \langle L,\Pi\rangle+\sum_i\int\abs{y_i\cdot(\Pi-C_0)y_i'}^{2r_i}\dd\nu_i\\
+ \le\langle L,C_0\rangle+C\,\frac{\langle L,X_0\rangle}{V_0^{1/2}}+C\sum_i\int\Bigl(\frac{(y_i\cdot X_0 y_i)(y_i'\cdot X_0 y_i')}{V_0}\Bigr)^{r_i}\dd\nu_i .
+\end{multline}
+\end{lemma}
+
+The orthogonal projections of rank $N$ form a compact subset of the space of $n\times n$ symmetric matrices, and the left-hand side of \eqref{eq:rounding} depends continuously on $\Pi$ by dominated convergence. It therefore suffices to prove \eqref{eq:rounding} with an arbitrary additional error $\eps>0$ on the right-hand side.
+
+Our strategy has two steps. First, using a variational argument on the set $\{M=M^T : 0\le M\le 1,\ \Tr M=N\}$, we replace $C_0$ by a matrix $M$ whose slack trace $V(M)=\Tr X_M$ is at most $A_*=8r_*$ (Lemma~\ref{lem:reduce}). Second, we round this low-slack matrix $M$ to a rank-$N$ projection using independent random signs (Lemma~\ref{lem:signs}). To streamline the notation, we set
+\[
+ A_*=8r_*,\qquad m_{i,M}=y_i\cdot(M-C_0)y_i',\qquad g_{i,M}=(y_i\cdot X_M y_i)(y_i'\cdot X_M y_i'),\qquad V(M)=\Tr X_M .
+\]
+
+The next lemma carries out the slack-reduction step.
+
+\begin{lemma}[Reduction]\label{lem:reduce}
+Let $K\ge 1$ and $\eps>0$. In the situation of Lemma~\ref{lem:rounding}, there exists a symmetric matrix $M$ with $0\le M\le 1$, trace $\Tr M=N$, and slack $V(M)\le A_*$ such that
+\begin{multline*}
+ \langle L,M\rangle+2\langle L,X_M\rangle+K\sum_i\int(m_{i,M}^2+g_{i,M})^{r_i}\dd\nu_i\\
+ \le\langle L,C_0\rangle+2A_*^{1/2}\frac{\langle L,X_0\rangle}{V_0^{1/2}}+KA_*^{r_*}\sum_i\int\Bigl(\frac{g_{i,C_0}}{V_0}\Bigr)^{r_i}\dd\nu_i+\eps .
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+If $V_0\le A_*$, then $M=C_0$ already satisfies all requirements, because $m_{i,C_0}=0$ while $A_*/V_0\ge 1$ and $A_*^{r_i}\le A_*^{r_*}$. Assume now that $V_0>A_*$, and set $\eps'=\eps/V_0$. On the compact constraint set
+\[
+ \mathcal K=\{M=M^T : 0\le M\le 1,\ \Tr M=N,\ V(M)\ge A_*\},
+\]
+which contains $C_0$, we define the variational functional
+\[
+ \Psi(M)=\langle L,M\rangle+2A_*^{1/2}\frac{\langle L,X_M\rangle}{V(M)^{1/2}}+K\sum_i\int q_{i,M}^{r_i}\dd\nu_i+\eps' V(M),
+\]
+where
+\[
+ q_{i,M}=m_{i,M}^2+\frac{A_*}{V(M)}\,g_{i,M} .
+\]
+Because $q_{i,M}\le C(\abs{y_i}\abs{y_i'})^2$ uniformly on $\mathcal K$, dominated convergence implies that $\Psi$ is continuous on $\mathcal K$. Let $M\in\mathcal K$ be a minimizer of $\Psi$.
+
+\emph{Claim: $V(M)=A_*$.} We argue by contradiction. Suppose that $V:=V(M)>A_*$. The idea is to perturb $M$ along rank-two off-diagonal directions that preserve the trace and the operator bounds $0\le M\le 1$, and to show that the sum of the second variations of $\Psi$ over all such directions is strictly negative.
+
+Choose an orthonormal basis $e_1,\dots,e_n$ of $\R^n$ such that $Me_k=\lambda_k e_k$, and set $x_k=\lambda_k(1-\lambda_k)$, so that $V=\sum_{k=1}^n x_k$. For each pair of indices $k<l$, define the symmetric rank-two perturbation
+\[
+ Z_{kl}=(x_k x_l)^{1/2}(e_k e_l^T+e_l e_k^T).
+\]
+For every $s\in[-1,1]$, the matrix $M+sZ_{kl}$ still satisfies $0\le M+sZ_{kl}\le 1$: on the two-dimensional subspace spanned by $e_k$ and $e_l$, the $2\times 2$ determinant conditions reduce to $s^2 x_k x_l\le\lambda_k\lambda_l$ and $s^2 x_k x_l\le(1-\lambda_k)(1-\lambda_l)$, both of which hold since $x_k x_l=\lambda_k\lambda_l(1-\lambda_k)(1-\lambda_l)$ and $\lambda_k,\lambda_l\in[0,1]$. In addition, $\Tr(M+sZ_{kl})=N$.
+
+Fix an index $i$ and drop it from the notation for the moment. Set $u_k=x_k^{1/2}(y\cdot e_k)$ and $u_k'=x_k^{1/2}(y'\cdot e_k)$, and write $g=g_M=\pi\pi'$ with $\pi=y\cdot X_M y=\sum_k u_k^2$ and $\pi'=y'\cdot X_M y'=\sum_k (u_k')^2$. Along the line $M+sZ_{kl}$, direct expansion gives
+\begin{gather*}
+ m(s)=m+s\delta,\quad \delta=u_k u_l'+u_l u_k';\qquad V(s)=V-s^2\tau,\quad \tau=2x_k x_l;\\
+ \pi(s)=\pi+s\alpha-s^2\beta,\quad \alpha=2u_k u_l(1-\lambda_k-\lambda_l),\quad \beta=x_k x_l\bigl((y\cdot e_k)^2+(y\cdot e_l)^2\bigr),
+\end{gather*}
+and the analogous formula holds for $\pi'(s)$ with $\alpha'$ and $\beta'$. Notice that $V(s)$ has no linear term in $s$. Since $V>A_*$, it follows that $V(s)\ge A_*$ for all sufficiently small $\abs{s}$, so $M+sZ_{kl}\in\mathcal K$.
+
+Summing these perturbation coefficients over all pairs $k<l$, and using $\abs{1-\lambda_k-\lambda_l}\le 1$ together with $x_k\le\frac14$, we obtain the collection of bounds
+\begin{equation}\label{eq:sums}
+\begin{gathered}
+ \sum\delta^2\le 2g,\qquad \sum\alpha^2\le 2\pi^2,\qquad \sum(\alpha')^2\le 2(\pi')^2,\qquad \sum\abs{\alpha\alpha'}\le 2g,\\
+ \sum\beta=\sum_{k=1}^n x_k(y\cdot e_k)^2(V-x_k)\ge\bigl(V-\tfrac14\bigr)\pi,\qquad V^2-\tfrac14 V\le\sum\tau\le V^2 .
+\end{gathered}
+\end{equation}
+
+We now expand $q(s)=m(s)^2+A_*\pi(s)\pi'(s)/V(s)$ to second order in $s$, writing $q(s)=q+s\delta_1+s^2\delta_2+O(s^3)$. Collecting powers of $s$ gives
+\[
+ \delta_1=2m\delta+\frac{A_*}{V}(\pi'\alpha+\pi\alpha'),\qquad \delta_2=\delta^2+\frac{A_*}{V}(\alpha\alpha'-\pi\beta'-\pi'\beta)+\frac{A_* g\tau}{V^2} .
+\]
+Using \eqref{eq:sums} and the assumption $V\ge A_*$, we bound the sums of $\delta_2$ and $\delta_1^2$ over $k<l$:
+\begin{align*}
+ \sum_{k<l}\delta_2&\le g\Bigl(2+\frac{2A_*}{V}-\frac{2A_*}{V}\bigl(V-\tfrac14\bigr)+A_*\Bigr)\le g\bigl(\tfrac92-A_*\bigr),\\
+ \sum_{k<l}\delta_1^2&\le 16m^2 g+16\frac{A_*^2}{V^2}g^2\le 16gq .
+\end{align*}
+Hence, for every integer $r$ with $1\le r\le r_*$, the sum of the $s^2$-coefficients in the expansions of $q(s)^r$ satisfies
+\[
+ \sum_{k<l}\Bigl(r q^{r-1}\delta_2+\frac{r(r-1)}{2}q^{r-2}\delta_1^2\Bigr)\le r q^{r-1}g\bigl(\tfrac92-A_*+8(r-1)\bigr)\le 0,
+\]
+because $A_*=8r_*$ implies $\frac92-A_*+8(r-1)\le-\frac72<0$.
+
+Next we compute the second-order contribution of the term $\langle L,X_M\rangle V(M)^{-1/2}$ in $\Psi$. Along $M+sZ_{kl}$, we have $X_{M+sZ_{kl}}=X_M+s(\cdot)-s^2 Z_{kl}^2$ and $V(s)^{-1/2}=V^{-1/2}(1+\frac{s^2\tau}{2V}+O(s^4))$. Since $Z_{kl}^2=x_k x_l(e_k e_k^T+e_l e_l^T)$, summing over $k<l$ gives
+\[
+ \sum_{k<l}\langle L,Z_{kl}^2\rangle=\sum_{k=1}^n x_k(e_k\cdot L e_k)(V-x_k)\ge\bigl(V-\tfrac14\bigr)\langle L,X_M\rangle .
+\]
+Using $\sum_{k<l}\tau\le V^2$ from \eqref{eq:sums}, the sum of the $s^2$-coefficients in $\langle L,X_{M+sZ_{kl}}\rangle V(s)^{-1/2}$ is at most
+\[
+ V^{-1/2}\langle L,X_M\rangle\Bigl(-V+\tfrac14+\frac{V}{2}\Bigr)\le 0,
+\]
+since $V>A_*\ge 8$.
+
+Finally, $\langle L,M+sZ_{kl}\rangle$ is affine in $s$, while the penalty term $\eps' V(s)$ contributes $-\eps' s^2\tau$. All cubic remainders inside the integrals are bounded by $C_*\abs{s}^3(\abs{y}\abs{y'})^{2r}$ with $C_*$ independent of $s$ and of the integration variable. Summing the minimality inequality $\Psi(M+sZ_{kl})+\Psi(M-sZ_{kl})\ge 2\Psi(M)$ over all pairs $k<l$ cancels all odd powers of $s$ and yields
+\[
+ 0\le -2\eps' s^2\bigl(V^2-\tfrac14 V\bigr)+C_{**}s^3
+\]
+for all sufficiently small $s>0$. Because $V>A_*\ge 8$ and $\eps'>0$, this is a contradiction. Thus $V(M)=A_*$.
+
+To finish the proof, observe that since $V(M)=A_*$, the left-hand side of the asserted inequality is at most $\Psi(M)$. By minimality we have $\Psi(M)\le\Psi(C_0)$, and because $m_{i,C_0}=0$, while $\eps' V_0=\eps$ and $A_*^{r_i}\le A_*^{r_*}$, the value $\Psi(C_0)$ is at most the right-hand side of the asserted inequality.
+\end{proof}
+
+We now turn to the second step: rounding a symmetric matrix $M$ with $0\le M\le 1$ and $\Tr M=N$ to a rank-$N$ projection by randomizing the small eigenvalues with independent signs.
+
+\begin{lemma}[Random signs]\label{lem:signs}
+Let $M$ be a real symmetric $n\times n$ matrix with $0\le M\le 1$ and $\Tr M=N\in\N$. There exist finitely many orthogonal projections of rank $N$ and a probability measure on them such that the expectation satisfies $-2X_M\le\bE\Pi-M\le 2X_M$, and
+\[
+ \bE\abs{y\cdot(\Pi-M)y'}^{2r}\le C_r\bigl((y\cdot X_M y)(y'\cdot X_M y')\bigr)^r
+\]
+for all $y,y'\in\R^n$ and all integers $r\ge 1$, with a constant $C_r$ depending on $r$ only.
+\end{lemma}
+
+\begin{proof}
+Choose an orthonormal eigenbasis $e_1,\dots,e_n$ with $Me_j=\lambda_j e_j$, and write $x_j=\lambda_j(1-\lambda_j)$. Partition the indices into the set $H=\{j : \lambda_j\ge\frac12\}$ of large eigenvalues and its complement $H^{\mathrm c}=\{j : \lambda_j<\frac12\}$.
+
+Suppose first that $\abs{H}\le N$, and set $k=N-\abs{H}$. Since $\sum_j\lambda_j=N$, we have
+\[
+ k=\sum_{j\in H^{\mathrm c}}\lambda_j-\sum_{j\in H}(1-\lambda_j)\le\sum_{j\in H^{\mathrm c}}\lambda_j .
+\]
+We can therefore extract $k$ pairwise disjoint groups $\ell_1,\dots,\ell_k\subset H^{\mathrm c}$ whose eigenvalue sums $\lambda(\ell_i)=\sum_{j\in\ell_i}\lambda_j$ all lie in $[\frac12,1)$. Indeed, we build each group greedily by adding indices from $H^{\mathrm c}$ and closing the group as soon as its sum reaches at least $\frac12$. Because every $\lambda_j$ in $H^{\mathrm c}$ is strictly less than $\frac12$, each closed group has sum strictly less than $1$; after $i<k$ groups have been formed, the remaining sum in $H^{\mathrm c}$ is at least $k-i\ge 1$, so the procedure never runs out of mass.
+
+Let $\epsilon_j\in\{-1,1\}$ be independent uniform random signs, and define the random vectors $c_i$ and the random matrix $\Pi$ by
+\[
+ c_i=\sum_{j\in\ell_i}\epsilon_j\Bigl(\frac{\lambda_j}{\lambda(\ell_i)}\Bigr)^{1/2}e_j,\qquad \Pi=\sum_{j\in H}e_j e_j^T+\sum_{i=1}^k c_i c_i^T .
+\]
+The vectors $c_1,\dots,c_k$ are unit vectors with pairwise disjoint supports in $\mathrm{span}\{e_j : j\in H^{\mathrm c}\}$, so they are orthonormal and orthogonal to $\mathrm{span}\{e_j : j\in H\}$. Hence $\Pi$ is an orthogonal projection of rank $\abs{H}+k=N$.
+
+Because $\bE[\epsilon_j\epsilon_{j'}]=\delta_{jj'}$, the expectation $\bE\Pi$ is diagonal in the basis $\{e_j\}$. Its diagonal entries differ from $\lambda_j$ by $1-\lambda_j\le 2x_j$ for $j\in H$, by $\lambda_j(\lambda(\ell_i)^{-1}-1)\in[0,\lambda_j]$ for $j\in\ell_i$, and by $-\lambda_j$ for the remaining indices $j\in H^{\mathrm c}$. Since $\lambda_j\le 2x_j$ for all $j\in H^{\mathrm c}$, we obtain $-2X_M\le\bE\Pi-M\le 2X_M$.
+
+To estimate the $2r$-th moment, set $Y=(y\cdot X_M y)^{1/2}$ and $Y'=(y'\cdot X_M y')^{1/2}$. The deterministic part of $y\cdot(\Pi-M)y'$, obtained by omitting the terms $(y\cdot c_i)(y'\cdot c_i)$, is bounded in absolute value by
+\[
+ \sum_{j\in H}(1-\lambda_j)\abs{y\cdot e_j}\abs{y'\cdot e_j}+\sum_{j\in H^{\mathrm c}}\lambda_j\abs{y\cdot e_j}\abs{y'\cdot e_j}\le 2\sum_{j=1}^n x_j\abs{y\cdot e_j}\abs{y'\cdot e_j}\le 2YY' .
+\]
+For the random part, define $Y_i^2=\sum_{j\in\ell_i}x_j(y\cdot e_j)^2$ and $(Y_i')^2=\sum_{j\in\ell_i}x_j(y'\cdot e_j)^2$. Since $\lambda(\ell_i)\ge\frac12$ and $\lambda_j<\frac12$ on $H^{\mathrm c}$, the coefficients of $y\cdot c_i$ satisfy $\lambda_j/\lambda(\ell_i)\le 2\lambda_j\le 4x_j$. By Khinchin's inequality, we obtain $\norm{y\cdot c_i}_{4r}\le C_r Y_i$, where $\norm{\cdot}_{4r}$ denotes the $L^{4r}$ norm on the probability space, and similarly $\norm{y'\cdot c_i}_{4r}\le C_r Y_i'$. Applying the triangle inequality and Cauchy--Schwarz gives
+\[
+ \Bignorm{\sum_{i=1}^k(y\cdot c_i)(y'\cdot c_i)}_{2r}\le\sum_{i=1}^k\norm{y\cdot c_i}_{4r}\norm{y'\cdot c_i}_{4r}\le C_r\sum_{i=1}^k Y_i Y_i'\le C_r YY' .
+\]
+Combining the deterministic and random bounds yields $\bE\abs{y\cdot(\Pi-M)y'}^{2r}\le C_r(YY')^{2r}$, with a possibly larger constant $C_r$.
+
+Finally, if $\abs{H}>N$, we apply the preceding construction to the complementary matrix $1-M$, with rank $n-N$ and index set $H$ in place of $H^{\mathrm c}$, and replace $\Pi$ by $1-\Pi$. Here $\abs{H}-N=\sum_{j\in H}(1-\lambda_j)-\sum_{j\in H^{\mathrm c}}\lambda_j\le\sum_{j\in H}(1-\lambda_j)$ and $1-\lambda_j\le\frac12$ for $j\in H$, so the greedy groups again have sums in $[\frac12,1)$, and $X_{1-M}=X_M$.
+\end{proof}
+
+We can now assemble the proof of Lemma~\ref{lem:rounding} from Lemmas~\ref{lem:reduce} and~\ref{lem:signs}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rounding}]
+Fix $\eps>0$ and set $K=2^{2r_*}\max_{1\le r\le r_*}(1+C_r)$, where $C_r$ is the constant from Lemma~\ref{lem:signs}. Apply Lemma~\ref{lem:reduce} with this choice of $K$ to obtain a matrix $M$ satisfying $0\le M\le 1$, trace $\Tr M=N$, and slack $V(M)\le A_*$, and then apply Lemma~\ref{lem:signs} to $M$ to obtain a random rank-$N$ projection $\Pi$.
+
+Using $\bE\Pi\le M+2X_M$ and $L\ge 0$, we have $\bE\langle L,\Pi\rangle\le\langle L,M\rangle+2\langle L,X_M\rangle$. For each bilinear form, writing $\Pi-C_0=(\Pi-M)+(M-C_0)$ and using the elementary inequality $(\alpha+\beta)^{2r}\le 2^{2r-1}(\alpha^{2r}+\beta^{2r})$ together with Lemma~\ref{lem:signs}, we obtain
+\begin{align*}
+ \bE\abs{y_i\cdot(\Pi-C_0)y_i'}^{2r_i}&\le 2^{2r_i-1}\bigl(\bE\abs{y_i\cdot(\Pi-M)y_i'}^{2r_i}+m_{i,M}^{2r_i}\bigr)\\
+ &\le 2^{2r_i-1}\bigl(C_{r_i} g_{i,M}^{r_i}+m_{i,M}^{2r_i}\bigr)\le K(m_{i,M}^2+g_{i,M})^{r_i} .
+\end{align*}
+Integrating over $\Omega_i$, summing over $i$, and combining with the energy bound shows that the expectation of the left-hand side of \eqref{eq:rounding} is at most
+\[
+ \langle L,M\rangle+2\langle L,X_M\rangle+K\sum_i\int(m_{i,M}^2+g_{i,M})^{r_i}\dd\nu_i .
+\]
+By Lemma~\ref{lem:reduce}, this quantity is bounded by the right-hand side of \eqref{eq:rounding} plus $\eps$ (with $C=\max(2A_*^{1/2}, KA_*^{r_*})$). Since at least one projection $\Pi$ in the support of the probability measure achieves at most the expectation, and $\eps>0$ was arbitrary, compactness completes the proof.
+\end{proof}

@@ -1,0 +1,224 @@
+\section{The slack of almost optimal states}\label{sec:slack}
+
+In this section we study fields that realize the prescribed density $\rho$ with kinetic energy close to the semiclassical benchmark $B$. Recall that a field $W$ with $G_W \le 1$ represents a mixed fermionic state $\gamma$ satisfying $0 \le \gamma \le 1$. A Slater determinant corresponds to a projection $\gamma = \gamma^2$, or equivalently $G_W = G_W^2$. To measure how far a general state is from being a projection, we introduce its slack field and the associated slack functionals.
+
+\begin{definition}\label{def:state}
+A \emph{state} is a field $W$ with $\abs{W(x)}^2=\rho(x)$ for all $x\in\R^d$ and $G_W\le 1$. Its \emph{slack field} is $\Ws=(1-G_W)^{1/2}W$. We define the relative slack density $z$, the total slack $V(W)$, and the potential-weighted slack $\cS(W)$ by
+\begin{gather*}
+ z=\frac{\abs{\Ws}^2}{\rho}\in[0,1],\qquad V(W)=\int\abs{\Ws}^2\dd x=\Tr(G_W-G_W^2),\\
+ \cS(W)=\int\theta\abs{\Ws}^2\dd x=\int\theta z\dd\mu,
+\end{gather*}
+with the convention that $z=0$ where $\rho=0$. We also define the excess energy of $W$ by $j(W)=\max(T(W)-B,0)+P$.
+\end{definition}
+
+The slack field $\Ws$ is the field representation of the operator $\gamma-\gamma^2$. Indeed, since $G_W=\int W(y)W(y)^T\dd y$, we have $\int (W(x)\cdot W(y))^2\dd y=W(x)\cdot G_W W(x)$, and therefore the pointwise slack density satisfies
+\begin{equation}\label{eq:slackdens}
+ \abs{\Ws(x)}^2=\abs{W(x)}^2-\int(W(x)\cdot W(y))^2\dd y .
+\end{equation}
+
+Our goal in this section is to establish three structural estimates for states with small excess energy $j(W)$: the slack is small in the potential energy $\cS(W)$, it is small in the kinetic energy $T(\Ws)$, and points with very different densities are only weakly coupled through the kernel $W(x)\cdot W(y)$. We first construct a linear effective potential, then derive these three consequences, and finally build an initial state with controlled energy and large total slack.
+
+\subsection{An effective potential}
+
+The semiclassical energy $B=\cTF\int\rho^p\dd x$ depends nonlinearly on the density $\rho$. To control perturbations of the density without requiring any smoothness of the perturbed density $\abs{W}^2$, we linearize the semiclassical lower bound around $\rho$. The next proposition constructs an effective potential $M$ that is pointwise comparable to $m=p\,\cTF\,\theta$ and yields a linear lower bound on $T(W)$ for every field $W$ with $G_W\le 1$ and $\abs{W}^2\le 2\rho$.
+
+\begin{proposition}\label{prop:effpot}
+There are constants $C$ and $s_0\in(0,\frac18]$, depending on $d$ only, such that for every $\rho\ge 0$ with $\sqrt\rho\in H^1(\R^d)$ there exists a measurable function $M\ge 0$ with the following properties. Write $m=p\,\cTF\,\theta$, so that $\int m\rho\dd x=pB$.
+\begin{enumerate}
+\item Pointwise, the potential satisfies $\frac13 m\le M\le 3m$.
+\item In the integrated sense, we have $pB\le\int M\rho\dd x+CP$.
+\item For all $\abs{s}\le s_0$ and every field $W$ satisfying $G_W\le 1$ and $\abs{W}^2\le 2\rho$, we have
+\begin{equation}\label{eq:linear}
+ (1+s)\int M\abs{W}^2\dd x\le T(W)+(1+s)^{1+d/2}\,\frac2d\,B+CP .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+When $M=m$ and $\rho$ is constant, inequality~\eqref{eq:linear} is simply the Legendre transform of the semiclassical energy. The advantage of Proposition~\ref{prop:effpot} is that the left-hand side of \eqref{eq:linear} is linear in the density $\abs{W}^2$ and requires no regularity of $\abs{W}^2$.
+
+\begin{proof}
+We adapt the proof of Theorem~M(i) in \cite{Mixed}. In that paper, the kinetic energy of a function $f$ is normalized as $t[f]=\int\abs{\xi}^2\abs{\hat f(\xi)}^2\dd\xi$, where $\hat f(\xi)=\int\ee^{-2\pi\ii\xi\cdot x}f(x)\dd x$, so that $T=4\pi^2 t$. In these units, $m$ corresponds to $\bar m=(\rho/\abs{B_1})^{2/d}$, which satisfies $m=4\pi^2\bar m$. For $\nu\ge 0$, define the phase-space integral
+\[
+ \cL(\nu)=\int(\nu-\abs{\xi}^2)_+\dd\xi=\frac{2}{d+2}\abs{B_1}\nu^{1+d/2},
+\]
+so that $4\pi^2\int\cL(\bar m)\dd x=\frac2d B$.
+
+\emph{Step 1: a local inequality.} We first establish a localized linear lower bound at a single momentum scale $K>0$, keeping an averaging operator on the potential so that no gradient bound on the density $\chi^2\abs{W}^2$ is needed. Recall from \cite[Section~5]{Mixed} that there are two constants $\Lambda\ge 1$ and $b\in(0,\frac12]$, together with a real cutoff function $R\in C_c^\infty(\R^d)$ satisfying $\int R^2=1$, all depending on $d$ only. Let $k$ be the squared modulus of the inverse Fourier transform of $R$. Then $k\ge 0$ is even, $\int k=1$, and $\int\abs{z}^2 k(z)\dd z<\infty$. For $K>0$ and a bounded function $u$, define the averaging operator
+\[
+ (\mathcal A_K u)(x)=\int k(z)\,u(x+z/K)\dd z .
+\]
+We say that a function $w$ has gradient constant $A_w$ if $\int\abs{w(x+z)-w(x)}^2\dd x\le A_w\abs{z}^2$ for all $z\in\R^d$.
+
+We claim that if $\chi\in L^2(\R^d)$ satisfies $0\le\chi\le 1$, if $\abs{u}\le b$, if $\chi$ and $u$ have gradient constants $A_\chi$ and $A_u$, and if $W$ is a field with $G_W\le 1$, then for every $K>0$,
+\begin{equation}\label{eq:local}
+ \int K^2(\Lambda^2+\Lambda\,\mathcal A_K u)\,\chi^2\abs{W}^2\dd x\le t[\chi W]+\int\chi^2\cL\bigl(K^2(\Lambda^2+\Lambda u)\bigr)\dd x+CK^d(A_\chi+A_u).
+\end{equation}
+
+To prove \eqref{eq:local}, we may assume $K=1$ by scaling, as in \cite[Corollary~10.5]{Mixed}. For each $c\in\R^d$, write $R_c(\xi)=R(\xi-c)$ and let $f_{j,c}$ be the function with Fourier transform $R_c\hat f_j$, where $f_j=\chi W_j$. The patch inequality \cite[Lemma~10.4]{Mixed} gives
+\begin{multline}\label{eq:patch}
+ (\Lambda^2+\Lambda b)\sum_j\norm{f_{j,c}}_{L^2}^2\le\sum_j\Bigl(\int\abs{\xi}^2 R_c^2\abs{\hat f_j}^2\dd\xi+\Lambda\int(b-u)\abs{f_{j,c}}^2\dd x\Bigr)\\
+ +\int\chi^2\int R_c(\xi)^2(\Lambda^2+\Lambda u-\abs{\xi}^2)_+\dd\xi\dd x+C\ind_{\{\abs{c}\le\Lambda+1\}}(A_\chi+A_u).
+\end{multline}
+Although the general setting of \cite[Section~10]{Mixed} includes a gradient constant for the localized density $F=\chi^2\abs{W}^2$, that hypothesis is not used in the proof of Lemma~10.4, so we do not assume it here.
+
+We now integrate \eqref{eq:patch} over $c\in\R^d$. Since $\int R_c(\xi)^2\dd c=1$, the factor $R_c^2$ integrates to $1$ in three of the terms. For the remaining term, Plancherel's formula in $c$ yields $\int\sum_j\abs{f_{j,c}(x)}^2\dd c=\int k(z)F(x+z)\dd z$. Applying the change of variables $(x,z)\mapsto(x+z,-z)$ moves the convolution onto $u$:
+\[
+ \Lambda\int(b-u(x))\int k(z)F(x+z)\dd z\dd x=\Lambda\int(b-\mathcal A_1 u)F\dd x .
+\]
+This integral is finite because $F\in L^1(\R^d)$. Subtracting it from both sides cancels $b$ and yields \eqref{eq:local}. (In \cite{Mixed}, the averaging operator $\mathcal A_1$ was removed at this point at the cost of a gradient constant for $F$; here we retain $\mathcal A_1$.)
+
+\emph{Step 2: decomposing into layers.} Because $\rho$ can vary across many scales, we partition space into density layers on which $\rho$ is roughly constant and apply Step~1 on each layer at its natural momentum scale. Set the layer ratio $\eta=(1+\frac{b}{2\Lambda})^{d/4}>1$. By \cite[Lemmas~8.1--8.3]{Mixed}, there exists a Lipschitz function $\Phi_1:[0,\infty)\to[0,1]$ supported in $(\eta^{-1},\eta)$ such that $\sum_{\ell\in\Z}\Phi_1(\eta^{-\ell}y)^2=1$ for all $y>0$, and the following two properties hold. Setting $y_\ell=(\abs{B_1}\Lambda^d)^{-1/2}\eta^{-\ell}h$, if $\Phi$ is Lipschitz and constant on $[0,\eta^{-1}]$ and on $[\eta,\infty)$, then $\Phi(y_\ell)$ has a gradient constant $A_\ell$ satisfying
+\begin{equation}\label{eq:layererr}
+ \sum_{\ell\in\Z}\eta^{2\ell}A_\ell\le CP,
+\end{equation}
+where $C$ depends only on $d$ and $\Phi$. In addition, we have the pointwise two-point bound
+\[
+ yy'\sum_{\ell\in\Z}\abs{\Phi(\eta^{-\ell}y)-\Phi(\eta^{-\ell}y')}^2\le C\abs{y-y'}^2
+\]
+for all $y,y'\ge 0$. For each $\ell\in\Z$, define the layer cutoff $\chi_\ell$, momentum scale $K_\ell$, and local potential shift $u_\ell$ by
+\[
+ \chi_\ell=\Phi_1(y_\ell),\qquad K_\ell=\eta^{2\ell/d},\qquad u_\ell=\Lambda\bigl(\min(\eta,\max(\eta^{-1},y_\ell))^{4/d}-1\bigr).
+\]
+Then $\chi_\ell\in L^2(\R^d)$ because $\Phi_1$ is Lipschitz with $\Phi_1(0)=0$. On the set $\{h>0\}$ we have $\sum_\ell\chi_\ell^2=1$. By our choice of $\eta$, we also have $\abs{u_\ell}\le\frac{b}{2}$, and on the support $\{\chi_\ell\ne 0\}$ we have $K_\ell^2(\Lambda^2+\Lambda u_\ell)=\bar m$. We now define the effective potential by
+\[
+ \bar M=\sum_{\ell\in\Z}\chi_\ell^2 K_\ell^2(\Lambda^2+\Lambda\,\mathcal A_{K_\ell}u_\ell),\qquad M=4\pi^2\bar M .
+\]
+
+\emph{Verification of (i).} Since $\abs{u_\ell}\le\frac12\le\frac{\Lambda}{2}$ and hence $\abs{\mathcal A_{K_\ell}u_\ell}\le\frac{\Lambda}{2}$, the ratio $(\Lambda^2+\Lambda\,\mathcal A_{K_\ell}u_\ell)/(\Lambda^2+\Lambda u_\ell)$ lies in $[\frac13,3]$. Multiplying by $\chi_\ell^2 K_\ell^2$ and summing over $\ell$ gives $\frac13\bar m\le\bar M\le 3\bar m$, which is (i).
+
+\emph{Verification of (ii).} Write $F_\ell=\chi_\ell^2\rho=\abs{B_1}\Lambda^d\eta^{2\ell}\Phi_3(y_\ell)$, where $\Phi_3(y)=y^2\Phi_1(y)^2$. Because $k$ is even, the substitution $(x,z)\mapsto(x+z/K,-z)$ symmetrizes the difference between $\mathcal A_K u_\ell$ and $u_\ell$:
+\[
+ \int F_\ell(\mathcal A_K u_\ell-u_\ell)\dd x=-\frac12\iint k(z)\bigl(F_\ell(x+\tfrac{z}{K})-F_\ell(x)\bigr)\bigl(u_\ell(x+\tfrac{z}{K})-u_\ell(x)\bigr)\dd z\dd x .
+\]
+Using the Cauchy--Schwarz inequality and the finiteness of $\int\abs{z}^2 k(z)\dd z$, we obtain
+\[
+ K_\ell^2\Bigabs{\int F_\ell(\mathcal A_{K_\ell}u_\ell-u_\ell)\dd x}\le C\eta^{2\ell}(A_{2,\ell}+A_{3,\ell}),
+\]
+where $A_{2,\ell}$ and $A_{3,\ell}$ are the gradient constants of $u_\ell$ and $\Phi_3(y_\ell)$. Summing over $\ell\in\Z$ using \eqref{eq:layererr} bounds the total error by $CP$. Since $\sum_\ell K_\ell^2\int F_\ell(\Lambda^2+\Lambda u_\ell)\dd x=\int\bar m\rho\dd x$, this establishes (ii).
+
+\emph{Verification of (iii).} Set $s_0=\frac{b}{4\Lambda}$ and let $\abs{s}\le s_0$. Define the perturbed potential shift $\tilde u_\ell=(1+s)(\Lambda+u_\ell)-\Lambda$. Then $\abs{\tilde u_\ell}\le\frac{b}{2}+s_0(\Lambda+\frac{b}{2})\le b$, and we have the identities
+\[
+ \Lambda^2+\Lambda\,\mathcal A_K\tilde u_\ell=(1+s)(\Lambda^2+\Lambda\,\mathcal A_K u_\ell)
+\]
+everywhere, together with $K_\ell^2(\Lambda^2+\Lambda\tilde u_\ell)=(1+s)\bar m$ wherever $\chi_\ell\ne 0$. Applying \eqref{eq:local} to the cutoff $\chi_\ell$, the shift $\tilde u_\ell$, and the scale $K_\ell$, then summing over $\ell\in\Z$, we see from \eqref{eq:layererr} that the error terms sum to at most $CP$. Using the homogeneity $\cL((1+s)\bar m)=(1+s)^{1+d/2}\cL(\bar m)$, we obtain
+\[
+ (1+s)\int\bar M\abs{W}^2\dd x\le\sum_{\ell\in\Z}t[\chi_\ell W]+(1+s)^{1+d/2}\int\cL(\bar m)\dd x+CP .
+\]
+To complete the proof of (iii), it remains to verify the localization bound $\sum_\ell T(\chi_\ell W)\le T(W)+CP$. For two points with $h>0$ and $h'>0$, the identity $\sum_\ell\chi_\ell^2=\sum_\ell(\chi_\ell')^2=1$ gives
+\[
+ \sum_{\ell\in\Z}\abs{\chi_\ell W-\chi_\ell' W'}^2=\abs{W-W'}^2+W\cdot W'\sum_{\ell\in\Z}\abs{\chi_\ell-\chi_\ell'}^2\le\abs{W-W'}^2+C\abs{h-h'}^2,
+\]
+where we used $\abs{W\cdot W'}\le 2hh'$ and the two-point bound for $\Phi_1$. If $h=0$ or $h'=0$, then $W=0$ or $W'=0$, and the inequality holds directly. Integrating this two-point bound via \eqref{eq:quot} yields $\sum_\ell T(\chi_\ell W)\le T(W)+CP$.
+\end{proof}
+
+\subsection{Three consequences}
+
+We now extract three estimates from Proposition~\ref{prop:effpot}. The first is a kinetic energy lower bound that applies to any field $U$ with $G_U\le 1$, with no upper bound or smoothness assumption on $\abs{U}^2$; regions where $\abs{U}^2$ falls short of $\rho$ incur a penalty weighted by $\theta$.
+
+\begin{proposition}\label{prop:lower}
+Let $\rho\ge 0$ with $\sqrt\rho\in H^1(\R^d)$, not necessarily of integer mass, and let $U$ be a field with $G_U\le 1$. Then
+\[
+ T(U)\ge B-CP-C\int\theta\,(\rho-\abs{U}^2)_+\dd x .
+\]
+\end{proposition}
+
+Notice that no condition is imposed on $\abs{U}^2$. In particular, if $\abs{U}^2=\rho(1+e)$, then $T(U)\ge B-CP-C\int\theta\abs{e}\dd\mu$.
+
+\begin{proof}
+To bring $U$ within the hypothesis $\abs{\tilde U}^2\le 2\rho$ of Proposition~\ref{prop:effpot}, we truncate $U$ radially at radius $h=\sqrt\rho$. For $r\ge 0$ and $v\in\R^n$, define the radial retraction $\pi_r v=v$ if $\abs{v}\le r$ and $\pi_r v=rv/\abs{v}$ otherwise. We first check that
+\begin{equation}\label{eq:retract}
+ \abs{\pi_r v-\pi_{r'}v'}^2\le\abs{v-v'}^2+(r-r')^2 .
+\end{equation}
+Indeed, if $v$ and $v'$ are nonzero, set $t=\min(\abs{v},r)$ and $t'=\min(\abs{v'},r')$, and let $\kappa=1-\cos\angle(v,v')\ge 0$. Then the left-hand side of \eqref{eq:retract} equals $(t-t')^2+2tt'\kappa$, while $\abs{v-v'}^2=(\abs{v}-\abs{v'})^2+2\abs{v}\abs{v'}\kappa$. Since $tt'\le\abs{v}\abs{v'}$ and $\abs{t-t'}\le\max(\abs{\abs{v}-\abs{v'}},\abs{r-r'})$, inequality~\eqref{eq:retract} follows. When $v=0$ or $v'=0$, the bound is immediate.
+
+Now set $\tilde U=\pi_h U$. By \eqref{eq:retract} and \eqref{eq:quot}, we have $T(\tilde U)\le T(U)+P$. Since $\abs{\tilde U(x)}\le\abs{U(x)}$ pointwise and $\tilde U(x)$ is a nonnegative scalar multiple of $U(x)$, we also have $G_{\tilde U}\le G_U\le 1$, and its density is $\abs{\tilde U}^2=\rho-(\rho-\abs{U}^2)_+$. Applying Proposition~\ref{prop:effpot} with $s=0$ to $\tilde U$, we obtain
+\[
+ pB-CP-3\int m(\rho-\abs{U}^2)_+\dd x\le\int M\abs{\tilde U}^2\dd x\le T(U)+\tfrac2d B+CP .
+\]
+Since $p-\frac2d=1$ and $m=p\,\cTF\,\theta$, rearranging yields the desired lower bound.
+\end{proof}
+
+Our second consequence shows that an almost optimal state has small slack in both the potential energy $\cS(W)$ and the kinetic energy $T(\Ws)$. The idea is to split $W$ into two perturbed fields $W_\pm$ whose densities shift by $\pm\frac12\rho z$ while preserving their average kinetic energy, and then test \eqref{eq:linear} on $W_\pm$ with opposite signs of $s$.
+
+\begin{proposition}\label{prop:slack}
+Let $W$ be a state with $T(W)<\infty$, and set $j=j(W)$. Then
+\[
+ \cS(W)\le C\bigl((jB)^{1/2}+j\bigr),\qquad T(\Ws)\le C\bigl(\cS(W)+j\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+By an orthogonal transformation of $\R^n$, we may assume that $G_W=\mathrm{diag}(\lambda_i)$ with $\lambda_i\in[0,1]$. Define the two perturbed fields $W_+$ and $W_-$ to have components $(1\pm\frac{1-\lambda_i}{2})^{1/2}W_i$. Their Gram matrices are diagonal with eigenvalues $\frac12\lambda_i(3-\lambda_i)$ and $\frac12\lambda_i(1+\lambda_i)$, all of which lie in $[0,1]$. Their densities are
+\[
+ \abs{W_\pm}^2=\rho\Bigl(1\pm\frac{z}{2}\Bigr),
+\]
+which satisfy $\abs{W_\pm}^2\le 2\rho$, and their kinetic energies satisfy $T(W_+)+T(W_-)=2T(W)$.
+
+For any $0<s\le s_0$, we apply \eqref{eq:linear} to $W_+$ with parameter $s$ and to $W_-$ with parameter $-s$, then add the two inequalities. The left-hand sides combine to $2\int M\rho\dd x+s\int M\rho z\dd x$. Using Proposition~\ref{prop:effpot}(i) and (ii), we obtain
+\[
+ 2pB+\frac{s}{3}\int mz\rho\dd x\le 2T(W)+\bigl((1+s)^{1+d/2}+(1-s)^{1+d/2}\bigr)\frac2d B+CP .
+\]
+By Taylor expansion, the expression in parentheses is at most $2+Cs^2$. Since $p-\frac2d=1$ and $\int mz\rho\dd x=p\,\cTF\,\cS(W)$, this simplifies to $s\cS(W)\le C(j+s^2 B)$ for all $0<s\le s_0$. If $j\le s_0^2 B$, we choose $s=(j/B)^{1/2}$ to obtain $\cS(W)\le C(jB)^{1/2}$. Otherwise $B<s_0^{-2}j$, and since $z\le 1$ we have the trivial bound $\cS(W)\le\int\theta\dd\mu\le CB\le Cj$.
+
+For the second bound, we apply Proposition~\ref{prop:lower} to $W_-$. By definition of $W_-$, we have $T(W_-)=T(W)-\frac12 T(\Ws)$ and $\rho-\abs{W_-}^2=\frac12\rho z$. Proposition~\ref{prop:lower} therefore gives $B\le T(W)-\frac12 T(\Ws)+CP+C\cS(W)$, and rearranging yields $T(\Ws)\le C(\cS(W)+j)$.
+\end{proof}
+
+Our third consequence shows that in an almost optimal state, points with very different densities are only weakly coupled through the kernel $W(x)\cdot W(y)$. We capture this \emph{far coupling} by integrating $\theta(x)(W(x)\cdot W(y))^2$ over all pairs with $\theta(x)\ge 2\theta(y)$. The proof rotates $W$ by a density-dependent phase $\tau(x)=\beta\log\rho(x)$ and applies Proposition~\ref{prop:slack} to the rotated state.
+
+\begin{proposition}[Far coupling]\label{prop:far}
+Let $W$ be a state with $T(W)<\infty$, and set $j=j(W)$. Then
+\[
+ \Far(W):=\iint_{\{\theta(x)\ge 2\theta(y)\}}\theta(x)\,(W(x)\cdot W(y))^2\dd x\dd y\le C\bigl((jB)^{1/2}+j\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For $\beta>0$, define $\tau(x)=\beta\log\rho(x)$ where $\rho(x)>0$ and $\tau(x)=0$ elsewhere, and form the rotated field $W_\beta=(\cos\tau\,W,\sin\tau\,W)$ taking values in $\R^{2n}$. Then $\abs{W_\beta}^2=\rho$ everywhere, and $G_{W_\beta}\le 1$ because
+\[
+ (b\cdot\cos\tau\,W+b'\cdot\sin\tau\,W)^2\le(b\cdot W)^2+(b'\cdot W)^2
+\]
+for all $b,b'\in\R^n$. To bound the kinetic energy of $W_\beta$, take two points with $h>0$ and $h'>0$. Using $1-\cos(\tau-\tau')\le\frac12(\tau-\tau')^2=2\beta^2(\log(h/h'))^2$ together with the elementary inequality $(\log r)^2\le(r-1)^2/r$ for $r>0$, we obtain
+\begin{align*}
+ \abs{W_\beta-W_\beta'}^2&=\abs{W-W'}^2+2(1-\cos(\tau-\tau'))\,W\cdot W'\\
+ &\le\abs{W-W'}^2+4\beta^2 hh'\Bigl(\log\frac{h}{h'}\Bigr)^2\le\abs{W-W'}^2+4\beta^2(h-h')^2 .
+\end{align*}
+If $h=0$ or $h'=0$, then $\abs{W_\beta-W_\beta'}=\abs{W-W'}$. Integrating via \eqref{eq:quot} shows that $W_\beta$ is a state with $T(W_\beta)\le T(W)+4\beta^2 P$, and hence $j(W_\beta)\le j+4\beta^2 P\le(1+4\beta^2)j$.
+
+We now compute the slack density of $W_\beta$ using \eqref{eq:slackdens}. Since $W_\beta(x)\cdot W_\beta(y)=\cos(\tau(x)-\tau(y))\,W(x)\cdot W(y)$ and $\int(W(x)\cdot W(y))^2\dd y\le\rho(x)$, we obtain
+\begin{align*}
+ \abs{\Ws_\beta(x)}^2&=\rho(x)-\int\cos^2(\tau(x)-\tau(y))(W(x)\cdot W(y))^2\dd y\\
+ &\ge\int\sin^2\Bigl(\beta\log\frac{\rho(x)}{\rho(y)}\Bigr)(W(x)\cdot W(y))^2\dd y .
+\end{align*}
+Multiply this inequality by $\theta(x)$, integrate over $x\in\R^d$, and apply Proposition~\ref{prop:slack} to $W_\beta$. Averaging the resulting bound over $\beta\in[\beta_0,2\beta_0]$ with $\beta_0=4/(d\log 2)$ keeps the right-hand side bounded by $C((jB)^{1/2}+j)$. Whenever $\theta(x)\ge 2\theta(y)$, the number $r=\log(\rho(x)/\rho(y))$ satisfies $r\ge\frac{d}{2}\log 2=2/\beta_0$, so the average of $\sin^2(\beta r)$ over $[\beta_0,2\beta_0]$ is
+\[
+ \frac{1}{\beta_0}\int_{\beta_0}^{2\beta_0}\sin^2(\beta r)\dd\beta=\frac12-\frac{\sin(4\beta_0 r)-\sin(2\beta_0 r)}{4\beta_0 r}\ge\frac12-\frac{1}{2\beta_0 r}\ge\frac14 .
+\]
+Restricting the double integral to $\{\theta(x)\ge 2\theta(y)\}$ yields the claimed bound on $\Far(W)$.
+\end{proof}
+
+\subsection{The first state}
+
+To start the rounding argument in the following sections, we need an initial state $W_0$ whose kinetic energy is within $CJ$ of $B$, yet whose total slack $V(W_0)$ is large enough to make the rounding errors small. We obtain $W_0$ by combining two mixed states with slightly shifted densities $(1\pm a)\rho$.
+
+\begin{lemma}\label{lem:start}
+Let $N\ge 3$. There is a state $W_0$ with $T(W_0)\le B+CJ$ and $V(W_0)\ge\frac12 N^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+Since $N\ge 3$, we have $a^2=N^{-2/3}\le\frac12$. Applying Lemma~\ref{lem:mixed}(ii) with $\vartheta=1-a^2$ and $\tau=a^2$ produces two fields $Y_+$ and $Y_-$ with densities $(1+a)\rho$ and $(1-a)\rho$, respectively, and Gram matrices $G_{Y_\pm}\le 1$. Set $W_0=(Y_+,Y_-)/\sqrt{2}$. This field has density $\rho$ and satisfies $G_{W_0}\le 1$, because
+\[
+ \frac12\int(b\cdot Y_++b'\cdot Y_-)^2\dd x\le\frac12(\abs{b}+\abs{b'})^2\le\abs{b}^2+\abs{b'}^2
+\]
+for all vectors $b$ and $b'$. Thus $W_0$ is a state.
+
+To bound the kinetic energy of $W_0$, note that $(1+a)^p+(1-a)^p\le 2+2a^2$ for $1\le p\le 2$, and that $(1-a^2)^{-2/d}\le(1-a^2)^{-1}\le 1+2a^2$ since $a^2\le\frac12$. Combining these with the energy bounds from Lemma~\ref{lem:mixed}(ii) gives
+\[
+ T(W_0)=\frac12\bigl(T(Y_+)+T(Y_-)\bigr)\le(1+2a^2)(1+a^2)B+CP\le B+CJ .
+\]
+
+To bound the total slack $V(W_0)$ from below, write $E=\int Y_+Y_-^T\dd x$ for the cross-Gram matrix between $Y_+$ and $Y_-$. By Bessel's inequality~\eqref{eq:bessel} applied to each component of $Y_-$ against $Y_+$, we have $\abs{E}^2\le\int\abs{Y_-}^2\dd x=(1-a)N$. Expanding $\Tr G_{W_0}^2$ in blocks and using $\Tr G_{Y_\pm}^2\le\Tr G_{Y_\pm}=(1\pm a)N$, we obtain
+\[
+ \Tr G_{W_0}^2=\tfrac14\bigl(\Tr G_{Y_+}^2+2\abs{E}^2+\Tr G_{Y_-}^2\bigr)\le\tfrac{N}{4}\bigl((1+a)+2(1-a)+(1-a)\bigr)=N-\tfrac12 aN .
+\]
+Therefore $V(W_0)=N-\Tr G_{W_0}^2\ge\frac12 aN=\frac12 N^{2/3}$.
+\end{proof}

@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bigabs}[1]{\bigl\lvert#1\bigr\rvert}
+\newcommand{\Bigabs}[1]{\Bigl\lvert#1\Bigr\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\bignorm}[1]{\bigl\lVert#1\bigr\rVert}
+\newcommand{\Bignorm}[1]{\Bigl\lVert#1\Bigr\rVert}
+\newcommand{\cTF}{c_{\mathrm{TF}}}
+\newcommand{\TS}{T_{\mathrm S}}
+\newcommand{\Ws}{{W^{\mathrm s}}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\bE}{\mathbb E}
+\newcommand{\bP}{\mathbb P}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Far}{Far}
+\DeclareMathOperator{\dv}{div}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{theoremM}{Theorem M}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=1pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1pt,topsep=3pt}
+
+\title{A uniform semiclassical bound for the kinetic energy of Slater determinants with a prescribed density}
+\author{Sequency Labs}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-preliminaries}
+\input{sections/03-slack}
+\input{sections/04-rounding}
+\input{sections/05-round}
+\input{sections/06-correction}
+\input{sections/07-end}
+\input{sections/08-leading}
+\input{sections/09-lean}
+
+\input{sections/references}
+
+\end{document}
