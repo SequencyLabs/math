@@ -6,7 +6,6 @@ As part of our work on making verifiers for molecular chemistry, our human resea
 
 ## Navigating the collection
 
-- Use the [catalogue](CONTENTS.md) to browse results and their verification status.
 - The [`lean/`](lean/README.md) directory contains self-contained Lean 4 formalizations verified against Mathlib.
 
 ## Methodology
