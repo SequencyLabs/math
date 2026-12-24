@@ -1,0 +1,560 @@
+\section{A crystal of parallel rods}\label{sec:fr}
+
+In this section we prove Theorem~\ref{thm:fr-rods}. Throughout, $d\in\{2,3\}$, the lattice period is $\Lambda=6$, and $\rho$ is the periodic density \eqref{eq:fr-rho}. All energies, traces, and spatial integrals are taken per fundamental cell $Q=[0,6)^d$, and $\Phi^t$ denotes the Hamiltonian flow of $H(x,p)=\abs p^2-W(x)$. The Thomas--Fermi potential $W=(\rho/L_0)^{2/d}$ is a scalar multiple of $w$:
+\begin{equation}\label{eq:fr-W}
+ W(x)=4\pi\alpha\,w(x_1,x_2)\quad(d=2),\qquad W(x)=(6\pi^2\alpha)^{2/3}\,w(x_1,x_2)\quad(d=3).
+\end{equation}
+By the scaling relation \eqref{eq:fg-RN}, the two inequalities in Theorem~\ref{thm:fr-rods} are equivalent to
+\begin{align}
+ \limsup_{h\to0}\,h^{-7/2}\Bigl(T_h(\rho)-B(\rho)-\frac{h^2}9P(\rho)\Bigr)&>0\qquad(d=3),\label{eq:fr-three}\\
+ \limsup_{h\to0}\,h^{-3}\bigl(T_h(\rho)-B(\rho)\bigr)&>0\qquad(d=2).\label{eq:fr-two}
+\end{align}
+
+\subsection{Idea of the proof}\label{sec:fr-idea}
+
+\paragraph{Duality.}
+For any trial potential, the sum of the negative eigenvalues of the associated Schr\"odinger operator gives a lower bound on $T_h(\rho)$. We probe the crystal with the one-parameter family of potentials $(1+2hs)W$ for $\abs s\le h^{-1/2}$. The key point is that the rescaled operator $h^{-1}(-h^2\Delta-(1+2hs)W)=H/h-2sW$ depends \emph{linearly} on $s$. When we apply duality to this operator, we obtain a lower bound on $T_{h'}(\rho)$ at the shifted parameter $h'=h(1+2hs)^{-1/2}$ (Proposition~\ref{prop:fr-duality}), where $1/h'=1/h+s+O(hs^2)$. In other words, varying $s$ is essentially shifting $1/h$, so averages over $s$ act as averages over $1/h$. Let $\mathsf D(h,s)$ denote the discrepancy between $h^{d+1}\Tr(H/h-2sW)_-$ and its semiclassical prediction. If the theorem failed, then $\mathsf D(h,s)\ge-\epsilon h^{2+d/2}$ would hold for all small $h$ and all $\abs s\le h^{-1/2}$.
+
+\paragraph{Averages over \texorpdfstring{$s$}{s}.}
+Averaging over $s$ against a band-limited weight acts as an exact frequency filter: as a function of $s$, the unitary group $\ee^{\ii t(H/h-2sW)}$ carries frequencies strictly inside the interval $[-2t\max W,-2t\min W]$. In a narrow-band mean over $s$, only short times $t$ survive, and for short times the semiclassical trace expansion holds. As a result, the mean of $\mathsf D$ is $O(h^4)$, which is negligible compared to $h^{2+d/2}$. Combined with the one-sided lower bound $\mathsf D(h,s)\ge-\epsilon h^{2+d/2}$, this forces every Fourier coefficient of $\mathsf D$ in $s$ to be at most $O(\epsilon h^{2+d/2})$. On the other hand, the Fourier coefficient at frequency $\act$ isolates precisely the closed classical orbits of action $\act$. Choosing $\act$ to be the minimal closed-orbit action---realized by the circular orbits around the rods---we show that this Fourier coefficient has size $h^{2+d/2}$, giving a contradiction.
+
+\subsection{Reduction to two estimates}\label{sec:fr-reduction}
+
+\subsubsection{The second-order term for \texorpdfstring{$d=3$}{d=3}}
+We first verify that the second-order term in Theorem~\ref{thm:fr-rods}(a) is exact. For $d=3$, the potential $W$ is independent of $x_3$, so the momentum $p_3$ is conserved and $\dot x_3=2p_3$. Any closed orbit must therefore satisfy $p_3=0$. On the subset $\{p_3=0\}\cap\Sigma$ we have $p_1^2+p_2^2=W>0$, so the differentials $\dif H$ and $\dif p_3$ are linearly independent there; hence $\{p_3=0\}\cap\Sigma$ is a smooth hypersurface of measure $0$ in $\Sigma$. By Proposition~\ref{prop:ff-second}, the closed orbits have measure $0$ and the second-order term is correct. In addition, an expansion with a term $c\,N^{-1/3}$ as in the last claim of Theorem~\ref{thm:fr-rods}(a) would force $\mathcal R_h(\rho)=O(h^4)=o(h^{7/2})$, contradicting \eqref{eq:fr-three}. It therefore suffices to prove \eqref{eq:fr-three} and \eqref{eq:fr-two}, which combine into
+\begin{equation}\label{eq:fr-goal}
+ \limsup_{h\to0}h^{-\nu}\,\mathcal R_h(\rho)>0,\qquad \nu=2+\frac d2\in\bigl\{3,\tfrac72\bigr\}.
+\end{equation}
+
+By the scaling relation \eqref{eq:ff-scaling}, it is enough to establish \eqref{eq:fr-goal} for a single value of $\alpha$. We fix $\alpha=L_0$. \emph{From now on,}
+\[
+ W(x)=w(x_1,x_2),\qquad \rho=L_0W^{d/2},\qquad 1\le W<3.
+\]
+
+\subsubsection{The potentials \texorpdfstring{$(1+2hs)W$}{(1+2hs)W}}
+We abuse notation slightly and write $H$ both for the classical symbol $\abs p^2-W$ and for the quantum operator $-h^2\Delta-W$ on $L^2(\R^d)$. For $s\in\R$, define
+\begin{equation}\label{eq:fr-Ks}
+ a=a_{h,s}=1+2hs,\qquad K_s=\frac Hh-2sW=\frac1h\bigl(-h^2\Delta-aW\bigr).
+\end{equation}
+Whenever we consider $\abs s\le h^{-1/2}$, we assume $0<h\le\frac1{16}$. Then $\abs{2hs}\le2\sqrt h\le\frac12$, so $\frac12\le a\le\frac32$. Using the function $\mathfrak e$ from \eqref{eq:ff-e}, we set
+\begin{equation}\label{eq:fr-D}
+ \mathsf D(h,s)=h^{d+1}\Tr(K_s)_--a^{1+d/2}\int\mathfrak e(W)\dd x+h^2a^{d/2}\bd P(\rho).
+\end{equation}
+The map $s\mapsto\Tr(K_s)_-=\sup\{-\Tr K_s\gamma:0\le\gamma\le1\}$ is convex and finite, hence continuous.
+
+Our first step relates $\mathsf D(h,s)$ to the kinetic-energy remainder $\mathcal R_{ha^{-1/2}}(\rho)$ via Legendre duality.
+
+\begin{proposition}[Duality]\label{prop:fr-duality}
+For $\abs s\le h^{-1/2}$ we have $a^{1+d/2}\,\mathcal R_{ha^{-1/2}}(\rho)\ge-\mathsf D(h,s)$.
+\end{proposition}
+\begin{proof}
+Set $h'=ha^{-1/2}$, and let $0\le\gamma\le1$ be a periodic operator with finite kinetic energy and density $h'^d\diag\gamma=\rho$. Because $h^d=a^{d/2}h'^d$ and $\Tr K_s\gamma\ge-\Tr(K_s)_-$, we have
+\[
+ a^{1+d/2}\,h'^d\Tr(-h'^2\Delta)\gamma=h^d\Tr(-h^2\Delta)\gamma=\int aW\,h^d\diag\gamma\dd x+h^{d+1}\Tr K_s\gamma,
+\]
+which is bounded below by $a^{1+d/2}\int W\rho\dd x-h^{d+1}\Tr(K_s)_-$. Taking the infimum over all admissible $\gamma$ places $a^{1+d/2}T_{h'}(\rho)$ on the left-hand side. Using the identities $\int W\rho=B(\rho)+\int\mathfrak e(W)$ and $a^{1+d/2}h'^2=a^{d/2}h^2$, we subtract $a^{1+d/2}\{B(\rho)+h'^2\bd P(\rho)\}$ from both sides to obtain the claim.
+\end{proof}
+
+\subsubsection{Two estimates, and the end of the proof}
+To average over $s$ cleanly, we define a \emph{kernel of band $\delta>0$} to be an even Schwartz function $\kappa\ge0$ on $\R$ with $\int\kappa=1$ and $\hat\kappa(t)=0$ for $\abs t\ge\delta$, where $\hat\kappa(t)=\int\kappa(s)\ee^{-\ii ts}\dd s$. Such kernels exist for every $\delta>0$: take a suitable scalar multiple of $\abs{\hat\eta}^2$ for any nonzero real even function $\eta\in C_c^\infty((-\frac\delta2,\frac\delta2))$.
+
+The proof of \eqref{eq:fr-goal} reduces to two estimates on $\mathsf D(h,s)$: its narrow-band mean is $O(h^4)$, whereas its Fourier coefficient at the minimal circular-orbit action $\act$ is at least of order $h^{2+d/2}$.
+
+\begin{proposition}[The mean]\label{prop:fr-mean}
+There is $\delta_0>0$ such that for every kernel $\kappa$ of band $\le\delta_0$, with a constant $A=A(\kappa)$ and for small $h$,
+\[
+ \Bigabs{\int_{\abs s\le h^{-1/2}}\kappa(s)\,\mathsf D(h,s)\dd s}\le A\,h^4.
+\]
+\end{proposition}
+
+\begin{proposition}[One Fourier coefficient]\label{prop:fr-fourier}
+There are $\act>0$ and $\delta_1>0$ such that for every kernel $\kappa$ of band $\le\delta_1$ there is $c>0$ with
+\[
+ \Bigabs{\int_{\abs s\le h^{-1/2}}\kappa(s)\,\ee^{\ii\act s}\,\mathsf D(h,s)\dd s}\ge c\,h^{2+d/2}\qquad\text{for all small }h.
+\]
+\end{proposition}
+
+Here $\act$ is the action of the circular orbits around the rods (Section~\ref{sec:fr-orbits}). We prove Proposition~\ref{prop:fr-mean} in Section~\ref{sec:fr-filter} and Proposition~\ref{prop:fr-fourier} in Section~\ref{sec:fr-trace}. With these two propositions in hand, \eqref{eq:fr-goal} follows immediately.
+
+\begin{proof}[Proof of \eqref{eq:fr-goal}, given the two propositions]
+Choose a kernel $\kappa$ of band $\min(\delta_0,\delta_1)$. Suppose for contradiction that $\limsup_{h\to0}h^{-\nu}\mathcal R_h(\rho)\le0$, and fix $\epsilon>0$. For small $h$ and $\abs s\le h^{-1/2}$ we have $ha^{-1/2}\le2h$, so $\mathcal R_{ha^{-1/2}}(\rho)\le\epsilon(2h)^\nu$. Proposition~\ref{prop:fr-duality} then gives $\mathsf D(h,s)\ge-\eta$ with $\eta=C\epsilon h^\nu$ for a constant $C=C(d)$, which implies $\abs{\mathsf D(h,s)}\le\mathsf D(h,s)+2\eta$. Since $\int\kappa=1$, Proposition~\ref{prop:fr-mean} yields
+\[
+ \Bigabs{\int_{\abs s\le h^{-1/2}}\kappa\,\ee^{\ii\act s}\mathsf D\dd s}\le\int_{\abs s\le h^{-1/2}}\kappa\,\abs{\mathsf D}\dd s\le A\,h^4+2C\epsilon\,h^\nu.
+\]
+By Proposition~\ref{prop:fr-fourier}, the left-hand side is at least $ch^\nu$. Because $\nu<4$, choosing $\epsilon$ with $2C\epsilon<c$ and sending $h\to0$ gives a contradiction.
+\end{proof}
+
+\subsection{Averages over \texorpdfstring{$s$}{s}}\label{sec:fr-filter}
+
+\subsubsection{The filter}
+We begin with the exact filtering mechanism for operator exponentials that depend linearly on $s$. The idea is simple: because each $Y_j$ is bounded between $\alpha_j$ and $\beta_j$, shifting $s$ into the complex plane causes $\ee^{\ii t_j(K_j-sY_j)}$ to decay exponentially at a rate controlled by $t_j[\alpha_j,\beta_j]$, so a band-limited weight whose frequency support misses the sum of these intervals integrates to zero.
+
+\begin{lemma}[Exact filter]\label{lem:fr-filter}
+Let $\phi\in C_c^\infty(\R)$ have its support in $[b_-,b_+]$, and let $\Psi(z)=\int\phi(t)\ee^{\ii tz}\dd t$. On a Hilbert space let $K_1,\dots,K_n$ be self-adjoint, and let $Y_1,\dots,Y_n$ be bounded and self-adjoint with $\alpha_j\le Y_j\le\beta_j$. Let $t_1,\dots,t_n\in\R$, and let $I$ be the sum of the intervals $t_j[\alpha_j,\beta_j]$. If $I\cap[b_-,b_+]=\emptyset$, then for all vectors $u,v$
+\[
+ \int_\R\Psi(s)\,\bigip u{\ee^{\ii t_1(K_1-sY_1)}\cdots\ee^{\ii t_n(K_n-sY_n)}v}\dd s=0.
+\]
+\end{lemma}
+\begin{proof}
+Whenever $t_j<0$, we replace $t_j$, $K_j$, and $Y_j$ by $-t_j$, $-K_j$, and $-Y_j$, leaving both the operators and $I$ unchanged; thus we may assume $t_j\ge0$ for all $j$. If $\max I<b_-$, we replace $s$, $Y_j$, and $\phi(t)$ by $-s$, $-Y_j$, and $\phi(-t)$. We may therefore assume that $\min I=\sum_jt_j\alpha_j>b_+$.
+
+Because each $Y_j$ is bounded, $V_j(z)=\ee^{\ii t_j(K_j-zY_j)}$ is defined for all $z\in\C$ and entire in $z$. Write $z=x-\ii\sigma$ with $\sigma\ge0$. For $v$ in the domain of $K_j$, the curve $\psi(t)=\ee^{\ii t(K_j-zY_j)}v$ solves $\psi'=\ii(K_j-xY_j)\psi-\sigma Y_j\psi$, so
+\[
+ \frac{\mathrm d}{\mathrm dt}\norm\psi^2=-2\sigma\ip\psi{Y_j\psi}\le-2\sigma\alpha_j\norm\psi^2,
+\]
+and hence $\norm{V_j(x-\ii\sigma)}\le\ee^{-\sigma t_j\alpha_j}$. Two integrations by parts in the definition of $\Psi$ give $\abs{\Psi(x-\ii\sigma)}\le C\ee^{b_+\sigma}(1+x^2)^{-1}$. On the shifted line $\R-\ii\sigma$, the integrand is therefore bounded by
+\[
+ C\,\norm u\norm v\,\ee^{-\sigma(\min I-b_+)}(1+x^2)^{-1}.
+\]
+By Cauchy's theorem, the integral over $\R$ equals the integral over $\R-\ii\sigma$. Letting $\sigma\to\infty$ finishes the proof.
+\end{proof}
+
+Next, we translate statements about the unitary group $\ee^{\ii tK_s}$ into statements about the negative part $(K_s)_-$. Part~(a) shows that after subtracting a smooth short-time cutoff $g_*(K_s)$, the average vanishes whenever $\Omega(t)$ is supported inside $[-t_1,t_1]$; part~(b) expresses the average of $(K_s)_-$ directly in terms of $\Omega$ when $\Omega$ vanishes near $t=0$.
+
+\begin{lemma}[Negative parts]\label{lem:fr-negative}
+Let $K$ be self-adjoint, let $Y$ be bounded and self-adjoint, $K_s=K-2sY$, and let $u$ be in the domain of $K$. Let $\Psi$ be as in Lemma~\ref{lem:fr-filter}, and $\Omega(t)=\int\Psi(s)\ip u{\ee^{\ii tK_s}u}\dd s$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Let $\kappa_*$ be a real even Schwartz function with $\hat\kappa_*\in C_c^\infty(\R)$, let $g_*(\eps)=\int_\eps^\infty\kappa_*$ and $f(\eps)=(\eps)_-+\eps\,g_*(\eps)$. If for some $t_1>0$ we have $\hat\kappa_*(t)=1$ for $\abs t\le t_1$ and $\Omega(t)=0$ for $\abs t\ge t_1$, then $\int\Psi(s)\ip u{f(K_s)u}\dd s=0$.
+\item If $\Omega=0$ in a neighborhood of $0$, then $\displaystyle\int\Psi(s)\ip u{(K_s)_-u}\dd s=-\frac1{2\pi}\int_\R\frac{\Omega(t)}{t^2}\dd t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $f(\eps)=\eps q(\eps)$ with $q=g_*-\ind_{(-\infty,0)}$. The function $q$ is rapidly decreasing, and its distributional derivative $q'$ is the Dirac measure at $0$ minus $\kappa_*$. Hence $\hat q(t)=(1-\hat\kappa_*(t))/(\ii t)$, and differentiating in frequency yields
+\[
+ \hat f(t)=\ii\,\hat q\,'(t)=\frac{\mathrm d}{\mathrm dt}\,\frac{1-\hat\kappa_*(t)}t.
+\]
+This function is continuous, vanishes for $\abs t\le t_1$, and equals $-t^{-2}$ for large $\abs t$. In particular, $\hat f$ is integrable, so $f(K_s)=\frac1{2\pi}\int\hat f(t)\ee^{\ii tK_s}\dd t$ and $\int\Psi(s)\ip u{f(K_s)u}\dd s=\frac1{2\pi}\int\hat f\,\Omega\dd t=0$.
+
+(b) For every $\eps\in\R$ we have $\int_\R t^{-2}(1-\cos t\eps)\dd t=\pi\abs\eps$, and therefore
+\[
+ (\eps)_-=-\frac\eps2+\frac1{2\pi}\int_\R\frac{1-\cos t\eps}{t^2}\dd t.
+\]
+Substitute $K_s$ for $\eps$, take the inner product with $u$, multiply by $\Psi(s)$, and integrate over $s$. Because $u$ lies in the domain of $K$ and $\Psi$ is rapidly decreasing, all integrals converge absolutely. The linear term gives $\frac\ii2\Omega'(0)=0$, while the integral term gives $\frac1{2\pi}\int t^{-2}\{\Omega(0)-\frac12\Omega(t)-\frac12\Omega(-t)\}\dd t$, which simplifies to the stated formula since $\Omega(0)=0$.
+\end{proof}
+
+\subsubsection{Packets and traces}\label{sec:fr-packets-def}
+To pass from individual matrix elements to per-cell traces, we use standard Gaussian wave packets. For $z\in\R^{2d}$, let $\mathsf U_z$ be the unitary operator \eqref{eq:ff-U}, and set $\varphi(y)=\pi^{-d/4}\ee^{-\abs y^2/2}$ and $\varphi_z=\mathsf U_z\varphi$. The resolution of the identity $(2\pi h)^{-d}\int\ket{\varphi_z}\bra{\varphi_z}\dd z=1$ implies that for any operator $X\ge0$ commuting with translations by $6\Z^d$,
+\begin{equation}\label{eq:fr-trace}
+ \Tr X=(2\pi h)^{-d}\int_{Q\times\R^d}\ip{\varphi_z}{X\varphi_z}\dd z.
+\end{equation}
+By linearity, \eqref{eq:fr-trace} remains valid for $X=f(K_s)$ with a complex-valued function $f$ whenever $\Tr\abs{f(K_s)}<\infty$, in which case the integral converges absolutely.
+
+We also need a crude polynomial bound in $h^{-1}$ and $\abs s$ so that we can freely truncate integrals over $\abs s>h^{-1/2}$ at an $O(h^\infty)$ cost. \emph{Let $m>\frac d2$ and $\abs{f(\eps)}\le(1+\abs\eps)(1+(\eps)_+)^{-m-1}$, where $(\eps)_+=\max(\eps,0)$. Then}
+\begin{equation}\label{eq:fr-crude}
+ h^d\Tr\abs{f(K_s)}\le A_m\,h^{-m-1}(1+\abs s)^{m+1}\qquad\text{for }0<h\le1,\ s\in\R.
+\end{equation}
+To see why, note that $K_s\ge-\lambda$ with $\lambda=3(h^{-1}+2\abs s)$, and $\abs{f(\eps)}\le(1+\lambda)^{m+1}(1+\lambda+\eps)^{-m}$ for all $\eps\ge-\lambda$. Since $1+\lambda+K_s\ge1-h^2\Delta$, the min-max principle in each Bloch fiber yields
+\[
+ \Tr(1+\lambda+K_s)^{-m}\le\Tr(1-h^2\Delta)^{-m}=(2\pi h)^{-d}\,6^d\int(1+\abs p^2)^{-m}\dd p.
+\]
+This bound applies to $f(\eps)=(\eps)_-$ and, up to a constant factor, to every Schwartz function as well as to the function $f$ of Lemma~\ref{lem:fr-negative}(a). Because every kernel $\kappa$ is rapidly decreasing, \eqref{eq:fr-crude} ensures that all integrals over $\abs s>h^{-1/2}$ of $\kappa(s)$ against such a trace are $O(h^\infty)$ (that is, $O(h^M)$ for every $M$).
+
+\subsubsection{Proof of Proposition~\ref{prop:fr-mean}}
+We split $(K_s)_-$ into a smooth short-time piece $-K_sg_*(K_s)$, whose trace is governed by Proposition~\ref{prop:ff-short}, and a remainder $f(K_s)$, whose band-limited average vanishes identically by Lemma~\ref{lem:fr-negative}(a).
+
+\emph{The smooth part.} The potentials $aW$ with $\frac12\le a\le\frac32$ form a single uniform class $\cV$ as in Proposition~\ref{prop:ff-short}. Let $t_0>0$ be the threshold \eqref{eq:ff-t0} for this class. Pick a real even function $\hat\kappa_*\in C_c^\infty((-t_0,t_0))$ with $\hat\kappa_*=1$ on $[-\frac{t_0}2,\frac{t_0}2]$, and define $\kappa_*$, $g_*$, and $f$ as in Lemma~\ref{lem:fr-negative}(a). Then $\int\kappa_*=1$ and $\int s^2\kappa_*(s)\dd s=-\hat\kappa_*''(0)=0$. Applying Proposition~\ref{prop:ff-short} to $aW$ for $\abs s\le h^{-1/2}$ gives
+\begin{equation}\label{eq:fr-smooth}
+ h^{d+1}\Tr K_sg_*(K_s)=-a^{1+d/2}\int\mathfrak e(W)\dd x+h^2a^{d/2}\,\bd P(\rho)+O(h^4),
+\end{equation}
+uniformly in $s$; here we used $\mathfrak e(aW)=a^{1+d/2}\mathfrak e(W)$ and the fact that the density $L_0(aW)^{d/2}=a^{d/2}\rho$ has gradient term $a^{d/2}P(\rho)$. It is essential that no $h^3$ term appears in \eqref{eq:fr-smooth}, since $h^3$ and $h^{7/2}$ are the orders we are probing. The absence of $h^3$ is a parity effect: each power of $h$ in the short-time expansion flips the parity in the momentum $p$, and odd functions of $p$ integrate to $0$. Comparing \eqref{eq:fr-smooth} with \eqref{eq:fr-D}, we find that $\mathsf D(h,s)=h^{d+1}\Tr f(K_s)+O(h^4)$ uniformly for $\abs s\le h^{-1/2}$.
+
+\emph{The mean of $f(K_s)$.} Set $\delta_0=t_0$ and let $\kappa$ be a kernel of band $\delta\le\delta_0$. Apply Lemma~\ref{lem:fr-negative} with $K=H/h$ and $Y=W$, taking $\Psi=\kappa$ and $u=\varphi_z$. Then $\phi=\hat\kappa/(2\pi)$ is supported in $[-\delta,\delta]$. Because $1\le W\le3$, Lemma~\ref{lem:fr-filter} implies that $\Omega(t)=0$ whenever $2\abs t>\delta$, hence for all $\abs t>t_1=\frac{t_0}2$, and also at $\abs t=t_1$ by continuity. Lemma~\ref{lem:fr-negative}(a) therefore gives $\int_\R\kappa(s)\ip{\varphi_z}{f(K_s)\varphi_z}\dd s=0$ for every $z$. By \eqref{eq:fr-trace} and \eqref{eq:fr-crude}, we may integrate over $z\in Q\times\R^d$ to obtain $\int_\R\kappa(s)\Tr f(K_s)\dd s=0$. Truncating the tail $\abs s>h^{-1/2}$ introduces only an $O(h^\infty)$ error, so $\int_{\abs s\le h^{-1/2}}\kappa\,\mathsf D\dd s=O(h^4)$. \qed
+
+\subsection{Wave packets}\label{sec:fr-packets}
+
+\subsubsection{Three estimates}
+Recall the seminorms $\norm u_{(k)}$ from \eqref{eq:ff-norms}. In this subsection, $\mathcal U$ denotes a family of real functions $U\in C^\infty(\R^d)$ satisfying $\sup_{U\in\mathcal U}\norm{\partial^\alpha U}_\infty<\infty$ for every multi-index $\alpha$. We write $H_U$ both for $\abs p^2-U(x)$ and for $-h^2\Delta-U$, and $\Phi_U^t$ for its classical flow. \emph{All constants depend on $\mathcal U$, but not on $U\in\mathcal U$, $h\in(0,1]$, or the phase-space point $z$, unless explicitly stated.} In particular, the family of potentials $aW$ with $\abs s\le h^{-1/2}$ belongs to such a class $\mathcal U$.
+
+The next lemma records the three standard wave-packet facts we need: packets track the classical flow over $O(1)$ times, packets separated on the $\sqrt h$ scale have rapidly decaying overlap, and time-averaged diagonal matrix elements decay rapidly off the energy shell $H_U=0$.
+
+\begin{lemma}\label{lem:fr-packets}
+Let $k,n\in\N_0$ and $M>0$, and let $u,v$ be Schwartz functions on $\R^d$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For $\abs t\le M$ we have $\ee^{-\ii tH_U/h}\,\mathsf U_zu=\mathsf U_{\Phi_U^t(z)}u_t$ with a Schwartz function $u_t$ and $\norm{u_t}_{(k)}\le A_{k,M}\norm u_{(k)}$.
+\item The overlap between two packets satisfies
+\[
+ \abs{\ip{\mathsf U_zu}{\mathsf U_{z'}v}}\le A_k\Bigl(1+\frac{\abs{z-z'}}{\sqrt h}\Bigr)^{-k}\norm u_{(k)}\norm v_{(k)}.
+\]
+\item Let $\chi\in C_c^\infty(\R)$ with $\supp\chi\subset J\subset[-M,M]$, $J$ closed. With $z=(q,\xi)$ and $A=A(k,n,M,\chi)$,
+\[
+ \Bigabs{\int\chi(t)\ip{\varphi_z}{\ee^{-\ii tH_U/h}\varphi_z}\dd t}\le A\,(1+\abs\xi)^n\Bigl(1+\frac{\abs{H_U(z)}}{\sqrt h}\Bigr)^{-n}\int_J\Bigl(1+\frac{\abs{\Phi_U^t(z)-z}}{\sqrt h}\Bigr)^{-k}\dd t.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) This is Lemma~\ref{lem:ff-orbit}(a) with $V=0$; in the notation used there, $u_t=\ee^{\ii\delta_t/h}K_h(t)u$.
+
+(b) Write $z=(q,\xi)$ and $z'=(q',\xi')$. From the intertwining relation $h^{-1/2}(x_j-q_j)\mathsf U_z=\mathsf U_zy_j$, we obtain
+\[
+ \frac{q'_j-q_j}{\sqrt h}\,\ip{\mathsf U_zu}{\mathsf U_{z'}v}=\ip{\mathsf U_zy_ju}{\mathsf U_{z'}v}-\ip{\mathsf U_zu}{\mathsf U_{z'}y_jv}.
+\]
+The analogous identity holds for $\xi'_j-\xi_j$ using $h^{-1/2}(-\ii h\partial_j-\xi_j)\mathsf U_z=\mathsf U_z(-\ii\partial_j)$. Iterating these relations $k$ times gives the stated bound.
+
+(c) Set $E=H_U(z)$. From the definition of $\mathsf U_z$, we have $(H_U-E)\mathsf U_z=\sqrt h\,\mathsf U_z(L_z+\sqrt hR)$ with $L_z=-2\ii\xi\cdot\nabla_y-\nabla U(q)\cdot y$ and $R=-\Delta_y-w_h(0,y)$, where $w_h$ is defined in \eqref{eq:ff-wh}. Applying this $j$ times gives $(H_U-E)^j\varphi_z=h^{j/2}\,\mathsf U_zv_j$ with $\norm{v_j}_{(k)}\le A(1+\abs\xi)^j$. Put $f_z(t)=\ip{\varphi_z}{\ee^{-\ii t(H_U-E)/h}\varphi_z}$. Parts~(a) and~(b) then yield
+\[
+ \abs{f_z^{(j)}(t)}\le A\,h^{-j/2}(1+\abs\xi)^j\Bigl(1+\frac{\abs{\Phi_U^t(z)-z}}{\sqrt h}\Bigr)^{-k}.
+\]
+Integrating by parts $n$ times gives
+\[
+ \Bigl(\frac{\ii E}h\Bigr)^n\int\chi(t)\,\ee^{-\ii tE/h}f_z(t)\dd t=\int\ee^{-\ii tE/h}(\chi f_z)^{(n)}(t)\dd t.
+\]
+Hence $\abs E^n$ times the integral in~(c) is at most $Ah^{n/2}(1+\abs\xi)^n\int_J(\dots)^{-k}\dd t$. Combining this with the case $n=0$ proves~(c).
+\end{proof}
+
+Because a wave packet stays localized within $O(\sqrt h)$ of its classical trajectory, modifying the potential outside a fixed neighborhood of the orbit affects the quantum evolution only by $O(h^\infty)$.
+
+\begin{lemma}[Only the potential near the orbit counts]\label{lem:fr-locality}
+Let $U,U'\in\mathcal U$, let $r_*>0$, and let $0\le t_*\le M$. Suppose that $U=U'$ on the ball of radius $r_*$ about the position of $\Phi_U^t(z)$, for all $t\in[0,t_*]$. Then for every $N\in\N$, with $A=A(N,M,r_*)$,
+\[
+ \bignorm{\ee^{-\ii t_*H_U/h}\,\mathsf U_zu-\ee^{-\ii t_*H_{U'}/h}\,\mathsf U_zu}\le A\,h^N\norm u_{(2N+2)}.
+\]
+\end{lemma}
+\begin{proof}
+By Duhamel's formula, the left-hand side is bounded by the integral
+\[
+ h^{-1}\int_0^{t_*}\norm{(U-U')\ee^{-\ii tH_U/h}\mathsf U_zu}\dd t.
+\]
+By Lemma~\ref{lem:fr-packets}(a), we have $\ee^{-\ii tH_U/h}\mathsf U_zu=\mathsf U_{\Phi^t_U(z)}u_t$. Since $U-U'$ vanishes on the ball of radius $r_*$ around the position of $\Phi_U^t(z)$, the integrand is at most
+\[
+ A\,\norm{\ind_{\{\abs y\ge r_*/\sqrt h\}}u_t}\le A\,\Bigl(\frac{\sqrt h}{r_*}\Bigr)^{2N+2}\norm{u_t}_{(2N+2)},
+\]
+which gives the desired $O(h^N)$ bound.
+\end{proof}
+
+\subsubsection{The local filter}
+Let $\Phi^t$ be the flow of $H=\abs p^2-W$ and $\Phi_s^t$ be the flow of $\abs p^2-(1+2hs)W$. For $\abs s\le h^{-1/2}$, the two forces differ by $\abs{2hs\nabla W}\le A\sqrt h$, so Gronwall's lemma gives
+\begin{equation}\label{eq:fr-gronwall}
+ \abs{\Phi_s^t(z)-\Phi^t(z)}\le A_M\sqrt h\qquad\text{for }\abs t\le M,\ \abs s\le h^{-1/2},\ z\in\R^{2d}.
+\end{equation}
+This estimate uses only the boundedness of the first and second derivatives of $W$, so it applies verbatim to the single-rod potential $W_1$ introduced in Section~\ref{sec:fr-orbits}, even though $W_1$ is not periodic in $x'$.
+
+Recall that Lemma~\ref{lem:fr-filter} restricts the $s$-frequencies of $s\mapsto\ee^{-\ii tK_s}$ only to the global range $2t[\min W,\max W]$. The next lemma sharpens this dramatically on a single wave packet: because the packet samples $W$ only along its classical trajectory, its $s$-frequency is localized at the action $\int_0^t2W(q_{t'})\dd t'$ up to an $O(h^\infty)$ error.
+
+\begin{lemma}[Local filter]\label{lem:fr-local}
+Let $\kappa$ be a kernel of band $\delta$, let $\delta'>\delta$ and $S'\in\R$, and let $M$ and $M'$ be positive. Let $z=(q,\xi)$ with $\abs\xi\le M'$, let $q_t$ be the position of $\Phi^t(z)$, and let $0\le t\le M$. If
+\begin{equation}\label{eq:fr-off}
+ \Bigabs{\int_0^t2W(q_{t'})\dd t'-S'}\ge\delta',
+\end{equation}
+then for every $N\in\N$, with a constant $A$ that does not depend on $z$, $t$, and $h$,
+\[
+ \Bigl\lVert\int_{\abs s\le h^{-1/2}}\kappa(s)\,\ee^{-\ii S's}\,\ee^{-\ii tK_s}\varphi_z\dd s\Bigr\rVert\le A\,h^N.
+\]
+\end{lemma}
+\begin{proof}
+The strategy is to break $[0,t]$ into short subintervals, freeze $W$ outside a small ball around each segment of the trajectory using Lemma~\ref{lem:fr-locality}, and then apply the exact filter Lemma~\ref{lem:fr-filter} to the resulting product.
+
+\emph{Step 1: potentials that are almost constant.} Fix $0<r_*\le1$ (to be chosen in Step~3). Pick $\vartheta\in C_c^\infty(\R^d)$ satisfying $0\le\vartheta\le1$, with $\vartheta=1$ for $\abs x\le2$ and $\vartheta=0$ for $\abs x\ge3$. For any $b\in\R^d$, define
+\[
+ W_b(x)=W(b)+\vartheta\Bigl(\frac{x-b}{r_*}\Bigr)\bigl(W(x)-W(b)\bigr).
+\]
+Then $W_b=W$ on the ball $\abs{x-b}\le2r_*$, and $\abs{W_b-W(b)}\le Ar_*$ everywhere with $A=3\sup\abs{\nabla W}$. All derivatives of $W_b$ are bounded by constants depending only on $r_*$.
+
+\emph{Step 2: splitting into short-time factors.} Along the trajectory, the speed $\abs{\dot q}=2\abs p$ is bounded by a constant depending only on $M'$. We can therefore choose an integer $n$, depending only on $r_*$, $M$, and $M'$, such that $\abs{q_{t'}-q_{jt/n}}\le\frac{r_*}2$ whenever $jt/n\le t'\le(j+1)t/n$ for $j=0,\dots,n-1$. Put $b_j=q_{jt/n}$ and $K_s^{(j)}=h^{-1}(-h^2\Delta-aW_{b_j})$. For $\abs s\le h^{-1/2}$ and small $h$, \eqref{eq:fr-gronwall} guarantees that the perturbed orbit $\Phi_s^{t'}(z)$ stays inside $\abs{x-b_j}\le r_*$ throughout the $j$-th subinterval, whereas $aW=aW_{b_j}$ on the larger ball $\abs{x-b_j}\le2r_*$. Applying Lemma~\ref{lem:fr-packets}(a) and Lemma~\ref{lem:fr-locality} $n$ times gives
+\[
+ \ee^{-\ii tK_s}\varphi_z=\ee^{-\ii\frac tnK_s^{(n-1)}}\cdots\ee^{-\ii\frac tnK_s^{(0)}}\varphi_z+O(h^N),
+\]
+uniformly for $\abs s\le h^{-1/2}$. (If $h$ is not small, the lemma is trivial.)
+
+\emph{Step 3: applying the exact filter.} The factored operator product is unitary for all $s\in\R$, so its integral against $\kappa(s)\ee^{-\ii S's}$ over the tail $\abs s>h^{-1/2}$ is $O(h^N)$. It remains to show that the integral over all of $\R$ vanishes. Apply Lemma~\ref{lem:fr-filter} with $K_j=h^{-1}(-h^2\Delta-W_{b_j})$, $Y_j=2W_{b_j}$, $t_j=-t/n$, and $\Psi(s)=\kappa(s)\ee^{-\ii S's}$, whose Fourier transform $\phi$ is supported in $[-S'-\delta,-S'+\delta]$. By Step~1 and our choice of $n$, the frequency interval $I$ lies inside
+\[
+ -\int_0^t2W(q_{t'})\dd t'+[-A'r_*,A'r_*],\qquad A'=A'(M).
+\]
+By \eqref{eq:fr-off}, this interval is disjoint from $[-S'-\delta,-S'+\delta]$ as soon as we choose $r_*$ so that $A'r_*<\delta'-\delta$.
+\end{proof}
+
+\subsection{The closed orbits of the crystal}\label{sec:fr-orbits}
+
+We now identify the minimal-action closed orbits on $\Sigma$. For $x\in\R^d$, write $x'=(x_1,x_2)$, and similarly $p'=(p_1,p_2)$. Define
+\[
+ G(r)=1+5\ee^{-1/(1-r)}\ \ (0\le r<1),\qquad G(r)=1\ \ (r\ge1),\qquad F(r)=r\,G(r).
+\]
+Thus $W(x)=G(\abs{x'}^2)$ for $\abs{x'}\le5$, and the same radial profile holds around every other rod $6k\in6\Z^2$.
+
+As we will see in Proposition~\ref{prop:fr-action}, the radial motion around a single rod is governed by $F(r)$. The next lemma locates its unique local minimum $r_0\in(0,1)$, which is where the minimal-action circular orbits sit.
+
+\begin{lemma}\label{lem:fr-shape}
+There are $0<r_1<r_0<1$ such that $F'>0$ on $(0,r_1)$ and on $(r_0,\infty)$ while $F'<0$ on $(r_1,r_0)$, with $F'(r_0)=0$ and $F''(r_0)>0$. In addition, $F(r_0)<1$.
+\end{lemma}
+\begin{proof}
+For $r<1$, set $v=1-r$. Then $F'(r)=1-g(v)$, where
+\[
+ g(v)=5\,\ee^{-1/v}\,\frac{1-v-v^2}{v^2},\qquad g'(v)=5\,\ee^{-1/v}\,\frac{1-3v}{v^4}.
+\]
+Thus $g$ increases on $(0,\frac13)$ and decreases on $(\frac13,1)$. Since $g(0+)=0$, $g(1)<0$, and $g(\frac13)=25\,\ee^{-3}=1.24\ldots>1$, the equation $g(v)=1$ has exactly two solutions $v_0<\frac13<v_1$ in $(0,1)$. Putting $r_0=1-v_0$ and $r_1=1-v_1$, we have $F''(r_0)=g'(v_0)>0$. For $r\ge1$ we have $F'=1$, and because $F$ increases on $[r_0,1]$, it follows that $F(r_0)<F(1)=1$.
+\end{proof}
+
+Numerically, $r_0=0.7512$, $r_1=0.5658$, and $F(r_0)=0.8187$. We define the action and period
+\begin{equation}\label{eq:fr-ST}
+ \act=2\pi\sqrt{F(r_0)}<2\pi,\qquad \per_0=\frac{\pi r_0}{\sqrt{F(r_0)}},\qquad\text{so that}\qquad\act=2G(r_0)\per_0,
+\end{equation}
+which evaluate numerically to $\act=5.685$ and $\per_0=2.608$. Let $\mathcal C$ be the set of all points $z=(x,p)\in\Sigma$ such that for some $k\in\Z^2$,
+\begin{equation}\label{eq:fr-circles}
+ \abs{x'-6k}^2=r_0,\qquad(x'-6k)\cdot p'=0,\qquad\text{and }p_3=0\text{ if }d=3.
+\end{equation}
+
+The next proposition shows that $\mathcal C$ consists precisely of the minimal-action closed orbits on $\Sigma$.
+
+\begin{proposition}\label{prop:fr-action}
+\textup{(a)} The orbits of the points of $\mathcal C$ are circles around the rods, closed with the period $\per_0$ and the action $\act$.
+\textup{(b)} Let $z\in\Sigma$ and $t>0$ with $\Phi^t(z)=z$, and let $q_{t'}$ be the position of $\Phi^{t'}(z)$. Then
+\[
+ \int_0^t2W(q_{t'})\dd t'\ge\act,
+\]
+with equality only if $z\in\mathcal C$ and $t=\per_0$.
+\end{proposition}
+\begin{proof}
+(a) By periodicity we may take $k=0$. On the circle $\abs{x'}^2=r_0$, we have $\nabla W=2G'(r_0)x'$, and the condition $F'(r_0)=0$ says that $G'(r_0)=-G(r_0)/r_0$. Hence $\ddot x'=2\nabla_{x'} W=-\omega^2x'$ with $\omega^2=4G(r_0)/r_0$. Circular motion at this frequency has speed $\omega\sqrt{r_0}=2\sqrt{G(r_0)}=2\abs p$, matching the energy shell $\Sigma$. Its period is $2\pi/\omega=\per_0$, and its action is $\int_0^{\per_0}2W=2G(r_0)\per_0=\act$.
+
+(b) When $d=3$, we already saw in Section~\ref{sec:fr-reduction} that $p_3=0$ on any closed orbit. The orbit therefore lies in a plane with $\abs{p'}^2=W$.
+
+\emph{Case 1: the orbit meets two different rods}, that is, two of the open disks of radius $1$ centered at points of $6\Z^2$. Because these disks are separated by distance at least $4$, any closed curve visiting both has length at least $8$. Since $\abs p=\sqrt W\ge1$, the action satisfies
+\[
+ \int_0^t2\abs p^2\dd t'\ge\int_0^t2\abs p\dd t'=\int_0^t\abs{\dot q}\dd t'\ge8>2\pi>\act.
+\]
+
+\emph{Case 2: there is $k\in\Z^2$ such that the orbit meets no rod other than the one around $6k$.} Take $k=0$. Along the orbit, $W=G(r)$ and $\nabla W=2G'(r)x'$ with $r=\abs{x'}^2$. The angular momentum $L=x_1p_2-x_2p_1$ is conserved, $\dot r=4x'\cdot p'$, and
+\begin{equation}\label{eq:fr-radial}
+ \ddot r=8\abs{p'}^2+4x'\cdot\nabla W=8F'(r),\qquad 16L^2=16\bigl(\abs{x'}^2\abs{p'}^2-(x'\cdot p')^2\bigr)=16F(r)-\dot r^2.
+\end{equation}
+The function $r$ is periodic and not identically $0$. At a global maximum $r_{\max}>0$ we have $\dot r=0$ and $\ddot r\le0$, so $F'(r_{\max})\le0$, which forces $r_{\max}\in[r_1,r_0]$ by Lemma~\ref{lem:fr-shape}. Since $F$ is decreasing on $[r_1,r_0]$, we obtain
+\[
+ L^2=F(r_{\max})\ge F(r_0)>0.
+\]
+In particular, the orbit never hits the axis $r=0$. Its polar angle $\vartheta$ satisfies $\dot\vartheta=2L/r$, so $\vartheta$ is strictly monotone and changes by a nonzero integer multiple of $2\pi$ over the period $t$. Using $\abs{p'}^2=L^2/r+\dot r^2/(16r)$ from \eqref{eq:fr-radial}, we find
+\[
+ \int_0^t2W=\int_0^t2\abs{p'}^2\ge\int_0^t\frac{2L^2}r=\abs L\int_0^t\abs{\dot\vartheta}\ge2\pi\abs L\ge\act.
+\]
+Equality requires $\dot r\equiv0$ and $F(r_{\max})=F(r_0)$, so $r\equiv r_0$ and $x'\cdot p'=0$, meaning $z\in\mathcal C$; then $2G(r_0)t=\act$ forces $t=\per_0$.
+\end{proof}
+
+By compactness, Proposition~\ref{prop:fr-action} upgrades to a uniform quantitative gap away from $\mathcal C$ and $\per_0$: every other point must fail to close, lie off $\Sigma$, or miss the action $\act$ by a uniform margin.
+
+\begin{lemma}[Gap]\label{lem:fr-gap}
+Let $\mathcal N\subset\R^{2d}$ be an open set that contains $\mathcal C$ and is invariant under the translations by $6\Z^d$, and let $J\subset(0,\infty)$ be compact. Let $q_{t'}$ be the position of $\Phi^{t'}(z)$, and
+\[
+ g(z,t)=\abs{\Phi^t(z)-z}+\abs{H(z)}+\Bigabs{\int_0^t2W(q_{t'})\dd t'-\act}.
+\]
+There is $c_1>0$ with $g(z,t)\ge3c_1$ for all $t\in J$ and all $z=(x,\xi)\notin\mathcal N$ with $\abs\xi\le2$. If $\per_0\notin J$, then this is true for all $z$ with $\abs\xi\le2$.
+\end{lemma}
+\begin{proof}
+Because $g$ is continuous and $6\Z^d$-invariant, we may restrict $x$ to a compact fundamental domain, reducing the claim to a compact set of pairs $(z,t)$. By Proposition~\ref{prop:fr-action}, $g(z,t)=0$ with $t>0$ occurs only when $z\in\mathcal C$ and $t=\per_0$.
+\end{proof}
+
+\emph{One rod.} To analyze the neighborhood of $\mathcal C$, we isolate a single rod by setting $W_1(x)=G(\abs{x'}^2)$ on $\R^d$, which agrees with $W$ for $\abs{x'}\le5$. Fix the reference point
+\[
+ z_0=\bigl(\sqrt{r_0}\,e_1,\ \sqrt{G(r_0)}\,e_2\bigr)\in\mathcal C,
+\]
+where $e_j$ are the standard unit vectors of $\R^d$. For $\sigma=(\sigma_0,\dots,\sigma_d)\in\R^{d+1}$, define $\ell(\sigma)=(\sigma_0e_1,(\sigma_1,\dots,\sigma_d))\in\R^{2d}$ and $\abs\sigma=\max_j\abs{\sigma_j}$. The affine slice $z_0+\ell(\sigma)$ is a transverse section to the symmetry orbits: every point near $z_0$ can be moved into it by a planar rotation and, when $d=3$, a translation in $x_3$.
+
+Because $F''(r_0)>0$, the circular orbits are radially hyperbolic. The next lemma expresses this nondegeneracy quantitatively on the transverse section.
+
+\begin{lemma}[The circles are nondegenerate]\label{lem:fr-hyperbolic}
+Let $\Phi_1^t$ be the flow of $H_1=\abs p^2-W_1$. There are $c,\eps_0>0$ such that for $\abs\sigma\le\eps_0$ and $\abs{t-\per_0}\le\eps_0$, with $z=z_0+\ell(\sigma)$,
+\[
+ \abs{\Phi_1^t(z)-z}+\abs{H_1(z)}\ge c\,\bigl(\abs\sigma+\abs{t-\per_0}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $\mathsf M=\dif\Phi_1^{\per_0}(z_0)$ and let $X=(2p,\nabla W_1)(z_0)$ be the Hamiltonian vector field at $z_0$. Since the left-hand side vanishes at $\sigma=0$ and $t=\per_0$, it suffices to show that the linearized map
+\[
+ (\sigma,u)\mapsto\bigl((\mathsf M-1)\ell(\sigma)+uX,\ \dif H_1(z_0)\ell(\sigma)\bigr)
+\]
+is injective. Suppose $(\sigma,u)$ lies in its kernel, and let $\zeta(t)=\dif\Phi_1^t(z_0)\ell(\sigma)$. On arbitrary energy shells, \eqref{eq:fr-radial} generalizes to $\ddot r=8F'(r)+8H_1-8p_3^2$ (with the $p_3^2$ term absent for $d=2$). Let $\eta(t)$ be the derivative of $r$ along $\zeta(t)$. Because $\dif H_1(\zeta)=0$ and $p_3=0$ on the circle, differentiating gives
+\[
+ \ddot\eta=8F''(r_0)\,\eta,\qquad F''(r_0)>0.
+\]
+Since $r\equiv r_0$ along the circle, the derivatives of $r$ and $\dot r$ in the direction $X$ both vanish. The kernel condition $\zeta(\per_0)=\zeta(0)-uX$ therefore implies $\eta(\per_0)=\eta(0)$ and $\dot\eta(\per_0)=\dot\eta(0)$. Multiplying $\ddot\eta=8F''(r_0)\eta$ by $\eta$ and integrating over $[0,\per_0]$ yields $-\int\dot\eta^2=8F''(r_0)\int\eta^2$, forcing $\eta\equiv0$.
+
+From $\eta(0)=2\sqrt{r_0}\,\sigma_0$ and $\dot\eta(0)=4\sqrt{r_0}\,\sigma_1$, we deduce $\sigma_0=\sigma_1=0$. Next, $0=\dif H_1(z_0)\ell(\sigma)=2\sqrt{G(r_0)}\,\sigma_2$ gives $\sigma_2=0$. When $d=3$, the $x_3$-component of $\zeta(\per_0)-\zeta(0)$ is $2\per_0\sigma_3$ while that of $X$ is $0$, so $\sigma_3=0$. Finally, $uX=0$ implies $u=0$.
+\end{proof}
+
+\subsection{The Fourier coefficient}\label{sec:fr-trace}
+
+We now assemble the pieces to prove Proposition~\ref{prop:fr-fourier}. For a kernel $\kappa$ and a time cutoff $\chi\in C_c^\infty((0,\infty))$, define the filtered phase-space density
+\begin{equation}\label{eq:fr-I}
+ \mathcal I(z)=\mathcal I_{h,\kappa,\chi}(z)=\int_{\abs s\le h^{-1/2}}\kappa(s)\,\ee^{-\ii\act s}\int\chi(t)\,\ip{\varphi_z}{\ee^{-\ii tK_s}\varphi_z}\dd t\dd s,
+\end{equation}
+and let $\mathcal I^1(z)$ be the corresponding quantity with $W_1$ in place of $W$, using $K_s^1=h^{-1}(-h^2\Delta-aW_1)$.
+
+\subsubsection{Points away from the circles}
+Thanks to the gap Lemma~\ref{lem:fr-gap}, every point outside a neighborhood of $\mathcal C$ (and every point at all if $\per_0\notin\supp\chi$) contributes only $O(h^\infty)$ to the phase-space integral of $\mathcal I$.
+
+\begin{lemma}\label{lem:fr-far}
+Let $\chi\in C_c^\infty((0,\infty))$, and let $\mathcal N$ be as in Lemma~\ref{lem:fr-gap}. There is $\delta_2>0$ such that for every kernel $\kappa$ of band $\le\delta_2$
+\[
+ \int_{(Q\times\R^d)\setminus\mathcal N}\abs{\mathcal I(z)}\dd z=O(h^\infty),\qquad\text{and}\qquad\int_{Q\times\R^d}\abs{\mathcal I(z)}\dd z=O(h^\infty)\quad\text{if }\per_0\notin\supp\chi.
+\]
+\end{lemma}
+\begin{proof}
+Let $c_1\in(0,1]$ be the constant from Lemma~\ref{lem:fr-gap} for $J=\supp\chi$, and set $\delta_2=\frac12c_1$. For $\abs s\le h^{-1/2}$ and $z=(q,\xi)$, write $H_s(z)=\abs\xi^2-aW(q)$, so that $\abs{H_s(z)-H(z)}\le6\sqrt h$. In both assertions we split the integration region according to the size of $\abs{H(z)}$, assuming $h$ is small.
+
+\emph{Points with $\abs{H(z)}\ge c_1$.} Here $\abs{H(z)}\ge c\,(1+\abs\xi)^2$ for some $c=c(c_1)>0$, and $\abs{H_s(z)}\ge\frac12\abs{H(z)}$ for small $h$. Applying Lemma~\ref{lem:fr-packets}(c) with $k=0$ bounds the $t$-integral in \eqref{eq:fr-I} by $A_nh^{n/2}(1+\abs\xi)^{-n}$ for every $n$, uniformly in $s$. Integrating over $z$ with $n>d$ gives $O(h^{n/2})$.
+
+\emph{Points with $\abs{H(z)}<c_1$.} Here $\abs\xi\le2$, so Lemma~\ref{lem:fr-gap} implies that for each $t\in J$, one of the other two terms in $g(z,t)$ is at least $c_1$. If $\abs{\Phi^t(z)-z}\ge c_1$, then \eqref{eq:fr-gronwall} gives $\abs{\Phi_s^t(z)-z}\ge\frac12c_1$, and Lemma~\ref{lem:fr-packets}(a),(b) bounds $\abs{\ip{\varphi_z}{\ee^{-\ii tK_s}\varphi_z}}$ by $A_Nh^N$ for each $s$. Otherwise, \eqref{eq:fr-off} holds with $S'=\act$ and $\delta'=c_1>\delta_2$, so Lemma~\ref{lem:fr-local} bounds the $s$-integral by $A_Nh^N$. Integrating over $t\in J$ yields $O(h^\infty)$.
+\end{proof}
+
+\subsubsection{Reduction to one rod}
+Let $\mathfrak G$ be the symmetry group generated by planar rotations and reflections about the origin (acting simultaneously on $x'$ and $p'$) together with, for $d=3$, translations in $x_3$. For small $\eps>0$, let $\mathcal N_\eps$ be the open neighborhood of $\mathcal C$ consisting of all images of $z_0+\ell(\sigma)$ with $\abs\sigma<\eps$ under $\mathfrak G$ and translations by $6\Z^d$.
+
+Because orbits starting in $\mathcal N_\eps$ stay near a single rod over bounded times, we can replace $W$ by $W_1$ via Lemma~\ref{lem:fr-locality} and integrate out the $\mathfrak G$-symmetry.
+
+\begin{lemma}\label{lem:fr-tube}
+Let $M>0$. For all sufficiently small $\eps>0$, all $\chi\in C_c^\infty((0,M))$ and all kernels $\kappa$,
+\[
+ \int_{\mathcal N_\eps\cap(Q\times\R^d)}\mathcal I(z)\dd z=4\pi\,6^{d-2}\int_{\abs\sigma<\eps}(\sqrt{r_0}+\sigma_0)\,\mathcal I^1(z_0+\ell(\sigma))\dd\sigma+O(h^\infty).
+\]
+\end{lemma}
+\begin{proof}
+By periodicity we may replace $Q$ by the centered cell $[-3,3)^d$. Let $z\in\mathcal N_\eps$ have position in $[-3,3)^d$. Since the orbit of $z_0$ stays on $\abs{x'}^2=r_0<1$ and $\mathfrak G$ preserves orbits of $W_1$, continuity ensures that the orbit of $z$ stays inside $\abs{x'}<2$ up to time $M$ once $\eps$ is small. By \eqref{eq:fr-gronwall}, the perturbed orbits $\Phi_s^t(z)$ stay inside $\abs{x'}<3$ for small $h$. Since $W=W_1$ for $\abs{x'}\le5$, Lemma~\ref{lem:fr-locality} with $r_*=1$ yields $\mathcal I(z)=\mathcal I^1(z)+O(h^\infty)$ uniformly in $z$.
+
+Now observe that $\mathcal I^1$ is invariant under $\mathfrak G$: rotations, reflections, and $x_3$-translations act on $L^2(\R^d)$ by unitary operators that commute with $-h^2\Delta$ and $W_1$ and map $\varphi_z$ to the wave packet at the image of $z$ (since $\varphi$ is radial). In polar coordinates $x'=\varrho(\cos\vartheta,\sin\vartheta)$ with radial and tangential components of $p'$, the points of $\mathcal N_\eps$ are parameterized by $\varrho=\sqrt{r_0}+\sigma_0$, radial momentum $\sigma_1$, tangential momentum $\pm(\sqrt{G(r_0)}+\sigma_2)$, and $\sigma_3=p_3$ when $d=3$. The two signs correspond to the two orientations of the circular motion, which are exchanged by a reflection. Integrating out the angle $\vartheta$, the sign, and $x_3\in[-3,3)$ produces the factor $2\cdot2\pi\cdot6^{d-2}$ times the $\sigma$-integral with Jacobian $\varrho$.
+\end{proof}
+
+\subsubsection{Points near the circles}
+We now evaluate the right-hand side of Lemma~\ref{lem:fr-tube} on the natural wave-packet scale $\sigma\sim\sqrt h$ and $t-\per_0\sim\sqrt h$. Fix $\eps_1>0$ small enough that $\eps_1\le\eps_0$ (from Lemma~\ref{lem:fr-hyperbolic}), $\eps_1<\frac12\per_0$, and Lemma~\ref{lem:fr-tube} applies with $M=2\per_0$ and $\eps\le\eps_1$.
+
+Our first step near $\mathcal C$ is to turn the hyperbolicity bound of Lemma~\ref{lem:fr-hyperbolic} into uniform integrable majorants for dominated convergence.
+
+\begin{lemma}[Uniform bounds]\label{lem:fr-bounds}
+Let $\chi\in C_c^\infty(\R)$ with $\supp\chi\subset(\per_0-\eps_1,\per_0+\eps_1)$. For small $h$, whenever $\abs s\le h^{-1/2}$, $\abs\sigma\le\eps_1$, and $\abs{t-\per_0}\le\eps_1$, setting $z=z_0+\ell(\sigma)$ gives
+\begin{align}
+ \abs{\ip{\varphi_z}{\ee^{-\ii tK_s^1}\varphi_z}}&\le A\,\Bigl(1+\frac{\abs\sigma}{\sqrt h}\Bigr)^2\Bigl(1+\frac{\abs{t-\per_0}}{\sqrt h}\Bigr)^{-2},\label{eq:fr-bound1}\\
+ \Bigabs{\int\chi(t)\,\ip{\varphi_z}{\ee^{-\ii tK_s^1}\varphi_z}\dd t}&\le A\,\sqrt h\,\Bigl(1+\frac{\abs\sigma}{\sqrt h}\Bigr)^{-(d+2)}.\label{eq:fr-bound2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $D(t)=h^{-1/2}\abs{\Phi_1^t(z)-z}$ and $E=h^{-1/2}\abs{H_1(z)}$. Replacing $W_1$ by $aW_1$ shifts both quantities by at most a constant, by \eqref{eq:fr-gronwall} and $\abs{2hsW_1}\le6\sqrt h$. By Lemma~\ref{lem:fr-hyperbolic},
+\[
+ (1+D(t))(1+E)\ge1+D(t)+E\ge c\Bigl(1+\frac{\abs\sigma+\abs{t-\per_0}}{\sqrt h}\Bigr).
+\]
+Since $H_1(z_0)=0$, we have $E\le Ah^{-1/2}\abs\sigma$. Therefore $(1+D(t))^{-2}$ is bounded by the right-hand side of \eqref{eq:fr-bound1}, and Lemma~\ref{lem:fr-packets}(a),(b) with $k=2$ yields \eqref{eq:fr-bound1}. For \eqref{eq:fr-bound2}, apply Lemma~\ref{lem:fr-packets}(c) with $n=k=d+4$; since the momenta are bounded here, the left-hand side is at most
+\[
+ A\int_{\abs{t-\per_0}\le\eps_1}\Bigl(1+\frac{\abs\sigma+\abs{t-\per_0}}{\sqrt h}\Bigr)^{-(d+4)}\dd t\le A\Bigl(1+\frac{\abs\sigma}{\sqrt h}\Bigr)^{-(d+2)}\int\Bigl(1+\frac{\abs{t-\per_0}}{\sqrt h}\Bigr)^{-2}\dd t.\qedhere
+\]
+\end{proof}
+
+Next, we zoom into the $\sqrt h$ neighborhood of $(z_0,\per_0)$ in the fixed frame $\mathsf U_{z_0}$. The matrix element converges pointwise to the action phase $\ee^{\ii\act s}$ multiplied by a nonvanishing Gaussian in $(\sigma,u)$.
+
+\begin{lemma}[The limit]\label{lem:fr-limit}
+There are a number $c_2\ne0$ and a complex quadratic form $\mathsf q$ on $\R^{d+1}\times\R$ such that for all fixed $s,u\in\R$ and $\sigma\in\R^{d+1}$, with $z_h=z_0+\sqrt h\,\ell(\sigma)$ and $t_h=\per_0+\sqrt h\,u$,
+\[
+ \ee^{-\ii\act/h}\,\ip{\varphi_{z_h}}{\ee^{-\ii t_hK_s^1}\varphi_{z_h}}\ \longrightarrow\ \ee^{\ii\act s}\,m(\sigma,u),\qquad m(\sigma,u)=c_2\,\ee^{-\mathsf q(\sigma,u)}\qquad(h\to0).
+\]
+\end{lemma}
+\begin{proof}
+For $\zeta=(\zeta_x,\zeta_p)\in\R^{2d}$, define the Weyl translation operator
+\[
+ (\mathsf T_\zeta v)(y)=\ee^{\ii\zeta_p\cdot(y-\zeta_x/2)}v(y-\zeta_x),
+\]
+which obeys the composition law
+\begin{equation}\label{eq:fr-weyl}
+ \mathsf T_\zeta\mathsf T_{\zeta'}=\ee^{\frac\ii2(\zeta_p\cdot\zeta'_x-\zeta_x\cdot\zeta'_p)}\,\mathsf T_{\zeta+\zeta'}.
+\end{equation}
+
+\emph{Step 1: passing to a fixed frame.} Directly from the definitions, $\mathsf U_{z_0+\sqrt h\zeta}=\ee^{\ii\theta}\,\mathsf U_{z_0}\mathsf T_\zeta$ for a real phase $\theta=\theta(h,\zeta)$ that cancels in the diagonal matrix element. Writing $\zeta=\ell(\sigma)$ and $\mathsf U=\mathsf U_{z_0}$, we have
+\[
+ \ip{\varphi_{z_h}}{\ee^{-\ii t_hK_s^1}\varphi_{z_h}}=\bigip{\mathsf T_\zeta\varphi}{\ \mathsf U^{-1}\ee^{-\ii u\sqrt hK_s^1}\mathsf U\ \cdot\ \mathsf U^{-1}\ee^{-\ii\per_0K_s^1}\mathsf U\ \mathsf T_\zeta\varphi}.
+\]
+
+\emph{Step 2: strong limits of the two factors.} Write $K_s^1=h^{-1}(-h^2\Delta-W_1-hV)$ with $V=2sW_1$, and recall that $\Phi_1^{\per_0}(z_0)=z_0$ and $H_1(z_0)=0$. By Lemma~\ref{lem:ff-orbit} with $U=W_1$,
+\[
+ \ee^{-\ii\act/h}\,\mathsf U^{-1}\ee^{-\ii\per_0K_s^1}\mathsf U\ \longrightarrow\ \exp\Bigl(\ii\int_0^{\per_0}V\dd t\Bigr)K_0(\per_0)=\ee^{\ii\act s}K_0(\per_0)\quad\text{strongly.}
+\]
+Here $\delta_{\per_0}(z_0)=\act$ because $H_1=0$ on the circle, and $\int_0^{\per_0}V\dd t=s\int_0^{\per_0}2W_1\dd t=\act s$. Note that $K_0(t)$ is the metaplectic propagator solving \eqref{eq:ff-K0} along the circle $q_t$, not the operator $K_s$ at $s=0$. For the first factor, the computation in the proof of Lemma~\ref{lem:fr-packets}(c) (applied with $U=aW_1$, where $h^{-1/2}H_U(z_0)=-2\sqrt h\,s\,G(r_0)\to0$ and $a\to1$) shows that $\sqrt h\,\mathsf U^{-1}K_s^1\mathsf U\to L_{z_0}$ on Schwartz functions, where $L_{z_0}=-2\ii p\cdot\nabla_y-\nabla W_1(q)\cdot y$ at $(q,p)=z_0$. The unitary group $\ee^{-\ii uL_{z_0}}$ consists of translations multiplied by linear phases and preserves the Schwartz space, so the Schwartz space is a core for $L_{z_0}$. It follows that $\mathsf U^{-1}\ee^{-\ii u\sqrt hK_s^1}\mathsf U\to\ee^{-\ii uL_{z_0}}=\mathsf T_{uX}$ strongly, with $X$ as in Lemma~\ref{lem:fr-hyperbolic}. Hence the limit exists and equals
+\[
+ m(\sigma,u)=\ip{\mathsf T_\zeta\varphi}{\mathsf T_{uX}K_0(\per_0)\mathsf T_\zeta\varphi},\qquad\zeta=\ell(\sigma).
+\]
+
+\emph{Step 3: evaluating the Gaussian integral.} We have the intertwining identity $K_0(\per_0)\mathsf T_\zeta=\mathsf T_{\mathsf M\zeta}K_0(\per_0)$ with $\mathsf M=\dif\Phi_1^{\per_0}(z_0)$, because $K_0(t)\mathsf T_\zeta$ and $\mathsf T_{\dif\Phi_1^t(z_0)\zeta}K_0(t)$ solve the same evolution equation. Indeed, $\zeta(t)=\dif\Phi_1^t(z_0)\zeta$ satisfies $\dot\zeta_x=2\zeta_p$ and $\dot\zeta_p=W_1''(q_t)\zeta_x$, and since the generator in \eqref{eq:ff-K0} is purely quadratic while $\mathsf T_\zeta=\exp\bigl(\ii(\zeta_p\cdot y+\ii\zeta_x\cdot\nabla_y)\bigr)$ is symmetrically ordered, no extra phase arises. In addition, $K_0(\per_0)\varphi$ is a nonvanishing Gaussian $c_3\,\ee^{-\frac12y\cdot\Gamma y}$ with $c_3\ne0$ and a symmetric complex matrix $\Gamma$ having positive definite real part. To see this, let $\Pi$ and $\mathrm P$ be the complex $d\times d$ matrices solving $\Pi'=2\mathrm P$ and $\mathrm P'=W_1''(q_t)\Pi$ with initial data $\Pi(0)=1$ and $\mathrm P(0)=\ii$. Both $\Pi^*\mathrm P-\mathrm P^*\Pi=2\ii$ and $\Pi^\top\mathrm P-\mathrm P^\top\Pi=0$ are conserved in $t$. The first identity implies that $\Pi$ is invertible; the second shows that $\Theta=\mathrm P\Pi^{-1}$ is symmetric; and the first then gives $\operatorname{Im}\Theta=(\Pi\Pi^*)^{-1}>0$. Since $\Theta'=W_1''-2\Theta^2$, the function $(\det\Pi)^{-1/2}\pi^{-d/4}\ee^{\frac\ii2y\cdot\Theta y}$ solves \eqref{eq:ff-K0}, so we may set $\Gamma=-\ii\Theta$. Applying \eqref{eq:fr-weyl} now gives
+\[
+ m(\sigma,u)=\ee^{\ii Q_1(\sigma,u)}\,\ip\varphi{\mathsf T_{\zeta_*}K_0(\per_0)\varphi},\qquad \zeta_*=(\mathsf M-1)\zeta+uX,
+\]
+with a real quadratic form $Q_1$. The remaining inner product is the integral over $y$ of the exponential of a quadratic polynomial in $(y,\zeta_*)$ whose $y$-quadratic part is $-\frac12y\cdot(1+\Gamma)y$, which evaluates to a nonzero constant times $\ee^{-\mathsf q_1(\zeta_*)}$ for a complex quadratic form $\mathsf q_1$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:fr-tube}, \ref{lem:fr-bounds}, and~\ref{lem:fr-limit} via dominated convergence yields the exact leading asymptotic of the near-circle contribution.
+
+\begin{proposition}\label{prop:fr-near}
+There is a number $\mathsf a\ne0$ such that for all $0<\eps\le\eps_1$, all $\chi\in C_c^\infty(\R)$ with $\supp\chi\subset(\per_0-\eps_1,\per_0+\eps_1)$ and all kernels $\kappa$,
+\[
+ h^{-(d+2)/2}\,\ee^{-\ii\act/h}\int_{\mathcal N_\eps\cap(Q\times\R^d)}\mathcal I(z)\dd z\ \longrightarrow\ \chi(\per_0)\,\mathsf a\qquad(h\to0).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the integral over $t$.} Fix $\sigma$ and $s$, and change variables to $t=\per_0+\sqrt hu$. By Lemma~\ref{lem:fr-limit} and dominated convergence with the majorant \eqref{eq:fr-bound1}, which reads $A(1+\abs\sigma)^2(1+\abs u)^{-2}$ at $z_h=z_0+\sqrt h\ell(\sigma)$, we obtain
+\begin{equation}\label{eq:fr-tlimit}
+ h^{-1/2}\ee^{-\ii\act/h}\int\chi(t)\ip{\varphi_{z_h}}{\ee^{-\ii tK_s^1}\varphi_{z_h}}\dd t\ \longrightarrow\ \chi(\per_0)\,\ee^{\ii\act s}\int_\R m(\sigma,u)\dd u,
+\end{equation}
+and $m(\sigma,\cdot)$ is integrable. By \eqref{eq:fr-bound2}, the left-hand side is bounded by $A(1+\abs\sigma)^{-(d+2)}$. Choosing $\chi$ with $\chi(\per_0)=1$ shows that
+\begin{equation}\label{eq:fr-mdecay}
+ \Bigabs{\int_\R m(\sigma,u)\dd u}\le A(1+\abs\sigma)^{-(d+2)}\qquad\text{for all }\sigma\in\R^{d+1}.
+\end{equation}
+
+\emph{Step 2: nonvanishing of the amplitude.} Because $m(0,\cdot)=c_2\ee^{-\mathsf q(0,\cdot)}$ is integrable, the $u^2$-coefficient of $\mathsf q$ has positive real part. Integrating out $u$ therefore produces $c_4\,\ee^{-\mathsf q_2(\sigma)}$ with $c_4\ne0$ and a complex quadratic form $\mathsf q_2$ on $\R^{d+1}$. By \eqref{eq:fr-mdecay}, this Gaussian decays to $0$ along every ray, so $\operatorname{Re}\mathsf q_2(\sigma)>0$ for all $\sigma\ne0$. Its integral over $\R^{d+1}$ is $\pi^{(d+1)/2}(\det\mathsf q_2)^{-1/2}\ne0$, and hence
+\begin{equation}\label{eq:fr-a}
+ \mathsf a=4\pi\,6^{d-2}\sqrt{r_0}\int_{\R^{d+1}}\int_\R m(\sigma,u)\dd u\dd\sigma\ne0.
+\end{equation}
+
+\emph{Step 3: the integrals over $s$ and $\sigma$.} In Lemma~\ref{lem:fr-tube}, rescale $\sigma\mapsto\sqrt h\sigma$, which pulls out a factor $h^{(d+1)/2}$. The factor $\ee^{-\ii\act s}$ in $\mathcal I^1$ cancels $\ee^{\ii\act s}$ in \eqref{eq:fr-tlimit}, and $\int\kappa=1$. By \eqref{eq:fr-bound2}, the rescaled integrand is dominated by the integrable function $A\kappa(s)(1+\abs\sigma)^{-(d+2)}$ on $\R\times\R^{d+1}$. Dominated convergence then gives the limit, with total scaling $h^{1/2}h^{(d+1)/2}=h^{(d+2)/2}$.
+\end{proof}
+
+Notice why there is no destructive interference: the symmetries of the crystal map every circle in $\mathcal C$ to every other, so all of them contribute with the exact same phase, reducing \eqref{eq:fr-a} to a single transverse section.
+
+\subsubsection{Proof of Proposition~\ref{prop:fr-fourier}}
+We now link the Fourier coefficient of $\mathsf D(h,s)$ at frequency $\act$ to the phase-space integral of $\mathcal I$ via Lemma~\ref{lem:fr-negative}(b).
+
+\emph{Step 1: choosing $\chi$ and $\delta_1$.} Pick a real function $\chi_0\in C_c^\infty((0,\infty))$ such that $\chi_0(t)=t^{-2}$ on $[\frac\act{12},\frac{3\act}4]$. Since $1\le G\le3$, \eqref{eq:fr-ST} ensures that $\per_0=\act/(2G(r_0))$ lies in this interval. Choose $\eta\in C_c^\infty(\R)$ with $\supp\eta\subset(\per_0-\eps_1,\per_0+\eps_1)$ and $\eta=1$ near $\per_0$. Let $\delta_1\le\frac12\act$ be small enough that Lemma~\ref{lem:fr-far} applies both to $\eta\chi_0$ (with $\mathcal N=\mathcal N_{\eps_1}$) and to $(1-\eta)\chi_0$ (whose support misses $\per_0$). For any kernel $\kappa$ of band $\delta\le\delta_1$, setting $\chi=\chi_0$ in \eqref{eq:fr-I} and combining Lemma~\ref{lem:fr-far} with Proposition~\ref{prop:fr-near} yields
+\begin{equation}\label{eq:fr-total}
+ \int_{Q\times\R^d}\mathcal I(z)\dd z=h^{(d+2)/2}\,\ee^{\ii\act/h}\,\bigl(\per_0^{-2}\,\mathsf a+o(1)\bigr).
+\end{equation}
+
+\emph{Step 2: passing to traces.} Set $\Psi(s)=\kappa(s)\ee^{\ii\act s}$, so that the function $\phi$ of Lemma~\ref{lem:fr-filter} is supported in $[\act-\delta,\act+\delta]$. For $u=\varphi_z$, $K=H/h$, and $Y=W$, Lemma~\ref{lem:fr-filter} implies that the function $\Omega(t)$ of Lemma~\ref{lem:fr-negative} vanishes unless $2t[1,3]$ intersects $[\act-\delta,\act+\delta]$, which forces $\frac\act{12}\le t\le\frac{3\act}4$. On that interval $\chi_0(t)=t^{-2}$, so Lemma~\ref{lem:fr-negative}(b) gives
+\[
+ \int_\R\kappa(s)\ee^{\ii\act s}\ip{\varphi_z}{(K_s)_-\varphi_z}\dd s=-\frac1{2\pi}\int_\R\kappa(s)\ee^{\ii\act s}\ip{\varphi_z}{\textstyle\int\chi_0(t)\ee^{\ii tK_s}\dd t\ \varphi_z}\dd s.
+\]
+The operator $\int\chi_0(t)\ee^{\ii tK_s}\dd t$ is a Schwartz function of $K_s$. By \eqref{eq:fr-trace} and \eqref{eq:fr-crude}, we may integrate both sides over $z\in Q\times\R^d$ and truncate to $\abs s\le h^{-1/2}$ at an $O(h^\infty)$ cost. Because the matrix elements on the right-hand side are the complex conjugates of those in \eqref{eq:fr-I}, we obtain
+\begin{equation}\label{eq:fr-negtrace}
+ \int_{\abs s\le h^{-1/2}}\kappa(s)\ee^{\ii\act s}\,\Tr(K_s)_-\dd s=-\frac1{2\pi}(2\pi h)^{-d}\ \overline{\int_{Q\times\R^d}\mathcal I(z)\dd z}\ +O(h^\infty).
+\end{equation}
+
+\emph{Step 3: the remaining terms of $\mathsf D$.} For $b\in\{1+\frac d2,\frac d2\}$ and $\abs s\le h^{-1/2}$, Taylor's formula expands $(1+2hs)^b=\sum_{j<4}c_j(hs)^j+O((hs)^4)$. Since $\hat\kappa$ vanishes in a neighborhood of $-\act$, we have $\int_\R\kappa(s)s^j\ee^{\ii\act s}\dd s=0$ for every $j\ge0$, and hence $\int_{\abs s\le h^{-1/2}}\kappa(s)\ee^{\ii\act s}(1+2hs)^b\dd s=O(h^4)$. Combining \eqref{eq:fr-D}, \eqref{eq:fr-negtrace}, and \eqref{eq:fr-total} gives
+\begin{equation}\label{eq:fr-final}
+ \Bigabs{\int_{\abs s\le h^{-1/2}}\kappa\,\ee^{\ii\act s}\,\mathsf D\dd s}=(c_*+o(1))\,h^{1+(d+2)/2}+O(h^4),\qquad c_*=\frac{\abs{\mathsf a}}{(2\pi)^{d+1}\,\per_0^2}>0.
+\end{equation}
+Since $1+\frac{d+2}2=2+\frac d2<4$, this proves Proposition~\ref{prop:fr-fourier} and completes the proof of Theorem~\ref{thm:fr-rods}. \qed
+
+\subsection{Remarks}\label{sec:fr-remarks}
+
+\begin{remark}[The size of the effect]\label{rem:fr-size}
+For $\alpha=L_0$, the constant $c_*$ in \eqref{eq:fr-final} is an explicit finite-dimensional Gaussian integral. Evaluating it to $50$ digits gives
+\[
+ c_*=1.511\cdot10^{-5}\quad(d=2),\qquad c_*=1.583\cdot10^{-5}\quad(d=3).
+\]
+These values agree to more than thirty digits with the standard trace formula for this orbit family \cite{BrackBhaduri,Gutzwiller}, namely $\bigl(2\pi\per_0\sinh(\frac12\per_0\sqrt{8F''(r_0)})\bigr)^{-1}$ for $d=2$, and the same number multiplied by $\frac6{2\pi}\sqrt{\pi/\per_0}$ for $d=3$. In fact, the limit superior in \eqref{eq:fr-goal} is at least $c_*$. To see why, let $\lambda_*$ denote this limit superior and suppose $\lambda_*<\infty$. Because $a\to1$ uniformly on $\abs s\le h^{-1/2}$, Proposition~\ref{prop:fr-duality} yields $\mathsf D(h,s)\ge-(\lambda_*+o(1))h^\nu$ uniformly in $s$. Integrating against the nonnegative weight $\kappa(s)(1+\cos(\act s+\theta))$, where $\kappa$ is chosen as in the proof of \eqref{eq:fr-goal} and $\theta=\theta(h)\in\R$ aligns the phase so that $\ee^{\ii\theta}\int_{\abs s\le h^{-1/2}}\kappa\,\ee^{\ii\act s}\mathsf D\dd s\le0$, turns the left-hand side into $-(c_*+o(1))h^\nu$ by Proposition~\ref{prop:fr-mean} and \eqref{eq:fr-final}. Since $\hat\kappa(\pm\act)=0$, the weight integrates to $1+o(1)$, giving $c_*\le\lambda_*$. Thus $c_*$ is half the amplitude of the oscillation induced by these circles in the lower bound for $\mathcal R_h(\rho)$. The amplitude is tiny because the circles are strongly unstable: $\exp(\per_0\sqrt{8F''(r_0)})$ is roughly $6.5\cdot10^7$, so this particular contribution would be invisible in direct numerical evaluations of $T_h(\rho)$. The numerical values of $c_*$ are not part of the theorem.
+\end{remark}
+
+\begin{remark}[Larger contributions]\label{rem:fr-other}
+This remark is heuristic and relies on trace formulas that we do not prove here. Take $\alpha=L_0$ again. Other closed orbits near a rod produce much larger oscillations in the lower bound for $\mathcal R_h(\rho)$, so the breakdown itself is far from invisible.
+
+(a) \emph{Stable circles.} The circles $\abs{x'-6k}^2=r_1$ are stable and have action $5.788$. Replacing $r_0$, $\sinh$, and $F''$ in the trace formula of Remark~\ref{rem:fr-size} by $r_1$, $\sin$, and $\abs{F''}$ gives, up to a sign, $0.1355$ for $d=2$ and $0.1651$ for $d=3$ in place of $c_*$. These correspond to oscillations of amplitudes $0.271\,h^3$ and $0.330\,h^{7/2}$, at the same orders as Theorem~\ref{thm:fr-rods}.
+
+(b) \emph{Noncircular orbits.} Whenever $F(r_0)<L^2<F(r_1)$ and $p_3=0$, \eqref{eq:fr-radial} produces orbits whose squared radius $\abs{x'-6k}^2$ oscillates around $r_1$ while staying below $r_0$. The number of angular turns per radial oscillation depends on $\abs L$, tending to $\infty$ as $L^2\to F(r_0)$ and to $0.5581\ldots$ as $L^2\to F(r_1)$. Every rational $\frac jn$ above this lower limit therefore yields closed orbits with $n$ radial oscillations and $j$ turns. For a fixed pair $(n,j)$, these orbits form a $d$-dimensional family in $\Sigma$, corresponding to $m=d-1$ in the notation of Section~\ref{sec:ff-why}. By the scaling rule there, they contribute at orders $h^{5/2}$ for $d=2$ and $h^3$ for $d=3$, both larger than in Theorem~\ref{thm:fr-rods}. The Berry--Tabor trace formula \cite{BerryTabor} predicts the amplitudes
+\[
+ A\,h^{5/2}\quad(d=2),\qquad \frac6{2\pi}\sqrt{\frac\pi\per}\;A\,h^3\ \text{ per cell}\quad(d=3),\qquad A=\frac1{\pi^2n^2\,I_E\sqrt{n\,\abs{I_{LL}}}},
+\]
+where $2\pi I(E,L)$ is the radial action at energy $E$, the derivatives are evaluated at $E=0$, and $\per=2\pi nI_E$ is the period. Since the winding ratio $\abs{I_L}$ sweeps through all values above $0.5581\ldots$ over the narrow interval $0.9048<\abs L<0.9212$, the second derivative $\abs{I_{LL}}$ is large and the amplitudes are small. The largest one we found is for $n=3$ and $j=2$, with action $11.555$, giving amplitudes $0.0054\,h^{5/2}$ for $d=2$ and $0.0045\,h^3$ per cell for $d=3$; these overtake the stable-circle oscillations in~(a) only once $\frac1h>2.5\cdot10^3$ and $\frac1h>5\cdot10^3$.
+
+If the contribution in~(b) persists for the full crystal, then the averaging argument of Section~\ref{sec:fr-reduction} shows that the remainder is not $o(h^3)$ for $d=3$ and not $o(h^{5/2})$ for $d=2$. We therefore expect the true error order for these densities to be larger than in Theorem~\ref{thm:fr-rods}, although we have not proved this: doing so would require evaluating the Fourier coefficient at action $11.555$ in place of Proposition~\ref{prop:fr-fourier} and ruling out cancellation from other closed orbits of the same action (such as orbits visiting multiple rods). Theorem~\ref{thm:fr-rods} is rigorous as stated, even though its exponents are probably not sharp. We work with the circles at $r=r_0$ precisely because they have the smallest action, allowing the filter to isolate them cleanly from all other closed orbits without having to rule out cancellations.
+\end{remark}
+
+\begin{remark}[Other functionals]\label{rem:fr-functionals}
+Because the proof uses only a lower bound for $T_h(\rho)$, both \eqref{eq:fr-three} and \eqref{eq:fr-two} remain valid for every functional that dominates $T$.
+\end{remark}
+
+\begin{remark}[Integer particle numbers]\label{rem:fr-integer}
+In Theorem~\ref{thm:fr-rods}, the parameter $N$ is real. The argument of Lemma~\ref{lem:fg-integer} extends to periodic densities, using Proposition~\ref{prop:ff-twosided} to ensure finiteness of $T(N\rho)$, and shows that one may restrict to those $N$ for which the particle number per cell $N\int\rho$ of $\rho_N$ is an integer. For periodic densities, this reduction is not included in the formal proof.
+\end{remark}
+
+\begin{remark}[Choice of the example]
+The factor $5$ in \eqref{eq:fr-w} is chosen so that $F$ is nonmonotone, which happens if and only if this factor exceeds $\ee^3/5=4.02$. The lattice period $6$ rules out orbits of action $\le\act$ that visit two different rods. For $d=3$, we use parallel rods rather than an array of balls because for rods the closed orbits have measure $0$ for an elementary reason, guaranteeing that the second-order term is exact. The translation symmetry along $x_3$ also matters for the scaling: an isolated circle in $d=3$ would contribute only at order $h^{d+1}=h^4$---the same order as the formal term $h^4\,T_4(\rho)$---whereas a one-parameter family of circles lifts the contribution to $h^{7/2}$.
+\end{remark}

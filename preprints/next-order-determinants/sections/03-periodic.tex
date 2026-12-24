@@ -1,0 +1,19 @@
+\section{Periodic densities}\label{sec:ot-periodic}
+
+We now prove Theorem~\ref{thm:ot-main}(a). The argument works in every dimension $d\ge1$ and for every measurable $\Lambda\Z^d$-periodic function $\rho\ge0$, with both sides allowed to be $+\infty$. Set $\Gamma=\Lambda\Z^d$ and $Q^*=[0,\frac{2\pi}\Lambda)^d$. By the Bloch decomposition \cite[Section~XIII.16, Theorem~XIII.84]{ReedSimon}, an operator $0\le\gamma\le1$ commuting with $\Gamma$-translations corresponds to a measurable family $(\gamma_\xi)_{\xi\in Q^*}$ of operators $0\le\gamma_\xi\le1$ on $L^2(\R^d/\Gamma)$ satisfying
+\begin{equation}\label{eq:ot-bloch}
+ \diag\gamma=\frac1{\abs{Q^*}}\int_{Q^*}\diag{\gamma_\xi}\dd\xi,\qquad\En(\gamma)=\frac1{\abs{Q^*}}\int_{Q^*}\Tr\,(-\ii\nabla+\xi)^2\gamma_\xi\dd\xi,
+\end{equation}
+where $\En(\gamma)$ is the kinetic energy per unit cell. \emph{The key point is that the first formula does not depend explicitly on $\xi$.}
+
+Clearly $T(\rho)\le\TS(\rho)$. Let $\gamma$ be an admissible mixed state for $T(\rho)$ with $\En(\gamma)<\infty$. Its mass per cell $M_\gamma=\int_{[0,\Lambda)^d}\rho\dd x$, which equals the average of $\Tr\gamma_\xi$ over $Q^*$, is finite: plane waves with momentum at least $1$ contribute at most $\En(\gamma)$ to it, while for each $\xi$ only a bounded number of plane waves have momentum below $1$. Fix $J\in\N$ and partition $Q^*$ into $J^d$ congruent cubes $C_i$ with centers $\xi_i$, so that $\abs{\xi-\xi_i}\le\epsilon_J:=\sqrt d\,\pi/(\Lambda J)$ for every $\xi\in C_i$.
+
+\emph{Step 1: average on each cube.} Let $\gamma^{(i)}$ be the mean value of $\gamma_\xi$ over $C_i$. Then $0\le\gamma^{(i)}\le1$ and $\sum_iJ^{-d}\Tr\gamma^{(i)}=M_\gamma$. In particular, each $\gamma^{(i)}$ is trace-class, so it admits a spectral decomposition $\gamma^{(i)}v_{ij}=\theta_{ij}v_{ij}$ with an orthonormal basis $(v_{ij})_j$ and eigenvalues $0\le\theta_{ij}\le1$.
+
+\emph{Step 2: round to a projection.} For $\xi\in C_i$, let $s_i(\xi)\in[0,1)$ be the first coordinate of $\xi$ within $C_i$, rescaled to side length $1$, and let $\Pi_\xi$ be the orthogonal projection onto the closed span of all $v_{ij}$ with $\theta_{ij}>s_i(\xi)$. The family $\Pi=(\Pi_\xi)$ defines an orthogonal projection commuting with $\Gamma$-translations. For each $j$, the set of points $\xi\in C_i$ satisfying $\theta_{ij}>s_i(\xi)$ occupies a fraction $\theta_{ij}$ of the cube $C_i$. Hence the mean value of $\Pi_\xi$ over $C_i$ is $\sum_j\theta_{ij}\ket{v_{ij}}\bra{v_{ij}}=\gamma^{(i)}$, and by \eqref{eq:ot-bloch} the density of $\Pi$ equals $\rho$ identically.
+
+\emph{Step 3: control the energy.} Let $\En'$ denote the energy in \eqref{eq:ot-bloch} with $\xi$ replaced by the cube center $\xi_i$ on each $C_i$. Because $\En'$ depends only on the cube averages, we have $\En'(\Pi)=\En'(\gamma)$. For both $X=\Pi$ and $X=\gamma$, the quantities $\En(X)^{1/2}$ and $\En'(X)^{1/2}$ are the norms of $(-\ii\nabla+\xi)X_\xi^{1/2}$ and $(-\ii\nabla+\xi_i)X_\xi^{1/2}$ in the space of square-integrable families of Hilbert--Schmidt operators. By the triangle inequality, they differ by at most $\epsilon_JM_\gamma^{1/2}$, whence
+\[
+ \En(\Pi)^{1/2}\le\En(\gamma)^{1/2}+2\epsilon_JM_\gamma^{1/2}.
+\]
+Sending $J\to\infty$ and then taking the infimum over $\gamma$ yields $\TS(\rho)\le T(\rho)$. \qed

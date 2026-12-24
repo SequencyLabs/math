@@ -1,0 +1,93 @@
+\section{The whole space: plan and conventions}\label{sec:ot-plan}
+
+In Sections~\ref{sec:ot-plan}--\ref{sec:ot-end}, we prove Theorem~\ref{thm:ot-main}(b) in its semiclassical form \eqref{eq:ot-goal}. Throughout, we fix $d\ge2$ and a density $\rho\in\cD$, with the parameters $a_0$ and $r_0$ from condition (D2). The semiclassical parameter $h\in(0,1]$ is always chosen so that $n:=h^{-d}\int\rho$ is an integer. Only the upper bound in \eqref{eq:ot-goal} needs to be proved; the intuition behind each step was outlined in Section~\ref{sec:ot-idea}.
+
+\subsection{Plan}\label{sec:ot-steps}
+
+To keep the architecture clear before diving into technical estimates, we trace how each section resolves a specific obstacle in the proof.
+
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=2em,itemsep=2pt]
+\item \emph{Reduction to a semiclassical torus (Section~\ref{sec:ot-torusmap}).} Because the local Planck constant blows up in the decaying tail of $\rho$, we cannot run semiclassical analysis directly on $\R^d$. Instead, we construct a map $F$ from $\R^d$ to a large torus $\TT$ that acts as the identity where $\jb x^d\rho(x)\ge M_0$ and spreads the remaining tail smoothly over the rest of $\TT$, pushing $\rho\dd x$ forward to a density $f\dd y$ that is semiclassical at every point of $\TT$. Pulling back orthonormal orbitals on $\TT$ with density $h^{-d}f$ gives orthonormal orbitals on $\R^d$ with the exact density $h^{-d}\rho$ at an $o(h^2)$ tail cost (Lemma~\ref{lem:ot-pullback}). Conversely, any mixed state on $\R^d$ can be transported to a mixed state on $\TT$ with density $h^{-d}f$ and energy at most $T_h(\rho)+o(h^2)$ (Lemma~\ref{lem:ot-mixed}), so the whole-space problem reduces completely to the torus $\TT$.
+\item \emph{Local Weyl law on $\TT$ (Section~\ref{sec:ot-local}).} With $f$ semiclassical at every point of $\TT$, we establish a first-order pointwise Weyl law on the local length scale (Lemma~\ref{lem:ot-weyl}). This supplies the uniform density-of-states bounds and remainder estimates needed to control spectral projections of perturbed Schr\"odinger operators across the entire torus.
+\item \emph{A spectral projection with $o(h)$ density error (Sections~\ref{sec:ot-compact} and~\ref{sec:ot-projection}).} On $\TT$, we seek a compactly supported potential $V$ and a rank-$n$ projection $\Pi$ onto lowest eigenfunctions of $H_V=-h^2\Delta-W-hV$ with Fermi level $0$---meaning $\Pi$ contains every eigenfunction with negative eigenvalue and none with a positive eigenvalue---such that $h^d\diag\Pi=f+r$ with $r=o(h)$ (Lemma~\ref{lem:ot-final}). The main difficulty is that closed classical orbits can cause heavy clustering of eigenvalues near $0$, making the density sensitive to the choice of occupied states. We bypass any dynamical hypothesis by proving a compactness statement for Fermi-level densities (Lemma~\ref{lem:ot-compact}), combining it with a finite-dimensional minimax argument to kill the $O(h)$ error, and finally rounding the remaining fractional occupations at eigenvalue $0$ to $0$ or $1$.
+\item \emph{Exact density via a Moser map (Sections~\ref{sec:ot-moser} and~\ref{sec:ot-energy}).} To eliminate the remaining $o(h)$ error $r$ without breaking orthonormality, we construct a diffeomorphism $G$ of $\TT$ close to the identity that pushes $f\dd x$ forward to $(f+r)\dd y$ (Lemma~\ref{lem:ot-map}), and we bound the kinetic energy after this change of variables (Lemma~\ref{lem:ot-energy}). Because $\Pi$ consists of eigenfunctions of $H_V$, the terms linear in $r$ cancel against the potential energy, leaving only quadratic and higher-order errors of size $o(h^2)$.
+\item \emph{Variational comparison and conclusion (Section~\ref{sec:ot-end}).} Pulling back the orbitals of $\Pi$ by $G$ produces orthonormal orbitals on $\TT$ with density $h^{-d}f$ and energy at most $h^d\Tr H_V\Pi+\int(W+hV)f+o(h^2)$. Since $\Pi$ has Fermi level $0$, it minimizes $\Tr H_V\gamma$ over all mixed states $0\le\gamma\le1$; in particular, its energy is bounded above by that of any mixed state on $\TT$ with density $h^{-d}f$, up to $o(h^2)$. Applying Lemma~\ref{lem:ot-mixed} (and Lemma~\ref{lem:ot-pullback} to return to $\R^d$) completes the proof.
+\end{enumerate}
+
+\subsection{Conventions}\label{sec:ot-conventions}
+
+\paragraph{Constants.} Throughout the proof, $A$ and $c>0$ denote constants that may change from line to line; think of $A$ as large and $c$ as small. They may depend on $d$, on $\rho$, and on fixed auxiliary functions, but \emph{not} on $h$, on the radius $R$, or on the potentials $V$ introduced from Section~\ref{sec:ot-weyl} onward. Constants written $A_R$ and $c_R$ may also depend on $R$, and $A_\cB$ may depend on $R$ and on a set $\cB$ of potentials. Numbered constants such as $c_0$ and $C_2$ are fixed. The letter $\delta>0$ stands for an arbitrarily small exponent that may change from line to line; constants may depend on $\delta$, though we indicate this dependence only in formal statements. The phrase ``for small $h$'' means for $h\le h_0$, where $h_0$ may depend on everything fixed at that point; whenever $h_0$ depends on more than $\rho$, the statement specifies the dependence. Logarithmic or $h^{-\delta}$ losses are harmless because every other exponent carries a fixed margin.
+
+\paragraph{Notation.} We write $B(x,s)$ for the ball of radius $s$ centered at $x$, and set $B_s=B(0,s)$. We write $\int\dd\omega$ for the integral over unit vectors $\omega\in\R^d$, set $\theta_-=\ind_{(-\infty,0)}$, write $DF$ for the Jacobian matrix of first derivatives of a map $F$, and write $D^2z$ for the Hessian matrix of second derivatives of a function~$z$. A Borel function $\lambda\ge0$ on $\R$ is called a \emph{window} if $\lambda(s)\le A_i(1+\abs s)^{-i}$ for every $i\in\N$; it need not be continuous. For a window $\lambda$, we set
+\begin{equation}\label{eq:ot-star}
+ \norm\lambda_*=\sum_{m\in\Z}\ \sup_{[m,m+1]}\lambda.
+\end{equation}
+
+\paragraph{The cut and the exponents.} Set $\nu=\frac1{16d}$ and $M_0=h^{2d/(d+1)}$. We will compare $\jb x^d\rho(x)$ against the threshold $M_0$. For all $0<h\le1$ and $d\ge2$, we have
+\begin{equation}\label{eq:ot-exponents}
+\begin{aligned}
+ M_0^{1+2/d-3\nu}&=h^{2+13/(8(d+1))},&\qquad h^2&\le M_0^{2/d},\\
+ h\,M_0^{-1/d-\nu}&\le h^{7/24},&\qquad h\,M_0^{-1/d-1/8-\nu(1+d/2)}&\le h^{1/12}.
+\end{aligned}
+\end{equation}
+In the second line, the exponents of $h$ on the left are $1-\frac{17}{8(d+1)}$ and $1-\frac{34+5d}{16(d+1)}$, both of which are smallest when $d=2$. The first inequality ensures that the energy outside the cut is $o(h^2)$; the third ensures that semiclassical analysis remains valid all the way to the cut; and the last is used for the pointwise bound \eqref{eq:ot-Zpoint}. We also define
+\begin{equation}\label{eq:ot-betaupsilon}
+ \beta=1-\tfrac1d-\nu,\qquad\upsilon=\tfrac74-\tfrac2d,\qquad\text{so that}\quad2\beta-\upsilon=\tfrac14-2\nu.
+\end{equation}
+The exponents $\beta$, $\upsilon$, $\frac14-2\nu$, and $\frac34-2\nu$ are all positive, and for $d\ge3$ the quantity $1-\frac2d-4\nu$ is positive as well. Together with \eqref{eq:ot-exponents} and the bound $\nu\le\frac1{32}$, these positivity conditions are all we need from the exponents.
+
+\paragraph{The mass at distance $\abs x$.} Define
+\[
+ M_\rho(x)=\jb x^d\rho(x)\qquad(x\in\R^d).
+\]
+By condition (D2), we have $x\cdot\nabla\log M_\rho\le-a_0$ for $\abs x\ge r_0$. Integrating along rays yields
+\begin{equation}\label{eq:ot-decay}
+\begin{gathered}
+ M_\rho(tx)\le t^{-a_0}M_\rho(x)\quad(t\ge1,\ \abs x\ge r_0),\\
+ M_\rho\le A\jb x^{-a_0},\qquad\jb x\le A\,M_\rho^{-1/a_0},\qquad\rho^{-1}\le A\,M_\rho^{-1-d/a_0}.
+\end{gathered}
+\end{equation}
+In other words, arbitrarily small powers of $1/\rho$ and $1/M_\rho$ are interchangeable, so condition (D1) implies that for every multi-index $\alpha$ and every $\delta>0$,
+\begin{equation}\label{eq:ot-derivatives}
+ \jb x^{\abs\alpha}\abs{\partial^\alpha\rho}\le A_{\alpha,\delta}\,M_\rho^{-\delta}\rho,\qquad\jb x^{\abs\alpha}\abs{\partial^\alpha M_\rho}\le A_{\alpha,\delta}\,M_\rho^{1-\delta}.
+\end{equation}
+We will repeatedly use two consequences of these bounds. First, for every $b>0$ and $\abs x\ge r_0$,
+\begin{equation}\label{eq:ot-rayint}
+ \int_1^\infty M_\rho(tx)^b\,\frac{\dd t}t\le A_b\,M_\rho(x)^b.
+\end{equation}
+Second, since $\abs{x\cdot\nabla\log M_\rho}\le A_\delta M_\rho^{-\delta}$, the quantity $M_\rho$ varies by at most a factor of $2$ along a ray whenever $\log\abs x$ changes by at most $c_\delta M_\rho^\delta$.
+
+\paragraph{Symbols used across sections.} Table~\ref{tab:ot-letters} collects the notation shared by more than one section of the proof. Note that two letters change meaning after the introduction: from this point on, $\mu$ no longer denotes the sign exponent, and $\beta$ no longer denotes the coefficient $\bd$.
+
+\begin{table}[!ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\caption{Letters that are used in more than one section of the proof.}\label{tab:ot-letters}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.60\textwidth}l@{}}
+\toprule
+Letter & Meaning & Section\\
+\midrule
+$M_\rho$, $M_0$ & $\jb x^d\rho$ on $\R^d$; the cut $h^{2d/(d+1)}$ & \ref{sec:ot-conventions}\\
+$\nu$, $\beta$, $\upsilon$ & exponents, see \eqref{eq:ot-betaupsilon} & \ref{sec:ot-conventions}\\
+$\Omega$, $\TT$, $Q_L$ & the region $M_\rho\ge M_0$; the torus of side $L$ and its cell & \ref{sec:ot-density}\\
+$f$, $W$, $j$, $M$, $l$, $k$ & on $\TT$: density, potential, distance from $0$, $j^df$, local length, local Planck constant & \ref{sec:ot-density}\\
+$\raym_g(x)$ & the mass of $\abs g$ on the ray beyond $x$ & \ref{sec:ot-density}, \ref{sec:ot-moser}\\
+$F:\R^d\to\TT$, $G:\TT\to\TT$ & the two changes of variables; $G^{-1}=\mathrm{id}-w$ & \ref{sec:ot-density}, \ref{sec:ot-moser}\\
+$\phi_i$ & orbitals divided by the square root of their density (but $\phi$ in Section~\ref{sec:ot-compact} is a phase) & \ref{sec:ot-pullback}, \ref{sec:ot-energy}\\
+$K$, $K'$ & local operators $-k^2\Delta-u$, $-k^2\Delta-u'$ & \ref{sec:ot-agree}\\
+$\kappa_*$, $g_*$, $\lambda_*$ & smoothing function, smoothed $\theta_-$, the window $\abs{\theta_--g_*}+\ind_{\{0\}}$; in Section~\ref{sec:ot-weyl} they do not depend on $R$ & \ref{sec:ot-agree}, \ref{sec:ot-weyl}\\
+$\kappa_*^R$, $g_*^R$, $\lambda_*^R$ & the same with the time $t_1(R)$ of Section~\ref{sec:ot-compact} & \ref{sec:ot-projection}\\
+$R$, $\cB$, $\norm\cdot$ & a radius; a set of potentials that vanish outside $B_R$; the norm of $L^2(B_R)$ & \ref{sec:ot-weyl}\\
+$H_V$, $\cG(V)$, $n_0$ & operator on $\TT$, the set of its ground states, density of states & \ref{sec:ot-weyl}\\
+$r_\gamma$, $e_\gamma$ & error of the density $h^d\diag\gamma-f$, and $r_\gamma/h$ & \ref{sec:ot-weyl}, \ref{sec:ot-projection}\\
+$\lambda$, $\norm\lambda_*$ & a window, see \eqref{eq:ot-star} & \ref{sec:ot-conventions}\\
+$\Kom$ & a compact operator on $L^2(B_R)$ & \ref{sec:ot-compact}\\
+$\cU$, $\mathsf v_R$ & a test space of potentials, and a bound for them & \ref{sec:ot-projection}\\
+$\mu$, $\chi_0$ & Lagrange parameter and bump function that adjust the number of particles & \ref{sec:ot-projection}\\
+$\cN_0$, $\cN_1$, $\cN_2$ & weighted norms on $\TT$ & \ref{sec:ot-moser}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Semiclassical facts.} Appendix~\ref{sec:facts} collects the semiclassical results on $\R^d$ that we rely on: the potential classes $\cV$ and parameters $e_0$ and $t_0$; the symbol classes $\AsymS^N$ and $\AsymS_c$; the Weyl quantization $\Op$ and left quantization $\AOpL$ together with properties (C1)--(C3); the Sobolev spaces $\sF^m$ and properties (N1)--(N3); three results on functions of a Schr\"odinger operator (Lemmas~\ref{lem:shell} and~\ref{lem:egorov}, and Proposition~\ref{prop:sc-ground}); and several elementary estimates. Our Fourier transform convention is $\hat f(t)=\int f(s)\ee^{-\ii ts}\dd s$.

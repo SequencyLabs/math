@@ -1,0 +1,43 @@
+% Numbers of theorems, formulas and sections in three companion papers. The first argument is the label in the sources of that paper.
+%   \cnumber, \cno: Closed orbits and the gradient correction to the kinetic energy at fixed density
+%   \unumber, \uno: A uniform semiclassical bound for the kinetic energy of Slater determinants with a prescribed density
+%   \knumber, \kno: Two-sided semiclassical kinetic energy bounds with gradient error
+% If a number changes there, change it here and nowhere else; check-companion-numbers.py compares this list with the .aux files of the three papers.
+\newcommand{\cnumber}[2]{\expandafter\def\csname cno@#1\endcsname{#2}}
+\newcommand{\unumber}[2]{\expandafter\def\csname uno@#1\endcsname{#2}}
+\newcommand{\knumber}[2]{\expandafter\def\csname kno@#1\endcsname{#2}}
+\newcommand{\cno}[1]{\ifcsname cno@#1\endcsname\csname cno@#1\endcsname\else\errmessage{Unknown label: #1}\fi}
+\newcommand{\uno}[1]{\ifcsname uno@#1\endcsname\csname uno@#1\endcsname\else\errmessage{Unknown label: #1}\fi}
+\newcommand{\kno}[1]{\ifcsname kno@#1\endcsname\csname kno@#1\endcsname\else\errmessage{Unknown label: #1}\fi}
+\cnumber{thm:main2}{1.2}
+\cnumber{eq:rhoR}{3.2}
+\cnumber{lem:rhoR}{3.4}
+\cnumber{rem:determinants}{3.6}
+\cnumber{lem:weight}{4.3}
+\cnumber{lem:J}{4.4}
+\cnumber{rem:integer}{4.5}
+\cnumber{lem:compact}{4.6}
+\cnumber{eq:mu}{4.6}
+\cnumber{eq:J}{4.11}
+\cnumber{thm:expansion}{6.1}
+\cnumber{cor:bounds}{8.1}
+\cnumber{cor:onephase}{8.3}
+\cnumber{rem:atomic}{8.4}
+\cnumber{thm:power}{8.5}
+\cnumber{thm:fish}{8.6}
+\cnumber{thm:criterion}{9.1}
+\cnumber{cor:atoms}{9.3}
+\cnumber{cor:generic}{9.4}
+\cnumber{sec:converse}{10}
+\cnumber{thm:converse}{10.1}
+\cnumber{eq:ex-half}{10.11}
+\cnumber{eq:ex-W}{10.12}
+\cnumber{sec:facts}{A}
+\cnumber{lem:egorov}{A.2}
+\cnumber{prop:sc-window}{A.6}
+\cnumber{prop:sc-ground}{A.7}
+\cnumber{sec:lean}{C}
+\unumber{thm:main}{1.1}
+\unumber{cor:leading}{8.2}
+\unumber{sec:leading}{8}
+\knumber{thm:main}{1.1}

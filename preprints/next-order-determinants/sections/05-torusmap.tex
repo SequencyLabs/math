@@ -1,0 +1,157 @@
+\section{From the whole space to a torus}\label{sec:ot-torusmap}
+
+On $\R^d$, the density $\rho$ decays at infinity, so the local semiclassical parameter blows up far from the origin. To keep the analysis uniformly semiclassical everywhere, we replace $\rho$ by a smooth, strictly positive density $f$ on a large flat torus $\TT$ that coincides with $\rho$ on the semiclassical core. We then compare the two problems in both directions: orthonormal orbitals on $\TT$ with density $h^{-d}f$ pull back to orthonormal orbitals on $\R^d$ with density $h^{-d}\rho$ at negligible extra energy, and conversely, a mixed state on $\R^d$ with density $h^{-d}\rho$ transfers to one on $\TT$ with density $h^{-d}f$.
+
+\subsection{The density on the torus}\label{sec:ot-density}
+Let
+\[
+ \Omega=\{x\in\R^d:\ M_\rho(x)\ge M_0\}.
+\]
+For small $h$, the ball $\{\abs x\le r_0\}$ lies inside $\Omega$, and by \eqref{eq:ot-decay} the region $\Omega$ is star-shaped with respect to the origin. If we take $L=h^{-C_3}$ with a sufficiently large constant $C_3$, then the larger set $\{M_\rho\ge\frac14M_0\}$ fits inside the ball $B_{L/8}$, again by \eqref{eq:ot-decay}. Let $\TT=\R^d/(L\Z)^d$ be the torus of side $L$ with fundamental cell $Q_L=[-\frac L2,\frac L2)^d$, and write $[x]\in\TT$ for the equivalence class of $x\in\R^d$. Throughout, we identify functions on $\TT$ with $L\Z^d$-periodic functions on $\R^d$, and points of $\TT$ with their representatives in $Q_L$.
+
+To fold the decaying tail of $\rho$ onto $\TT$ smoothly, we introduce three auxiliary functions:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item A smooth cutoff $\vartheta=\vartheta_0(M_\rho/M_0)$, where $\vartheta_0$ is a smooth increasing function equal to $0$ on $(-\infty,\frac12]$ and $1$ on $[1,\infty)$. In particular, $\vartheta=1$ on $\Omega$.
+\item A norm $\abs\cdot_*$ on $\R^d$ that is smooth away from $0$ and satisfies $\abs x_\infty\le\abs x_*\le\min(\abs x,\frac98\abs x_\infty)$, where $\abs x_\infty=\max_a\abs{x_a}$ (for instance, the $\ell^i$ norm for a large even integer $i$). On $Q_L$, this guarantees $\abs x_*\le\frac9{16}L$.
+\item A compactly supported cutoff $\zeta(x)=\zeta_0(\abs x_*/L)$, where $\zeta_0$ is a smooth decreasing function equal to $1$ on $[0,\frac9{16}]$, positive on $[0,\frac58)$, and $0$ on $[\frac58,\infty)$. Thus $\zeta=1$ on $Q_L$.
+\end{itemize}
+The idea is to leave $\rho$ untouched on $\Omega$, redistribute the mass that each ray carries outside $\Omega$ evenly in the logarithmic radial variable $\log\abs x$ out to a distance of order $L$, and then periodize. Concretely, for $x\ne0$ we set $\varpi(x)=\varpi_1(x)/\varpi_2(x)$, where
+\begin{equation}\label{eq:ot-varpi}
+ \varpi_1(x)=\int_0^\infty\bigl((1-\vartheta)\rho\bigr)(sx)\,s^{d-1}\dd s,\qquad\varpi_2(x)=\int_0^\infty\bigl((1-\vartheta)\,\zeta\,\jb\cdot^{-d}\bigr)(sx)\,s^{d-1}\dd s,
+\end{equation}
+and define the compactly supported density $f_1$ and its periodization $f$ by
+\begin{equation}\label{eq:ot-f}
+ f_1=\vartheta\rho+\varpi\,(1-\vartheta)\,\zeta\,\jb x^{-d},\qquad f(x)=\sum_{y\in(L\Z)^d}f_1(x+y).
+\end{equation}
+Since both $\varpi_1$ and $\varpi_2$ are homogeneous of degree $-d$, their ratio $\varpi$ depends only on the direction $x/\abs x$. By construction, $f_1$ and $\rho$ have the exact same integral along every ray from the origin.
+
+Next, we introduce the local semiclassical scales on $\TT$. Let $j$ be a smooth positive function on $\TT$ that equals $\jb x$ for $\abs x\le\frac L4$, obeys $c\jb x\le j(x)\le A\jb x$ on $Q_L$, and satisfies $\abs{\partial^\alpha j}\le A_\alpha j^{1-\abs\alpha}$ for all $\alpha$. On $\TT$ we set
+\begin{equation}\label{eq:ot-scales}
+\begin{gathered}
+ M=j^df,\qquad W=(f/L_0)^{2/d}=L_0^{-2/d}M^{2/d}j^{-2},\\
+ l=c_0\,j\,M^\nu,\qquad k=\frac h{W^{1/2}\,l}=c_0^{-1}L_0^{1/d}\,h\,M^{-1/d-\nu}.
+\end{gathered}
+\end{equation}
+Here $l$ is the local length scale, $k$ is the local effective Planck constant, and $c_0>0$ is a small constant depending only on $\rho$. Notice that
+\begin{equation}\label{eq:ot-fk}
+ f\,k=c_0^{-1}L_0^{1/d}\,h\,M^\beta j^{-d}.
+\end{equation}
+On the core $\Omega$, the functions $M$ and $M_\rho$ coincide. Outside $\Omega$, however, they behave very differently: $M_\rho$ decays to $0$ at infinity, whereas $M$ remains bounded away from $0$ everywhere on $\TT$.
+
+For any function $g$, we also write $\raym_g(x)=\abs x^d\int_1^\infty\abs{g(sx)}\,s^{d-1}\dd s$, which measures the mass of $\abs g$ along the ray through $x$ beyond $x$. The next lemma collects all the properties of $f$ and constructs a $C^1$ transport map pushing $\rho\dd x$ forward to $f\dd y$.
+
+\begin{lemma}\label{lem:ot-torus}
+For small $h$, the function $f$ is smooth and strictly positive on $\TT$, and the following properties hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item The density $f$ agrees with $\rho$ on $\Omega$, and $\int_\TT f=\int\rho$.
+\item For every $\delta>0$, we have $c_\delta M_0^{1+\delta}\le M\le A$ on $\TT$. In addition, $M\le AM_0$ on $\TT\setminus\Omega$ and $k\le h^{1/4}$.
+\item For every multi-index $\alpha$, we have $\abs{\partial^\alpha f}\le A_\alpha\,l^{-\abs\alpha}f$. On each ball $B(x,4l(x))$, the functions $f,M,W,j,l$ vary by at most a factor of $2$.
+\item Whenever $\abs x\ge r_0$ and $t\ge1$ satisfy $tx\in Q_L$, we have $M(tx)\le A\,t^{-a_0}M(x)+AM_0$. In particular, for every $b>0$, the integral of $M(tx)^b\,\frac{\dd t}t$ over all $t\ge1$ with $tx\in Q_L$ is at most $A_b\,M(x)^b+A_b\,M_0^b\log\frac1h$.
+\item There is a $C^1$ map $F:\R^d\to\TT$ that pushes the measure $\rho\dd x$ forward to $f\dd y$, satisfies $F(x)=[x]$ on $\Omega$ and $F(\R^d\setminus\Omega)\subset\TT\setminus\Omega$, and obeys the derivative bound
+\[
+ \abs{DF(x)}\le A\,M_\rho(x)^{-\nu}\,\frac{j(F(x))}{\jb x}\qquad(x\notin\Omega).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first control the angular weight $\varpi$ and its derivatives, then verify (i)--(iv), and finally construct the radial transport map $F$ for (v).
+
+\emph{Bounds on $\varpi$.} Rewriting \eqref{eq:ot-varpi} in polar variables, the quantity $\abs x^d\varpi_1(x)$ is the integral of $(1-\vartheta)\rho\abs y^d$ along the ray through $x$ with respect to $\dd t/t$, where $t=\abs y$. On the support of $1-\vartheta$ we have $M_\rho\le M_0$, so \eqref{eq:ot-rayint} gives the upper bound $\abs x^d\varpi_1(x)\le AM_0$. For the lower bound, note that while $M_\rho$ drops from $\frac12M_0$ to $\frac14M_0$, we have $\vartheta=0$, and by \eqref{eq:ot-derivatives} the logarithmic radius $\log t$ must grow by at least $cM_0^\delta$ over this interval; hence $\abs x^d\varpi_1(x)\ge cM_0^{1+\delta}$. By the same reasoning, $c\le\abs x^d\varpi_2(x)\le A\log\frac1h$, where the lower bound uses the fact that $\vartheta=0$ and $\zeta=1$ for $\frac L8\le\abs y\le\frac L2$. To estimate derivatives, we use $\partial^\alpha[g(sx)]=s^{\abs\alpha}(\partial^\alpha g)(sx)$. This shows that $\abs x^{d+\abs\alpha}\abs{\partial^\alpha\varpi_1(x)}$ is bounded by the integral of $\abs y^{d+\abs\alpha}\abs{\partial^\alpha((1-\vartheta)\rho)(y)}$ along the ray with respect to $\dd t/t$, which is at most $AM_0^{1-\delta}$ by \eqref{eq:ot-derivatives} and \eqref{eq:ot-rayint}. Similarly, $\abs x^{d+\abs\alpha}\abs{\partial^\alpha\varpi_2(x)}\le AM_0^{-\delta}$. Combining these estimates yields, for all $x\ne0$,
+\begin{equation}\label{eq:ot-varpibounds}
+ cM_0^{1+\delta}\le\varpi(x)\le AM_0,\qquad\abs x^{\abs\alpha}\abs{\partial^\alpha\varpi(x)}\le AM_0^{1-\delta}\quad(\alpha\ne0).
+\end{equation}
+
+\emph{Proof of \textup{(i)}.} By construction, $f_1$ is smooth and compactly supported, equals $\rho$ on $\Omega$, and has the same integral as $\rho$ along every ray, so $\int_\TT f=\int f_1=\int\rho$. If $\abs x_*\le\frac L4$ and $y\in(L\Z)^d\setminus\{0\}$, then $\abs{x+y}_*\ge\frac34L>\frac58L$, where $\zeta$ vanishes. Thus on $\Omega\subset B_{L/8}$ only the $y=0$ term in \eqref{eq:ot-f} is nonzero, giving $f=\rho$ on $\Omega$.
+
+\emph{Proof of \textup{(ii)} and \textup{(iii)}.} On $\Omega$, the first two bounds in (ii) are immediate, and the derivative estimate $\abs{\partial^\alpha f}\le Aj^{-\abs\alpha}M^{-\delta}f$ is simply \eqref{eq:ot-derivatives}. Now let $x\in Q_L\setminus\Omega$, so that $\zeta(x)=1$. If $\vartheta(x)\ge\frac12$, then $f(x)\ge\frac12\rho(x)\ge\frac14M_0\jb x^{-d}$; if instead $\vartheta(x)\le\frac12$, then $f(x)\ge\frac12\varpi(x)\jb x^{-d}$. By \eqref{eq:ot-varpibounds}, every term in the periodization sum \eqref{eq:ot-f} at $x$ is at most $AM_0j^{-d}$, and its derivatives of order $\alpha\ne0$ are at most $AM_0^{1-\delta}j^{-d-\abs\alpha}$. For the shifted terms with $y\ne0$, note that they vanish unless $\abs x_*\ge\frac38L$, in which case $\abs x$, $\abs{x+y}$, and $j(x)$ are all comparable to $L$. This establishes the first two inequalities in (ii), together with
+\begin{equation}\label{eq:ot-fderivatives}
+ \abs{\partial^\alpha f}\le A_{\alpha,\delta}\,j^{-\abs\alpha}M^{-\delta}f\quad\text{on }\TT\qquad(\alpha\ne0,\ \delta>0).
+\end{equation}
+Taking $\delta=\nu$ in \eqref{eq:ot-fderivatives} gives $\abs{\nabla\log f}\le Aj^{-1}M^{-\nu}=Ac_0/l$, and we also have $\abs{\nabla\log j}\le A/j\le Ac_0/l$. Choosing $c_0$ small enough ensures that $f,M,W,j,l$ vary by at most a factor of $2$ on each ball $B(x,4l(x))$, proving the second half of (iii), while the first half is \eqref{eq:ot-fderivatives} with $\delta=\abs\alpha\nu$. Finally, \eqref{eq:ot-exponents} gives $k\le AhM_0^{-(1+\delta)(1/d+\nu)}\le Ah^{7/24-\delta}\le h^{1/4}$ for small $h$.
+
+\emph{Proof of \textup{(iv)}.} If $tx\in\Omega$, then $x\in\Omega$ because $\Omega$ is star-shaped, and \eqref{eq:ot-decay} applies directly. Otherwise $tx\notin\Omega$, and the bound follows from $M(tx)\le AM_0$ in (ii).
+
+\emph{Proof of \textup{(v)}: construction of $F$.} Since $f_1$ and $\rho$ have the same total mass on every ray, we can match them radially ray by ray. For $x\ne0$, define $\varsigma(x)>0$ implicitly by
+\begin{equation}\label{eq:ot-radial}
+ \int_1^\infty\rho(sx)\,s^{d-1}\dd s=\int_{\varsigma(x)}^\infty f_1(sx)\,s^{d-1}\dd s,
+\end{equation}
+and set $F_1(x)=\varsigma(x)\,x$ with $F_1(0)=0$. Because $f_1$ is strictly positive on $\{\abs x_*<\frac58L\}$ and vanishes outside it, $F_1$ maps each ray increasingly and bijectively onto its intersection with $\{\abs x_*<\frac58L\}$, satisfies $\varsigma=1$ on $\Omega$, and pushes $\rho\dd x$ forward to $f_1\dd y$. By the implicit function theorem, $F_1$ is $C^1$. Its projection $F(x)=[F_1(x)]$ onto $\TT$ therefore pushes $\rho\dd x$ forward to $f\dd y$. If $x\notin\Omega$, then $F_1(x)\notin\Omega$. If in addition $F_1(x)\notin Q_L$, then the representative of $F(x)$ in $Q_L$ satisfies $\abs\cdot_*\ge\frac38L$. In either case, $F(\R^d\setminus\Omega)$ is disjoint from $\Omega$, and $\abs{F_1(x)}\le Aj(F(x))$ for all $x\notin\Omega$.
+
+\emph{Proof of \textup{(v)}: derivative bound.} Let $x\notin\Omega$ and set $y=F_1(x)$. By \eqref{eq:ot-radial}, the tail masses agree: $\raym_\rho(x)=\raym_{f_1}(y)$. Differentiating \eqref{eq:ot-radial} with respect to $x$ and multiplying by $\abs x^{d+1}$ yields
+\begin{equation}\label{eq:ot-dradial}
+ f_1(y)\,\abs y^d\,\abs x\,\abs{\nabla\log\varsigma(x)}\le\raym_{\abs\cdot\abs{\nabla\rho}}(x)+\raym_{\abs\cdot\abs{\nabla f_1}}(y).
+\end{equation}
+From \eqref{eq:ot-derivatives} and \eqref{eq:ot-rayint}, we know that $\raym_\rho(x)\ge cM_\rho(x)^{1+\delta}$ and $\raym_{\abs\cdot\abs{\nabla\rho}}(x)\le AM_\rho(x)^{1-\delta}$. We now distinguish two cases according to whether $y$ lies in the plateau where $\zeta=1$ or in the outer transition zone where $\zeta<1$.
+
+\emph{Case $\zeta(y)=1$.} Here $f_1(y)\abs y^d\ge cM_0^{1+\delta}$ as in the proof of (ii), while the right-hand side of \eqref{eq:ot-dradial} is at most $AM_0^{1-\delta}$. Since $M_\rho(x)\le M_0$, dividing through gives $\abs x\abs{\nabla\log\varsigma(x)}\le AM_0^{-2\delta}\le AM_\rho(x)^{-2\delta}$.
+
+\emph{Case $\zeta(y)<1$.} Beyond $y$ along the ray we have $\vartheta=0$, so $f_1=\varpi\zeta\jb\cdot^{-d}$. Along this ray $\zeta$ is decreasing and vanishes beyond $\frac{10}9y$. Thus $\raym_\rho(x)=\raym_{f_1}(y)\le A\varpi(y)\zeta(y)\le Af_1(y)\abs y^d$, which bounds the first term on the right-hand side of \eqref{eq:ot-dradial} by $AM_\rho(x)^{-2\delta}f_1(y)\abs y^d$. For the second term, we use $\abs{y'}\abs{\nabla\zeta(y')}\le A\abs{y'\cdot\nabla\zeta(y')}$, which holds because $\zeta$ is a radial function of the smooth norm $\abs\cdot_*$. Integrating $\abs{y'\cdot\nabla\zeta(y')}$ with respect to $\dd t/t$ along the ray beyond $y$ simply recovers $\zeta(y)$. Combining this with \eqref{eq:ot-varpibounds} gives $\raym_{\abs\cdot\abs{\nabla f_1}}(y)\le AM_0^{1-\delta}\zeta(y)\le AM_0^{-2\delta}f_1(y)\abs y^d$. Therefore we again obtain $\abs x\abs{\nabla\log\varsigma(x)}\le AM_\rho(x)^{-2\delta}$.
+
+In both cases, since $DF_1(x)=\varsigma(x)\,1+x\,(\nabla\varsigma(x))^T$, we have
+\[
+ \abs{DF_1(x)}\le\varsigma(x)\bigl(1+\abs x\abs{\nabla\log\varsigma(x)}\bigr),
+\]
+and $\varsigma(x)=\abs{F_1(x)}/\abs x\le Aj(F(x))/\jb x$. Taking $\delta=\nu/2$ completes the proof.
+\end{proof}
+
+Note that the map $F$ is not injective where the outer tail wraps around $\TT$. This causes no trouble, because the pullback identity below uses only the measure-preserving property.
+
+\subsection{Pull-back of orbitals}\label{sec:ot-pullback}
+We will repeatedly transfer orthonormal orbitals along a measure-preserving map $\Psi$. The key point is that pulling back the normalized orbitals $\phi_i=g'^{-1/2}v_i$ preserves exact orthonormality while keeping clean control of the kinetic energy via the Jacobian $D\Psi$.
+
+Specifically, let $\phi_1,\dots,\phi_n$ be $C^1$ functions on $\TT$ with $h^d\sum_i\abs{\phi_i}^2=1$, and define the pointwise nonnegative matrix
+\[
+ \skin_{ab}=h^{d+2}\re\sum_i\overline{\partial_a\phi_i}\,\partial_b\phi_i\qquad(1\le a,b\le d).
+\]
+Let $\Psi$ be a $C^1$ map from $\R^d$ or from $\TT$ to $\TT$ that pushes a measure $g\dd x$ forward to $g'\dd y$, where $g>0$ is $C^1$. If the functions $g'^{1/2}\phi_i$ are orthonormal, then the pulled-back functions $g^{1/2}\,\phi_i\circ\Psi$ are also orthonormal, $h^d$ times the sum of their squared moduli equals $g$, and their kinetic energy density satisfies
+\begin{equation}\label{eq:ot-identity}
+ h^{d+2}\sum_i\bigabs{\nabla(g^{1/2}\,\phi_i\circ\Psi)}^2=h^2\bigabs{\nabla g^{1/2}}^2+g\,\Tr\bigl(D\Psi\,D\Psi^T\,\skin\circ\Psi\bigr).
+\end{equation}
+To see why, note that the pushforward property gives $\int g\,(\overline{\phi_i}\phi_{i'})\circ\Psi\dd x=\int g'\,\overline{\phi_i}\phi_{i'}\dd y$ for all $i,i'$, while the cross terms in \eqref{eq:ot-identity} drop out because $\sum_i\re\overline{\phi_i}\nabla\phi_i=\frac12\nabla\sum_i\abs{\phi_i}^2=0$. Injectivity of $\Psi$ is never used.
+
+Applying \eqref{eq:ot-identity} to the transport map $F$ of Lemma~\ref{lem:ot-torus}(v) now lets us transfer orbitals from $\TT$ back to $\R^d$.
+
+\begin{lemma}[Pull-back]\label{lem:ot-pullback}
+Let $v_1,\dots,v_n$ be orthonormal $C^1$ functions on $\TT$ with $h^d\sum_i\abs{v_i}^2=f$ and
+\begin{equation}\label{eq:ot-tv}
+ t_v:=h^{d+2}\sum_i\abs{\nabla v_i}^2\le A_1\,f\,W.
+\end{equation}
+Then $\TSh(\rho)\le\int_\TT t_v\dd x+h^{2+c}$ for $h\le h_0(A_1)$.
+\end{lemma}
+
+\begin{proof}
+Set $\phi_i=f^{-1/2}v_i$. Applying \eqref{eq:ot-identity} with $g=g'=f$ and $\Psi=\mathrm{id}$ gives $t_v=h^2\abs{\nabla f^{1/2}}^2+f\Tr\skin$, and hence $\Tr\skin\le t_v/f\le A_1W$. Now apply \eqref{eq:ot-identity} with $g=\rho$ and $g'=f$ and $\Psi=F$. The resulting functions $\rho^{1/2}\,\phi_i\circ F$ are $n$ orthonormal functions on $\R^d$ with density $h^{-d}\rho$.
+
+On the core $\Omega$, we have $F(x)=[x]$ and $\rho=f$, so the right-hand side of \eqref{eq:ot-identity} coincides with $t_v$. On the tail $\R^d\setminus\Omega$, let $y=F(x)$. By Lemma~\ref{lem:ot-torus}(ii) and (v),
+\[
+ \Tr\skin(y)\le A\,W(y)\le A\,M_0^{2/d}\,j(y)^{-2},\qquad\abs{DF(x)}^2\le A\,M_\rho(x)^{-2\nu}\,\frac{j(y)^2}{\jb x^2},
+\]
+so the $j(y)$ factors cancel in the product. In addition, \eqref{eq:ot-derivatives} gives $\abs{\nabla\rho^{1/2}}^2\le A\,M_\rho^{-2\nu}\jb x^{-2}\rho$. Putting these bounds into \eqref{eq:ot-identity}, the integrand outside $\Omega$ is at most $A(h^2+M_0^{2/d})\,\rho\,M_\rho^{-3\nu}\jb x^{-2}$. By \eqref{eq:ot-rayint}, its integral over $\R^d\setminus\Omega$ satisfies
+\[
+ \int_{\{M_\rho<M_0\}}\rho\,M_\rho^{-3\nu}\jb x^{-2}\dd x\le A\int\dd\omega\int_{\{M_\rho(t\omega)<M_0\}}M_\rho(t\omega)^{1-3\nu}\,\frac{\dd t}t\le A\,M_0^{1-3\nu}.
+\]
+Thus the functions $\rho^{1/2}\,\phi_i\circ F$ lie in $H^1(\R^d)$, and the integral of \eqref{eq:ot-identity} over $\R^d\setminus\Omega$ is at most $AM_0^{1+2/d-3\nu}\le h^{2+c}$ by \eqref{eq:ot-exponents}.
+\end{proof}
+
+In the opposite direction, we also need a reference mixed state on $\TT$ with density $h^{-d}f$ whose energy is bounded by $T_h(\rho)+h^{2+c}$. We build it by gluing a near-minimizer for $T_h(\rho)$ on the core $\Omega$ to a rescaled constant-density Fermi sea on the outer region $\TT\setminus\Omega$.
+
+\begin{lemma}[The mixed state for comparison]\label{lem:ot-mixed}
+For small $h$, there is an operator $0\le\gamma_f\le1$ on $L^2(\TT)$ with $h^d\diag{\gamma_f}=f$ and $h^d\Tr(-h^2\Delta)\gamma_f\le T_h(\rho)+h^{2+c}$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi_1,\chi_2\ge0$ be the sine and cosine of a smooth function of $M_\rho/M_0$, chosen so that $\chi_1=0$ where $M_\rho\le M_0$ and $\chi_1=1$ where $M_\rho\ge2M_0$. Then $\chi_1^2+\chi_2^2=1$. Since $\supp\chi_1\subset\Omega$, both $\chi_1$ and $\chi_2$ are smooth on $\R^d$ as well as on $\TT$, with $\chi_1=0$ and $\chi_2=1$ outside $\Omega$.
+
+Choose an admissible operator $\gamma_1$ for $T_h(\rho)$ with energy at most $T_h(\rho)+h^3$. On $\supp\chi_2$ we have $M\le AM_0$, and hence $f\le C_4M_0$ for a suitable constant $C_4$. Let $\Pi_0=\ind(-h^2\Delta\le p_F^2)$ on $L^2(\TT)$, where $L_0p_F^d=2C_4M_0$. Its density $D_0=h^d\diag{\Pi_0}$ is constant on $\TT$. By \eqref{eq:ot-exponents}, the ratio $p_F/h$ is large for small $h$, so $D_0\ge C_4M_0\ge f$ on $\supp\chi_2$. We now define
+\[
+ \gamma_f=\chi_1\gamma_1\chi_1+\chi_2\Bigl(\frac f{D_0}\Bigr)^{1/2}\Pi_0\Bigl(\frac f{D_0}\Bigr)^{1/2}\chi_2.
+\]
+Clearly $0\le\gamma_f\le\chi_1^2+\chi_2^2=1$, and its density is $h^d\diag{\gamma_f}=\chi_1^2\rho+\chi_2^2f=f$.
+
+It remains to bound the kinetic energy of the two terms. By the IMS localization formula \eqref{eq:IMS}, the first term has energy at most
+\[
+ T_h(\rho)+h^3+h^2\int\bigl(\abs{\nabla\chi_1}^2+\abs{\nabla\chi_2}^2\bigr)\rho\dd x.
+\]
+The second term has energy at most $p_F^2\int\chi_2^2f\dd x+h^2\int\abs{\nabla(\chi_2f^{1/2})}^2\dd x$. By \eqref{eq:ot-derivatives} and \eqref{eq:ot-fderivatives}, every gradient contribution is at most $Ah^{2-\delta}\int_{\supp\chi_2}fj^{-2}\dd x\le Ah^{2-\delta}M_0$, while the bulk term satisfies $p_F^2\int\chi_2^2f\dd x\le AM_0^{2/d}\cdot M_0\log\frac1h$. By \eqref{eq:ot-exponents}, the sum of all error terms is at most $h^{2+c}$.
+\end{proof}

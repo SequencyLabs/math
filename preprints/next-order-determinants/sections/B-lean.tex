@@ -1,0 +1,65 @@
+\section{Formal verification in Lean~4}\label{sec:lean}
+
+This appendix summarizes the formal proof in Lean~4 \cite{LeanProof} for readers who do not use Lean. The formalization is available at \url{https://github.com/SequencyLabs/math/tree/main/lean/next-order}; it lives in the same repository as the formal proof of \cite{ClosedOrbits} and builds directly on the expansion of $T$ proved there.
+
+\subsection{Verified statements}
+
+Table~\ref{tab:lean} maps each verified result of this paper to its theorem name in Lean. Every proof is checked by Lean's kernel using only the three standard axioms of Mathlib (propositional extensionality, choice, and soundness of quotients), and no theorem carries any hidden hypothesis beyond those stated in this paper.
+
+\begin{table}[!ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Theorem names in the Lean~4 formalization. All names without the prefix \texttt{NextOrder} live in the namespace \texttt{NextOrder.\allowbreak OneTheorem}.}\label{tab:lean}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.52\textwidth}>{\raggedright\arraybackslash}p{.44\textwidth}@{}}
+\toprule
+Result & Theorem in Lean\\
+\midrule
+Theorem~\ref{thm:ot-main} & \texttt{theoremOne}\\
+\quad Part~(a) alone & \texttt{NextOrder.\allowbreak periodic\allowbreak Equality}\\
+\quad Upper bound in part~(b) & \texttt{mainUpperBound}; in terms of orbitals: \texttt{orbitalsExist}\\
+\quad Part~(c) alone, periodic densities & \texttt{NextOrder.\allowbreak detPeriodic\allowbreak Targets}\\
+The inequalities $T\le\Tpure\le\TS$ & \texttt{pureBetween}\\
+Corollary~\ref{cor:ot-pure} & \texttt{pureStates}\\
+Corollary~\ref{cor:ot-limits} & \texttt{limitPoints\allowbreak WholeDet}\\
+\quad Constants of the second interval, for $T$ & \texttt{NextOrder.\allowbreak limitPoints\_\allowbreak subset\_\allowbreak sharp}\\
+Corollary~\ref{cor:ot-criterion} & \texttt{criterion\allowbreak WholeDet}, \texttt{limitPoints\allowbreak WholeDet}\\
+Corollary~\ref{cor:ot-examples}(i), densities on $\R^d$ & \texttt{gaussian\allowbreak AndPowerDet}\\
+Corollary~\ref{cor:ot-examples}(ii) & \texttt{fishEyeDet}\\
+Corollary~\ref{cor:ot-examples}(iii) & \texttt{converseDet}\\
+Corollaries~\ref{cor:ot-limits}, \ref{cor:ot-criterion}, and~\ref{cor:ot-examples}(i), periodic densities & \texttt{NextOrder.\allowbreak detPeriodic\allowbreak Targets}\\
+Corollary~\ref{cor:ot-atomic} & \texttt{Atomic.\allowbreak expansion\allowbreak AtomicDet}\\
+\quad Two examples in atomic units & \texttt{Atomic.\allowbreak gaussian\allowbreak AtomicNat}, \texttt{Atomic.\allowbreak power\allowbreak AtomicNat}\\
+Corollary~\ref{cor:ot-uniform}, $\TS$ & \texttt{uniformBoundsDet}\\
+Corollary~\ref{cor:ot-uniform}, $\Tpure$ & \texttt{pureStates}, \texttt{energyB\_\allowbreak lt\_\allowbreak energyTPure}\\
+\quad Necessity of $N\ge N_0(\rho)$: without it, $\TS<B+\frac13P$ fails for some $\rho_N$ with $\rho\in\cD$ (in the proof, one particle in $d=20$) & \texttt{uniformBound\_\allowbreak not\_\allowbreak from\_\allowbreak one}\\
+Proposition~\ref{prop:ot-class}(i) without the last item & \texttt{classDExamples}, \texttt{classDClosed}\\
+Proposition~\ref{prop:ot-class}(ii), (iii) & \texttt{classDClosed}, \texttt{classDInClass}\\
+A density in $\cD$ whose closed orbits have positive measure although the expected term holds for $T$ & \texttt{converseInClassD}\\
+\addlinespace
+Theorem~\ref{thm:ot-main} and, in the whole space, Corollaries~\ref{cor:ot-pure}--\ref{cor:ot-uniform}, together & \texttt{oneTargets}\\
+The chain $T\le\Tpure\le\TS$, Proposition~\ref{prop:ot-class}, and \texttt{converseInClassD}, together & \texttt{oneAuxiliary}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To make auditing straightforward, all definitions and main statements are isolated in a handful of proof-free files. The functionals $T$, $B$, and~$P$ (together with the classical flow, the closed orbits, and $m_h(\rho)$) are defined in \texttt{NextOrder/\allowbreak Statement.lean}, which builds on \texttt{Kinetic/\allowbreak Statement.lean} from the formalization of \cite{TwoSided}. The functional $\TS$ is defined in \texttt{NextOrder/\allowbreak Det/\allowbreak Definitions.lean}, which also states the periodic results. The class $\cD$, the pure-state functional $\Tpure$, and the whole-space theorems appear in \texttt{NextOrder/\allowbreak OneTheorem/\allowbreak Statement.lean}, while the atomic-unit functionals are defined in \texttt{NextOrder/\allowbreak Fourth/\allowbreak Statement.lean} and \texttt{NextOrder/\allowbreak Det/\allowbreak FourthStatement.lean}. Three smaller results in Table~\ref{tab:lean} are stated directly beside their proofs: \texttt{NextOrder.\allowbreak limitPoints\_\allowbreak subset\_\allowbreak sharp}, \texttt{energyB\_\allowbreak lt\_\allowbreak energyTPure}, and \texttt{uniformBound\_\allowbreak not\_\allowbreak from\_\allowbreak one}.
+
+In addition, \texttt{NextOrder/\allowbreak OneTheorem/\allowbreak Plain/\allowbreak Definitions.lean} restates the main theorem using only Mathlib primitives---phrased directly in terms of orbitals and wave functions rather than operators---along with the expansions of $\TS$ and $\Tpure$, representative examples, and the version for electrons with spin. For part~(a), that plain file states only that for $d\ge2$ and smooth, strictly positive densities, determinants match the energy per cell of every mixed state up to an arbitrarily small error. Comments inside \texttt{NextOrder/\allowbreak OneTheorem} occasionally refer to numbering from an earlier draft; translation tables in \texttt{Statement.lean} and \texttt{Nodes.lean} map those numbers to the labels of the present paper (listed there under ``Printed'').
+
+A few modeling choices are worth noting. In the whole space, $\TS(\rho)$ is defined using orthonormal orbitals, whereas for periodic densities it is defined using orthogonal projections commuting with the lattice; Lean verifies that in the whole space the projection definition yields the exact same value. The finiteness of $\TS(\rho_N)$ for all admitted values of $N$ is included in the verified statements. Finally, the sign exponent $\mas$ entering $m_h(\rho)$ is defined in Lean without metaplectic operators, as explained in \cite[Appendix~\cno{sec:lean}]{ClosedOrbits}.
+
+\subsection{Differences from the printed proofs}
+
+\emph{Periodic densities.} In Lean, Theorem~\ref{thm:ot-main}(a) is proved without invoking the Bloch decomposition. Instead, the mixed state $\gamma$ is expanded in binary digits as $\gamma=\sum_{l\ge0}2^{-l-1}D_l$, where each $D_l$ is an orthogonal projection commuting with the lattice. Momentum space is partitioned into thin slabs, and each digit $D_l$ is assigned a fraction $2^{-l-1}$ of every slab, stretched back onto the full slab by a piecewise affine map. Summing the resulting pieces produces a projection with the exact density of $\gamma$ while shifting every momentum by at most the slab width.
+
+\emph{The whole space.} The formal proof of Theorem~\ref{thm:ot-main}(b) follows the overall roadmap of Section~\ref{sec:ot-steps}: it constructs the torus density $f$ in the same way, performs the same two changes of variables, and chooses the parameters in the same order, differing only in a few cutoff functions and exponents. It uses neither the expansion of $T$ nor any information about closed orbits. Rather than defining an abstract operator on the torus, the formalization works directly with an orthonormal sequence of smooth eigenfunctions and finite sums. Six intermediate lemmas are proved by alternative routes that avoid heavier analytic machinery:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item In Lemmas~\ref{lem:ot-agree} and~\ref{lem:ot-weyl}, a point source is propagated by wave packets over a short time and Duhamel's formula is applied to its eigenfunction coefficients, bypassing both the Weyl calculus and Egorov's theorem.
+\item In Lemmas~\ref{lem:ot-kernel} and~\ref{lem:ot-limit}, the integral kernel is written as a superposition of Gaussian wave packets, of which only those reaching the target point contribute in the limit; this replaces the Hamilton--Jacobi equation and the method of stationary phase.
+\item In Lemma~\ref{lem:ot-saddle}, the existence of the saddle point is proved by finite-dimensional convex separation rather than a minimax theorem.
+\item In Lemma~\ref{lem:ot-elliptic}, the interior regularity estimate is proved using mean-value representations over balls.
+\end{itemize}
+In short, the formalization verifies Theorem~\ref{thm:ot-main} itself rather than the specific printed proofs of these six lemmas.
+
+Finally, several intermediate lemmas are formalized in slightly leaner forms---or bundled together---where that suffices for the main theorem. Lemma~\ref{lem:ot-agree} is proved without kernel derivatives, Lemma~\ref{lem:ot-kernel} without the uniform $O(h)$ remainder, and Lemma~\ref{lem:ot-saddle} only in the form used downstream. In Lemma~\ref{lem:ot-torus}(v), the inclusion $F(\R^d\setminus\Omega)\subset\TT\setminus\Omega$ is replaced by the bound $M(F(x))\le AM_0$ for $x\notin\Omega$. Lemma~\ref{lem:ot-mixed} is combined directly with the minimality of $\Pi$ as the single inequality $h^d\Tr H_V\Pi+\int(W+hV)f\le T_h(\rho)+h^{2+c}$, without introducing $\gamma_f$. Likewise, Lemmas~\ref{lem:ot-small} and~\ref{lem:ot-number} appear as internal steps inside Lemma~\ref{lem:ot-final}, and the two parts of Lemma~\ref{lem:ot-size} are verified as a single bound with a function of $R$ tending to $0$ in place of $R^{-c}$.

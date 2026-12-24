@@ -1,0 +1,200 @@
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{The question}\label{sec:ff-question}
+
+In density functional theory, the lowest kinetic energy of spinless non-interacting fermions with a prescribed density $\rho\in L^1(\R^d;\R_+)$ is defined by
+\begin{equation}\label{eq:T}
+ T(\rho):=\inf\bigl\{\Tr(-\Delta\gamma):\ 0\le\gamma\le1\text{ on }L^2(\R^d),\ \rho_\gamma=\rho\bigr\}.
+\end{equation}
+Here $\gamma$ ranges over trace-class self-adjoint operators on $L^2(\R^d)$ satisfying the Pauli exclusion bound $0\le\gamma\le1$, and $\rho_\gamma(x)=\gamma(x,x)$ denotes the density of $\gamma$. This is the grand-canonical Levy--Lieb functional, which allows mixed states; in \cite{TwoSided,LLS} it is denoted by $T_{\mathrm{GC}}$. Section~\ref{sec:ff-determinants} extends our results to Slater determinants. Two local functionals serve as standard benchmarks, namely the Thomas--Fermi energy $B(\rho)$ and the von Weizs\"acker energy $P(\rho)$:
+\begin{gather*}
+ B(\rho):=\cTF\int_{\R^d}\rho(x)^{1+2/d}\dd x,\qquad P(\rho):=\int_{\R^d}\abs{\nabla\sqrt\rho(x)}^2\dd x,\\
+ \cTF:=\frac d{d+2}\,L_0^{-2/d},\qquad L_0:=(2\pi)^{-d}\abs{B_1},
+\end{gather*}
+where $\abs{B_1}$ is the volume of the unit ball in $\R^d$. By the Hoffmann--Ostenhof inequality $P(\rho)\le T(\rho)$ \cite{HO}, finiteness of $T(\rho)$ requires $\sqrt\rho\in H^1(\R^d)$.
+
+We fix a density $\rho$ in dimension $d\ge2$ and study the slowly varying rescalings $\rho_N(x)=\rho(N^{-1/d}x)$ for a real parameter $N\to\infty$. By a change of variables, $B(\rho_N)=N\,B(\rho)$ and $P(\rho_N)=N^{1-2/d}P(\rho)$. We also consider densities that are periodic with respect to a lattice $\Lambda\Z^d$ with $\Lambda>0$. In the periodic setting, all energies are taken per unit cell: $\gamma$ ranges over operators $0\le\gamma\le1$ on $L^2(\R^d)$ that commute with the lattice translations, and traces and integrals are computed over one fundamental cell. A fundamental cell of $\rho_N$ then has $N$ times the volume of a cell of $\rho$.
+
+The formal gradient expansion, going back to Kirzhnits \cite{Kirzhnits}, predicts an asymptotic expansion of $T(\rho_N)$ in powers of $N^{-2/d}$. Its first two terms are
+\begin{equation}\label{eq:expected}
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+o(N^{1-2/d}),\qquad\bd:=\frac{d-2}{3d}.
+\end{equation}
+We say that \emph{the second-order term is correct} for $\rho$ if \eqref{eq:expected} holds; in \cite{ClosedOrbits,Determinants} this is phrased as ``the expected term holds.'' Whether \eqref{eq:expected} holds is governed by the closed orbits of an associated classical Hamiltonian system on its zero-energy surface, the Fermi surface. When these closed orbits have positive Liouville measure, \eqref{eq:expected} can fail even for smooth, strictly positive densities such as $(1+\abs x^2)^{-d}$ \cite[Theorem~\pref{thm:main1}]{ClosedOrbits}. When they have measure zero, \eqref{eq:expected} holds for every smooth, strictly positive density that is periodic, or bounded with $\sqrt\rho\in H^1(\R^d)$ \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits}. In particular, the closed orbits have measure zero for all radial Gaussian densities and for generic smooth, strictly positive periodic densities \cite[Theorem~\pref{thm:power} and Corollary~\pref{cor:generic}]{ClosedOrbits}.
+
+Whenever the second-order term is correct, it is natural to ask about the next term in the expansion. The formal gradient expansion predicts
+\begin{equation}\label{eq:ff-formalN}
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+N^{1-4/d}\,T_4(\rho)+o(N^{1-4/d}),
+\end{equation}
+where
+\begin{equation}\label{eq:fe-T4}
+ T_4(\rho)=\frac{(d-2)(d+1)}{360\,d}\,L_0^{2/d}\int\rho^{1-\frac2d}\Bigl\{\Bigl(\frac{\Delta\rho}\rho\Bigr)^2-\frac{d+6}{2(d+1)}\,\frac{\Delta\rho}\rho\,\frac{\abs{\nabla\rho}^2}{\rho^2}+\frac1d\,\frac{\abs{\nabla\rho}^4}{\rho^4}\Bigr\}\dd x.
+\end{equation}
+In dimension $d=3$, this is Hodges's functional \cite{Hodges}. In dimension $d=2$, the prefactor vanishes and we set $T_4=0$ (on $\R^2$ the integral itself may diverge). Section~\ref{sec:fe-coefficient} explains where \eqref{eq:fe-T4} comes from. Writing $h=N^{-1/d}$, the three terms on the right-hand side of \eqref{eq:ff-formalN} are $N$ times quantities of size $1$, $h^2$, and $h^4$, which is why they are called the leading, second-order, and fourth-order terms.
+
+\emph{Does \eqref{eq:ff-formalN} hold for a fixed smooth density?} For $d=3$, this question was posed publicly as the fourth and final milestone of the gradient-expansion problem \cite{Issue}; the first three milestones concern the second-order term for mixed states and Slater determinants and are settled in \cite{ClosedOrbits,Determinants}.
+
+If the second-order term fails, then \eqref{eq:ff-formalN} fails trivially. The question therefore has real content only for densities for which the second-order term is correct. Given a real number $c$, we say that \emph{the fourth-order coefficient $c$ is correct} for $\rho$ if
+\begin{equation}\label{eq:ff-c}
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+c\,N^{1-4/d}+o(N^{1-4/d})\qquad(N\to\infty).
+\end{equation}
+At most one such $c$ can exist, and the formal expansion predicts $c=T_4(\rho)$.
+
+\subsection{Main results}\label{sec:ff-results}
+
+Our first two theorems exhibit explicit smooth densities for which the second-order term is correct, yet no fourth-order coefficient is.
+
+\begin{theorem}[Radial Gaussian densities]\label{thm:fg-main}
+Let $d\ge2$ and $a>0$, and consider the density $\rho(x)=\ee^{-a\abs x^2}$ on $\R^d$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $\displaystyle\limsup_{N\to\infty}\,N^{-1+\frac5{2d}}\bigl\{T(\rho_N)-B(\rho_N)-\bd\,P(\rho_N)\bigr\}>0$.
+\item The second-order term is correct, but there is no real number $c$ such that \eqref{eq:ff-c} holds.
+\end{enumerate}
+\end{theorem}
+
+By scaling, the same result holds for $\rho(x)=t\,\ee^{-a\abs x^2}$ with any $t>0$; see \eqref{eq:ff-scaling}. In dimension $d=3$, the error after the second order is therefore at least of order $N^{1/6}$ for arbitrarily large $N$, whereas \eqref{eq:ff-formalN} predicts an error of order $N^{-1/3}$. The formally predicted coefficient itself is finite and unremarkable: for $d=3$ and $a=1$, one finds $T_4(\rho)=\frac15(3\pi)^{3/2}(6\pi^2)^{-2/3}\approx0.381$. Theorem~\ref{thm:fg-atomic} states the corresponding result for electrons in atomic units, and Corollary~\ref{cor:fg-integer} restricts $N$ to integer particle numbers.
+
+Our second example is an explicit periodic density. For $y\in\R^2$, let $r(y)$ denote the \emph{square} of the Euclidean distance from $y$ to the lattice $6\Z^2$, and define
+\begin{equation}\label{eq:fr-w}
+ w(y)=1+5\exp\Bigl(-\frac1{1-r(y)}\Bigr)\ \text{ if }r(y)<1,\qquad w(y)=1\ \text{ if }r(y)\ge1.
+\end{equation}
+This function is smooth, has period $6$ in each variable, and satisfies $1\le w\le1+\frac5\ee<3$; it equals $1$ outside the unit discs centered at the lattice points, which are pairwise disjoint. For $d\in\{2,3\}$ and $\alpha>0$, we set
+\begin{equation}\label{eq:fr-rho}
+ \rho(x)=\alpha\,w(x_1,x_2)^{d/2}\qquad(x\in\R^d).
+\end{equation}
+For $d=3$, this density describes a crystal of parallel rods aligned with the $x_3$-axis on a constant background; for $d=2$, it describes a periodic array of discs.
+
+\begin{theorem}[Parallel rods and discs]\label{thm:fr-rods}
+Let $\alpha>0$, and let $\rho$ be the density \eqref{eq:fr-rho}. Take all energies per unit cell, with respect to the lattice $6\Z^d$ for $\rho$ and the lattice $6N^{1/d}\Z^d$ for $\rho_N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Let $d=3$. Then the second-order term is correct, but
+\[
+ \limsup_{N\to\infty}\,N^{1/6}\bigl\{T(\rho_N)-B(\rho_N)-\tfrac19P(\rho_N)\bigr\}>0,
+\]
+and there is no real number $c$ such that $T(\rho_N)=B(\rho_N)+\frac19P(\rho_N)+c\,N^{-1/3}+o(N^{-1/3})$ as $N\to\infty$.
+\item Let $d=2$. Then $\displaystyle\limsup_{N\to\infty}\,N^{1/2}\bigl\{T(\rho_N)-B(\rho_N)\bigr\}>0$.
+\end{enumerate}
+\end{theorem}
+
+For the two-dimensional array of discs in part~(b), we do not know whether the second-order term is correct. If it were not, part~(b) would follow immediately from \cite[Theorem~\pref{thm:criterion}]{ClosedOrbits}: for periodic densities, any failure at second order forces $\limsup_{N\to\infty}(T(\rho_N)-B(\rho_N))/P(\rho_N)>\bd$, and $\bd=0$ when $d=2$.
+
+Our third theorem shows that the gradient expansion can also succeed through fourth order for a fixed, nonconstant density.
+
+\begin{theorem}[Densities of one variable]\label{thm:fe}
+Let $d\ge2$, and let $\rho>0$ be a smooth, $\Lambda\Z^d$-periodic density that depends on a single coordinate, $\rho(x)=r(x_i)$. Then, per unit cell,
+\[
+ T(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+N^{1-4/d}\,T_4(\rho)+O(N^{1-5/d})\qquad(N\to\infty).
+\]
+\end{theorem}
+
+Notice that $r$ need not be close to a constant. For $d\ge3$, we have $T_4(\rho)>0$ whenever $\rho$ is nonconstant (Section~\ref{sec:fe-one}), so the fourth-order term is genuinely nonzero. In fact, the remainder is $O(N^{1-6/d})$ (Proposition~\ref{prop:fe-six}). Table~\ref{tab:ff} summarizes the three theorems.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Summary of the main results. A term of size $N^{1-k/d}$ in $T(\rho_N)$ corresponds to a term of size $h^k$ in $T(\rho_N)/N$, where $h=N^{-1/d}$. In the first three rows, the error is positive and at least of the stated order for arbitrarily large $N$. We do not know whether the true error can be larger; for the rods and discs, heuristic considerations suggest that it is (Remark~\ref{rem:fr-other}).}\label{tab:ff}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}@{}}
+\toprule
+Density & Second-order term & Error after the second order in $T(\rho_N)$ & Fourth-order coefficient\\
+\midrule
+radial Gaussian, $d\ge2$ (Theorem~\ref{thm:fg-main}) & correct & not $o(N^{1-5/(2d)})$, that is, not $o(Nh^{5/2})$ & none is correct\\
+parallel rods, $d=3$ (Theorem~\ref{thm:fr-rods}(a)) & correct & not $o(N^{-1/6})$, that is, not $o(Nh^{7/2})$ & none is correct\\
+array of discs, $d=2$ (Theorem~\ref{thm:fr-rods}(b)) & not known & not $o(N^{-1/2})$, that is, not $o(Nh^3)$ & none is correct, though this would be trivial if the second-order term failed\\
+periodic, one variable, $d\ge2$ (Theorem~\ref{thm:fe}) & correct & $N^{1-4/d}\,T_4(\rho)+O(N^{1-5/d})$ & $T_4(\rho)$ is correct, and no other\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the fourth order fails}\label{sec:ff-why}
+
+The mechanism behind the failure is classical. Define the effective potential $W(x):=(\rho(x)/L_0)^{2/d}$, so that the local momentum ball $\{\abs p^2\le W(x)\}$ has volume $(2\pi)^d\rho(x)$. Consider the classical Hamiltonian $H(x,p):=\abs p^2-W(x)$, whose equations of motion are $\dot x=2p$ and $\dot p=\nabla W(x)$, together with its zero-energy surface $\Sigma:=\{H=0\}$, the Fermi surface. For periodic $\rho$, we call an orbit closed only if it closes in $\R^{2d}$, not merely modulo the lattice. The remainder of this subsection is heuristic and not part of a proof.
+
+Set $h=N^{-1/d}$. By duality, every potential $u$ produces a lower bound on $T(\rho_N)/N$, namely $\int u\rho\dd x$ minus $h^d$ times the sum of the absolute values of the negative eigenvalues of $-h^2\Delta-u$. Taking $u=W$, the semiclassical trace formula \cite{BrackBhaduri,Gutzwiller,BerryTabor} predicts that $h^d$ times this negative-eigenvalue sum splits into a smooth expansion in even powers of $h$ plus oscillating terms of the form
+\[
+ \text{const}\cdot h^\nu\cos\Bigl(\frac\act h+\text{const}\Bigr),\qquad\nu=2+\frac m2,
+\]
+one for each family of closed classical orbits on $\Sigma$ sharing a common action $\act$. Here $m$ is the codimension of the family inside $\Sigma$: since $\Sigma$ has dimension $2d-1$, the points on the orbits of the family sweep out a set of dimension $2d-1-m$. By stationary phase, each missing dimension costs a factor of $h^{1/2}$.
+
+The key point is the gap between $m=0$ and $m=4$. When $m=0$, the closed orbits have positive measure in $\Sigma$, the oscillation has size $h^2$---the same order as the gradient correction---and the second-order term itself can fail; this is the regime studied in \cite{ClosedOrbits}. When $m\ge1$ for every family, the closed orbits form a null set and the second-order term is correct. Yet as long as $m<4$, the oscillation has order $h^{2+m/2}\gg h^4$. Because an oscillating term of this size cannot be absorbed into $c\,h^4$, no fourth-order coefficient $c$ can be correct.
+
+In our examples, the codimension $m$ is easy to read off. In the potential well of a radial Gaussian density, the rosette orbits that close after three radial oscillations and two turns form a family of codimension $m=1$, producing $h^{5/2}$. Around a rod in dimension~$3$, circular orbits sweep out a $2$-dimensional set inside the $5$-dimensional surface $\Sigma$ (the angle around the rod and the axial coordinate $x_3$ are free), so $m=3$ and the oscillation has order $h^{7/2}$. Around a disc in dimension~$2$, the same circles form a $1$-dimensional set in the $3$-dimensional surface $\Sigma$, giving $m=2$ and order $h^3$. (We use these circles because they have the smallest nonzero action; non-circular closed orbits around a rod form larger families and should produce larger oscillations, albeit with small amplitudes; see Remark~\ref{rem:fr-other}.)
+
+In our proofs, we never compute $T(\rho_N)$ directly. Instead, we average the duality lower bound against nonnegative weights in the variable $1/h$. The mean of the oscillating term is negligible, whereas a suitably chosen Fourier coefficient is not; hence the lower bound must exceed the first two terms by at least $\text{const}\cdot h^\nu$ for arbitrarily small $h$.
+
+For periodic densities of one variable, by contrast, there are no closed orbits at all. Separating the transverse variables reduces the problem to the single one-dimensional operator $-h^2\frac{\mathrm d^2}{\mathrm dt^2}-W(t)$, which has no turning points at energy~$0$ because $W>0$. Nothing disturbs the formal expansion.
+
+\subsection{Slater determinants}\label{sec:ff-determinants}
+
+When $n=\int_{\R^d}\rho$ is an integer, let $\TS(\rho)$ denote the infimum of $\sum_{j=1}^n\int\abs{\nabla\psi_j}^2$ over all orthonormal systems $\psi_1,\dots,\psi_n$ in $L^2(\R^d)$ with $\sum_{j=1}^n\abs{\psi_j}^2=\rho$. This is the lowest kinetic energy of Slater determinants with density $\rho$; equivalently, one restricts \eqref{eq:T} to orthogonal projections $\gamma$. For periodic $\rho$, we define $\TS(\rho)$ as the infimum of the energy per unit cell over orthogonal projections that commute with the lattice translations and have density $\rho$, corresponding to a determinant with infinitely many orbitals. In both settings, $T(\rho)\le\TS(\rho)$. The companion paper \cite{Determinants} proves that $\TS=T$ per unit cell for every periodic density, and that $\TS(\rho_N)=T(\rho_N)+o(N^{1-2/d})$ for a class of densities on $\R^d$ that includes all Gaussian densities (Proposition~\ref{prop:ff-determinants}). (For electrons with two spin states and radial Gaussian densities in dimension~$3$, an independent proof of the second-order term for determinants has also been posted by Damb\"ock \cite{Damboeck}.) Combining these facts with our main theorems yields the following corollary.
+
+\begin{corollary}[Slater determinants]\label{cor:ff-determinants}
+The theorems of Section~\ref{sec:ff-results} hold for Slater determinants in the following sense.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Theorem~\ref{thm:fg-main} remains true with $\TS$ in place of $T$ when $N\to\infty$ is restricted to values for which $N\int_{\R^d}\rho$ is an integer.
+\item Theorems~\ref{thm:fr-rods} and~\ref{thm:fe} remain true, per unit cell, with $\TS$ in place of $T$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For part~(a), Theorem~\ref{thm:fg-main}(a) continues to hold for $T$ along these values of $N$ by Corollary~\ref{cor:fg-integer}. Because $T\le\TS$, the same lower bound holds for $\TS$, ruling out every fourth-order coefficient $c$. The second-order term is correct for $\TS$ by Theorem~\ref{thm:fg-main}(b) together with Proposition~\ref{prop:ff-determinants}(b). Part~(b) follows directly from the identity $\TS=T$ in Proposition~\ref{prop:ff-determinants}(a).
+\end{proof}
+
+In part~(a), an upper bound on $\TS$ is needed only to verify the second-order term. That upper bound is nonetheless essential for the interpretation: without it, the failure of every fourth-order coefficient could simply be a consequence of a failure at second order. Writing $\Tpure(\rho)$ for the lowest kinetic energy of antisymmetric $n$-particle wave functions with density $\rho$, we have $T\le\Tpure\le\TS$, so part~(a) holds for $\Tpure$ as well. Part~(b) concerns an infinite periodic system and says nothing about finitely many orbitals on a torus.
+
+\subsection{What is not proved}\label{sec:fg-not}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{The true order of the error.} In Theorems~\ref{thm:fg-main} and~\ref{thm:fr-rods}, we do not prove matching upper bounds of order $h^{5/2}$ for radial Gaussians, $h^{7/2}$ for the rods, or $h^3$ for the discs. The only upper bounds available to us are those of \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits}, namely $o(h^2)$ for the radial Gaussians and the rods and $O(h^2)$ for the discs. We likewise say nothing about limits inferior, and our proofs yield neither an explicit sequence $N\to\infty$ nor usable explicit constants.
+\item \emph{Non-radial Gaussian densities.} Theorem~\ref{thm:fg-main} does not cover $\exp(-x\cdot Ax)$ when the positive definite matrix $A$ is not a scalar multiple of the identity, because the proof relies throughout on the conservation of angular momentum. For such densities, we prove neither that the second-order term is correct nor that the fourth order fails.
+\item \emph{The two-dimensional discs.} For the array of discs in dimension~$2$, we do not know whether the second-order term is correct.
+\item \emph{Densities of two or more variables.} We do not prove \eqref{eq:ff-formalN} for any fixed density that genuinely depends on two or more coordinates. In dimension~$2$, the supplement \cite{Extras} establishes it for periodic densities of the additive form $\rho_1(x_1)+\rho_2(x_2)$.
+\item \emph{The formal coefficient.} Showing that $T_4(\rho)$ is the coefficient of the formal gradient expansion in every dimension $d$ is a formal calculation (Section~\ref{sec:fe-formal}) and is not needed for our theorems. Theorem~\ref{thm:fe} proves that $T_4(\rho)$ is the true coefficient for densities of one variable.
+\end{itemize}
+
+The supplement \cite{Extras} contains broader results for periodic densities. When $d=2$, or when $d=3$ and $\rho$ depends on only two coordinates, a single closed orbit on $\Sigma$ of any type suffices to rule out every fourth-order coefficient. Explicit real-analytic examples include $\exp(\alpha(\cos x_1+\cos x_2))$ with $\alpha\ge1.1$ for $d=2$ and $\alpha\ge1.65$ for $d=3$, for both of which the second-order term is correct. Those results are proved in \cite{Extras} but are not formalized in Lean, and nothing in the present paper relies on them.
+
+\subsection{Relation to the literature}\label{sec:ff-earlier}
+
+\paragraph{The gradient expansion.} Kirzhnits \cite{Kirzhnits} derived the second-order gradient correction in dimension~$3$, and Hodges \cite{Hodges} derived the fourth-order term; see also the textbook \cite{ParrYang}. In dimension~$2$, all formal gradient corrections to the Thomas--Fermi energy vanish \cite{Salasnich}. We have not located the general formula \eqref{eq:fe-T4} for $d\ge4$ in the literature; Section~\ref{sec:fe-known} discusses this point further.
+
+\paragraph{Rigorous results at fixed density.} The leading asymptotics $T(\rho_N)=B(\rho_N)+o(N)$ are classical \cite[Theorem~15]{LLS}. At the next order, \cite{ClosedOrbits} proves an asymptotic expansion with an explicit contribution from closed classical orbits. On a three-dimensional torus, Csirik \cite[Theorem~1.1]{Csirik} proved the expansion through fourth order with Hodges's term for densities of the form $\rho_0+h^\theta\sigma$, where $\rho_0>0$ is constant and $0<\theta<\frac12$. In that regime the density variation vanishes as $h\to0$, whereas here $\rho$ is fixed. In dimension~$1$, Carvalho Corso and Garrigue \cite{CCG} obtained an exact energy formula on the circle for a family of smooth, nonconstant densities and every particle number. To our knowledge, no earlier result addresses the fourth-order term for a fixed, nonconstant prescribed density in dimension $d\ge2$.
+
+\paragraph{Closed orbits in a given potential.} It is well known that closed orbits generate oscillating terms in the density of states and the total energy of a \emph{given} potential \cite{Gutzwiller,BerryTabor,BrackBhaduri}, and that such shell effects can match the size of the gradient correction \cite[p.~653]{KLS}. For the radial Thomas--Fermi potential of an atom, C\'ordoba, Fefferman, and Seco \cite{CFS} analyzed this oscillating contribution rigorously; its relative size is the order $h^{5/2}$ appearing in Theorem~\ref{thm:fg-main} (see Section~\ref{sec:fg-earlier} for a detailed comparison). Here, however, the density is prescribed rather than the potential. Duality then gives only a lower bound of this type, which is why Theorems~\ref{thm:fg-main} and~\ref{thm:fr-rods} are one-sided.
+
+\subsection{Proof outline}\label{sec:ff-outline}
+
+Section~\ref{sec:ff-facts} fixes the semiclassical rescaling $h=N^{-1/d}$ and collects the facts we import from the companion papers. Sections~\ref{sec:fg}, \ref{sec:fr}, and~\ref{sec:fe} then prove Theorems~\ref{thm:fg-main}, \ref{thm:fr-rods}, and~\ref{thm:fe}, respectively. These three sections are completely independent, and notation introduced in one of them stays local to it. A reader wishing to see the simplest argument first may begin directly with Section~\ref{sec:fe}.
+
+\paragraph{Why radial Gaussians fail at order $h^{5/2}$ (Section~\ref{sec:fg}).}
+To prove Theorem~\ref{thm:fg-main}, we apply duality to the radial effective potential $W=(\rho/L_0)^{2/d}$ shifted downward by $\text{const}\cdot h^{8/5}$; this small shift removes eigenvalues very close to~$0$ at an energy cost strictly smaller than $h^{5/2}$. Because $W$ is radial, angular momentum is conserved, and the sum of the negative eigenvalues of $-h^2\Delta-W+\text{const}\cdot h^{8/5}$ decomposes into a sum over angular-momentum channels.
+
+The main technical obstacle is that we need an eigenvalue counting rule uniform all the way down to angular momentum $L=0$ and to energies near~$0$. To avoid local analysis at turning points and at the centrifugal singularity, we pass to the variable $z=\abs x^2$, in which the regular radial solution is a power of $z$ times an entire function. Counting its zeros via the argument principle on a rectangle surrounding $[0,\infty)$ bypasses both singularities at once and produces a uniform quantization rule. Evaluating the resulting double sum with the Euler--Maclaurin formula recovers the Thomas--Fermi energy $B(\rho)$ and the second-order correction $h^2\bd P(\rho)$ exactly, leaving a single oscillating sum over angular momenta governed by the radial action.
+
+In a radial Gaussian well, the angle $\Theta(L)$ swept out between consecutive turning points increases strictly from $\frac\pi2$ (as $L\to0$) to $\frac\pi{\sqrt2}$ (for circular orbits). No orbit can therefore close in one or two radial oscillations, and exactly one angular momentum $L_*$ closes after three radial oscillations and two turns, where $\Theta(L_*)=\frac{2\pi}{3}$. These $(3,2)$ orbits form a codimension-$1$ family in the Fermi surface $\Sigma$. Averaging the duality lower bound over $X\le1/h\le2X$ against a nonnegative weight of the form $1+\operatorname{Re}(\zeta\ee^{-\ii\act_{23}/h})$ ($\abs\zeta=1$), where $\act_{23}$ is the action of the $(3,2)$ orbits, cancels all other harmonics and all angular momenta away from $L_*$. Near $L_*$, stationary phase produces a coherent peak of size $h^{5/2}$, while the mean of the oscillating sum is strictly smaller. In short, no $O(h^4)$ term can absorb this peak, so the error after the second order must exceed $c\,h^{5/2}$ for arbitrarily small~$h$.
+
+\paragraph{Why parallel rods fail at order $h^{7/2}$ (Section~\ref{sec:fr}).}
+For the crystal of parallel rods in Theorem~\ref{thm:fr-rods}, we first check why the second-order term is still correct in dimension~$3$. Because $W$ does not depend on $x_3$, the momentum $p_3$ is conserved and $\dot x_3=2p_3$, so every closed orbit satisfies $p_3=0$. On $\Sigma$, the set $\{p_3=0\}\cap\Sigma$ is a hypersurface of Liouville measure zero, and Proposition~\ref{prop:ff-second} gives the second-order term immediately.
+
+To establish the lower bound of order $h^{7/2}$ in dimension~$3$ (and $h^3$ for the two-dimensional discs), we apply duality to the one-parameter family of potentials $(1+2hs)W$ with $\abs s\le h^{-1/2}$. The rescaled operator $K_s=h^{-1}(-h^2\Delta-(1+2hs)W)=H/h-2sW$ is linear in $s$, and a change of scale shows that $s$ acts as a shift of $1/h$: duality for $K_s$ yields a lower bound on $T_{h'}(\rho)$ at $h'=h(1+2hs)^{-1/2}$, where $1/h'=1/h+s+O(hs^2)$. Let $\mathsf D(h,s)$ denote the difference between $h^{d+1}\Tr(K_s)_-$ and its expected two-term expansion.
+
+The key point is that linearity in $s$ turns an average over $s$ against a band-limited Schwartz weight $\kappa$ into an exact time filter: as a function of $s$, the propagator $\ee^{\ii tK_s}$ carries only frequencies in $[-2t\max W,-2t\min W]$. Averaging $\mathsf D(h,s)$ against $\kappa(s)$ therefore sees only short times $t$, where no classical orbit can return; the short-time expansion (Proposition~\ref{prop:ff-short}) then shows that this mean is $O(h^4)$. By contrast, multiplying the weight by $\ee^{\ii\act s}$ isolates closed orbits whose action lies near $\act$. Choosing $\act$ to be the minimal nonzero action selects the circular orbits around the rods. In dimension~$3$ these circles have codimension $m=3$ in $\Sigma$ (giving $h^{2+3/2}=h^{7/2}$), and in dimension~$2$ they have codimension $m=2$ (giving $h^3$). Propagating coherent wave packets along these circles (Lemma~\ref{lem:ff-orbit}) shows that they all contribute with the same phase, so no cancellation can occur and the Fourier coefficient at $\act$ has size at least $c\,h^{2+d/2}$. If the error after the second order were $o(h^{2+d/2})$, then $\mathsf D(h,s)$ would satisfy a matching one-sided lower bound, which together with its $O(h^4)$ mean would force every Fourier coefficient to be $o(h^{2+d/2})$---a contradiction.
+
+\paragraph{Why one-variable periodic densities obey the fourth-order expansion (Section~\ref{sec:fe}).}
+When $\rho(x)=r(x_i)$ is smooth, strictly positive, and periodic, the classical obstruction disappears completely. Every transverse momentum $p_j$ ($j\ne i$) is conserved with $\dot x_j=2p_j$, so a closed orbit must have $p_j=0$ for all $j\ne i$. On $\Sigma$, this forces $p_i^2=W(x_i)>0$, so $\dot x_i=2p_i$ never changes sign and no orbit can close. Equivalently, separating out the $d-1$ transverse momenta reduces the problem to fractional powers of the single one-dimensional operator $-h^2\frac{\mathrm d^2}{\mathrm dt^2}-W(t)$, which has no turning points at energy~$0$.
+
+Thanks to the absence of turning points, we can construct an explicit parametrix for the resolvent of $-h^2\frac{\mathrm d^2}{\mathrm dt^2}-U(t)$ up to errors of order $h^6$ in the equation, and integrate it along a contour encircling the negative spectrum. This yields an asymptotic expansion for both the density and the energy of the Fermi projection of $-h^2\Delta-U$ through order $h^4$, with an $O(h^5)$ remainder. To pass from potentials to the prescribed density $\rho$, we perturb the effective potential at order $h^2$ to $u=W-h^2 D_2/\mathfrak n'(W)$, where $D_2$ is the second-order density error of $W$. Duality with this corrected potential gives a lower bound matching $B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)$ up to $O(h^5)$. For the upper bound, the Fermi projection of $-h^2\Delta-u$ already reproduces $\rho$ up to $O(h^4)$, and correcting this small residual density error yields a trial density matrix with the exact density $\rho$ and the same energy through order $h^4$ with $O(h^5)$ error.
+
+\subsection{Formal verification}\label{sec:status}
+
+The results and proofs in this paper were discovered with AI assistance, and the main theorems have been formally verified in Lean~4 on top of Mathlib \cite{LeanProof}. For the grand-canonical energy $T$, the formalization verifies Theorems~\ref{thm:fg-main}, \ref{thm:fr-rods}, \ref{thm:fe}, and~\ref{thm:fg-atomic}; together they form the hypothesis-free theorem \path{NextOrder.Fourth.fourthTargets}. Corollary~\ref{cor:fg-integer} is verified as well. Corollary~\ref{cor:ff-determinants} and the final sentence of Theorem~\ref{thm:fg-atomic} on determinants are contained in \path{NextOrder.Fourth.fourthDetTargets}, while the second-order term for radial Gaussian densities is verified in \path{NextOrder.OneTheorem.oneTargets}. The remark on $\Tpure$ following Corollary~\ref{cor:ff-determinants} is not formalized as a separate theorem. A standalone file depending only on Mathlib, \path{NextOrder/Fourth/Plain/Definitions.lean}, states the theorems for $T$ in elementary terms for direct auditing. Appendix~\ref{sec:lean} identifies the files containing the determinant statements, and Table~\ref{tab:lean} maps each theorem to its Lean counterpart.
+
+Lean verifies the formal theorem statements rather than the prose proofs printed here. The printed proofs in Sections~\ref{sec:fg} and~\ref{sec:fe} follow the formal proofs closely, whereas in Section~\ref{sec:fr} the overall plan is the same but several technical tools differ; Appendix~\ref{sec:lean} documents these differences. The following auxiliary items are not part of the Lean formalization:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Proposition~\ref{prop:fe-six} on the improved remainder $O(N^{1-6/d})$, and Lemma~\ref{lem:fe-identity} for functions of several variables;
+\item the positivity $T_4(\rho)>0$ for $d\ge4$ and nonconstant densities of one variable (Section~\ref{sec:fe-one}), whereas the case $d=3$ is verified;
+\item the formal derivation of \eqref{eq:fe-T4} in Section~\ref{sec:fe-formal};
+\item Proposition~\ref{prop:ff-short} and Lemma~\ref{lem:ff-orbit}(b), which are used in Section~\ref{sec:fr} (the former is proved in \cite{ClosedOrbits} and the latter in Section~\ref{sec:ff-semiclassical}; the formal proof uses alternative arguments, while Lemma~\ref{lem:ff-orbit}(a) corresponds to \path{NextOrder.Op.propagation} with the cutoffs described in Appendix~\ref{sec:lean});
+\item the numerical illustrations and unverified remarks.
+\end{itemize}
+
+The numerical values reported in the remarks and in Sections~\ref{sec:fe-formal} and~\ref{sec:fe-six} serve only as illustrations and are not part of any proof. The scripts that generated them are located in the folder \path{numerics} alongside the source of this paper.

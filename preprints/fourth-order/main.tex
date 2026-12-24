@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The fourth-order term of the kinetic energy at fixed density},pdfauthor={Sequency Labs}}
+
+\input{macros}
+\input{papernumbers}
+
+\setlength{\emergencystretch}{2em}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+
+\title{The fourth-order term of the kinetic energy at fixed density}
+\author{Sequency Labs}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-facts}
+\input{sections/03-gaussian}
+\input{sections/04-rods}
+\input{sections/05-one-variable}
+
+\appendix
+\input{sections/A-lean}
+
+\FloatBarrier
+\input{sections/references}
+
+\end{document}

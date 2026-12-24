@@ -1,0 +1,169 @@
+\section{One closed orbit is enough}\label{sec:fx-c1}
+
+In this section we prove our first main theorem: in dimension $2$, and for two-variable densities in dimension $3$, the presence of a single closed orbit on the Fermi surface already destroys every fourth-order coefficient. The proof builds on the tools of Section~\ref{sec:fx-tools}, using results from \cite{ClosedOrbits} only in part~(c) of Corollary~\ref{cor:fx-c1}.
+
+\subsection{Results}\label{sec:fx-c1-results}
+
+\begin{theorem}\label{thm:fx-c1}
+Let $d\in\{2,3\}$, and let $\rho>0$ be smooth and $\Lambda\Z^d$-periodic. For $d=3$, suppose that $\rho$ depends only on $(x_1,x_2)$. If $\Sigma$ contains an orbit that is closed in $\R^{2d}$, then
+\begin{equation}\label{eq:fx-c1}
+ \limsup_{h\to0}\,h^{-(2+d/2)}\bigl(T_h(\rho)-B(\rho)-h^2\bd P(\rho)\bigr)>0.
+\end{equation}
+\end{theorem}
+
+Notice how weak the hypothesis is: nothing else is assumed about the closed orbit. It may be degenerate, and there may be other closed orbits with the same action. Explicit densities satisfying the hypothesis are constructed in Section~\ref{sec:fx-c2}.
+
+\needspace{6\baselineskip}
+\begin{corollary}\label{cor:fx-c1}
+Let $\rho$ be as in Theorem~\ref{thm:fx-c1}, with a closed orbit on $\Sigma$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $\limsup_{N\to\infty}N^{\frac2d-\frac12}\bigl(T(\rho_N)-B(\rho_N)-\bd P(\rho_N)\bigr)>0$. Thus the error of the two-term expansion of $T(\rho_N)$ is not $o(N^{-1/2})$ for $d=2$ and not $o(N^{-1/6})$ for $d=3$. The same holds when $N$ is restricted to values for which the particle number per cell $N\int\rho$ is an integer.
+\item There is no real number $c$ such that $T_h(\rho)=B(\rho)+h^2\bd P(\rho)+c\,h^4+o(h^4)$.
+\item The second-order term is correct---that is, \eqref{eq:fx-second} holds---in both of the following cases: always when $d=3$, and whenever $\rho$ is real analytic when $d=2$.
+\end{enumerate}
+\end{corollary}
+
+In terms of $\rho_N$, a fourth-order term $c\,h^4$ in $T_h(\rho)$ corresponds to $c\,N^{1-4/d}$, which is $c\,N^{-1}$ for $d=2$ and $c\,N^{-1/3}$ for $d=3$; both are strictly smaller than the errors in part~(a). For $d=2$, we do not claim that the second-order term holds for every smooth density with a closed orbit (if it fails, part~(b) is trivial). Thus part~(b) carries new information in two dimensions whenever the second-order term is known to hold, for example when $\rho$ is real analytic or when the closed orbits have measure~$0$ in $\Sigma$ \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:fx-c1}, given Theorem~\ref{thm:fx-c1}]
+(a) With $h=N^{-1/d}$, the scaling relations $T(\rho_N)=N\,T_h(\rho)$ and $B(\rho_N)=N\,B(\rho)$ hold alongside $P(\rho_N)=N\,h^2P(\rho)$. Since $N^{\frac2d-\frac12}N=h^{-(2+d/2)}$, the first claim is equivalent to \eqref{eq:fx-c1}. Restriction to integer particle numbers follows from Lemma~\ref{lem:fx-integer} with $c=0$ and $\sigma=\frac d2$.
+
+(b) Apply Lemma~\ref{lem:fx-coefficient} with $\kappa=2+\frac d2<4$.
+
+(c) Since $\Sigma$ has a closed orbit, $\rho$ cannot be constant (for constant $\rho$, all orbits are straight lines). If $d=3$, the momentum $p_3$ is conserved and $\dot x_3=2p_3$, so $p_3=0$ along every closed orbit. At any point of $\Sigma$ with $p_3=0$, we have $p_1^2+p_2^2=W>0$, so $\dif H$ and $\dif p_3$ are linearly independent there. Hence $\{p_3=0\}$ is a smooth hypersurface in $\Sigma$, the closed orbits have measure~$0$, and \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits} gives \eqref{eq:fx-second}. If $d=2$ and $\rho$ is real analytic, apply \cite[Corollary~\pref{cor:atoms}(c)]{ClosedOrbits}.
+\end{proof}
+
+To see how Theorem~\ref{thm:fx-c1} is proved, recall from Proposition~\ref{prop:fx-criterion}(a) that it suffices to exhibit one smoothed Fourier coefficient $I_\lambda$ of $k_0$ that is not $o(\lambda^{d/2})$. Taking the frequency $\act$ to be the smallest action of a closed orbit, Lemma~\ref{lem:fx-trace} represents $I_\lambda$ as an oscillatory integral over closed polygons near the shortest closed geodesics with a nonnegative leading amplitude. The key point is that in the plane, every shortest closed geodesic minimizes length in a strong sense (Lemma~\ref{lem:fx-c1-shortest}), so all shortest closed geodesics contribute with the exact same phase and nothing can cancel.
+
+\subsection{Shortest closed geodesics in the plane}\label{sec:fx-c1-plane}
+
+\begin{lemma}\label{lem:fx-c1-shortest}
+Let $g$ be a smooth lattice-periodic metric on $\R^2$, and suppose that $(\R^2,g)$ admits a closed geodesic. Then there is a shortest one. Let $\gamma$ be a shortest closed geodesic, parameterized by arc length, let $\act$ be its length, and let $K(s)$ be the Gauss curvature at $\gamma(s)$. For $\act$-periodic $f\in H^1_{\mathrm{loc}}(\R)$, define
+\[
+ I(f)=\int_0^\act\bigl(f'(s)^2-K(s)f(s)^2\bigr)\dd s.
+\]
+Then $\gamma$ has no self-intersections, and there exists a smooth $\act$-periodic function $f_0>0$ such that $I(f)\ge0$ for all $f$, with equality if and only if $f$ is a constant multiple of $f_0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: crossings.} Every closed geodesic has length at least twice the injectivity radius (which is positive by periodicity), and modulo lattice translations the initial unit vectors of closed geodesics of length at most $A$ form a compact set. A shortest closed geodesic $\gamma$ therefore exists, and its length $\act$ is its least period.
+
+Suppose $\gamma(s_1)=\gamma(s_2)$ with $s_1-s_2\notin\act\Z$. Then $\gamma'(s_1)\ne\gamma'(s_2)$ because $\act$ is the least period. We also have $\gamma'(s_1)\ne-\gamma'(s_2)$: otherwise $\gamma(s_1+t)=\gamma(s_2-t)$ for all $t$, and differentiating at $t=\frac12(s_2-s_1)$ would give $\gamma'=-\gamma'$ at $\frac12(s_1+s_2)$, which is impossible for a unit-speed curve. Every self-intersection is therefore transversal, and there are only finitely many of them. The image $\Gamma=\gamma(\R)$ decomposes into these crossing points and finitely many open arcs, which we call \emph{edges} (if there are no crossings, $\Gamma$ is a simple closed curve counted as a single edge). Because $\gamma$ traverses each edge exactly once per period, its winding number jumps by $\pm1$ across each edge; in other words, \emph{the two sides of every edge lie in different connected components of $\R^2\setminus\Gamma$}. In particular, $\R^2\setminus\Gamma$ has at least one bounded component. Fix a point $p_0$ in a bounded component, and let $\Omega$ denote the unbounded component.
+
+\emph{Step 2: convexity of small balls and sectors.} In this proof, $\dist$ denotes the distance of $(\R^2,g)$. By periodicity, there exists $r_1>0$ such that the injectivity radius exceeds $4r_1$ and such that, for every $q\in\R^2$, the function $\dist(q,\cdot)^2$ is smooth with positive definite Hessian on the closed ball of radius $2r_1$ around $q$ (at $q$ itself, the Hessian is $2g$). Let $D$ be a closed ball of radius $r\le r_1$ centered at $q$. Then, by a standard form of Whitehead's theorem,
+\begin{equation}\label{eq:fx-c1-convex}
+\begin{gathered}
+ \text{any two points }x,y\in D\text{ are joined by exactly one geodesic in }D,\\
+ \text{and this is the unique shortest curve of }(\R^2,g)\text{ between them.}
+\end{gathered}
+\end{equation}
+In addition, every point of this geodesic except possibly $x$ and $y$ lies in the interior of $D$. Indeed, since $\dist(x,y)\le2r$, there is a unique shortest curve from $x$ to $y$, and it is a geodesic. Each of its points lies within distance $r$ of $x$ or $y$, hence within distance $2r$ of $q$. Thus $\dist(q,\cdot)^2$ is strictly convex along this geodesic and takes a strictly smaller value at interior points than at $\max\{\dist(q,x),\dist(q,y)\}$, forcing the curve to stay in $D$ with its interior in the interior of $D$. Conversely, any geodesic starting at $x$ minimizes length up to distance $4r_1$, so its points at distances between $2r$ and $4r_1$ lie outside $D$; hence any geodesic in $D$ joining $x$ to $y$ has length at most $2r$ and must be the unique shortest curve.
+
+Now fix $q\in\Gamma$ and let $D$ be a sufficiently small closed ball around $q$. Then $\Gamma\cap D$ consists of $k\ge1$ geodesic arcs through $q$ running from $\partial D$ to $\partial D$ and meeting only at $q$. They divide $D$ into $2k$ sectors whose interiors are the connected components of $D\setminus\Gamma$, so each open sector is either contained in $\Omega$ or disjoint from $\Omega$.
+
+Call a subset of $D$ convex if it contains the shortest curve between any two of its points. Each open side of one of the $k$ arcs in $D$ is convex: if the shortest curve between two points on one side met the arc, it would do so in the interior of $D$; it cannot be tangent to the arc (otherwise, staying in $D$, it would coincide with part of the arc), so it would have to cross the arc at least twice, contradicting \eqref{eq:fx-c1-convex}. For $k=1$, the open sectors are precisely these sides. For $k\ge2$, the $k$ arcs have distinct tangent lines at $q$, so each open sector has opening angle strictly less than $\pi$ and is the intersection of two such sides. Thus every open sector is convex, and by continuity every closed sector is convex as well.
+
+\emph{The exterior.} Let $\mathcal X$ be the metric completion of $\Omega$ with respect to the intrinsic distance $d_{\mathcal X}$ (the infimum of $g$-lengths of curves in $\Omega$), and let $j:\mathcal X\to\R^2$ be the continuous extension of the inclusion. On each open sector contained in $\Omega$, convexity implies that $d_{\mathcal X}$ agrees with $\dist$. By contrast, any curve in $\Omega$ joining points in two distinct open sectors at $q$ must exit $D$, so $d_{\mathcal X}$ stays bounded below between such points near $q$. Thus $\mathcal X$ is obtained from $\Omega$ by adjoining, for each $q\in\Gamma$, one boundary point per sector at $q$ that lies in $\Omega$. In short, $\mathcal X$ is a surface with compact boundary $\partial\mathcal X$, and every boundary point has a neighborhood mapped isometrically by $j$ onto one of the convex closed sectors $V$ above.
+
+We verify the hypotheses of Lemma~\ref{lem:fx-hole} for $\mathcal X$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Lengths agree because $j$ is locally isometric. Covering $\Gamma$ by finitely many small closed balls as above, the preimage of each ball is a finite union of closed sectors while $j$ is the inclusion outside them, so preimages of compact sets are compact. Finally, $p_0\notin\overline\Omega=j(\mathcal X)$.
+\item By compactness of $\partial\mathcal X$, for sufficiently small $\eps>0$, any two points $x,y\in\mathcal X$ with $d_{\mathcal X}(x,y)<\eps$ either lie in a single convex closed sector $V$ or in a single ball inside $\Omega$ satisfying \eqref{eq:fx-c1-convex}. In either case, the shortest curve of $(\R^2,g)$ between them remains in $\mathcal X$.
+\end{enumerate}
+
+\emph{Step 3: ruling out crossings.} The boundary $\partial\mathcal X$ is a finite union of closed curves $\beta_1,\dots,\beta_m$, which we orient so that $\Omega$ lies on the left. By Step~1, at most one side of each edge belongs to $\Omega$, so together the $\beta_i$ traverse each edge at most once, and the sum of their lengths is at most $\act$. Let $\theta$ be the polar angle around $p_0$. Because $\dif\theta$ is closed on $\R^2\setminus\{p_0\}\supset\overline\Omega$, applying Stokes' theorem to its pullback on the portion of $\mathcal X$ inside a large circle gives $1+\sum_i\mathsf w(\beta_i)=0$. In particular, $\mathsf w(\beta_i)\ne0$ for at least one $i$.
+
+By Lemma~\ref{lem:fx-hole}, there is a shortest curve $\beta$ in $\mathcal X$ with $\mathsf w(\beta)\ne0$, and its image is a closed geodesic of $(\R^2,g)$. Since $\act$ is the minimal length of a closed geodesic,
+\[
+ \act\le\operatorname{length}(\beta)\le\operatorname{length}(\beta_i)\le\act.
+\]
+Hence $\beta_i$ is itself a shortest curve of length $\act$: its image is a closed geodesic, and it must traverse every edge of $\Gamma$. If $\gamma$ had a crossing, then $\beta_i$ would pass there from one side of a sector of angle strictly less than $\pi$ to the other side, creating a corner, which a geodesic cannot have. Therefore $\gamma$ is a simple closed curve, $\mathcal X$ is its closed exterior, and we have proved that
+\begin{equation}\label{eq:fx-c1-exterior}
+ \text{every closed Lipschitz curve in }\mathcal X\text{ winding around }p_0\text{ has length}\ \ge\act.
+\end{equation}
+
+\emph{Step 4: second variation.} Let $\mu_0$ be the minimum of $I(f)$ over $\act$-periodic $f\in H^1_{\mathrm{loc}}(\R)$ normalized by $\int_0^\act f^2\dd s=1$. If $f$ is a minimizer, then so is $\abs f$, and both solve $-u''-Ku=\mu_0u$. Any nonnegative solution $u$ with a zero satisfies $u=u'=0$ there and vanishes identically; hence minimizers never vanish. Because any linear combination of two minimizers is either $0$ or a multiple of a minimizer, the minimizer space is one-dimensional, spanned by a smooth $\act$-periodic function $f_0>0$. Thus $I(f)\ge\mu_0\int_0^\act f^2\dd s$, with equality only for multiples of $f_0$.
+
+It remains to show that $\mu_0\ge0$. Let $\nu$ be the unit normal to $\gamma$ pointing into $\mathcal X$, and define Fermi coordinates $E(s,t)=\exp_{\gamma(s)}(t\,\nu(s))$. Because $\gamma$ is a simple closed curve, $E$ is a diffeomorphism from $(\R/\act\Z)\times(-t_0,t_0)$ onto a neighborhood of $\Gamma$ for some $t_0>0$. In these coordinates,
+\begin{equation}\label{eq:fx-c1-fermi}
+ g=J(s,t)^2\dd s^2+\dif t^2,\qquad J(s,0)=1,\quad\partial_tJ(s,0)=0,\quad\partial_t^2J(s,0)=-K(s).
+\end{equation}
+Indeed, there is no cross term by the Gauss lemma, and $J(s,\cdot)$ is the length of the Jacobi field $\partial_sE$ along the geodesic $E(s,\cdot)$, so $\partial_t^2J=-KJ$ with $K$ evaluated at $E(s,t)$; in addition, $\partial_tJ(s,0)=0$ because $\gamma$ is a geodesic (see also \cite[(4), (5)]{Krejcirik} with geodesic curvature $k=0$). For small $\eps>0$, the closed curve $s\mapsto E(s,\eps f_0(s))$ lies in $\mathcal X$ and winds around $p_0$. Combining \eqref{eq:fx-c1-exterior} and \eqref{eq:fx-c1-fermi} gives
+\[
+ \act\le\int_0^\act\bigl(J(s,\eps f_0)^2+\eps^2f_0'^2\bigr)^{1/2}\dd s=\act+\frac{\eps^2}2\,I(f_0)+O(\eps^3).
+\]
+Hence $\mu_0\int_0^\act f_0^2\dd s=I(f_0)\ge0$, so $\mu_0\ge0$. It follows that $I(f)\ge\mu_0\int_0^\act f^2\dd s\ge0$ for all $f$, and if $I(f)=0$, both inequalities must be equalities, forcing $f$ to be a multiple of $f_0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fx-c1}}\label{sec:fx-c1-proof}
+
+Write points of $\R^n$ ($n=d+2$) as $X=(x',y)$ with $x'=(x_1,x_2)$ and $y\in\R^d$, so that $y=z$ for $d=2$ and $y=(x_3,z)$ for $d=3$. By hypothesis, $W$ depends only on $x'$. Putting $g'=W\abs{\dif x'}^2$ on $\R^2$, we have $g=g'+W\abs{\dif y}^2$. The momentum conjugate to $y$ is conserved and $\dot y$ is a positive multiple of it, so just as in Lemma~\ref{lem:fx-geodesics}, the closed geodesics of $(\R^n,g)$ are precisely the curves $(\gamma,y_0)$ where $\gamma$ is a closed geodesic of $(\R^2,g')$ and $y_0\in\R^d$ is constant; in particular, closed orbits on $\Sigma$ yield closed geodesics of $(\R^2,g')$ whose length equals the action. By assumption, at least one exists. Let $\act$ be the smallest length of a closed geodesic of $(\R^2,g')$; then Lemma~\ref{lem:fx-c1-shortest} applies to every closed geodesic of length $\act$.
+
+Suppose for contradiction that \eqref{eq:fx-c1} fails. Applying Proposition~\ref{prop:fx-criterion}(a) with $\kappa=2+\frac d2\in(2,4)$ (so $d+2-\kappa=\frac d2$) shows that for every choice of $\psi_0$ as in Section~\ref{sec:fx-trace},
+\begin{equation}\label{eq:fx-c1-small}
+ I_\lambda=o(\lambda^{d/2})\qquad(\lambda\to\infty),\qquad\text{where }U=0.
+\end{equation}
+
+\emph{Step 1: coordinates near a critical polygon.} Let $N$ (the number of vertices) and $s_0=\act/N$ be as in Section~\ref{sec:fx-trace}, and let $\mathfrak C\subset\mathfrak X$ be the compact set of critical polygons from Lemma~\ref{lem:fx-trace}(c). By the discussion above, the elements of $\mathfrak C$ are the polygons
+\begin{equation}\label{eq:fx-c1-critical}
+ X^0_i=(\gamma(s^0_i),y_0),\qquad s^0_1<s^0_2<\dots<s^0_N<s^0_{N+1}=s^0_1+\act,\qquad\abs{s^0_{i+1}-s^0_i-s_0}\le\tfrac14s_0,
+\end{equation}
+where $\gamma$ is a closed geodesic of $(\R^2,g')$ of length $\act$ in either orientation (minimality of $\act$ ensures that $\gamma$ is traversed once). Fix such a polygon $X^0$ and let $E(s,t)$ be the Fermi coordinates \eqref{eq:fx-c1-fermi} along $\gamma$. Near $X^0$, we introduce coordinates $(u,Y)$ by
+\begin{gather*}
+ x'_i=E(s_i,t_i),\qquad y_i=y_1+\eta_i\qquad(2\le i\le N),\\
+ u=(t_2,\eta_2,\dots,t_N,\eta_N),\qquad Y=(x'_1,y_1,s_2,\dots,s_N).
+\end{gather*}
+Recall that $z_1=0$ on $\mathfrak X$, so $y_1=0$ when $d=2$, while for $d=3$ only the first component of $y_1$ varies (in $\R/\Lambda\Z$). The transverse variable $u$ has dimension
+\[
+ m=(N-1)(d+1)=(N-1)(n-1),
+\]
+and the base polygon $X^0$ sits at $u=0$ and $Y=Y^0$.
+
+\emph{Step 2: strict convexity of $L$ in $u$ at $X^0$.} Since $X^0$ is critical, $\partial_uL(0,Y^0)=0$. Take any tangent vector $(\tau_2,\zeta_2,\dots,\tau_N,\zeta_N)$ in $u$-space, set $\tau_1=0$ and $\zeta_1=0$, and consider the one-parameter family of polygons $X(\eps)$ with $u=\eps(\tau_2,\zeta_2,\dots,\tau_N,\zeta_N)$ and $Y=Y^0$. For small $\eps$, the geodesic side from $X_i(\eps)$ to $X_{i+1}(\eps)$ is a smooth graph over $[s^0_i,s^0_{i+1}]$ of the form $s\mapsto(E(s,f_\eps(s)),y_\eps(s))$, where
+\[
+ f_\eps=\eps f+O(\eps^2),\qquad y_\eps=y_0+\eps\eta+O(\eps^2),
+\]
+together with their derivatives. Here $f$ and $\eta$ are $\act$-periodic, continuous, and piecewise smooth, satisfying $f(s^0_i)=\tau_i$ and $\eta(s^0_i)=\zeta_i$ for $1\le i\le N$. By \eqref{eq:fx-c1-fermi},
+\begin{align*}
+ L(X(\eps))&=\int_{s_1^0}^{s_1^0+\act}\bigl(J(s,f_\eps)^2+f_\eps'^2+W\abs{y_\eps'}^2\bigr)^{1/2}\dd s\\
+ &=\act+\frac{\eps^2}2\Bigl\{I(f)+\int_{s_1^0}^{s_1^0+\act}W(\gamma(s))\abs{\eta'(s)}^2\dd s\Bigr\}+O(\eps^3).
+\end{align*}
+The second derivative of $L$ in the direction $(\tau_2,\zeta_2,\dots,\tau_N,\zeta_N)$ is therefore the quantity in braces, which is nonnegative by Lemma~\ref{lem:fx-c1-shortest}. If it vanishes, then $\eta$ must be constant, so $\eta\equiv\eta(s_1^0)=0$; also $f=cf_0$ for some $c\in\R$, and $0=\tau_1=cf_0(s^0_1)$ with $f_0>0$ forces $c=0$. Thus all $\tau_i$ and $\zeta_i$ vanish, proving that $\partial_u^2L(0,Y^0)$ is positive definite. (Keeping $x'_1$ in the parameter block $Y$ is precisely what pins $f(s_1^0)=0$ and kills the zero mode $f_0$.)
+
+\emph{Step 3: integrating out $u$.} By Step~2 and the implicit function theorem, every $X^0\in\mathfrak C$ has a coordinate neighborhood $\mathcal U\times\mathcal Y$ in $(u,Y)$ such that for each $Y\in\mathcal Y$, the function $L(\cdot,Y)$ has a unique critical point $u(Y)\in\mathcal U$, which is a nondegenerate minimum depending smoothly on $Y$, and such that the stationary-phase expansion \eqref{eq:fx-stat} applies to amplitudes supported in $\mathcal U\times\mathcal Y$. Cover the compact set $\mathfrak C$ by finitely many such neighborhoods $\mathcal U_1\times\mathcal Y_1,\dots,\mathcal U_M\times\mathcal Y_M$, and pick smooth cutoffs $\chi_k\ge0$ with compact support in $\mathcal U_k\times\mathcal Y_k$ such that $\sum_k\chi_k=1$ on a neighborhood of $\mathfrak C$. We take the first neighborhood to be centered at an equidistant polygon $X^0$ (meaning $s^0_{i+1}-s^0_i=s_0$ for all $i$) and arrange that $\chi_1(X^0)>0$. Only now do we fix $\delta>0$ small enough that Lemma~\ref{lem:fx-trace}(c) holds with cutoff $\zeta=\sum_k\chi_k$, and choose an associated function $\psi_0$.
+
+Apply \eqref{eq:fx-stat} with $\varphi=L$ to each term of $\sum_k\int\ee^{-\ii\lambda L}\chi_ka\dd X$. In every chart, $u$ has dimension $m$ and Morse index $m_-=0$, so every term carries the exact same phase factor. Let $u_k(Y)$ be the critical point in $\mathcal U_k$ and set $l_k(Y)=L(u_k(Y),Y)$. Since $\frac{N(n-1)}2-\frac m2=\frac{n-1}2=\frac{d+1}2$, we obtain
+\begin{equation}\label{eq:fx-c1-reduced}
+ I_\lambda=c'\lambda^{\frac{d+1}2}\Bigl\{\sum_{k=1}^M\int_{\mathcal Y_k}\ee^{-\ii\lambda l_k(Y)}\,b_k(Y)\dd Y+O\Bigl(\frac1\lambda\Bigr)\Bigr\},\qquad c'\ne0,
+\end{equation}
+where $b_k(Y)$ is the value at $u=u_k(Y)$ of $a_0\chi_k$ times the coordinate Jacobian and $(\det\partial_u^2L)^{-1/2}$. Each $b_k$ is continuous with compact support and satisfies $b_k\ge0$ because $a_0\ge0$. At the equidistant polygon $X^0$, we have $a_0(X^0)>0$ and $\chi_1(X^0)>0$, so $b_1(Y^0)>0$. Define
+\[
+ F(\xi)=\sum_{k=1}^M\int_{\mathcal Y_k}\ee^{-\ii\xi(l_k(Y)-\act)}\,b_k(Y)\dd Y,\qquad\xi\in\R.
+\]
+Combining \eqref{eq:fx-c1-small} and \eqref{eq:fx-c1-reduced} yields $F(\xi)=o(\abs\xi^{-1/2})$ as $\xi\to+\infty$. Since $F(-\xi)=\overline{F(\xi)}$, the same decay holds as $\xi\to-\infty$, and clearly $F$ is bounded on $\R$.
+
+\emph{Step 4: a lower bound and contradiction.} Near $Y^0$, write $x'_1=E(s_1,t_1)$ in the Fermi coordinates of $\gamma$. Whenever $t_1=0$, the polygon with $u=0$ has vertices $(\gamma(s_i),y_1)$ for $1\le i\le N$; it is critical for $L$ in all variables and has length $\act$. Hence $u_1(Y)=0$ and $l_1(Y)=\act$, with $\dif l_1(Y)=0$, whenever $t_1=0$. By Taylor's formula, there exist a product-of-intervals neighborhood $\mathcal V$ of $Y^0$ in the coordinates $(s_1,t_1,y_1,s_2,\dots,s_N)$ and constants $A,c_1>0$ such that
+\begin{equation}\label{eq:fx-c1-flat}
+ \abs{l_1(Y)-\act}\le A\,t_1^2\quad\text{and}\quad b_1(Y)\ge c_1\qquad\text{for all }Y\in\mathcal V.
+\end{equation}
+Choose an even Schwartz function $\Theta\ge0$ with $\Theta\ge1$ on $[-A,A]$ and $\hat\Theta\in C_c^\infty(\R)$ (for instance, $\Theta(v)=\Psi(v/A)$ with $\Psi$ from the proof of Lemma~\ref{lem:fx-one-sided}). Because every term in the sum is nonnegative, for all $\xi\ge1$ we have
+\[
+ \sum_{k=1}^M\int_{\mathcal Y_k}\Theta\bigl(\xi(l_k(Y)-\act)\bigr)\,b_k(Y)\dd Y\ \ge\ c_1\,\bigabs{\{Y\in\mathcal V:\ \abs{t_1}\le\xi^{-1/2}\}}\ \ge\ c_2\,\xi^{-1/2}
+\]
+for some constant $c_2>0$. On the other hand, Fourier inversion identifies the left-hand side with $\frac1{2\pi}\int\hat\Theta(v)F(-v\xi)\dd v$. Given $\eps>0$, pick $\xi_\eps$ so that $\abs{F(\xi')}\le\eps\abs{\xi'}^{-1/2}$ whenever $\abs{\xi'}\ge\xi_\eps$. Then
+\[
+ \Bigabs{\int\hat\Theta(v)F(-v\xi)\dd v}\ \le\ \frac{2\xi_\eps}\xi\,\sup\abs{\hat\Theta}\,\sup\abs F+\eps\,\xi^{-1/2}\int\abs{\hat\Theta(v)}\,\abs v^{-1/2}\dd v.
+\]
+Since the last integral is finite and $\eps>0$ is arbitrary, the left-hand side is $o(\xi^{-1/2})$, contradicting the lower bound $c_2\xi^{-1/2}$. This completes the proof of Theorem~\ref{thm:fx-c1}.\qed
+
+\subsection{Remarks}\label{sec:fx-c1-remarks}
+
+\begin{remark}
+(a) Leaving the parameters $Y$ unintegrated in \eqref{eq:fx-c1-reduced} and applying stationary phase only in $u$ is what removes any assumption on the set of shortest closed geodesics or on closed geodesics that are slightly longer. For a degenerate geodesic, the quadratic bound \eqref{eq:fx-c1-flat} is not sharp, but it is still more than enough.
+
+(b) The proof yields neither an explicit lower bound on the limit superior nor a specific sequence $h\to0$; it is purely an asymptotic statement as $h\to0$ and does not predict at which $N$ the oscillation becomes visible.
+
+(c) Because only a lower bound on $T_h(\rho)$ enters the proof, \eqref{eq:fx-c1} and parts~(a) and~(b) of Corollary~\ref{cor:fx-c1} remain true for any functional bounded below by $T$, such as Slater determinants (Remark~\ref{rem:fx-functionals}).
+
+(d) For a genuinely three-variable density $\rho(x_1,x_2,x_3)$, this argument breaks down: a shortest closed geodesic in $\R^3$ need not minimize length in the sense of Lemma~\ref{lem:fx-c1-shortest}, so contributions with different Morse indices (and hence different phases) could cancel.
+\end{remark}

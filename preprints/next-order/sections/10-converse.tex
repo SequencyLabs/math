@@ -94,7 +94,7 @@ Let $\lambda$ be the measure of Lemma~\ref{lem:ex-cantor}. There exist a number 
 \end{lemma}
 
 \begin{proof}
-It is easiest to build the inverse $G=k^{-1}$ first. We form a measure $m$ by adding to $\lambda$ a smooth measure of mass $8^{-n(U)}$ on each complementary gap $U$ of $E$, and let $G$ be the distribution function of $m$. Then $G$ stretches the null set $E$ into a compact set $K=G(E)$ of Lebesgue measure $\lambda(E)=1$, while sending each gap $U$ of length $\delta_U$ to an interval $G(U)$ of length $8^{-n(U)}$. Inverting $G$ turns each gap into a smooth step of height $\delta_U$ and width $8^{-n(U)}$; because $\delta_U\le2^{-2^{n(U)}}$ decays doubly exponentially while the inverse widths $8^{jn(U)}$ grow only exponentially, the sum of all steps converges in $C^\infty(\R)$.
+It is easiest to build the inverse $G=k^{-1}$ first. We form a measure $m$ by adding to $\lambda$ a measure of mass $8^{-n(U)}$ with a smooth density inside each complementary gap $U$ of $E$, and let $G$ be the distribution function of $m$. Then $G$ stretches the null set $E$ into a compact set $K=G(E)$ of Lebesgue measure $\lambda(E)=1$, while sending each gap $U$ of length $\delta_U$ to an interval $G(U)$ of length $8^{-n(U)}$. Inverting $G$ turns each gap into a smooth step of height $\delta_U$ and width $8^{-n(U)}$; because $\delta_U\le2^{-2^{n(U)}}$ decays doubly exponentially while the inverse widths $8^{jn(U)}$ grow only exponentially, the sum of all steps converges in $C^\infty(\R)$.
 
 \emph{The gaps.} Set $e_-=\min E$ and $e_+=\max E$. Since $\abs E\le\abs{E_n}=M_n\eps_n\to0$, the Cantor set $E$ has Lebesgue measure $0$. Let $U=(a_U,b_U)$ be a connected component of $[e_-,e_+]\setminus E$; then $a_U$ and $b_U$ belong to $E$. Let $n=n(U)$ be the largest integer such that $a_U$ and $b_U$ belong to the same interval $I$ of $E_n$, which exists because $\eps_n\to0$. Then the gap length satisfies $\delta_U:=b_U-a_U\le\eps_{n(U)}$. Inside $I$, the points $a_U$ and $b_U$ lie in two different intervals of $E_{n+1}$, and these two intervals must be neighbors because every interval of $E_{n+1}$ meets $E$ while $U$ does not. Since each interval $I$ of $E_n$ contains four intervals of $E_{n+1}$, there are three pairs of neighbors in $I$. Hence
 \begin{equation}\label{eq:ex-gaps}
@@ -128,7 +128,7 @@ Hence the series \eqref{eq:ex-k} converges uniformly together with all its deriv
 
 \subsection{Radial potentials with a prescribed angle}\label{sec:ex-potential}
 
-We now construct a smooth radial potential $W$ whose deflection angle $\Theta(L)$ is constant and equal to a rational multiple of $\pi$ on an affine copy of $K$, while remaining strictly monotone on all complementary intervals.
+We now construct a smooth radial potential $W$ whose deflection angle $\Theta(L)$ is constant and equal to a rational multiple of $\pi$ on an affine copy of $K$, while remaining strictly monotone on each half of every complementary interval.
 
 \emph{Notation.} For a radial function $W>0$ on $\R^d$, we write $W(r)$ for its value at $\abs x=r$, and pass to logarithmic radius $t=\log r$ by setting
 \[
@@ -175,7 +175,7 @@ and let $\widetilde K\subset I_0$ be the image of $K$ under the affine bijection
  \Theta=\Theta_0+\vartheta,\qquad
  \vartheta:=\chi\,(\theta_0-\Theta_0)-\frac{\widetilde k'}{2\mathsf n}\in C_c^\infty\bigl((0,L_m)\bigr),\qquad\supp\vartheta\subset I_1.
 \end{equation}
-Notice how $\Theta$ behaves on each region: on $I_0$ we have $\chi=1$, which cancels $\Theta_0-\theta_0$ and leaves $\Theta=\theta_0-\widetilde k'/(2\mathsf n)$ (equal to $\theta_0$ on $\widetilde K$ and strictly monotone on every gap of $I_0\setminus\widetilde K$); on $I_1\setminus I_0$ we have $\widetilde k'=0$, and $\chi$ smoothly transitions $\Theta$ back to $\Theta_0$.
+Notice how $\Theta$ behaves on each region: on $I_0$ we have $\chi=1$, which cancels $\Theta_0-\theta_0$ and leaves $\Theta=\theta_0-\widetilde k'/(2\mathsf n)$ (equal to $\theta_0$ on $\widetilde K$ and strictly monotone on each half of every gap of $I_0\setminus\widetilde K$); on $I_1\setminus I_0$ we have $\widetilde k'=0$, and $\chi$ smoothly transitions $\Theta$ back to $\Theta_0$.
 
 \begin{lemma}\label{lem:ex-potential}
 If $\eta$ and $a$ are chosen sufficiently small, then there exists an admissible radial potential $W$ with the same maximum value $L_m$ whose deflection angle is given by \eqref{eq:ex-prescribed}. The associated density $\rho=L_0W^{d/2}$ is smooth, bounded, and strictly positive, with $\sqrt\rho\in H^1(\R^d)$.
@@ -252,7 +252,7 @@ with the convention $\abs{\Sph^0}=2$. The second equality follows from $\dd L=r\
 \begin{itemize}[leftmargin=1.5em]
 \item On $(0,L_m)\setminus I_1$, we have $\Theta=\Theta_0$. Because $\Theta_0$ is real analytic and not constant on $(0,L_m)$, it takes each value at most countably many times, so $\Theta(L)\in\pi\Q$ for only countably many $L$.
 \item On $I_1\setminus I_0$, we have $\widetilde k'=0$, so $\Theta-\theta_0=(1-\chi)(\Theta_0-\theta_0)$. Moving away from $I_0$ along either component of $I_1\setminus I_0$, the factor $1-\chi$ is nonnegative and strictly increasing; meanwhile $\Theta_0-\theta_0$ has constant sign and $\abs{\Theta_0-\theta_0}$ is positive and strictly increasing, since $\Theta_0'\ne0$ on $I_1$ and $\Theta_0(L_*)=\theta_0$. Hence their product is strictly monotone, so $\Theta$ is injective on each component and hits $\pi\Q$ at most countably often.
-\item On $I_0$, we have $\chi=1$, so $\Theta=\theta_0-\widetilde k'/(2\mathsf n)$. By Lemma~\ref{lem:ex-function}(ii), $I_0\setminus\widetilde K$ is a countable union of open intervals on each of which $\widetilde k'$ is strictly monotone, so again only countably many $L$ satisfy $\Theta(L)\in\pi\Q$.
+\item On $I_0$, we have $\chi=1$, so $\Theta=\theta_0-\widetilde k'/(2\mathsf n)$. By Lemma~\ref{lem:ex-function}(ii), $I_0\setminus\widetilde K$ is a countable union of open intervals, and $\widetilde k'$ is strictly monotone on each half of every such interval, so again only countably many $L$ satisfy $\Theta(L)\in\pi\Q$.
 \item On $\widetilde K$, we have $\widetilde k'=0$, and hence $\Theta=\theta_0=\pi\mathsf m/\mathsf n$.
 \end{itemize}
 

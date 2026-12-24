@@ -1,0 +1,15 @@
+number of terms of chi_0, chi_2, chi_4, chi_6: [1, 2, 5, 11]
+d = 3: B = 0.1473969870  beta_d P = 1.6605129349e-03  T_4 = 5.526433e-04
+  expansion of F_h by the recursion: 0.1473969870  1.6605129349e-03  5.526433e-04  coefficient of h^6: 5.1254e-04
+  1/h =  5: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 5.5844e-04   (second quadrature 5.5844e-04)
+  1/h =  7: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 5.3295e-04   (second quadrature 5.3295e-04)
+  1/h =  9: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 5.2407e-04   (second quadrature 5.2407e-04)
+  1/h = 12: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 5.1879e-04   (second quadrature 5.1879e-04)
+  1/h = 16: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 5.1599e-04   (second quadrature 5.1599e-04)
+d = 4: B = 0.0385784951  beta_d P = 9.1596985477e-04  T_4 = 3.478901e-04
+  expansion of F_h by the recursion: 0.0385784951  9.1596985477e-04  3.478901e-04  coefficient of h^6: 2.6504e-04
+  1/h =  5: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 2.6459e-04   (second quadrature 2.6459e-04)
+  1/h =  7: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 2.6502e-04   (second quadrature 2.6502e-04)
+  1/h =  9: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 2.6504e-04   (second quadrature 2.6504e-04)
+  1/h = 12: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 2.6504e-04   (second quadrature 2.6504e-04)
+  1/h = 16: (F_h - B - h^2 beta_d P - h^4 T_4)/h^6 = 2.6504e-04   (second quadrature 2.6504e-04)

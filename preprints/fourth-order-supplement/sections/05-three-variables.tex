@@ -1,0 +1,148 @@
+\section{Dimension three: densities for which Hodges' coefficient is wrong}\label{sec:fx-c3}
+
+In dimension three, a density depending on all three coordinates can still carry closed orbits on $\Sigma$, and when the shortest closed orbit is unique (up to symmetry) and nondegenerate, its contribution to the trace integral prevents the fourth-order term from matching Hodges' coefficient $T_4(\rho)$. The results of this section are proved on paper rather than in Lean; the argument builds on Section~\ref{sec:fx-tools}, Lemma~\ref{lem:fx-convex}, \eqref{eq:fx-sin}, and Appendix~\ref{sec:fx-birkhoff}, while part~(b) also invokes a theorem of Bernard on generic potentials and, for its final assertion alone, the Lean-verified \cite[Corollary~\pref{cor:generic}]{ClosedOrbits}.
+
+\subsection{Statement}\label{sec:fx-c3-statement}
+
+Fix $d=3$ and $\Lambda>0$, and let $\mathcal D$ be the space of all smooth positive $\Lambda\Z^3$-periodic functions equipped with the $C^\infty$ topology. Extending the radial-shrinking criterion of Section~\ref{sec:fx-c2} to three variables, we define $\mathcal O\subset\mathcal D$ to be the set of densities $\rho$ for which there exist $x_0\in\R^3$ and $r_0>0$ satisfying
+\begin{equation}\label{eq:fx-c3-O}
+ \frac{\dif}{\dif r}\Bigl[r^3\rho(x_0+r\omega)\Bigr]_{r=r_0}<0\qquad\text{for all unit vectors }\omega\in\R^3.
+\end{equation}
+As we show in Lemma~\ref{lem:fx-c3-exist}, every $\rho\in\mathcal O$ admits closed orbits on $\Sigma$, and among them there is one of smallest action. We call such an orbit \emph{shortest} (recall from Lemma~\ref{lem:fx-geodesics} that the action coincides with geodesic length). Two closed orbits are \emph{equivalent} if they differ by a lattice translation, by time reversal $(x,p)\mapsto(x,-p)$, or by both. A closed orbit is \emph{nondegenerate} if $1$ is not an eigenvalue of its linearized Poincar\'e map---that is, the differential at the fixed point of the first return map on a small hypersurface in $\Sigma$ meeting the orbit transversally at one point. Let $\mathcal G$ denote the set of all $\rho\in\mathcal O$ for which all shortest closed orbits are equivalent and nondegenerate.
+
+The key point of the next theorem is that for every $\rho\in\mathcal G$, the unique shortest orbit family produces a nonvanishing stationary-phase contribution of order $h^4$, forcing the rescaled remainder above Hodges' coefficient $T_4(\rho)$, and such densities are abundant inside $\mathcal O$.
+
+\begin{theorem}\label{thm:fx-c3}
+Let $d=3$, and let $T_4(\rho)$ be Hodges' term \eqref{eq:fx-T4}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For every $\rho\in\mathcal G$,
+\[
+ \limsup_{h\to0}\,h^{-4}\Bigl(T_h(\rho)-B(\rho)-\frac{h^2}9P(\rho)\Bigr)>T_4(\rho).
+\]
+In particular, $T_h(\rho)=B(\rho)+\frac19h^2P(\rho)+c\,h^4+o(h^4)$ is false for $c=T_4(\rho)$ and for every smaller $c$.
+\item The set $\mathcal O$ is nonempty, and it is open even in the $C^1$ topology. For the period $\Lambda=2\pi$ it contains $\exp\bigl(\alpha\sum_{i=1}^3\cos x_i\bigr)$ for all $\alpha\ge1.65$. The set $\mathcal G$ is open in $\mathcal D$ and dense in $\mathcal O$. There is a dense $G_\delta$ subset of $\mathcal G$ such that for its elements the second-order term is correct, that is, \eqref{eq:fx-second} holds.
+\end{enumerate}
+\end{theorem}
+
+For $c<T_4(\rho)$, the expansion in part~(a) already fails for \emph{every} smooth positive periodic density by Corollary~\ref{cor:fx-mean}(c). The new content of part~(a) is the critical case $c=T_4(\rho)$: Hodges' coefficient itself is too small. Of course, this is meaningful only when the second-order term is valid (otherwise the expansion fails for every $c$ for trivial reasons), and the last sentence of part~(b) supplies a dense $G_\delta$ subset of $\mathcal G$ on which the formal expansion is accurate through second order yet fails at fourth order. Translating to the rescaled densities $\rho_N$, where the fourth-order term has size $N^{-1/3}$, part~(a) states that $N^{1/3}\bigl(T(\rho_N)-B(\rho_N)-\frac19P(\rho_N)\bigr)$ has limit superior strictly larger than $T_4(\rho)$. By Lemma~\ref{lem:fx-integer} with $c=T_4(\rho)$ and $\sigma=1$, this limit superior is unchanged if we restrict to integer particle numbers per cell, and by Remark~\ref{rem:fx-functionals} part~(a) remains valid when only projections are admitted.
+
+\emph{Scope and open questions.} Four boundaries of Theorem~\ref{thm:fx-c3} are worth noting. First, part~(a) uses only a lower bound on $T_h$ and therefore does not rule out an expansion with some constant $c>T_4(\rho)$; the only candidate for such a constant is the limit superior in~(a) itself, and excluding it would require an upper bound accurate to order $h^4$ along at least one sequence $h\to0$. Second, we do not know whether the symmetric cosine density $\exp\bigl(\alpha\sum_{i=1}^3\cos x_i\bigr)$ itself lies in $\mathcal G$, since its symmetries may produce multiple inequivalent shortest orbits; part~(b) shows that elements of $\mathcal G$ lie arbitrarily close to it. Third, Theorem~\ref{thm:fx-c3} leaves open the case of densities without closed orbits on $\Sigma$, where we know only Corollary~\ref{cor:fx-mean} and, for one-variable densities, \cite[Theorem~\pref{thm:fe}]{FourthOrder} (which confirms Hodges' coefficient). Finally, our proof does not yield an explicit lower bound on the gap between the two sides of part~(a).
+
+\subsection{Closed orbits: existence and continuation}\label{sec:fx-c3-orbits}
+
+To compare geodesic flows across varying densities on a single phase space, we parametrize orbits on $\Sigma$ by arc length $s$ in the metric $W\abs{\dif x}^2$. Since $\dif s=2W\dd t$, the orbits on $\Sigma$ are the integral curves of the flow $\varphi^s$ generated by the vector field
+\begin{equation}\label{eq:fx-c3-Z}
+ x'=\frac pW,\qquad p'=\frac{\nabla W}{2W}\qquad\text{on }\Sigma=\{\abs p^2=W\}.
+\end{equation}
+Writing $p=\sqrt{W(x)}\,e$ identifies $\Sigma$ with $\R^3\times\Sph^2$ independently of $\rho$, so the flows for all $\rho\in\mathcal D$ act on the same manifold. When $\rho_j\to\rho$ in $\mathcal D$, the vector fields converge uniformly with all derivatives, and hence $\varphi_j^s\to\varphi^s$ uniformly on bounded intervals of $s$.
+
+We will repeatedly use the following compactness property of closed orbits.
+\begin{equation}\label{eq:fx-c3-compact}
+\begin{minipage}{.84\textwidth}
+\emph{Let $\rho_j\to\rho$ in $\mathcal D$ with $\varphi_j^{S_j}(\theta_j)=\theta_j$ and $0<S_j\le A$. After translations by lattice vectors and passing to a subsequence, we have $\theta_j\to\theta$ and $S_j\to S'>0$ with $\varphi^{S'}(\theta)=\theta$.}
+\end{minipage}
+\end{equation}
+Only the positivity $S'>0$ requires justification: because $\abs{x'}=W^{-1/2}$ is bounded below and $x''$ is bounded above uniformly in $j$, there exist constants $A',c>0$ independent of $j$ such that $\abs{x(s)-x(0)}\ge cs-A's^2$ along every orbit of $\varphi_j$, which forces $S_j\ge c/A'$.
+
+In dimension three, a single loop around a ball can slide off it, so the planar minimization of Section~\ref{sec:fx-c2} no longer works. Instead, one sweeps out the sphere $\abs{x-x_0}=r_0$ by a one-parameter family of closed polygons and applies Birkhoff's min--max curve-shortening argument.
+
+\begin{lemma}\label{lem:fx-c3-exist}
+If $\rho\in\mathcal O$, then $\Sigma$ contains a closed orbit, and there is a shortest one.
+\end{lemma}
+
+The self-contained proof via Birkhoff's polygonal min--max method is given in Appendix~\ref{sec:fx-birkhoff}. (Existence also follows from a general theorem of Dey \cite[Theorem~1.3]{Dey} on complete manifolds containing a bounded open set with a locally convex complement, which we do not use.)
+
+Next, we need to understand how the shortest closed orbits behave under smooth perturbations of $\rho$. When all shortest orbits are nondegenerate, the implicit function theorem continues each one uniquely to nearby densities, and compactness ensures that no new, shorter orbit can appear out of nowhere.
+
+\begin{lemma}\label{lem:fx-c3-cont}
+Let $\rho\in\mathcal D$ be a density for which $\Sigma$ contains closed orbits. Let $\act$ be the smallest length, and suppose that all closed orbits of length $\act$ are nondegenerate.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Up to equivalence there are only finitely many closed orbits $\gamma_1,\dots,\gamma_m$ of length $\act$.
+\item Let $\rho_j\to\rho$ in $\mathcal D$. For all large $j$ there are nondegenerate closed orbits $\gamma_1^{(j)},\dots,\gamma_m^{(j)}$ for $\rho_j$, which converge to $\gamma_1,\dots,\gamma_m$ and have lengths converging to $\act$, such that every shortest closed orbit for $\rho_j$ is equivalent to one of them. If $\rho_j=\rho$ in a neighborhood of the curve $\gamma_i$, then $\gamma_i^{(j)}=\gamma_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix a point $\theta_0$ on a closed orbit $\beta$ of length $\act$ for $\rho$. Since $\act$ is minimal among all closed orbits, it is the least period of $\beta$. Choose a compact $4$-dimensional disc $Q\subset\R^3\times\Sph^2$ passing through $\theta_0$ transversally to $\beta$, small enough that $\beta$ meets $Q$ only at $\theta_0$. By the implicit function theorem, for all sufficiently large $j$ and all $\theta\in Q$ near $\theta_0$, the condition $\varphi_j^s(\theta)\in Q$ has a unique solution $s=\vartheta_j(\theta)$ close to $\act$. No smaller positive return time exists: short times are ruled out by transversality of $Q$ to the flow, and intermediate times are ruled out because $\beta$ never returns to $Q$ before $\act$ and $\varphi_j^s\to\varphi^s$ uniformly. Thus $\Pi_j(\theta)=\varphi_j^{\vartheta_j(\theta)}(\theta)$ is the first return map to $Q$ near $\theta_0$, and $\Pi_j$ converges in $C^1$ to the Poincar\'e map $\Pi$ of $\beta$. Because $\dif\Pi(\theta_0)-1$ is invertible, there exist a neighborhood $Q'\subset Q$ of $\theta_0$ and a constant $\eps_0>0$ such that the following local uniqueness holds for all large $j$:
+\begin{equation}\label{eq:fx-c3-cont}
+\begin{minipage}{.84\textwidth}
+\emph{$\Pi_j$ has exactly one fixed point $\theta^{(j)}$ in $Q'$, and $\dif\Pi_j(\theta^{(j)})-1$ is invertible. If $\theta'\in Q'$ satisfies $\abs{S'-\act}<\eps_0$ and $\varphi_j^{S'}(\theta')=\theta'$, then $\theta'=\theta^{(j)}$ and $S'=\vartheta_j(\theta^{(j)})$.}
+\end{minipage}
+\end{equation}
+Let $\beta^{(j)}$ be the orbit of $\theta^{(j)}$. Then $\theta^{(j)}\to\theta_0$ and $\act^{(j)}:=\vartheta_j(\theta^{(j)})\to\act$. Since $\act^{(j)}$ is the first return time to $Q$, it is the least period of $\beta^{(j)}$, so $\beta^{(j)}$ is a nondegenerate closed orbit of length $\act^{(j)}$.
+
+To prove~(a), suppose toward a contradiction that there are infinitely many inequivalent closed orbits of length $\act$. Applying \eqref{eq:fx-c3-compact} with $\rho_j=\rho$, we find a translated subsequence whose points converge to a point $\theta_0$ satisfying $\varphi^\act(\theta_0)=\theta_0$. By minimality of $\act$, the orbit $\beta$ of $\theta_0$ has length $\act$. For all large indices, the translated orbits intersect $Q'$, so \eqref{eq:fx-c3-cont} with $\rho_j=\rho$ forces them to coincide with $\beta$, contradicting their inequivalence.
+
+To prove~(b), apply \eqref{eq:fx-c3-cont} to each $\beta=\gamma_i$ and set $\gamma_i^{(j)}=\beta^{(j)}$; by time reversal, \eqref{eq:fx-c3-cont} applies equally to the reversed orbits. In particular, $\rho_j$ admits closed orbits, so \eqref{eq:fx-c3-compact} guarantees a shortest one, say $\beta_j$. Its length is at most that of $\gamma_1^{(j)}$, hence at most $\act+o(1)$. If $\beta_j$ were not equivalent to any $\gamma_i^{(j)}$ for infinitely many $j$, then \eqref{eq:fx-c3-compact} would yield a translated subsequence converging to a closed orbit for $\rho$ of length at most $\act$, and therefore equal to $\act$. After a further lattice translation, this limit is some $\gamma_i$ or its reversal, and the lengths of $\beta_j$ converge to $\act$. Property \eqref{eq:fx-c3-cont} then forces $\beta_j$ to coincide with $\gamma_i^{(j)}$ or its reversal for large $j$, a contradiction. Finally, if $\rho_j=\rho$ in a neighborhood of $\gamma_i$, then $\gamma_i$ remains a closed orbit for $\rho_j$, so uniqueness in \eqref{eq:fx-c3-cont} yields $\gamma_i^{(j)}=\gamma_i$.
+\end{proof}
+
+\subsection{Proof of part (a)}\label{sec:fx-c3-a}
+
+Let $\rho\in\mathcal G$, let $\gamma$ be a shortest closed orbit, and let $\act$ be its length. Suppose toward a contradiction that the limit superior in part~(a) is at most $T_4(\rho)$. We adopt the notation of Sections~\ref{sec:fx-lift} and~\ref{sec:fx-trace} with $U=U_*$, so $n=5$ and $X=(x,z)\in\R^3\times\R^2$. Fix an integer $N>2\act/i_0$, which serves as the number of polygon vertices throughout this proof. By Proposition~\ref{prop:fx-criterion}(b), our assumption implies that
+\begin{equation}\label{eq:fx-c3-small}
+ I_\lambda=o(\lambda)\qquad(\lambda\to\infty)
+\end{equation}
+for every choice of $\delta$ and $\psi_0$ in Section~\ref{sec:fx-trace}. To reach a contradiction, we show that the critical set of the polygonal length $L$ consists of two clean, nondegenerate submanifolds with the same Morse index, so the stationary phase integral $I_\lambda$ cannot cancel and instead grows linearly in $\lambda$.
+
+\emph{Step 1: the critical polygons.} We write $\gamma(s)$ for the spatial curve of the orbit parametrized by arc length, and set $\gamma^-(s)=\gamma(-s)$; both have least period $\act$. Let $M_+\subset\mathfrak X$ be the set of all polygons
+\[
+ \bigl((\gamma(s_1),0),\dots,(\gamma(s_N),0)\bigr),\qquad \tfrac12s_0<s_{i+1}-s_i<\tfrac32s_0\quad(1\le i\le N),\qquad s_{N+1}=s_1+\act,
+\]
+and let $M_-$ be the corresponding set for $\gamma^-$. Because $\frac32s_0<i_0$, consecutive vertices are joined by unique short geodesics of length $r_i=s_{i+1}-s_i$, so $L=\act$ on $M_\pm$, and Lemma~\ref{lem:fx-trace}(b) shows that every point of $M_\pm$ is critical for $L$. Conversely, if $X\in\mathfrak C$, then Lemmas~\ref{lem:fx-trace}(b) and~\ref{lem:fx-geodesics}(b) show that $X$ lies on a closed geodesic $(\beta,z_0)$ of length $\act$ with $z_0=z_1=0$. Minimality of $\act$ implies that $\beta$ is traversed once and is a shortest closed orbit, hence a translate of $\gamma$ or $\gamma^-$. Therefore $\mathfrak C\subset M_+\cup M_-$.
+
+We next verify that $M_+$ and $M_-$ are disjoint, connected, embedded submanifolds of $\mathfrak X$ of dimension $N$. The parameter space of tuples $(s_1\bmod\act;r_1,\dots,r_N)$ with $\sum_ir_i=\act$ and $\frac12s_0<r_i<\frac32s_0$ is a connected $N$-dimensional manifold, and the map sending such a tuple to $\mathfrak X$ is an immersion because $\gamma'\ne0$. To see that it is injective, note first that the polygon determines the side lengths $r_i$. If $s_1$ and $s_1+\tau$ produce the same polygon modulo a lattice vector $k\in\Lambda\Z^3$, then uniqueness of short geodesics implies $\gamma(s+\tau)=\gamma(s)+k$ for all $s$; iterating this identity shows $k=0$ because $\gamma$ is bounded, whence $\tau\in\act\Z$. The inverse map is continuous since the $r_i$ depend continuously on the polygon and $s_1$ varies in a compact circle. By the same token, $M_+$ and $M_-$ are closed in the open set of polygons satisfying $\frac12s_0<r_i<\frac32s_0$ for all $i$. Finally, if $M_+$ and $M_-$ shared a point, then $\gamma(\tau-s)=\gamma(s)+k$ for all $s$ and some $\tau$ and $k$. Applying this relation twice gives $k=0$, and differentiating at $s=\frac\tau2$ forces $\gamma'(\frac\tau2)=0$, which is impossible.
+
+\emph{Step 2: the second derivative.} To apply stationary phase along $M_\pm$, we show that the kernel of $D^2L(X)$ coincides with $T_XM_\pm$ for every $X\in M_\pm$. By symmetry it suffices to treat $M_+$. Let $\varphi_5^s$ be the geodesic flow of $g=W(x)\abs{\dif X}^2$ on $\{(X,P):P=(p,q)\in\R^3\times\R^2,\ \abs P^2=W(x)\}$. As in \eqref{eq:fx-c3-Z}, it is generated by the vector field $Z_5$ given by
+\begin{equation}\label{eq:fx-c3-Z5}
+ x'=\frac pW,\qquad z'=\frac qW,\qquad p'=\frac{\nabla W}{2W},\qquad q'=0.
+\end{equation}
+Denote by $P_i^+$ the momentum at $X_i$ of the geodesic segment from $X_i$ to $X_{i+1}$, and by $P_i^-$ the momentum at $X_i$ of the segment from $X_{i-1}$ to $X_i$. The first variation of geodesic length gives
+\[
+ \dif\dist(X_i,X_{i+1})=P_{i+1}^-\cdot\dif X_{i+1}-P_i^+\cdot\dif X_i,\qquad\text{so}\qquad\frac{\partial L}{\partial X_i}=P_i^--P_i^+.
+\]
+Let $v=(v_1,\dots,v_N)\in\ker D^2L(X)$, where each $v_i\in\R^5$ and the $z$-component of $v_1$ vanishes because $z_1=0$ on $\mathfrak X$. Since $L$ is invariant under translations in $z$, we have $D^2L(X)(v,w)=0$ for all $w\in(\R^5)^N$, which means that the directional derivatives of $P_i^-$ and $P_i^+$ along $v$ agree for every $i$. Let $\Theta_i$ be this common derivative of $(X_i,P_i^-)$ and $(X_i,P_i^+)$, and let $\dot r_i$ be the derivative of $r_i$ along $v$. Differentiating the relation $\varphi_5^{r_i}(X_i,P_i^+)=(X_{i+1},P_{i+1}^-)$ yields
+\begin{equation}\label{eq:fx-c3-chain}
+ \Theta_{i+1}=\dif\varphi_5^{r_i}\,\Theta_i+\dot r_i\,Z_5\quad(1\le i\le N),\qquad\Theta_{N+1}=\Theta_1.
+\end{equation}
+Because the flow preserves $Z_5$ and $\sum_i\dot r_i=DL(X)v=0$, composing \eqref{eq:fx-c3-chain} around the polygon gives $\Theta_1=\dif\varphi_5^\act\,\Theta_1$.
+
+Now linearize \eqref{eq:fx-c3-Z5} along the lifted orbit $(\gamma,0)$, where $z=0$ and $q=0$, and write $\Theta_1=(\xi,\xi_z,\pi,\pi_z)$ in the coordinates $x,z,p,q$. Since $q=0$ on the orbit, the tangent condition to $\{\abs P^2=W\}$ reduces to $2p\cdot\pi=\nabla W\cdot\xi$, so $(\xi,\pi)$ is tangent to $\Sigma$. The equations for $x$ and $p$ decouple from $z$ and $q$, while the linearized equations for the latter are $\xi_z'=\pi_z/W$ and $\pi_z'=0$. The fixed-point equation $\Theta_1=\dif\varphi_5^\act\Theta_1$ therefore splits into
+\[
+ (\xi,\pi)=\dif\varphi^\act(\xi,\pi)\qquad\text{and}\qquad\xi_z=\xi_z+\pi_z\int_0^\act\frac{\dd s}{W(\gamma(s))}.
+\]
+The second identity forces $\pi_z=0$, and $\xi_z=0$ because $\xi_z$ is the $z$-component of $v_1$. Up to conjugation, the linearized Poincar\'e map of $\gamma$ is the map induced by $\dif\varphi^\act$ on the quotient of $T\Sigma$ by the flow direction. Since $1$ is not an eigenvalue of this map, $(\xi,\pi)$ must be a scalar multiple of the vector field \eqref{eq:fx-c3-Z}; in other words, $\Theta_1$ is a multiple of $Z_5$. By \eqref{eq:fx-c3-chain}, every $\Theta_i$ is a multiple of $Z_5$, so each $v_i$ is a multiple of $(\gamma'(s_i),0)$, which places $v$ in $T_XM_+$. The reverse inclusion $T_XM_+\subset\ker D^2L(X)$ is immediate because $M_+$ consists of critical points.
+
+\emph{Step 3: the index.} By Step~2, the rank of $D^2L$ is constant on $M_\pm$, so its Morse index $m_-$ (the number of negative eigenvalues) is constant on each connected component $M_+$ and $M_-$. In fact, $m_-$ is the same on both components: the reversal map $(X_1,X_2,\dots,X_N)\mapsto(X_1,X_N,\dots,X_2)$ is a diffeomorphism of $\mathfrak X$ that preserves $L$ and swaps $M_+$ with $M_-$.
+
+\emph{Step 4: stationary phase.} Recall that $\dim\mathfrak X=5N-2$. Because $\mathfrak C\subset M_+\cup M_-$ is compact and both $M_+$ and $M_-$ are disjoint, embedded, and closed in an open neighborhood of $\mathfrak C$ by Step~1, we can cover $\mathfrak C$ by finitely many coordinate charts $(u,Y)\in\R^{4N-2}\times\R^N$ such that each chart meets only one of $M_+$ or $M_-$, and intersects it in the slice $\{u=0\}$. Choose smooth nonnegative functions $\zeta_l$ compactly supported in these charts with $\sum_l\zeta_l=1$ on a neighborhood $\mathfrak U$ of $\mathfrak C$. Next, pick $\delta$ small enough that Lemma~\ref{lem:fx-trace}(c) holds with $\mathfrak U$ and $\zeta=\sum_l\zeta_l$, and then choose $\psi_0$.
+
+By Step~2, the transverse Hessian $\partial_u^2L(0,Y)$ is nondegenerate with $m_-$ negative eigenvalues. Applying the stationary phase formula \eqref{eq:fx-stat} to each localized integral $\zeta_la$---with transverse dimension $m=4N-2$, critical slice $u(Y)=0$, and constant critical value $L(0,Y)=\act$---we note that the prefactor in \eqref{eq:fx-trace} is $\lambda^{N(n-1)/2}=\lambda^{2N}$, leaving the net power $\lambda^{2N-m/2}=\lambda$. The key point is that the phase factor is identical across all charts on both $M_+$ and $M_-$, so the contributions add constructively:
+\[
+ I_\lambda=c'\,\lambda\,\ee^{-\ii\lambda\act}\Bigl\{b+O\Bigl(\frac1\lambda\Bigr)\Bigr\},\qquad
+ b=\sum_l\int\frac{(\zeta_l\,a_0J_l)(0,Y)}{\abs{\det\partial_u^2L(0,Y)}^{1/2}}\dd Y,
+\]
+where $c'=c\,(2\pi)^{2N-1}\ee^{-\ii\pi(4N-2-2m_-)/4}\ne0$ (with $c$ from \eqref{eq:fx-trace}) and $J_l>0$ is the Jacobian density of $\dd X$ in the coordinates $(u,Y)$. By Lemma~\ref{lem:fx-trace}(a), we have $a_0\ge0$ everywhere and $a_0>0$ near the equilateral polygons of $M_\pm$ with $r_i=s_0$. Since those polygons lie in $\mathfrak C$, where $\sum_l\zeta_l=1$, it follows that $b>0$ and hence $\abs{I_\lambda}/\lambda\to\abs{c'}b>0$, contradicting \eqref{eq:fx-c3-small}.
+
+Thus the limit superior in part~(a) is strictly larger than $T_4(\rho)$. If an expansion with constant $c$ held, that limit superior would equal $c$, so no such expansion can hold for $c\le T_4(\rho)$. \qed
+
+\smallskip
+Notice that condition \eqref{eq:fx-c3-O} was never invoked directly in the argument above: part~(a) holds for every smooth positive periodic density in dimension three whose energy surface $\Sigma$ carries closed orbits all of whose shortest representatives are equivalent and nondegenerate.
+
+\subsection{Proof of part (b)}\label{sec:fx-c3-b}
+
+We verify the four topological assertions of part~(b) in sequence: first the openness and nonemptiness of $\mathcal O$, then the openness of $\mathcal G$, next its density in $\mathcal O$ via a generic bumpy-metric perturbation and tie-breaking, and finally the intersection with the generic second-order set.
+
+\emph{Step 1: properties of $\mathcal O$.} Expanding the radial derivative rewrites \eqref{eq:fx-c3-O} as the strict inequality $3\rho(x)+(x-x_0)\cdot\nabla\rho(x)<0$ on the compact sphere $\abs{x-x_0}=r_0$. Because the left-hand side is continuous, this inequality persists under small $C^1$ perturbations of $\rho$, so $\mathcal O$ is $C^1$-open. For the cosine density $\rho(x)=\exp(\alpha\sum_{i=1}^3\cos x_i)$, taking $x_0=0$ and $r_0=2$ turns \eqref{eq:fx-c3-O} into $\alpha\sum_{i=1}^3x_i\sin x_i>3$ on $\abs x=2$. By \eqref{eq:fx-sin} with $k=3$, this holds for all $\alpha\ge1.65$ because $1.65\cdot1.8185>3$. For any other period $\Lambda$, rescaling $x\mapsto2\pi x/\Lambda$ preserves \eqref{eq:fx-c3-O}, so $\mathcal O$ is always nonempty.
+
+\emph{Step 2: $\mathcal G$ is open.} Let $\rho\in\mathcal G$ and suppose $\rho_j\to\rho$ in $\mathcal D$. Since $\mathcal O$ is open, we have $\rho_j\in\mathcal O$ for all large $j$. Applying Lemma~\ref{lem:fx-c3-cont} with $m=1$ shows that every shortest closed orbit of $\rho_j$ is equivalent to $\gamma_1^{(j)}$ and nondegenerate, so $\rho_j\in\mathcal G$ for all large $j$. Because the $C^\infty$ topology on $\mathcal D$ is metrizable, $\mathcal G$ is open in $\mathcal D$.
+
+\emph{Step 3: $\mathcal G$ is dense in $\mathcal O$.} Fix $\rho_0\in\mathcal O$. We first perturb $\rho_0$ to make all closed orbits nondegenerate, and then break any remaining length ties among the finitely many shortest orbits. Applying Bernard's bumpy-metric theorem \cite[Theorem~1]{Bernard} to the convex Hamiltonian $\abs p^2$ on the cotangent bundle of the torus $\R^3/\Lambda\Z^3$, we obtain a residual subset of $C^\infty(\R^3/\Lambda\Z^3)$ such that for every $u$ in this set, no periodic orbit on $\{\abs p^2+u=0\}$ has a root of unity as an eigenvalue of its linearized Poincar\'e map. By Baire's theorem, this residual set meets every nonempty open set. Because $\{u<0\}$ is open and $\rho\mapsto-W=-(\rho/L_0)^{2/3}$ is a homeomorphism from $\mathcal D$ onto $\{u<0\}$, we can find $\rho\in\mathcal D$ arbitrarily close to $\rho_0$ such that every orbit on $\Sigma$ that closes on the torus is nondegenerate. In particular, every closed orbit in $\R^6$ is nondegenerate. (Its least period on the torus is the same as in $\R^6$: if $\Phi^\tau(z)=z+(k,0)$ with $k\in\Lambda\Z^3$ and $\Phi^{l\tau}(z)=z$ for an integer $l\ge1$, then $lk=0$ and hence $k=0$.) Since $\mathcal O$ is open, we may choose $\rho\in\mathcal O$. By Lemma~\ref{lem:fx-c3-exist}, closed orbits exist; let $\gamma_1,\dots,\gamma_m$ be the shortest ones up to equivalence as in Lemma~\ref{lem:fx-c3-cont}(a), with common length $\act$. If $m=1$, then $\rho\in\mathcal G$ and we are done, so assume $m>1$.
+
+To break the tie between $\gamma_1$ and $\gamma_2,\dots,\gamma_m$, we first find a point $y$ on $\gamma_1$ that avoids every lattice translate $\gamma_i+k$ with $i\ge2$ and $k\in\Lambda\Z^3$. Suppose no such point existed. Because only finitely many lattice vectors $k$ can meet the compact curve $\gamma_1$, the pigeonhole principle would yield some $i\ge2$, some $k\in\Lambda\Z^3$, and infinitely many distinct $s_j\in[0,\act)$ with $\gamma_1(s_j)=\gamma_i(s_j')+k$. Passing to a convergent subsequence $s_j\to s$ and $s_j'\to s'$, we see that $(s,s')$ is a non-isolated zero of the map $(u,v)\mapsto\gamma_1(u)-\gamma_i(v)-k$. Its differential at $(s,s')$ therefore fails to be injective, so the tangent vectors $\gamma_1'(s)$ and $\gamma_i'(s')$ are parallel. Since both are unit vectors for the metric at the same point modulo $\Lambda\Z^3$, we have $\gamma_1'(s)=\pm\gamma_i'(s')$, which forces $\gamma_1$ and $\gamma_i$ to be equivalent, a contradiction.
+
+Now choose a smooth nonnegative $\Lambda\Z^3$-periodic bump function $\chi$ with $\chi(y)>0$ that vanishes in a neighborhood of all translates $\gamma_i+k$ for $i\ge2$ and $k\in\Lambda\Z^3$. For small $\eps>0$, define $W_\eps=W-\eps\chi$ and $\rho_\eps=L_0W_\eps^{3/2}$, so that $\rho_\eps\to\rho$ in $\mathcal D$ as $\eps\to0$. By Lemma~\ref{lem:fx-c3-cont}(b), every shortest closed orbit of $\rho_\eps$ for small $\eps$ is equivalent to one of the nondegenerate continuations $\gamma_i^{(\eps)}$, and for $i\ge2$ we have $\gamma_i^{(\eps)}=\gamma_i$ with unchanged length $\act$. By the implicit function theorem for the Poincar\'e maps in the proof of Lemma~\ref{lem:fx-c3-cont}, the curve $\gamma_1^{(\eps)}$ depends smoothly on $\eps$ near $\eps=0$. Let $\act_1(\eps)=\int_{\gamma_1^{(\eps)}}W_\eps^{1/2}\abs{\dif x}$ be its length. Because $\gamma_1$ is a critical point of the length functional at $\eps=0$, the first variation with respect to the curve vanishes and only the explicit $\eps$-dependence of $W_\eps$ contributes:
+\[
+ \act_1'(0)=-\frac12\int_{\gamma_1}\chi\,W^{-1/2}\abs{\dif x}<0.
+\]
+Hence $\act_1(\eps)<\act$ for all sufficiently small $\eps>0$, so $\gamma_1^{(\eps)}$ becomes the unique shortest closed orbit up to equivalence. Since $\rho_\eps\in\mathcal O$ for small $\eps$, we conclude that $\rho_\eps\in\mathcal G$.
+
+\emph{Step 4: the second-order term.} By \cite[Corollary~\pref{cor:generic}]{ClosedOrbits}, there is a dense $G_\delta$ subset $\mathcal D_0\subset\mathcal D$ on which $T_h(\rho)=B(\rho)+\frac19h^2P(\rho)+o(h^2)$. Because $\mathcal G$ is open in $\mathcal D$, the intersection $\mathcal G\cap\mathcal D_0$ is a dense $G_\delta$ subset of $\mathcal G$. This completes the proof of Theorem~\ref{thm:fx-c3}. \qed

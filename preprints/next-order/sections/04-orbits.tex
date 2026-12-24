@@ -172,7 +172,7 @@ The functional $J_h$ is concave, and it is Lipschitz continuous on bounded subse
 \end{lemma}
 
 \begin{proof}
-Consider the one-variable function $y\mapsto-y^2+\omega^2\mathsf B_2(\alpha-y/\omega)$. On any open interval where $\alpha-y/\omega\notin\Z$, we have $\mathsf B_2''=2$, so the second derivative of this function vanishes and it is affine. At points where $\alpha-y/\omega\in\Z$, the periodic function $\mathsf B_2$ has a local maximum with a downward-pointing corner, so the slope jumps downward. Hence this function of $y$ is concave on all of $\R$.
+Consider the one-variable function $y\mapsto-y^2+\omega^2\mathsf B_2(\alpha-y/\omega)$. On any open interval where $\alpha-y/\omega\notin\Z$, we have $\mathsf B_2''=2$, so the second derivative of this function vanishes and it is affine. At points where $\alpha-y/\omega\in\Z$, the periodic function $\mathsf B_2$ has a local maximum with a corner at which the slope jumps downward. Hence this function of $y$ is concave on all of $\R$.
 
 Now rewrite $2J_h(V)$ by adding and subtracting $(2\pi)^{-d}\int_\cZ\bar V^2\dd\sigma$:
 \begin{equation}\label{eq:Jsplit}
@@ -189,7 +189,7 @@ The value $m_h(\rho)$ depends uniformly continuously on $1/h$. To see why, note 
 \[
  \abs{J_h(V)-J_{h'}(V)}\le(2\pi)^{-d}\int_\cZ\omega^2\min\Bigl\{1,\ \frac{\act}{2\pi}\,\Bigabs{\frac1h-\frac1{h'}}\Bigr\}\dd\sigma,
 \]
-which tends to $0$ as $\abs{\frac1h-\frac1{h'}}\to0$ by dominated convergence. In this paper, $N=h^{-d}$ ranges over all positive real numbers. If one restricts attention to those $N$ for which the particle number $N\int\rho$ is an integer, the corresponding values $\frac1h=N^{1/d}$ have gaps that tend to $0$ because $d\ge2$. By Theorem~\ref{thm:expansion} below, the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ is therefore unchanged.
+which tends to $0$ as $\abs{\frac1h-\frac1{h'}}\to0$ by dominated convergence. In this paper, $N=h^{-d}$ ranges over all positive real numbers unless we say otherwise. If one restricts attention to those $N$ for which the particle number $N\int\rho$ is an integer, the corresponding values $\frac1h=N^{1/d}$ have gaps that tend to $0$ because $d\ge2$. By Theorem~\ref{thm:expansion} below, the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ is therefore unchanged.
 \end{remark}
 
 Because $\mathsf B_2$ has corners at the integers, $J_h$ is not differentiable. For the proof of the asymptotic expansion in Section~\ref{sec:expansion}, it is convenient to work with a smoothed version whose maximizers satisfy an Euler--Lagrange equation. Let $\kappa^1\ge0$ be a smooth, even, rapidly decreasing function with $\int\kappa^1=1$ and compactly supported Fourier transform $\hat\kappa^1\in C_c^\infty(-1,1)$. For $0<\eta\le1$, set $\kappa^\eta(\eps)=\eta^{-1}\kappa^1(\eps/\eta)$ and define the smoothed Bernoulli functions

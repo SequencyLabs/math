@@ -1,0 +1,178 @@
+\section{Formal verification in Lean~4}\label{sec:lean}
+
+This appendix summarizes the Lean~4 formalization \cite{LeanProof} (publicly available at \url{https://github.com/SequencyLabs/math/tree/main/lean/next-order}) for readers who do not use Lean, covering all results listed in Section~\ref{sec:status}.
+
+\subsection*{Verified statements}
+
+The formal proof lives in the Lean project of \cite{ClosedOrbits} and builds directly on its theorems; in particular, Propositions~\ref{prop:ff-twosided}, \ref{prop:ff-second}, and~\ref{prop:ff-determinants} are verified there. The definitions and statements for the fourth-order results sit in \texttt{NextOrder/\allowbreak Fourth/\allowbreak Statement.lean} and, for Slater determinants, in \texttt{NextOrder/\allowbreak Det/\allowbreak Fourth\allowbreak Statement.lean}, neither of which contains proofs. A reader who wants to audit the verified statements directly should start with \texttt{NextOrder/\allowbreak Fourth/\allowbreak Plain/\allowbreak Definitions.lean}, which restates the theorems on $T$ using only Mathlib definitions and orbitals rather than operators. (For Theorem~\ref{thm:fg-atomic}, that file covers integer particle numbers $N$; part~(a) for real $N$ is proved as \texttt{electrons\_\allowbreak real} alongside the proofs in \texttt{NextOrder/\allowbreak Fourth/\allowbreak Plain/\allowbreak Theorems.lean}.) For determinants with a Gaussian density, there are two analogous entry points: \texttt{NextOrder/\allowbreak Det/\allowbreak Plain/\allowbreak Definitions.lean} states the lower bounds and the breakdown of every fourth-order coefficient, while \texttt{NextOrder/\allowbreak OneTheorem/\allowbreak Plain/\allowbreak Definitions.lean} states that the second-order term is exact (\texttt{Gaussians}). The full statement of Corollary~\ref{cor:ff-determinants}(a) is \texttt{GaussianTwoOrders} in \texttt{NextOrder/\allowbreak OneTheorem/\allowbreak Statement.lean}.
+
+Lean verifies every proof using only the three standard axioms of Mathlib (propositional extensionality, the axiom of choice, and the soundness of quotients). Table~\ref{tab:lean} maps each result in the paper to its Lean theorem name. In the source comments of the Lean files, ``Theorem~G'' refers to Theorem~\ref{thm:fg-main} (or Theorem~\ref{thm:fg-atomic} for electrons in atomic units), ``Theorem~R'' to Theorem~\ref{thm:fr-rods}, and ``Theorem~E'' to Theorem~\ref{thm:fe}.
+
+Four technical conventions in the formalization are worth noting:
+\begin{itemize}[leftmargin=1.5em]
+\item The statements are phrased partly in terms of $h$ and partly in terms of $N$. Both the scaling identity $T(\rho_N)=N\,T_h(\rho)$ with $h=N^{-1/d}$ and its counterpart for $\TS$ are formally verified. The equivalence of the two formulations is proved as a separate theorem for the $T$-statements in Theorems~\ref{thm:fg-main} and~\ref{thm:fr-rods}, and for the second-order term of $\TS$. Theorem~\ref{thm:fe} is verified in terms of $h$ with error $O(h^5)$ in $T_h(\rho)$, from which the $N$-formulation follows immediately.
+\item When an energy is infinite, its real-valued coercion takes the value $0$. This never arises for the densities in this paper, and finiteness of the energies is explicitly included in the verified statements.
+\item In the whole-space limits for $\TS$, the parameter $h$ ranges over values for which $h^{-d}\int\rho$ is an integer, and $\TS$ is defined via orthonormal orbitals. For periodic densities, $\TS$ is defined via projections commuting with the lattice.
+\item The functional $T_4$ is defined directly by \eqref{eq:fe-T4}; its identification with the formal gradient-expansion coefficient is not part of the formalization.
+\end{itemize}
+
+\begin{table}[!htp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Verified theorem names in the formalization. All identifiers lie in the namespace \texttt{NextOrder}.}\label{tab:lean}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash\hangindent=1em}p{.45\textwidth}>{\raggedright\arraybackslash}p{.51\textwidth}@{}}
+\toprule
+Result & Theorem in Lean\\
+\midrule
+Theorems~\ref{thm:fg-main}, \ref{thm:fr-rods}, \ref{thm:fe}, and~\ref{thm:fg-atomic} for $T$, together & \texttt{Fourth.\allowbreak fourthTargets}\\
+\quad Theorem~\ref{thm:fg-main}(a) & \texttt{Fourth.\allowbreak Gauss.\allowbreak gaussianHalfOrder}\\
+\quad Theorem~\ref{thm:fg-main}(b) & \texttt{Fourth.\allowbreak gaussian\allowbreak EveryCoefficient}\\
+\quad Theorem~\ref{thm:fg-atomic} & \texttt{Fourth.\allowbreak gaussianAtomic}\\
+\quad Theorem~\ref{thm:fr-rods}(a), (b) & \texttt{Fourth.\allowbreak rods\allowbreak EveryCoefficient}, \texttt{Fourth.\allowbreak discsThirdOrder}\\
+\quad Theorem~\ref{thm:fe} & \texttt{Fourth.\allowbreak oneVariable}\\
+Corollary~\ref{cor:fg-integer} & \texttt{Fourth.\allowbreak Gauss.\allowbreak gaussian\_\allowbreak integer\_\allowbreak halfOrder}, \texttt{Fourth.\allowbreak Gauss.\allowbreak gaussian\_\allowbreak integer\_\allowbreak everyCoefficient}\\
+\addlinespace
+Corollary~\ref{cor:ff-determinants}, except for the next row & \texttt{Fourth.\allowbreak fourthDetTargets}\\
+\quad (a), the second-order term & \texttt{OneTheorem.\allowbreak gaussianTwoOrders}, which also contains the other statements of~(a)\\
+Theorem~\ref{thm:fg-atomic} for determinants & \texttt{Fourth.\allowbreak Det.\allowbreak gaussianAtomicDet} for (b) and (c), \texttt{OneTheorem.\allowbreak Atomic.\allowbreak gaussianAtomicNat} for (a)\\
+\addlinespace
+Facts on the definitions, together & \texttt{Fourth.\allowbreak fourthAuxiliary}, \texttt{Fourth.\allowbreak fourthDet\allowbreak Auxiliary}\\
+\quad The second-order term is correct if and only if $\mathcal R_h(\rho)=o(h^2)$ & \texttt{Fourth.\allowbreak Checks.\allowbreak secondOrderMeans}\\
+\quad If $\limsup_{h\to0}h^{-\nu}\mathcal R_h(\rho)>0$ with $\nu<4$, then no fourth-order coefficient is correct & \texttt{Fourth.\allowbreak Checks.\allowbreak orderBelowFour}\\
+\quad Equivalence of \eqref{eq:ff-c} and \eqref{eq:ff-ch} & \texttt{Fourth.\allowbreak Checks.\allowbreak inParticleNumbers}\\
+\quad Lemma~\ref{lem:fg-integer} & \texttt{Fourth.\allowbreak Checks.\allowbreak integersSuffice}\\
+\quad The formulas for $w$ and for the potential \eqref{eq:fr-W} & \texttt{Fourth.\allowbreak Checks.\allowbreak rodsExplicit}\\
+\quad Formula \eqref{eq:fe-T4} for $d=3$ and for $d=2$; convergence of the integral; the value of $T_4$ for $\ee^{-\abs x^2}$, $d=3$ & \texttt{Fourth.\allowbreak Checks.\allowbreak hodgesThree}, \texttt{Fourth.\allowbreak Checks.\allowbreak hodgesVanishes}, \texttt{Fourth.\allowbreak Checks.\allowbreak hodgesFinite}, \texttt{Fourth.\allowbreak Checks.\allowbreak hodgesGaussian}\\
+\addlinespace
+The scaling relation \eqref{eq:ff-scaling} & \texttt{Fourth.\allowbreak Checks.\allowbreak rest\_\allowbreak const\_\allowbreak mul}\\
+Positivity $T_4(\rho)>0$ for $d=3$ and nonconstant periodic $\rho$ & \texttt{Fourth.\allowbreak hodgesCoeff\_\allowbreak pos}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The proof for radial Gaussian densities}
+
+Table~\ref{tab:fg-steps} aligns Section~\ref{sec:fg} with the Lean proof, which follows the same step-by-step architecture. Whenever the paper and Lean differ slightly, the Lean statement is the formally verified one and suffices for all main theorems. Standard textbook facts (such as properties of spherical harmonics) are cited in the text and proved from scratch in Lean. Two minor proof-method differences are worth noting: Lemma~\ref{lem:fg-dual} uses the spectral theorem on paper, whereas Lean reduces it to finite matrices; and in Lemma~\ref{lem:fg-real}, the paper counts zeros while Lean uses an elementary inequality.
+
+\begin{table}[!htp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.03}
+\caption{The proof of Theorem~\ref{thm:fg-main}. Identifiers lie in \texttt{NextOrder.\allowbreak Fourth.\allowbreak Gauss} (or a nested or sibling namespace for auxiliary lemmas); names prefixed with \texttt{Checks} lie in \texttt{NextOrder.\allowbreak Fourth}. The functions used in the text are defined in \texttt{NextOrder/\allowbreak Fourth/\allowbreak DefsGauss.lean}.}\label{tab:fg-steps}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.41\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+Text & Lean & Difference\\
+\midrule
+Lemma~\ref{lem:fg-dual} & \texttt{dual\_\allowbreak count}, \texttt{h1\_\allowbreak approx}, \texttt{neg\_\allowbreak trace\_\allowbreak le} & $T(g)\ne0$ is an additional hypothesis, verified where the lemma is used\\
+Reduction to $a=1$ & \texttt{Checks.\allowbreak gaussian\allowbreak HalfOrder\_\allowbreak of\_\allowbreak one} & none\\
+Lemma~\ref{lem:fg-separation} & \texttt{radial\_\allowbreak codim}, \texttt{exists\_\allowbreak harmonics}, \texttt{Harmonics.\allowbreak D\_\allowbreak le} & none\\
+Lemma~\ref{lem:fg-jacobi} & \texttt{radPos\_\allowbreak of\_\allowbreak zeros}, \texttt{phi\_\allowbreak facts}, \texttt{phi\_\allowbreak pos\_\allowbreak of\_\allowbreak nonneg}, \texttt{certificate\_\allowbreak left} & for some set of at most $n(\kappa,\nu)$ points\\
+Lemma~\ref{lem:fg-path} & \texttt{im\_\allowbreak zz\_\allowbreak top}, \texttt{im\_\allowbreak zz\_\allowbreak left}, \texttt{re\_\allowbreak pp\_\allowbreak div\_\allowbreak pos}, \texttt{pp\_\allowbreak div\_\allowbreak mem\_\allowbreak slitPlane}, \texttt{pp\_\allowbreak lower} & a constant $c>0$ in place of the numbers $\frac12$ and $9$\\
+Lemma~\ref{lem:fg-periods} & \texttt{perAt\_\allowbreak eq\_\allowbreak per}, \texttt{per\_\allowbreak bound}, \texttt{per\_\allowbreak cont}, \texttt{per\_\allowbreak deriv} & none\\
+Lemma~\ref{lem:fg-I2} & \texttt{xi\_\allowbreak deriv}, \texttt{act2\_\allowbreak eq} & none\\
+\eqref{eq:fg-kmax} & \texttt{kmax\_\allowbreak facts} & none\\
+Lemma~\ref{lem:fg-real} & \texttt{per\_\allowbreak real}, \texttt{act\_\allowbreak real}, \texttt{neg\_\allowbreak pp\_\allowbreak mem}, \texttt{exists\_\allowbreak well} & none\\
+Lemma~\ref{lem:fg-J} & \texttt{act\_\allowbreak nonneg}, \texttt{jac\_\allowbreak lower}, \texttt{bottom} & without the upper bound for $I$; \texttt{act\_\allowbreak bound} is used instead\\
+Lemma~\ref{lem:fg-wkb} & \texttt{wkb\_\allowbreak pair\_\allowbreak corners}, \texttt{pair\_\allowbreak of\_\allowbreak quotient}, \texttt{compare} & none\\
+Lemma~\ref{lem:fg-error} & \texttt{err\_\allowbreak bound}, \texttt{qq\_\allowbreak bound} & none\\
+Proposition~\ref{prop:fg-quant} & \texttt{wkb\_\allowbreak phase}, \texttt{zeros\_\allowbreak le\_\allowbreak side}, \texttt{quant} & $X\ge X_1$, where $X_1$ may depend on $s$ and $\nu$\\
+Lemma~\ref{lem:fg-U} & \texttt{phase\_\allowbreak bounds}, \texttt{UU\_\allowbreak anti} & $-U'\ge s/(C(\log s)^Kq)$ in place of $U'\le-\frac12sJ$\\
+Proposition~\ref{prop:fg-zeros} & \texttt{shooting}, \texttt{zeros\_\allowbreak le} & $\floor U$ is replaced by $0$ if $U<0$\\
+\eqref{eq:fg-lower} & \texttt{lower\_\allowbreak dual} & additional error $-Cs^{-13/5}$; $v_0$ and $\sigma$ without their values\\
+Lemma~\ref{lem:fg-floor} & \texttt{integral\_\allowbreak floor} & none\\
+Proposition~\ref{prop:fg-channel} & \texttt{kappa\_\allowbreak sum} & none\\
+Proposition~\ref{prop:fg-smooth} & \texttt{ries\_\allowbreak le} & ``$\le$'' in place of ``$=$''\\
+Lemma~\ref{lem:fg-mult} & \texttt{mult\_\allowbreak expand}, \texttt{mult\_\allowbreak two}, \texttt{mult\_\allowbreak three} & for $d=4,5$ only with the error term\\
+Lemma~\ref{lem:fg-em} & \texttt{euler\_\allowbreak mac} & none\\
+Lemma~\ref{lem:fg-area} & \texttt{aa\_\allowbreak smooth}, \texttt{aa\_\allowbreak diff} & third derivative only bounded; $C\delta^{1/2}$ in place of $C\delta$\\
+Lemma~\ref{lem:fg-threesums} & \texttt{area\_\allowbreak sum}, \texttt{xi\_\allowbreak sum}, \texttt{osc\_\allowbreak sum} & none\\
+Lemma~\ref{lem:fg-constants} & \texttt{moment\_\allowbreak area}, \texttt{moment\_\allowbreak second}, \texttt{const\_\allowbreak total} & none\\
+Lemma~\ref{lem:fg-S} & \texttt{hasDerivAt\_\allowbreak act\_\allowbreak zero}, \texttt{contDiffOn\_\allowbreak adens}, \texttt{contDiffOn\_\allowbreak inv\_\allowbreak jac}, \texttt{amplitude\_\allowbreak bounds}, \texttt{resonance} & bounds on the open interval\\
+Proposition~\ref{prop:fg-angle} & \texttt{resonance}, \texttt{gap\_\allowbreak facts}, \texttt{exists\_\allowbreak gaussProfile}, \texttt{psi\_\allowbreak deriv\_\allowbreak neg}, \texttt{deriv\_\allowbreak adens\_\allowbreak pos}, \texttt{tendsto\_\allowbreak turn\_\allowbreak left}, \texttt{tendsto\_\allowbreak turn\_\allowbreak right} & the equality of the angle with the integral \eqref{eq:fg-Theta} and the uniqueness of $L_*$ are not stated\\
+Proposition~\ref{prop:fg-averages} & \texttt{averages}, \texttt{first\_\allowbreak derivative}, \texttt{geom\_\allowbreak sbp}, \texttt{fresnel\_\allowbreak ne\_\allowbreak zero} & for some real frequency and some $c_*\ne0$, without their values $2\pi\alpha_*$ and \eqref{eq:fg-cvalue}\\
+Lemma~\ref{lem:fg-large} & \texttt{osc\_\allowbreak large} & for $d=2$ the sum $\mathrm{osc}(s)$ has a term for $\ell=0$ of size $O(s^{-3})$\\
+Theorem~\ref{thm:fg-main}(a) & \texttt{gaussian\_\allowbreak next}, \texttt{Checks.\allowbreak gaussian\allowbreak HalfOrder\_\allowbreak of\_\allowbreak inN} & none\\
+Lemma~\ref{lem:fg-integer} & \texttt{Checks.\allowbreak integersSuffice}, \texttt{Checks.\allowbreak energyT\_\allowbreak convex}, \texttt{Checks.\allowbreak rest\_\allowbreak le\_\allowbreak max} & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The proof for parallel rods}
+
+Table~\ref{tab:fr-lean} compares Section~\ref{sec:fr} with its formalization. The overall strategy is identical, with four technical adaptations made to keep operator-domain issues out of Lean:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+\item \emph{A bounded Hamiltonian.} Following the formal proof of \cite{ClosedOrbits} (described in its Appendix~\pref{sec:lean}), Lean replaces $-h^2\Delta$ by a bounded radial Fourier multiplier $m(hD)$ that agrees with $\abs p^2$ on a ball containing all momenta of $\Sigma$, and replaces the packets $\varphi_z$ by $\chi_{\mathrm L}(hD)\varphi_z$ with a momentum cutoff $\chi_{\mathrm L}$. Making $K_s$ bounded removes all unbounded-operator domain issues. In the duality step, this requires a localization estimate for the negative energies costing a factor $1+O(h^4)$ (the $1+O(h^3)$ factor from the second-order paper would not suffice here).
+\item \emph{Short times.} Rather than invoking Proposition~\ref{prop:ff-short}, Lean approximates $\ee^{\ii tK_s}\chi_{\mathrm L}(hD)\delta_x$ at short times by an explicit ansatz $v_0+hv_1+h^2v_2+h^3v_3$. By momentum parity, $v_1$ and $v_3$ drop out of the diagonal density at $x$, while $v_2$ yields the coefficient $\bd$. This gives an error $O(h^{15/4})$ in place of $O(h^4)$, which is still strictly smaller than $h^{7/2}$.
+\item \emph{The filter.} Lean applies the two identities of Lemma~\ref{lem:fr-negative} directly to the vectors $\chi_{\mathrm L}(hD)\delta_x$ and integrates over $x\in Q$. Wave packets enter only afterward, when evaluating the trace on the right-hand side of the second identity.
+\item \emph{The limit near the circles.} Lean compares $\ee^{-\ii tH/h}\varphi_z$ with an explicit Gaussian uniformly for $z$ near $\Sigma$ and expands the total phase at $(z_0,\per_0)$ to second order. On paper, passing to the fixed frame $\mathsf U_{z_0}$ in Lemma~\ref{lem:fr-limit} bypasses that phase expansion while producing the same Gaussian integral up to normalization.
+\end{enumerate}
+
+\begin{table}[!htp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{The proof of Theorem~\ref{thm:fr-rods}. Identifiers lie in \texttt{NextOrder.\allowbreak Fourth} or \texttt{NextOrder.\allowbreak Fourth.\allowbreak Rods}, except \texttt{Op.\allowbreak propagation}, which lies in \texttt{NextOrder}. ``Cutoffs'' refers to item~(1) above. In Lean, the reference Gaussian is $\ee^{-\abs y^2/2}$ without the factor $\pi^{-d/4}$, so matrix elements and their limits are $\pi^{d/2}$ times those in the text.}\label{tab:fr-lean}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.37\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
+\toprule
+Text & Lean & Difference\\
+\midrule
+Theorem~\ref{thm:fr-rods} & \texttt{rods\allowbreak EveryCoefficient}, \texttt{discsThirdOrder}, from \texttt{rodsCore} by \texttt{Checks.\allowbreak rods\_\allowbreak of\_\allowbreak crystal} & none\\
+The profile $w$ and potential $W$ & \texttt{Checks.\allowbreak rodsExplicit}, \texttt{Checks.\allowbreak inClass\_\allowbreak rod}, \texttt{Checks.\allowbreak inClass\_\allowbreak disc} & none\\
+Proposition~\ref{prop:fr-duality} & \texttt{lower\_\allowbreak window} & cutoffs; additional error $Ah^4$\\
+Proposition~\ref{prop:fr-mean} & \texttt{mean\_\allowbreak osc} & cutoffs; error $O(h^{15/4})$\\
+Proposition~\ref{prop:fr-fourier} & \texttt{fourier\_\allowbreak osc} & cutoffs; positivity $\act>0$ is only in the proof\\
+Lemma~\ref{lem:fr-filter} & \texttt{action\_\allowbreak filter} & bounded $K_j$; one side, $t_j\ge0$\\
+Lemma~\ref{lem:fr-negative} & \texttt{mean\_\allowbreak filter}, \texttt{fourier\_\allowbreak filter} & bounded $K$; combined with the needed case of Lemma~\ref{lem:fr-filter}; different proof\\
+\eqref{eq:fr-trace} & \texttt{trace\_\allowbreak cell\_\allowbreak packets} & cutoffs\\
+\eqref{eq:fr-smooth} & \texttt{energy\_\allowbreak cell\_\allowbreak flat} & cutoffs; error $O(h^{15/4})$; different proof\\
+Lemma~\ref{lem:ff-orbit} & \texttt{Op.\allowbreak propagation} & cutoffs; part~(a) only; \texttt{matrix\_\allowbreak limit} takes the place of part~(b)\\
+Lemma~\ref{lem:fr-packets} & \texttt{Op.\allowbreak propagation}, \texttt{inner\_\allowbreak pkf\_\allowbreak InW}, \texttt{time\_\allowbreak pkf\_\allowbreak decay} & cutoffs\\
+Lemmas~\ref{lem:fr-locality}, \ref{lem:fr-local} & \texttt{Rods.\allowbreak locality}, \texttt{local\_\allowbreak filter\_\allowbreak InW} & cutoffs\\
+Lemma~\ref{lem:fr-shape} & \texttt{exists\_\allowbreak isShape}, \texttt{R12.\allowbreak FB\_\allowbreak lt\_\allowbreak one} & $F'>0$ only on $(r_0,1)$; trivial for $r\ge1$\\
+Proposition~\ref{prop:fr-action} & \texttt{circPt\_\allowbreak closed}, \texttt{closed\_\allowbreak action} & (a) only for $z_0$ and one rod; the rest follows by symmetry\\
+Lemma~\ref{lem:fr-gap} & \texttt{R9.\allowbreak exists\_\allowbreak gap\_\allowbreak tube}, \texttt{R9.\allowbreak exists\_\allowbreak gap\_\allowbreak time} & only for $\mathcal N=\mathcal N_\eps$\\
+Lemma~\ref{lem:fr-hyperbolic} & \texttt{sectionBound\_\allowbreak circle} & none\\
+Lemma~\ref{lem:fr-far} & \texttt{far\_\allowbreak part}, \texttt{R9.\allowbreak avgR\_\allowbreak far} & cutoffs; only for $\mathcal N=\mathcal N_\eps$\\
+Lemma~\ref{lem:fr-tube} & \texttt{near\_\allowbreak reduction}, \texttt{integral\_\allowbreak circTube} & cutoffs; only for $\chi$ supported near $\per_0$\\
+Lemma~\ref{lem:fr-bounds} & \texttt{R11.\allowbreak mel\_\allowbreak bound}, \texttt{R11.\allowbreak tel\_\allowbreak bound}, \texttt{R11.\allowbreak orbit\_\allowbreak data} & cutoffs\\
+Lemma~\ref{lem:fr-limit} & \texttt{matrix\_\allowbreak limit}, \texttt{R8.\allowbreak matLim\_\allowbreak eq} & $m(hD)$ in place of $-h^2\Delta$; different proof\\
+Proposition~\ref{prop:fr-near} & \texttt{near\_\allowbreak part\_\allowbreak limit}, \texttt{amplitude\_\allowbreak ne\_\allowbreak zero}, \texttt{R11.\allowbreak decay\_\allowbreak matLim} & cutoffs; for a single $\eps$, which also bounds $\supp\chi$\\
+Proof of \eqref{eq:fr-goal} & \texttt{averaging}, \texttt{bump\_\allowbreak order\_\allowbreak aux}, \texttt{rodsCore} & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The proof for densities of one variable}
+
+Section~\ref{sec:fe} mirrors the Lean proof step by step (Table~\ref{tab:fe}), with only technical differences in operator representation. In Lean, trial operators $\gamma$ are encoded by sequences $g_m\in L^2(\R^d)$ whose lattice translates $T_ag_m$ satisfy Bessel's inequality $\sum_{a,m}\abs{\ip{T_ag_m}u}^2\le\norm u^2$. The unbounded operators $K$ and $\mathbf H$ never appear directly: functions of $K$ are expressed as continuous functions of a bounded resolvent, and the density of $(-K)_+^s$ is defined via $\ip{u_t}{f(K)u_t}$ as in Step~2 of the proof of Proposition~\ref{prop:fe-dim1}. Finally, instead of integrating continuously over transverse momenta $\xi'$, Lean partitions the transverse momentum space into finitely many thin shells, constructing the trial operator up to an arbitrarily small error.
+
+\begin{table}[!htp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{The proof of Theorem~\ref{thm:fe}. Identifiers lie in \texttt{NextOrder.\allowbreak Fourth}, except \texttt{Asm.\allowbreak correction} and \texttt{perCellBound}, which lie in \texttt{NextOrder}.}\label{tab:fe}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\textwidth}>{\raggedright\arraybackslash}p{.56\textwidth}@{}}
+\toprule
+Text & Lean\\
+\midrule
+Theorem~\ref{thm:fe} & \texttt{oneVariable}, \texttt{OV.\allowbreak fourthOrder\_\allowbreak oneVar}\\
+The coefficient \eqref{eq:fe-T4} & \texttt{hodgesCoeff}\\
+Lemma~\ref{lem:fe-identity}, for functions of one variable & \texttt{OV.\allowbreak fourth\_\allowbreak identity}\\
+Constants \eqref{eq:fe-const} & \texttt{OV.\allowbreak L0\_\allowbreak eq\_\allowbreak cS}, \texttt{OV.\allowbreak cS\_\allowbreak succ}\\
+Proposition~\ref{prop:fe-dim1} & \texttt{OV.\allowbreak dens1\_\allowbreak expansion}\\
+\quad Step 1 & \texttt{OV.\allowbreak norm\_\allowbreak sub\_\allowbreak circle}, \texttt{OV.\allowbreak norm\_\allowbreak add\_\allowbreak circle}, \texttt{OV.\allowbreak slit\_\allowbreak circle}, \texttt{OV.\allowbreak re\_\allowbreak sqrt\_\allowbreak circle}, \texttt{OV.\allowbreak integral\_\allowbreak wt\_\allowbreak poly}, \texttt{OV.\allowbreak integral\_\allowbreak wt\_\allowbreak div}\\
+\quad Step 2 & \texttt{OV.\allowbreak dens1} (a definition), \texttt{OV.\allowbreak inner\_\allowbreak kf\_\allowbreak contour}\\
+\quad Step 3 & \texttt{OV.\allowbreak defect}, \texttt{OV.\allowbreak exists\_\allowbreak appr}\\
+\quad Step 4 & \texttt{OV.\allowbreak Dat.\allowbreak integral\_\allowbreak ker}, \texttt{OV.\allowbreak Dat.\allowbreak ker\_\allowbreak self}, \texttt{OV.\allowbreak Appr.\allowbreak slice\_\allowbreak eq}\\
+\quad Step 5 & \texttt{OV.\allowbreak Slice.\allowbreak diagonal}, \texttt{OV.\allowbreak exists\_\allowbreak remainder}, \texttt{OV.\allowbreak interp}\\
+\quad Step 6 & \texttt{OV.\allowbreak integral\_\allowbreak wt\_\allowbreak g0\_\allowbreak pow}, \texttt{OV.\allowbreak integral\_\allowbreak wt\_\allowbreak G0}\\
+Proposition~\ref{prop:fe-potential} & \texttt{OV.\allowbreak algebra\_\allowbreak oneVar}\\
+Lemma~\ref{lem:fe-lift}(a) & a step in the proof of \texttt{OV.\allowbreak fourthOrder\_\allowbreak oneVar}\\
+Lemma~\ref{lem:fe-lift}(b) & \texttt{OV.\allowbreak lower\_\allowbreak oneVar}\\
+Lemma~\ref{lem:fe-lift}(c) & \texttt{OV.\allowbreak upper\_\allowbreak oneVar}, up to an arbitrarily small error; the bounds on $\eta_h$ are a step in the proof of \texttt{OV.\allowbreak fourthOrder\_\allowbreak oneVar}\\
+Section~\ref{sec:fe-end} & \texttt{Asm.\allowbreak correction}, \texttt{perCellBound}, \texttt{OV.\allowbreak fourthOrder\_\allowbreak oneVar}\\
+Lemma~\ref{lem:fe-identity} for functions of several variables, \eqref{eq:fe-parts}, Sections~\ref{sec:fe-formal}, \ref{sec:fe-one}, and~\ref{sec:fe-six} & not in Lean, except that \texttt{hodgesCoeff\_\allowbreak pos} gives $T_4(\rho)>0$ for $d=3$\\
+\bottomrule
+\end{tabular}
+\end{table}

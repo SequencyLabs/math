@@ -1,0 +1,1309 @@
+\section{Radial Gaussian densities}\label{sec:fg}
+
+In this section we prove Theorem~\ref{thm:fg-main}, together with its counterparts for electrons in atomic units and for
+integer particle numbers. Recall that part~(a) of Theorem~\ref{thm:fg-main} asserts the existence of a constant $c>0$
+such that, for arbitrarily large $N$,
+\begin{equation}\label{eq:fg-inN}
+ T(\rho_N)\ \ge\ B(\rho_N)+\bd P(\rho_N)+c\,N^{1-5/(2d)}.
+\end{equation}
+By \eqref{eq:fg-RN}, this inequality is equivalent to $\limsup_{h\to0}h^{-5/2}\,\mathcal R_h(\rho)>0$, where the
+remainder $\mathcal R_h(\rho)$ is defined in \eqref{eq:ff-R}.
+
+\subsection{Atomic units and integer particle numbers}\label{sec:fg-intro}
+
+Before turning to the proof, we state the atomic-units formulation in three dimensions and the restriction to integer
+particle numbers.
+
+\begin{theorem}[Atomic units]\label{thm:fg-atomic}
+Let $\rho(x)=(a/\pi)^{3/2}\ee^{-a\abs x^2}$ on $\R^3$ with $a>0$, so that $\int\rho=1$ and $\rho_N$ is a density of
+$N$ electrons. Let
+\[
+ T_{\mathrm{at}}(\rho)=\inf\bigl\{\Tr(-\tfrac12\Delta)\gamma:\ 0\le\gamma\le1\text{ on }L^2(\R^3;\C^2),\ \gamma\text{ has the density }\rho\bigr\}
+\]
+be the lowest kinetic energy of electrons with two spin states, where the density is summed over the two spin states,
+and let
+\[
+ \mathcal R^{\mathrm{at}}_N=T_{\mathrm{at}}(\rho_N)-N\,\tfrac3{10}(3\pi^2)^{2/3}\int\rho^{5/3}\dd x-N^{1/3}\,\tfrac1{72}\int\frac{\abs{\nabla\rho}^2}\rho\dd x.
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The remainder satisfies $\mathcal R^{\mathrm{at}}_N=o(N^{1/3})$ as $N\to\infty$.
+\item We have $\limsup N^{-1/6}\,\mathcal R^{\mathrm{at}}_N>0$, both for real $N\to\infty$ and for integers
+$N\to\infty$.
+\item There is no real number $c$ with $\mathcal R^{\mathrm{at}}_N=c\,N^{-1/3}+o(N^{-1/3})$, neither for real
+$N\to\infty$ nor for integers $N\to\infty$.
+\end{enumerate}
+For integers $N$, all three statements also hold with the lowest energy of determinants of $N$ spin orbitals in place of
+$T_{\mathrm{at}}(\rho_N)$, that is, with
+\begin{equation}\label{eq:fg-spinorbitals}
+ \inf\Bigl\{\tfrac12\sum_{j=1}^N\int_{\R^3}\abs{\nabla u_j}^2\dd x:\ u_1,\dots,u_N\text{ orthonormal in }L^2(\R^3;\C^2),\ \sum_{j=1}^N\abs{u_j}^2=\rho_N\Bigr\},
+\end{equation}
+where $\abs{u_j(x)}$ is the norm in $\C^2$.
+\end{theorem}
+
+For this normalized Gaussian, the gradient coefficient evaluates to $\frac1{72}\int\abs{\nabla\rho}^2/\rho=\frac a{12}$.
+In any dimension $d\ge2$, convexity of $N\mapsto T(N\rho)$ lets us pass from real $N$ to integer particle numbers.
+
+\begin{corollary}[Integer particle numbers]\label{cor:fg-integer}
+Theorem~\ref{thm:fg-main}\textup{(a)} and the last statement of \textup{(b)} remain true if $N\to\infty$ is restricted
+to those $N$ for which the particle number $N\int\rho$ is an integer.
+\end{corollary}
+
+\subsection{Idea of the proof}\label{sec:fg-idea}
+
+Before setting up the technical machinery, we outline the mechanism behind the $h^{5/2}$ lower bound and the main steps
+of the argument.
+
+\emph{Closed orbits.} Let $W=(\rho/L_0)^{2/d}$, which is a constant multiple of $\ee^{-2a\abs x^2/d}$. For a fixed
+potential $W$, the sum of the negative eigenvalues of $-h^2\Delta-W$ contains oscillating terms coming from the closed
+classical orbits at energy~$0$, that is, the closed orbits on the Fermi surface $\Sigma=\{\abs p^2=W(x)\}$. By duality,
+these oscillations appear in a lower bound for $T_h(\rho)$. An orbit in the radial well $W$ is a rosette: the radius
+oscillates between a minimum and a maximum, and during each half-oscillation the direction turns by an angle
+$\Theta(L)$ depending only on the angular momentum $L$. In a harmonic well, $\Theta=\frac\pi2$ identically, so every
+orbit is closed and the resulting energy correction has order $h^2$---just as for the density $(1+\abs x^2)^{-d}$, where
+almost all orbits are closed \cite[Theorem~\pref{thm:main3}]{ClosedOrbits}. In the Gaussian well, by contrast,
+$\Theta(L)$ increases strictly from $\frac\pi2$ as $L\to0$ to $\frac\pi{\sqrt2}$ at the circular orbits. An orbit
+closes after $k$ radial oscillations and $j$ full turns if and only if
+\[
+ \Theta(L)=\pi\,\frac jk,\qquad\text{so that}\qquad\frac12<\frac jk<\frac1{\sqrt2}\approx0.707.
+\]
+No such fraction exists for $k=1$ or $k=2$, and there is a unique one for $k=3$, namely $\frac jk=\frac23$. We denote by
+$L_*$ the unique angular momentum with $\Theta(L_*)=\frac{2\pi}3$.
+
+\emph{The order.} Because $\Theta$ is strictly increasing, the closed orbits have measure~$0$ in $\Sigma$, which is why
+the second-order gradient term remains exact. Still, each rational pair $(j,k)$ sweeps out a $(2d-2)$-dimensional
+family of closed orbits inside the $(2d-1)$-dimensional surface $\Sigma$. By stationary phase, each missing dimension
+costs a factor of $h^{1/2}$: a positive-measure set of closed orbits contributes at order $h^2$, so a codimension-one
+family contributes at order $h^{5/2}$.
+
+\emph{One Fourier coefficient.} The family $(j,k)$ oscillates like $\cos(\act_{jk}/h-\frac\pi4)$, where $\act_{jk}$ is
+the classical action of its orbits. We do not need to evaluate the entire sum over all $(j,k)$. Instead, a single
+Fourier coefficient in the variable $1/h$ suffices: we average over a dyadic window $X\le1/h\le2X$ against
+$\ee^{-\ii\act_{23}/h}$. Every other harmonic $k\ne3$, as well as all angular momenta bounded away from $L_*$, carries a
+different frequency and cancels in the average, while angular momenta near $L_*$ add coherently. Because duality gives
+only a lower bound for $T_h(\rho)$, we must test against nonnegative weights. The weight
+$1+\operatorname{Re}(\zeta\ee^{-\ii\act_{23}/h})$ with $\abs\zeta=1$ does the job, since the unweighted mean of the
+oscillating term is of strictly smaller order.
+
+\emph{The two technical points.} Carrying out this strategy requires two ingredients. First, the Bohr--Sommerfeld
+quantization rule must hold uniformly in the angular momentum down to $L=0$ and in the energy down to energies close to
+$0$. Passing to the variable $z=\abs x^2$ makes the regular radial solution a power of $z$ times an \emph{entire}
+function, so we can count its zeros by the argument principle on a rectangle surrounding $[0,\infty)$. Both the turning
+points and the centrifugal singularity lie safely inside the rectangle, avoiding any local turning-point analysis.
+Second, because duality holds for every potential, we shift $W$ down to $W-\mathrm{const}\cdot h^{8/5}$. This cutoff
+removes the states with energy very close to~$0$ at a cost smaller than $h^{5/2}$.
+
+\subsection{The same mechanism for a given potential}\label{sec:fg-earlier}
+
+C\'ordoba, Fefferman, and Seco \cite{CFS} study an oscillating sum of the same kind for a \emph{given} radial
+potential, namely
+\[
+ \sum_\ell\frac{2\ell+1}{J_\ell}\,\mathsf B_2\bigl(\tfrac12+I_\ell\bigr)
+\]
+for the Thomas--Fermi potential of an atom with nuclear charge $Z$. Here $2\pi I_\ell$ is the zero-energy radial action
+at angular momentum $\ell+\frac12$, the quantity $J_\ell$ is a multiple of its energy derivative, and $\mathsf B_2$ is
+the periodic Bernoulli polynomial defined in Section~\ref{sec:fg-notation}. (In their definition, $\ell(\ell+1)$
+replaces $(\ell+\frac12)^2$ in the centrifugal term, which changes the sum by only $O(Z^{4/3})$.) They express the
+leading part as an absolutely convergent sum over closed orbits of size $Z^{3/2}$ and prove that this size is attained
+in mean square (Theorems~18 and~24 and Section~4 of the preprint). With $h=Z^{-1/3}$ and leading energy $Z^{7/3}$, this
+matches the relative order $h^{5/2}$ of Theorem~\ref{thm:fg-main}. For the Thomas--Fermi potential, the analog of the
+monotonicity $\Theta'>0$ in Proposition~\ref{prop:fg-angle}(a) was established earlier by Fefferman and Seco
+\cite[Theorem~1.1]{FeffermanSeco} with computer assistance. The sum \eqref{eq:fg-osc} below has the same structure,
+though we do not invoke their results; for our purposes, extracting the single Fourier coefficient of
+Proposition~\ref{prop:fg-averages} is enough.
+
+\subsection{Notation}\label{sec:fg-notation}
+
+Throughout the proof, the large parameter is $s=\sigma/h$ with a dimension-dependent constant $\sigma$ given in
+\eqref{eq:fg-s}. The letters $C$ and $c>0$ denote constants depending only on $d$ that may change from line to line. We
+write $X=O^*(Y)$ to mean that $\abs X\le C(\log s)^KY$ for all $s\ge s_1$, where $C,K,s_1$ depend only on $d$ and the
+bound is uniform in all other variables. On $[0,1)$, we define the Bernoulli polynomials
+\[
+ \mathsf B_2(x)=x^2-x+\tfrac16,\qquad\mathsf B_3(x)=x^3-\tfrac32x^2+\tfrac12x,
+\]
+and extend both to $\R$ with period~$1$; both extensions are continuous. We write $\floor x$ for the integer part and
+$x_+=\max(x,0)$, with the convention that $x_+^b=0$ whenever $x\le0$ and $b\in\R$.
+
+\subsection{Reduction to counting zeros}\label{sec:fg-reduction}
+
+In this subsection we convert the lower bound on $T(\rho_N)$ into an upper bound on the number of positive zeros of a
+family of radial ODEs.
+
+\subsubsection{Duality with a counting function}
+
+The first step is a variational duality bound: any finite-codimension subspace on which $-s^{-2}\Delta-V+\kappa$ is
+nonnegative gives an upper bound on the eigenvalue counting function of $-s^{-2}\Delta-V$, and integrating over $\kappa$
+bounds the kinetic energy from below.
+
+\begin{lemma}\label{lem:fg-dual}
+Let $g\ge0$ with $\sqrt g\in H^1(\R^d)$, let $V$ be continuous with $0\le V\le1$, and let $s>0$ and $\delta\ge0$. For
+every $\kappa>\delta$, let $n(\kappa)\in\N_0$ be such that there exist $n(\kappa)$ linear functionals on the real space
+$C_c^\infty(\R^d)$ with
+\begin{equation}\label{eq:fg-codim}
+ s^{-2}\int\abs{\nabla f}^2\dd x\ \ge\ \int(V-\kappa)f^2\dd x
+\end{equation}
+for all $f$ annihilated by them. Suppose that $n$ is integrable on $(\delta,\infty)$. Then
+\[
+ s^{-2}\,T(g)\ \ge\ \int Vg\dd x-\delta\int g\dd x-\int_\delta^\infty n(\kappa)\dd\kappa.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $H=-s^{-2}\Delta-V+\delta$ and fix $t>0$. We claim that the spectral subspace of $H$ corresponding to
+$(-\infty,-t)$ has dimension at most $n(\delta+t)$. Indeed, suppose to the contrary that there is a subspace
+$E\subset H^1(\R^d)$ of dimension $n(\delta+t)+1$ on which the quadratic form of $H$ is strictly less than
+$-t\norm f^2$ for every $f\ne0$. Because $C_c^\infty$ is dense in $H^1$ and $\dim E<\infty$, we may assume that
+$E\subset C_c^\infty(\R^d;\C)$. By dimension counting, some nonzero $f\in E$ is annihilated by the complex linear
+extensions of the $n(\delta+t)$ functionals. Applying \eqref{eq:fg-codim} with $\kappa=\delta+t$ to $\operatorname{Re}f$
+and $\operatorname{Im}f$ shows that the quadratic form of $H$ at $f$ is at least $-t\norm f^2$, a contradiction. Thus
+the negative part of $H$ satisfies
+\[
+ \Tr H_-=\int_0^\infty\dim\ind_{(-\infty,-t)}(H)\dd t\le\int_\delta^\infty n(\kappa)\dd\kappa.
+\]
+Now if $0\le\gamma\le1$ has density $g$ and finite kinetic energy, then
+$s^{-2}\Tr(-\Delta)\gamma-\int(V-\delta)g=\Tr\gamma H\ge-\Tr H_-$, which yields the desired bound.
+\end{proof}
+
+\subsubsection{Normalization}
+
+Next we rescale out the width parameter $a$ and rewrite the energies of $\rho_N$ in terms of the unit Gaussian potential
+$V(x)=\ee^{-\abs x^2}$. For $\rho'(x)=\rho(\sqrt a\,x)$, scaling gives $\mathcal R_h(\rho')=a^{-d/2}\mathcal R_{\sqrt ah}(\rho)$,
+so in the proof of Theorem~\ref{thm:fg-main}(a) we may take $a=1$. Set
+\[
+ \rho(x)=\ee^{-\abs x^2},\qquad V(x)=\ee^{-\abs x^2},\qquad v_0=L_0^{-2/d}.
+\]
+For $N>0$ and $h=N^{-1/d}$, define
+\begin{equation}\label{eq:fg-s}
+ s=\sigma N^{1/d}=\sigma/h,\qquad\sigma=\bigl(\tfrac d2v_0\bigr)^{1/2},\qquad g=s^dL_0V^{d/2}.
+\end{equation}
+With $\lambda=(\frac d2)^{1/2}h^{-1}$, we have $\lambda^d\rho_N(\lambda x)=(\frac d2)^{d/2}N\ee^{-\frac d2\abs x^2}=g(x)$,
+so $T(g)=\lambda^2T(\rho_N)$, and the same scaling relation holds for $B$ and $P$. Because $\lambda^2=s^2/v_0$, every
+energy of $\rho_N$ is $v_0s^{-2}$ times the corresponding energy of $g$. Introducing the constants
+\begin{equation}\label{eq:fg-A}
+\begin{gathered}
+ A_0=\frac2{d+2}\,L_0\int V^{1+d/2}\dd x=\frac2{d+2}\,L_0\Bigl(\frac{2\pi}{d+2}\Bigr)^{d/2},\\
+ A_1=L_0\int V^{d/2}\dd x=L_0\Bigl(\frac{2\pi}d\Bigr)^{d/2},\qquad
+ A_2=\bd\,\frac{d^2}4\,A_1=\frac{d(d-2)}{12}\,A_1,
+\end{gathered}
+\end{equation}
+we compute $\int Vg=\frac{d+2}2s^dA_0$ and $s^{-2}B(g)=\frac d2s^dA_0$. Using the Gaussian identity
+$\int\abs x^2\ee^{-\frac d2\abs x^2}\dd x=\int\ee^{-\frac d2\abs x^2}\dd x$, we also find
+$s^{-2}\bd P(g)=s^{d-2}A_2$. Substituting these expressions into Lemma~\ref{lem:fg-dual} yields
+\begin{equation}\label{eq:fg-start}
+ T(\rho_N)-B(\rho_N)-\bd P(\rho_N)\ \ge\ v_0s^d\Bigl\{A_0-\delta A_1-\frac{A_2}{s^2}-s^{-d}\int_\delta^\infty n(\kappa)\dd\kappa\Bigr\},
+\end{equation}
+whenever $n(\kappa)$ satisfies the hypothesis of Lemma~\ref{lem:fg-dual} for $V=\ee^{-\abs x^2}$ and this $s$.
+
+\subsubsection{Separation of variables}
+
+Because $V$ is radial, expanding in spherical harmonics reduces \eqref{eq:fg-codim} to a family of one-dimensional
+radial inequalities. For $\ell\in\N_0$, set
+\begin{equation}\label{eq:fg-nu}
+ \nu_\ell=\ell+\frac{d-2}2,\qquad D_\ell=\binom{\ell+d-1}{d-1}-\binom{\ell+d-3}{d-1},
+\end{equation}
+with the convention that the second binomial coefficient is~$0$ for $\ell\le1$. Here $D_\ell$ is the dimension of the
+space of spherical harmonics of degree $\ell$ on $\Sph^{d-1}$. We pass to the logarithmic radial coordinate $u=\log r$,
+where $r=\abs x$.
+
+\begin{lemma}\label{lem:fg-separation}
+Let $\kappa>0$ and $V(x)=\ee^{-\abs x^2}$. For every $\ell$, let $R_\ell\subset(0,\infty)$ be a finite set of radii,
+empty for all large $\ell$, such that
+\begin{equation}\label{eq:fg-radial}
+ \int_\R\Bigl(s^{-2}(G'^2+\nu^2G^2)-(\ee^{-r^2}-\kappa)\,r^2G^2\Bigr)\dd u\ge0,\qquad r=\ee^u,\quad\nu=\nu_\ell,
+\end{equation}
+for all $G\in C^1(\R)$ with the following properties: $G(u)=0$ for large $u$ and for $\ee^u\in R_\ell$; the integral
+converges absolutely; and either $G\to0$ at $-\infty$, or $\nu=0$ and $G$ is bounded. Then there exist
+$\sum_\ell D_\ell\abs{R_\ell}$ linear functionals on $C_c^\infty(\R^d)$ such that \eqref{eq:fg-codim} holds for all
+$f$ annihilated by them.
+\end{lemma}
+
+\begin{proof}
+Let $(Y_{\ell m})$ be a real orthonormal basis of $L^2(\Sph^{d-1})$ consisting of spherical harmonics, and define
+$f_{\ell m}(r)=\int_{\Sph^{d-1}}Y_{\ell m}(e)f(re)\dd e$. Parseval's identity for $f$ and its radial derivative,
+together with Bessel's inequality for the tangential gradient, gives
+\[
+ \int_{\Sph^{d-1}}f(re)^2\dd e=\sum_{\ell,m}f_{\ell m}(r)^2,\qquad
+ \int_{\Sph^{d-1}}\abs{\nabla f(re)}^2\dd e\ge\sum_{\ell,m}\Bigl(f_{\ell m}'(r)^2+\frac{\ell(\ell+d-2)}{r^2}f_{\ell m}(r)^2\Bigr).
+\]
+Set $\mu=\frac{d-2}2$ and $G(u)=\ee^{\mu u}f_{\ell m}(\ee^u)$. Since $\ell(\ell+d-2)=\nu_\ell^2-\mu^2$, multiplying by
+$r^{d-1}\dd r$ transforms the bracket on the right into $\bigl(G'^2+\nu_\ell^2G^2-\mu(G^2)'\bigr)\dd u$. The total
+derivative integrates to~$0$ because $G$ vanishes for large $u$, and $G\to0$ at $-\infty$ whenever $\mu>0$. Similarly,
+$f_{\ell m}^2r^{d-1}\dd r=r^2G^2\dd u$. Thus the difference between the two sides of \eqref{eq:fg-codim} is bounded
+below by the sum over $\ell$ and $m$ of the integrals \eqref{eq:fg-radial}. Each function $G$ has the required behavior
+at $-\infty$ (for $d=2$ and $\ell\ge1$, this follows from $f_{\ell m}(0)=0$). Taking the point evaluations
+$f\mapsto f_{\ell m}(r)$ for $r\in R_\ell$ as our linear functionals completes the proof.
+\end{proof}
+
+\subsubsection{The regular solution}
+
+To choose the vanishing sets $R_\ell$, we use the regular solution of the radial Schr\"odinger equation. Fix
+parameters $\kappa>0$ and $\nu\ge0$, set $L=\nu/s$, and define the effective potential symbol
+\begin{equation}\label{eq:fg-p}
+ p(z)=L^2+\kappa z-z\,\ee^{-z},\qquad z\in\C,
+\end{equation}
+where $z$ plays the role of $r^2=\ee^{2u}$. The differential equation
+\begin{equation}\label{eq:fg-ode}
+ 4s^{-2}\bigl(z\varphi_{zz}+(\nu+1)\varphi_z\bigr)=(\kappa-\ee^{-z})\varphi,\qquad\varphi(0)=1,
+\end{equation}
+admits a unique power-series solution $\varphi=\sum a_jz^j$. For every $R>0$, the coefficient recursion gives
+$\abs{a_{j+1}}R^{j+1}\le\frac{s^2R(\abs\kappa+\ee^R)}{4(j+1)^2}\max_{i\le j}\abs{a_i}R^i$, so $\varphi=\varphi_\kappa$
+is entire, real on the real axis, and both $\varphi$ and $\varphi_z$ depend continuously on $(\kappa,z)$. Setting
+$v=z^{\nu/2}\varphi$ on $z=\ee^{2u}$ gives
+\begin{equation}\label{eq:fg-v}
+ v''=s^2\,p\,v,\qquad\text{where }{}'=\frac{\dif}{\dif u}=2z\frac{\dif}{\dif z}.
+\end{equation}
+We keep this meaning of the prime for all functions of $z$ or $u$ until Section~\ref{sec:fg-angle}. By uniqueness for
+second-order ODEs, all zeros of $\varphi$ in $(0,\infty)$ are simple. In addition, if $p\ge0$ on $(0,\infty)$, then
+$\varphi>0$ on $[0,\infty)$: near $u=-\infty$ we have $v>0$ and $v'\to0$, and $v$ remains convex as long as it is
+positive. Let $n(\kappa,\nu)$ denote the number of zeros of $\varphi$ in $(0,\infty)$.
+
+The next lemma is the standard Jacobi factorization: forcing $G$ to vanish at the positive zeros of $\varphi$ makes the
+radial quadratic form \eqref{eq:fg-radial} nonnegative.
+
+\begin{lemma}\label{lem:fg-jacobi}
+If $n(\kappa,\nu)<\infty$, then \eqref{eq:fg-radial} holds for all $G$ as in Lemma~\ref{lem:fg-separation} that vanish
+at the points $u=\frac12\log z$ where $\varphi(z)=0$.
+\end{lemma}
+
+\begin{proof}
+The integrand in \eqref{eq:fg-radial} is $s^{-2}G'^2+pG^2$, which factors as
+\[
+ s^{-2}G'^2+p\,G^2=s^{-2}\Bigl(G'-\frac{v'}vG\Bigr)^2+s^{-2}\Bigl(\frac{v'}vG^2\Bigr)'.
+\]
+Because $G$ vanishes at the simple zeros of $v$, both $G/v$ and $\frac{v'}vG^2$ extend continuously across those points.
+The boundary term vanishes at $+\infty$. At $-\infty$ we have $\frac{v'}v\to\nu$, so the boundary term vanishes there as
+well---both when $G\to0$, and when $\nu=0$ and $G$ is bounded.
+\end{proof}
+
+Combining Lemmas~\ref{lem:fg-separation} and~\ref{lem:fg-jacobi} shows that \eqref{eq:fg-start} holds with
+$n(\kappa)=\sum_\ell D_\ell\,n(\kappa,\nu_\ell)$, or with any larger integrable function taking values in $\N_0$. From
+now on, we fix the energy cutoff at
+\begin{equation}\label{eq:fg-delta}
+ \delta=s^{-8/5}.
+\end{equation}
+
+\subsection{The classical functions as contour integrals}\label{sec:fg-periods}
+
+Rather than analyzing the turning points and centrifugal singularity on the real axis, we express the classical radial
+action $I$, its energy derivative $J$, and the next-order quantization term $\Xi$ as contour integrals in the upper
+half-plane. Throughout this subsection, we assume $0\le\kappa\le2$ and $0\le L\le1$ with $\kappa+L^2>0$, and we set
+\[
+ q=(\kappa+L^2)^{1/2},\qquad\mathsf l=1+\log\frac3{q^2},\qquad X_0=2\log\frac1{q^2}+12.
+\]
+All constants in this subsection are absolute. For $X\ge X_0$, let $C_X$ be the rectangular path running from $X$ up to
+$X+\pi\ii$, then left to $-2+\pi\ii$, and finally down to $-2$. The key point is that along the top edge
+$\operatorname{Im}z=\pi$, the exponential $\ee^{-z}$ is negative, which keeps $p/z^2$ well away from the negative real
+axis.
+
+\subsubsection{The square root of \texorpdfstring{$p$}{p}}
+
+We first verify that $p/z^2$ avoids $(-\infty,0]$ on $C_X$ and establish quantitative lower bounds on $\abs p$.
+
+\begin{lemma}\label{lem:fg-path}
+Let $z=x+\ii y$ with real $x,y$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $\operatorname{Im}(p/z^2)<0$ whenever $y=\pi$, and also whenever $x=-2$ and $0<y<\pi$.
+\item If $x\ge X_0$ and $0\le y\le\pi$, then $\operatorname{Re}(p/z^2)>0$ and $\abs p\ge\frac12(\kappa x+L^2)$.
+\item For $x\ge-2$, we have $\abs{p(x+\pi\ii)}\ge\frac12\bigl((1+\abs x)(\kappa+\ee^{-x})+L^2\bigr)$, and we also have
+$\abs p\ge9$ whenever $x=-2$ and $0\le y\le\pi$. In addition, $p(-2)=L^2+2(\ee^2-\kappa)>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A direct computation gives
+\[
+ -\abs z^2\operatorname{Im}\frac p{z^2}=\kappa y-\ee^{-x}(x\sin y+y\cos y)+\frac{2xyL^2}{\abs z^2}.
+\]
+When $y=\pi$, this reduces to $\pi\bigl(\kappa+\ee^{-x}+\frac{2xL^2}{x^2+\pi^2}\bigr)$, which is positive for $x\ge0$
+and also for $x<0$ because $\ee^{-x}\ge1$ and $2\abs x<x^2+\pi^2$. When $x=-2$, the right-hand side is at least
+$\ee^2(2\sin y-y\cos y)-\frac{4y}{4+y^2}\ge\ee^2(2\sin y-y\cos y)-y$. We claim that $2\sin y-y\cos y\ge\frac y7$ on
+$(0,\pi)$: for $y\le2$ this follows from $y\cos y\le\sin y$ and $\sin y\ge\frac{\sin2}2y\ge\frac y7$, while for $y\ge2$
+it follows from $-\cos y\ge-\cos2>\frac17$. Since $\ee^2>7$, the expression is positive.
+
+(b) We estimate $\abs z^2\operatorname{Re}(p/z^2)\ge L^2\frac{x^2-y^2}{\abs z^2}+\kappa x-\abs z\ee^{-x}$. Because
+$x\ge X_0>9.8$, the ratio $(x^2-y^2)/\abs z^2$ is at least $\frac34$, and
+$\abs z\ee^{-x}\le(x+\pi)\ee^{-x/2}\cdot\ee^{-6}q^2\le\frac14q^2$. Thus the right-hand side is at least
+$\frac12(\kappa x+L^2)$, and $\abs p\ge\abs z^2\operatorname{Re}(p/z^2)$.
+
+(c) Writing $\mathsf t=\kappa+\ee^{-x}$, we have $p(x+\pi\ii)=L^2+x\,\mathsf t+\pi\ii\,\mathsf t$. For $x\ge0$ the
+desired lower bound is immediate. For $-2\le x\le0$ we have $\mathsf t\ge1\ge L^2$, so
+$\frac12\bigl((1+\abs x)\mathsf t+L^2\bigr)\le2\mathsf t\le\pi\mathsf t\le\abs{p(x+\pi\ii)}$. On the left edge $x=-2$,
+we have $\abs p\ge\abs z(\ee^2-2)-1\ge2(\ee^2-2)-1>9$. Finally, $p(-2)=L^2+2(\ee^2-\kappa)$ by definition, which is
+positive since $\kappa\le2<\ee^2$.
+\end{proof}
+
+Thanks to Lemma~\ref{lem:fg-path}, the quotient $p/z^2$ avoids $(-\infty,0]$ along $C_X$ and is positive at both
+endpoints for every $X\ge X_0$. Using the principal square root, we define
+\[
+ \sqrt p:=z\,(p/z^2)^{1/2},\qquad p^{m/2}:=(\sqrt p)^m\quad(m\in\Z).
+\]
+This branch is analytic in a neighborhood of $C_X$ as well as in $\{x\ge X_0,\,0\le y\le\pi\}$, positive at $z=X$, and
+negative at $z=-2$.
+
+\subsubsection{Periods}
+
+For a function $f$ defined on $C_X$, we introduce the period functional
+\[
+ \langle f\rangle=\frac1\pi\operatorname{Im}\int_{C_X}f\,\frac{\dif z}{2z}\,,\qquad
+ \langle a,b;m\rangle=\langle\ee^{-bz}z^ap^{m/2}\rangle\qquad(a,b\in\N_0,\ m\in\Z).
+\]
+Notice that if $f=F'$, where $F$ is analytic near $C_X$ and real at both endpoints $X$ and $-2$, then $\langle f\rangle=0$.
+The next lemma collects the basic invariance, size, and differentiation properties of these periods.
+
+\begin{lemma}\label{lem:fg-periods}
+Let $0\le b\le a$ and $m\in\Z$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The period $\langle a,b;m\rangle$ does not depend on $X\ge X_0$.
+\item There exist constants $C$ and $K$, depending only on $a,b,m$, such that
+$\abs{\langle a,b;m\rangle}\le C\,\mathsf l^K\,q^{\min(2b+m,0)}$.
+\item The period $\langle a,b;m\rangle$ is continuous in $(\kappa,L)$, including at $\kappa=0$ and at $L=0$. On
+$\{0<\kappa<2,\ L<1\}$ and on $\{0\le\kappa<2,\ 0<L<1\}$, respectively, we have
+\[
+ \partial_\kappa\langle a,b;m\rangle=\tfrac m2\langle a+1,b;m-2\rangle,\qquad\partial_L\langle a,b;m\rangle=m\,L\,\langle a,b;m-2\rangle.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Between any two vertical right edges with $x\ge X_0$, the integrand is analytic and takes real values on the real
+axis, so Cauchy's theorem gives invariance in $X$.
+
+(b) Choose $X=X_0$. Along $C_{X_0}$, the contour length, $\abs z$, and $\abs p$ are all bounded by $C\mathsf l$, while
+Lemma~\ref{lem:fg-path} guarantees $\abs p\ge cq^2$ and $\abs{\ee^{-z}}\le C\abs p$. Thus the integrand has size at
+most $C\mathsf l^a\abs p^{b+m/2}$, which gives the bound.
+
+(c) For $(\kappa,L)$ in a small neighborhood of a given point, we keep $X$ fixed and differentiate under the integral
+sign.
+\end{proof}
+
+We now define the three classical functions that govern the quantization rule:
+\begin{equation}\label{eq:fg-functions}
+\begin{gathered}
+ I=-\langle\sqrt p\,\rangle-\frac L2,\qquad J=\Bigl\langle\frac z{2\sqrt p}\Bigr\rangle=\tfrac12\langle1,0;-1\rangle,\\
+ \Xi=-\Bigl\langle\frac{\ee^{-z}z(z-2)}{6\sqrt p}\Bigr\rangle=\tfrac13\langle1,1;-1\rangle-\tfrac16\langle2,1;-1\rangle.
+\end{gathered}
+\end{equation}
+Each is a function of $(\kappa,L)$, and Lemma~\ref{lem:fg-periods}(c) gives $J=-\partial_\kappa I$. We will see shortly
+that $I$ is the radial action divided by $2\pi$, while $\Xi$ gives the next-order correction to the Bohr--Sommerfeld
+rule. Set $I_2=\partial_\kappa\Xi$. The next lemma rewrites $I_2$ in the exact form that appears in the WKB transport
+calculation of Section~\ref{sec:fg-quant}.
+
+\begin{lemma}\label{lem:fg-I2}
+For $0<\kappa<2$ and $L<1$, we have
+\[
+ I_2=\frac1{12}\langle3,1;-3\rangle-\frac16\langle2,1;-3\rangle=-\Bigl\langle\frac{p'^2}{32\,p^{5/2}}\Bigr\rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+The first equality follows immediately from Lemma~\ref{lem:fg-periods}(c). Differentiating \eqref{eq:fg-p} gives
+$p'=2z\bigl(\kappa-\ee^{-z}(1-z)\bigr)$ and $p''=4z\bigl(\kappa-\ee^{-z}(z^2-3z+1)\bigr)$, so
+$p''-2p'=4\ee^{-z}(2z^2-z^3)$. Therefore
+\[
+ \Bigl(\frac1{12\,p^{1/2}}+\frac{p'}{48\,p^{3/2}}\Bigr)'=\frac{p''-2p'}{48\,p^{3/2}}-\frac{p'^2}{32\,p^{5/2}}
+ =\frac{\ee^{-z}}{p^{3/2}}\Bigl(\frac{z^2}6-\frac{z^3}{12}\Bigr)-\frac{p'^2}{32\,p^{5/2}}.
+\]
+Since the left-hand side is an exact derivative with real values at $X$ and $-2$, its period vanishes, giving the
+second equality.
+\end{proof}
+
+Applying Lemma~\ref{lem:fg-periods} yields, for every $j\ge0$ (under the domain restrictions of
+Lemma~\ref{lem:fg-periods}(c) for the derivatives),
+\begin{equation}\label{eq:fg-bounds}
+ \abs I,\ \abs\Xi,\ \abs{\partial_L\Xi}\le C\,\mathsf l^K,\qquad
+ \abs{\partial_\kappa^jJ},\ \abs{\partial_\kappa^jI_2}\le C_j\,\mathsf l^K\,q^{-1-2j}.
+\end{equation}
+Notice how essential the factor $\ee^{-z}$ in $\Xi$ is: without it, $\Xi$ would blow up like $q^{-1}$ as $q\to0$.
+
+\subsubsection{The periods as real integrals}
+
+To connect these complex periods with classical phase-space integrals, let $L_{\max}=\ee^{-1/2}$ be the maximal angular
+momentum of a zero-energy orbit, and for $0\le L<L_{\max}$ set
+\[
+ \kappa_{\max}(L)=\sup_{z>0}\Bigl(\ee^{-z}-\frac{L^2}z\Bigr).
+\]
+For $L\ge L_{\max}$ we put $\kappa_{\max}(L)=0$. Since $p=z\bigl(\kappa-(\ee^{-z}-\frac{L^2}z)\bigr)$, we have
+$p\ge0$ on $(0,\infty)$ whenever $\kappa\ge\kappa_{\max}(L)$, whereas $p$ takes negative values on $(0,\infty)$
+whenever $0\le\kappa<\kappa_{\max}(L)$. Parametrizing by the location $m\in[0,1)$ of the maximum gives
+\begin{equation}\label{eq:fg-kmax}
+ L=m\,\ee^{-m/2},\qquad\kappa_{\max}(L)=\ee^{-m}(1-m),\qquad\kappa_{\max}'(L)=-2\,\ee^{-m/2}\in[-2,-1],
+\end{equation}
+with the supremum attained at $z=m$ for $m>0$. In particular, $\kappa_{\max}+L^2=\ee^{-m}(1-m+m^2)\ge\frac14$.
+
+For classically allowed parameters, collapsing $C_X$ onto the real axis converts $\langle F\sqrt p\,\rangle$ into a
+real integral over the classically allowed interval $\{p<0\}$.
+
+\begin{lemma}\label{lem:fg-real}
+Let $0<L<L_{\max}$ and $0\le\kappa<\kappa_{\max}(L)$, and let $F$ be an entire function that is real on the real axis.
+Then
+\[
+ \langle F\sqrt p\,\rangle=-\frac1\pi\int_0^\infty F(x)\,\bigl(-p(x)\bigr)_+^{1/2}\,\frac{\dif x}{2x}-\frac{F(0)L}2.
+\]
+In particular, $\displaystyle I(\kappa,L)=\frac1\pi\int_0^\infty\bigl(x\ee^{-x}-\kappa x-L^2\bigr)_+^{1/2}\frac{\dif x}{2x}$.
+\end{lemma}
+
+\begin{proof}
+Because both sides are continuous in $\kappa$, we may assume $\kappa>0$.
+
+\emph{No zeros off the real axis.} We first show that $p(z)\notin[0,\infty)$ whenever $0<\operatorname{Im}z\le\pi$.
+Fix $b\ge0$. Since $p(x)-b\to+\infty$ as $x\to\pm\infty$ and $p-b\le0$ at some point in $[0,\infty)$, the function $p-b$
+has at least two real zeros counted with multiplicity. We show that it has exactly two zeros in the strip
+$\{\abs{\operatorname{Im}z}<\pi\}$ by applying the argument principle to $[-R,R]\times[-\pi,\pi]$ for large $R$. On
+the top edge, $\operatorname{Im}p=\pi(\kappa+\ee^{-x})>0$, so $\arg(p-b)$ stays in $(0,\pi)$. On the right edge, $p-b$
+is asymptotic to $\kappa z$, so its argument stays near~$0$. On the left edge, $p-b$ is asymptotic to $-z\ee^{-z}$,
+whose argument is $-\operatorname{Im}z+O(R^{-1})$ modulo $2\pi$. Traversing the boundary once, the argument increases
+by $\pi+o(1)$ on both the top and bottom edges, by $2\pi+o(1)$ on the left edge, and by $o(1)$ on the right edge, for a
+total change of $4\pi$. Hence all zeros of $p-b$ in the open strip are real; on the line $\operatorname{Im}z=\pi$, we
+again have $\operatorname{Im}p>0$.
+
+This argument also pins down the geometry of $p$ on $\R$: for $b=0$, the set $\{x>0:p(x)<0\}$ is a single open interval
+$(z_1,z_2)$; and whenever $p(x)>0$, taking $b=p(x)$ shows that $x$ is a simple zero of $p-b$, with $p_x(x)<0$ for
+$x<z_1$ and $p_x(x)>0$ for $x>z_2$. By Lemma~\ref{lem:fg-path}(b), $p>0$ on $[X_0,\infty)$, so $z_2<X_0\le X$.
+
+\emph{Matching the square root.} Since $p$ avoids $[0,\infty)$ in $\{0<\operatorname{Im}z\le\pi\}$, the function
+$\mathsf r(z)=\ii\,(-p)^{1/2}$ (with the principal square root) is analytic there and satisfies $\mathsf r^2=p$. It
+extends continuously to $(z_1,z_2)$ with boundary value $\ii(-p)^{1/2}$. For $x>z_2$ we have $p_x(x)>0$, so
+$\operatorname{Im}p>0$ just above the axis near $x$, giving the boundary value $+\sqrt{p(x)}$. Similarly, for $x<z_1$
+the boundary value is $-\sqrt{p(x)}$; in particular $\mathsf r(0)=-L$, and $\mathsf r$ is analytic near $z=0$. Along
+$C_X$, both $\mathsf r$ and $\sqrt p$ are continuous square roots of the nonvanishing function $p$ that agree at $X$,
+so they coincide on $C_X$.
+
+\emph{Deforming the contour.} Applying Cauchy's theorem on $[-2,X]\times[0,\pi]$ and using
+$\operatorname{Im}\int_{C_X}\frac{\dif z}z=\pi$, we obtain
+\[
+ \int_{C_X}F\,\mathsf r\,\frac{\dif z}{2z}=-\int_{-2}^X\frac{F(x)\mathsf r(x)-F(0)\mathsf r(0)}{2x}\dd x+\frac{F(0)\mathsf r(0)}2\int_{C_X}\frac{\dif z}z.
+\]
+Taking the imaginary part and noting that $\operatorname{Im}\mathsf r=(-p)_+^{1/2}$ on the real axis---which vanishes
+for $x\le0$ and for $x\ge X$ because $p>0$ there---completes the proof.
+\end{proof}
+
+With this real-integral representation in hand, we record uniform lower bounds on the radial period $J$ together with
+the exact identity $24J\Xi=1$ at the circular-orbit threshold $\kappa=\kappa_{\max}(L)$, which will later cancel the
+upper boundary term in the energy sum.
+
+\begin{lemma}\label{lem:fg-J}
+Let $0\le L\le L_{\max}$ and $0\le\kappa\le\kappa_{\max}(L)$ with $\kappa+L^2>0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $0\le I\le(2\pi)^{-1/2}$ together with $J\ge\frac14$ and $J\ge c\,\mathsf l^{-1}q^{-1}$.
+\item If $L<L_{\max}$ and $\kappa=\kappa_{\max}(L)$, then $I=0$ and $24\,J\,\Xi=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By continuity we may assume $L>0$ and $0<\kappa<\kappa_{\max}(L)$. The bounds on $I$ follow directly from
+Lemma~\ref{lem:fg-real} and $\int_0^\infty(x\ee^{-x})^{1/2}\frac{\dif x}{2x}=(\pi/2)^{1/2}$. For $\kappa'>\kappa$
+close to $\kappa$, the elementary inequality $\sqrt\alpha-\sqrt\beta\ge\frac{\alpha-\beta}{2\sqrt\alpha}$
+($\alpha\ge\beta\ge0$) gives, on every compact subinterval $[x_1,x_2]\subset(z_1,z_2)$,
+\[
+ \frac{I(\kappa)-I(\kappa')}{\kappa'-\kappa}\ge\frac1\pi\int_{x_1}^{x_2}\frac x{2(-p(x))^{1/2}}\,\frac{\dif x}{2x},\qquad\text{so that}\qquad
+ J\ge\frac1{4\pi}\int_{z_1}^{z_2}\frac{\dif x}{(-p(x))^{1/2}}.
+\]
+Because $(x\ee^{-x})_{xx}=(x-2)\ee^{-x}\ge-2$ for $x\ge0$, the function $x^2-p(x)$ is convex on $[0,\infty)$ and
+equals $x^2$ at $z_1$ and $z_2$. Hence $-p(x)\le(x-z_1)(z_2-x)$ on $(z_1,z_2)$, so the integral is at least $\pi$ and
+$J\ge\frac14$. This already implies the second lower bound when $q^2\ge\frac12\ee^{-2}$. When $q^2<\frac12\ee^{-2}$,
+set $Y=\log\frac1{2q^2}\ge2$. For $x\in[Y-1,Y]$ we have $2q^2\le\ee^{-x}\le2\ee q^2$, so
+$-p\ge x(2q^2-\kappa)-L^2\ge q^2>0$ and $-p\le x\ee^{-x}\le2\ee Yq^2$, which gives $J\ge c\,Y^{-1/2}q^{-1}$.
+
+(b) Write $L=m\ee^{-m/2}$ with $0\le m<1$. At $\kappa=\kappa_{\max}(L)$, we have $p(m)=p_x(m)=0$, so
+$p(z)=(z-m)^2\mathsf k(z)$ for an entire function $\mathsf k$ with $\mathsf k(m)=\frac12p_{xx}(m)=\frac12(2-m)\ee^{-m}>0$.
+The zero-free claim in the proof of Lemma~\ref{lem:fg-real} goes through verbatim here, so $\mathsf r$ is well-defined,
+real on the real axis, and satisfies $\mathsf r=(z-m)\sqrt{\mathsf k}$ near $m$. For any entire function $E$ that is
+real on the real axis, the difference $E/\mathsf r-\frac{E(m)}{\sqrt{\mathsf k(m)}\,(z-m)}$ is continuous on
+$[-2,X]\times[0,\pi]$, analytic in the interior, and real on the real axis. Cauchy's theorem therefore gives
+\[
+ \operatorname{Im}\int_{C_X}\frac E{\sqrt p}\dd z=\pi\,\frac{E(m)}{\sqrt{\mathsf k(m)}}.
+\]
+Taking $E=\frac14$ and $E=-\frac1{12}\ee^{-z}(z-2)$ yields $J=\frac14\mathsf k(m)^{-1/2}$ and
+$\Xi=\frac1{12}(2-m)\ee^{-m}\mathsf k(m)^{-1/2}=\frac16\mathsf k(m)^{1/2}$, whence $24J\Xi=1$. Finally, $I=0$ follows
+by continuity as $\kappa\uparrow\kappa_{\max}(L)$ (and then $L\to0$ if $L=0$).
+\end{proof}
+
+\subsection{The number of zeros}\label{sec:fg-quant}
+
+We now prove a uniform Bohr--Sommerfeld upper bound on the zero-counting function $n(\kappa,\nu)$. Throughout this
+subsection, we assume $\delta=s^{-8/5}\le\kappa\le1$ and $\nu\ge0$ with $L=\nu/s\le1$; in particular, $sq\ge s^{1/5}$ and
+$\mathsf l,X_0\le C\log s$. Our goal is to bound $n(\kappa,\nu)$ by the integer part of
+\begin{equation}\label{eq:fg-U}
+ U(\kappa)=\frac12+s\,I(\kappa,L)+\frac{I_2(\kappa,L)}s+\frac{(\log s)^K}{s^2(\kappa+L^2)},
+\end{equation}
+where $K$ is an absolute constant fixed in Proposition~\ref{prop:fg-quant}. The first three terms give the
+Bohr--Sommerfeld quantization rule with its first correction, and the final term is a uniform remainder.
+
+\subsubsection{An approximate solution}
+
+To apply the argument principle along $C_{X'}$, we compare the exact solution $v$ of \eqref{eq:fg-v} with a WKB
+approximate solution. On $C_X$ and on $[X_0,\infty)$, define
+\[
+ v_{\mathrm{ap}}=p^{-1/4}\,\ee^Z,\qquad Z'=-s\sqrt p,\qquad\mathsf Q=\frac{5\,p'^2-4\,p\,p''}{16\,p^2}.
+\]
+Direct differentiation gives $v_{\mathrm{ap}}'/v_{\mathrm{ap}}=-\frac{p'}{4p}-s\sqrt p$ and
+$v_{\mathrm{ap}}''=(s^2p+\mathsf Q)v_{\mathrm{ap}}$. Given a solution $v$ of \eqref{eq:fg-v}, we factor out
+$v_{\mathrm{ap}}$ and split the quotient into its dominant and subdominant WKB amplitudes:
+\begin{equation}\label{eq:fg-omega}
+ \omega=\frac v{v_{\mathrm{ap}}},\qquad\omega_-=-\frac{\omega'}{2s\sqrt p},\qquad\omega_+=\omega+\omega_-,\qquad\mathsf g=-\frac{\mathsf Q}{s\sqrt p}.
+\end{equation}
+Rewriting the second-order equation $\omega''+2\frac{v_{\mathrm{ap}}'}{v_{\mathrm{ap}}}\omega'+\mathsf Q\omega=0$ in
+terms of $\omega_\pm$ yields the first-order system
+\begin{equation}\label{eq:fg-system}
+ \omega_+'=-\tfrac12\mathsf g\,(\omega_+-\omega_-),\qquad\omega_-'=-2Z'\omega_--\tfrac12\mathsf g\,(\omega_+-\omega_-).
+\end{equation}
+
+The next lemma is a standard Volterra stability bound for \eqref{eq:fg-system}: as long as $\operatorname{Re}Z$ never
+decreases appreciably along the path, the subdominant component $\omega_-$ stays damped and $\omega_+$ changes by
+$-\frac12(\int\mathsf g\dd u)\omega_{+,0}$ up to quadratic error.
+
+\begin{lemma}\label{lem:fg-wkb}
+Let a piecewise smooth path with $\dif u=\frac{\dif z}{2z}$ be given on which \eqref{eq:fg-system} holds. Suppose that
+$\mathcal E\ge\int\abs{\mathsf g}\,\abs{\dif u}$ along the path with $\mathcal E\le\frac14$, and that
+$\operatorname{Re}Z$ never decreases by more than $\frac14$ between an earlier and a later point. Denote values at the
+initial point by the subscript $0$, and set $M_0=\abs{\omega_{+,0}}+2\abs{\omega_{-,0}}$. Then everywhere on the path,
+\begin{gather*}
+ \abs{\omega_+-\omega_{+,0}}\le2\mathcal EM_0,\qquad
+ \bigabs{\omega_--\ee^{-2(Z-Z_0)}\omega_{-,0}}\le4\mathcal EM_0,\\
+ \Bigabs{\omega_+-\bigl(1-\tfrac12\textstyle\int\mathsf g\dd u\bigr)\omega_{+,0}}\le\mathcal E\bigl(2\mathcal EM_0+\abs{\omega_{-,0}}\bigr).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Let $M$ be the maximum of $\abs{\omega_+}+\abs{\omega_-}$ along the path, and integrate both equations in
+\eqref{eq:fg-system}. In the variation-of-constants formula for $\omega_-$, the monotonicity assumption on
+$\operatorname{Re}Z$ ensures $\abs{\ee^{-2(Z(t)-Z(t'))}}\le\ee^{1/2}\le2$ for $t'\le t$. Thus the first two left-hand
+sides are bounded by $\frac12\mathcal EM$ and $\mathcal EM$, respectively. Summing gives
+$M\le M_0+\frac32\mathcal EM\le M_0+\frac38M$, so $M\le2M_0$. Plugging this back in bounds the first two left-hand
+sides by $\mathcal EM_0$ and $2\mathcal EM_0$, and in particular gives $\abs{\omega_-}\le2\abs{\omega_{-,0}}+2\mathcal EM_0$.
+For the third inequality, we estimate
+\[
+ \tfrac12\Bigabs{\int\mathsf g\,\bigl(\omega_+-\omega_{+,0}-\omega_-\bigr)\dd u}\le\tfrac12\mathcal E\bigl(\mathcal EM_0+2\abs{\omega_{-,0}}+2\mathcal EM_0\bigr)\le\mathcal E\bigl(2\mathcal EM_0+\abs{\omega_{-,0}}\bigr).\qedhere
+\]
+\end{proof}
+
+Next we bound the total WKB error integral $\int\abs{\mathsf g}\,\abs{\dif u}$ uniformly along $C_X$ and $[X/4,X]$.
+
+\begin{lemma}\label{lem:fg-error}
+Let $\mathcal E=C(\log s)^3s^{-1}q^{-1}$ with a suitable absolute constant $C$. For $s\ge s_1$ and all $X\ge X_0$, we
+have $\int_{C_X}\abs{\mathsf g}\,\abs{\dif u}\le\mathcal E$, and also $\int_{X/4}^X\abs{\mathsf g}\,\abs{\dif u}\le\mathcal E$
+whenever $X\ge4X_0$. In addition, $\mathcal E\le Cs^{-1/5}(\log s)^3$.
+\end{lemma}
+
+\begin{proof}
+We first check that $\abs{p'}\le C\log s\,\abs p$ and $\abs{p''}\le C(\log s)^2\abs p$ on $C_X$ and on $[X_0,\infty)$.
+Recall the formulas for $p'$ and $p''$ from the proof of Lemma~\ref{lem:fg-I2}, and write $x=\operatorname{Re}z$. On
+the top edge of $C_X$, they give $\abs{p'}\le C(1+\abs x)^2(\kappa+\ee^{-x})$ and
+$\abs{p''}\le C(1+\abs x)^3(\kappa+\ee^{-x})$. By Lemma~\ref{lem:fg-path}(c), it follows that
+$\abs{p'/p}\le C(1+\abs x)$ and $\abs{p''/p}\le C(1+\abs x)^2$, which suffices for $x\le X_0\le C\log s$. On the left
+edge, $p'$ and $p''$ are bounded while $\abs p\ge9$. When $x\ge X_0$ and $0\le\operatorname{Im}z\le\pi$, we have
+$x^3\ee^{-x}\le Cq^2$, so both $\abs{p'}$ and $\abs{p''}$ are at most $C(\kappa x+x^3\ee^{-x})\le C(\kappa x+L^2)\le C\abs p$
+by Lemma~\ref{lem:fg-path}(b).
+
+These derivative bounds imply $\abs{\mathsf Q}\le C(\log s)^2$, so
+\[
+ \int_{C_X}\abs{\mathsf g}\,\abs{\dif u}\le\frac{C(\log s)^2}s\int_{C_X}\frac{\abs{\dif z}}{\abs z\,\abs p^{1/2}}.
+\]
+The two vertical edges contribute at most $Cq^{-1}$ to the integral on the right. On the top edge, Lemma~\ref{lem:fg-path}(c)
+gives $\abs p\ge\frac12\bigl((1+\abs x)\kappa+L^2\bigr)$; setting $w=1+\abs x$, this edge contributes at most
+\[
+ C\int_1^{1/\kappa}\frac{\dif w}{w\,q}+C\int_{1/\kappa}^\infty\frac{\dif w}{w\,(w\kappa)^{1/2}}\le C\Bigl(\frac{\log(1/\kappa)}q+1\Bigr)\le\frac{C\log s}q.
+\]
+On $[X/4,X]$, the bound follows similarly from $\int_{X/4}^X\frac{\dif x}x=\log4$. The final estimate is immediate from
+$sq\ge s^{1/5}$.
+\end{proof}
+
+\subsubsection{The quantization rule}
+
+With the WKB error under control, we can count the zeros of $\varphi$ whenever $\varphi$ vanishes at a large point $X$.
+The strategy is to propagate the WKB solution from $X$ left to $X'=X/4$ so that the subdominant mode dies out, then
+follow it around $C_{X'}$ to compute the total change in $\arg\varphi$, and finally apply the argument principle on
+$[-2,X']\times[-\pi,\pi]$.
+
+\begin{proposition}\label{prop:fg-quant}
+There exist absolute constants $K$ and $s_1$ such that the following holds for all $s\ge s_1$. Let $X\ge800s^2$, suppose
+that $\varphi(X)=0$, and suppose that $\varphi$ has at least $n$ zeros in $(0,X)$. Then
+\[
+ n+\frac12\le s\,I+\frac{I_2}s+\frac{(\log s)^K}{s^2(\kappa+L^2)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $X'=X/4$. For $s$ sufficiently large, we have $X'\ge X_0$ and $\ee^{-X'}<\delta\le\kappa$.
+
+\emph{Step 1: from $X$ to $X'$ along the real axis.} On $[X',X]$, we have $p>0$ and $v$ is real. Because $v(X)=0$, the
+initial amplitudes at $X$ satisfy $\omega_{+,0}=\omega_{-,0}\ne0$. Moving leftward from $X$ to $X'$, the function $Z$
+increases; since $p\ge\frac12\kappa x$, its net increase is at least
+$s\int_{X/4}^X(\frac12\kappa x)^{1/2}\frac{\dif x}{2x}=s(\kappa X/8)^{1/2}\ge\log s$. Lemma~\ref{lem:fg-wkb} therefore
+gives $\abs{\omega_+-\omega_{+,0}}\le6\mathcal E\abs{\omega_{+,0}}$ and
+$\abs{\omega_-}\le(s^{-2}+12\mathcal E)\abs{\omega_{+,0}}$ at $X'$. In particular, the ratio $\omega_-/\omega_+$ at
+$X'$ is real and bounded in absolute value by $C\mathcal E$.
+
+\emph{Step 2: along $C_{X'}$.} Normalize $v_{\mathrm{ap}}$ by a constant factor so that $Z(X')=0$. By
+Lemma~\ref{lem:fg-path}(a), the root $(p/z^2)^{1/2}$ has nonnegative real part and negative imaginary part along both
+the top and left edges of $C_{X'}$. Since $\dif Z=-\frac s2(p/z^2)^{1/2}\dd z$, it follows that $\operatorname{Re}Z$
+increases along both edges. On the right edge, $\abs{p/z^2}\le3/X'$, so $Z$ varies by at most
+$\frac{\pi s}2(3/X')^{1/2}\le\frac14$ because $X'\ge200s^2$. Thus Lemma~\ref{lem:fg-wkb} applies along $C_{X'}$. Writing
+$\omega_{+,0}=\omega_+(X')$, we obtain
+\begin{equation}\label{eq:fg-comparison}
+ \Bigabs{\frac\omega{\omega_{+,0}}-1}\le C\mathcal E,\qquad
+ \frac{\omega_+(-2)}{\omega_{+,0}}=1-\frac12\int_{C_{X'}}\mathsf g\dd u+O(\mathcal E^2).
+\end{equation}
+In particular, $\varphi$ has no zeros on $C_{X'}$. At $z=-2$, the functions $\varphi,p,\sqrt p$ are all real,
+so $\frac{\omega_-}\omega=-\frac1{2s\sqrt p}\bigl(\frac{v'}v-\frac{v_{\mathrm{ap}}'}{v_{\mathrm{ap}}}\bigr)$ is real
+there (recall that $\frac{v'}v=\nu+\frac{2z\varphi_z}\varphi$) and small; the same holds at $X'$. Thus
+$\omega_+/\omega>0$ at both endpoints and stays close to~$1$ along the entire contour. The net change in $\arg\omega$
+along $C_{X'}$ therefore equals the net change in $\arg\omega_+$, namely
+\[
+ -\frac12\operatorname{Im}\int_{C_{X'}}\mathsf g\dd u+O(\mathcal E^2)=\frac{\pi I_2}s+O(\mathcal E^2).
+\]
+To verify the last equality, note that $\mathsf Q\,p^{-1/2}=\frac1{16}\bigl(5\,p'^2p^{-5/2}-4\,p''p^{-3/2}\bigr)$. Since
+$(p'p^{-3/2})'=p''p^{-3/2}-\frac32p'^2p^{-5/2}$ has period~$0$, Lemma~\ref{lem:fg-I2} gives
+$\langle\mathsf Qp^{-1/2}\rangle=-\frac1{16}\langle p'^2p^{-5/2}\rangle=2I_2$, and $-\frac12\mathsf g=\frac1{2s}\mathsf Qp^{-1/2}$.
+
+\emph{Step 3: the argument of $\varphi$.} Up to a constant factor, $\varphi=z^{-\nu/2}p^{-1/4}\ee^Z\omega$. Along
+$C_{X'}$, the argument of $z$ increases by $\pi$, while $\arg p=\arg(z^2\cdot p/z^2)$ increases by $2\pi$ because $p/z^2$ stays in
+$\C\setminus(-\infty,0]$ and is positive at both endpoints. Meanwhile, $\operatorname{Im}Z$ changes by
+$-s\operatorname{Im}\int_{C_{X'}}\sqrt p\dd u=-s\pi\langle\sqrt p\,\rangle=\pi sI+\frac{\pi\nu}2$, since $sL=\nu$.
+Adding all four contributions, we find that $\arg\varphi$ changes along $C_{X'}$ by
+\begin{equation}\label{eq:fg-arg}
+ -\frac{\pi\nu}2-\frac\pi2+\pi sI+\frac{\pi\nu}2+\frac{\pi I_2}s+O(\mathcal E^2)=\pi\Bigl(sI+\frac{I_2}s-\frac12+O(\mathcal E^2)\Bigr).
+\end{equation}
+
+\emph{Step 4: the argument principle.} Because $\varphi$ is entire and satisfies $\varphi(\bar z)=\overline{\varphi(z)}$,
+its argument changes by twice the quantity \eqref{eq:fg-arg} around the full boundary of $[-2,X']\times[-\pi,\pi]$.
+Thus $sI+\frac{I_2}s-\frac12+O(\mathcal E^2)$ equals the number of zeros of $\varphi$ in this rectangle (counted with
+multiplicity), which is at least the number of zeros in $(0,X')$. On the other hand, $\varphi$ has no zeros in
+$[X',X)$, because $p>0$ there and a nontrivial solution of \eqref{eq:fg-v} cannot vanish twice on an interval where
+$p>0$. All $n$ zeros therefore lie in $(0,X')$. Finally, $C\mathcal E^2=C(\log s)^6s^{-2}q^{-2}\le(\log s)^Ks^{-2}q^{-2}$
+for $K=7$ and all large $s$.
+\end{proof}
+
+\subsubsection{Shooting}
+
+To remove the assumption that $\varphi(X)=0$ in Proposition~\ref{prop:fg-quant}, we use a shooting argument in $\kappa$.
+First we verify that $U(\kappa)$ is strictly decreasing and record bounds on its derivatives for later use in the
+energy sum.
+
+\begin{lemma}\label{lem:fg-U}
+There exists an absolute constant $s_1$ such that for all $s\ge s_1$ and $L<L_{\max}$ with $\delta\le\kappa\le\kappa_{\max}(L)$,
+\[
+ U'=-sJ+O^*\Bigl(\frac1{sq^3}\Bigr),\quad U'\le-\tfrac12sJ,\quad\frac1J=O^*(q),\quad\abs{U''}=O^*\Bigl(\frac s{q^3}\Bigr),\quad\abs{U'''}=O^*\Bigl(\frac s{q^5}\Bigr),
+\]
+where primes denote derivatives with respect to $\kappa$, and $\frac{I_2}s+\frac{(\log s)^K}{s^2q^2}=O^*\bigl(\frac1{sq}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Each estimate follows directly from \eqref{eq:fg-bounds}, the lower bound $J\ge c\,\mathsf l^{-1}q^{-1}$ of
+Lemma~\ref{lem:fg-J}(a), and $sq\ge s^{1/5}$. For example, the $\kappa$-derivative of $I_2/s$ is $O^*(s^{-1}q^{-3})$,
+which is smaller than $sJ$ by a factor of $O^*(s^{-2}q^{-2})=O^*(s^{-2/5})$.
+\end{proof}
+
+\begin{proposition}\label{prop:fg-zeros}
+Let $\nu\ge0$ and $L=\nu/s$. Then $n(\kappa,\nu)=0$ for every $\kappa>0$ with $\kappa\ge\kappa_{\max}(L)$. If
+$s\ge s_1$ and $\delta\le\kappa<\kappa_{\max}(L)$, then $U(\kappa)>0$ and $n(\kappa,\nu)\le\floor{U(\kappa)}$.
+\end{proposition}
+
+\begin{proof}
+If $\kappa\ge\kappa_{\max}(L)$, then $p\ge0$ on $(0,\infty)$ and hence $\varphi>0$ on $[0,\infty)$. Now suppose
+$\delta\le\kappa<\kappa_{\max}(L)$. At $\kappa=\kappa_{\max}(L)$, we have $I=0$ and $q\ge\frac12$, so
+Lemma~\ref{lem:fg-U} gives $U(\kappa_{\max}(L))=\frac12+O^*(s^{-1})>0$. Because $U$ is decreasing, $U(\kappa)>0$, which
+settles the case $n(\kappa,\nu)=0$.
+
+Next let $n\ge0$ and suppose that $\varphi_\kappa$ has at least $n+1$ zeros in $(0,\infty)$. Pick $n+1$ of them and
+choose $X\ge800s^2$ strictly to the right of all $n+1$ zeros. Consider the set of parameters $\kappa'\in[\kappa,1]$ for
+which $\varphi_{\kappa'}$ has at least $n+1$ zeros in $(0,X]$. This set is closed: limits of zeros are zeros, they
+cannot hit $0$ because $\varphi_{\kappa'}(0)=1$, and they cannot coalesce because every positive zero is simple. Let
+$\kappa'$ be the maximum of this set; then $\kappa'<\kappa_{\max}(L)\le1$. If all $n+1$ zeros of $\varphi_{\kappa'}$
+lay in the open interval $(0,X)$, simplicity would ensure that they persist for slightly larger parameters,
+contradicting maximality. Hence $\varphi_{\kappa'}(X)=0$ and $\varphi_{\kappa'}$ has at least $n$ zeros in $(0,X)$.
+Proposition~\ref{prop:fg-quant} yields $U(\kappa')\ge n+1$, and monotonicity of $U$ gives $U(\kappa)\ge n+1$.
+\end{proof}
+
+With Proposition~\ref{prop:fg-zeros} in hand, we may take $n(\kappa)=\sum_\ell D_\ell\floor{U_\ell(\kappa)}$ in
+\eqref{eq:fg-start}, where $U_\ell$ is the function \eqref{eq:fg-U} with $\nu=\nu_\ell$, and the sum runs over all
+$\ell$ satisfying $\kappa<\kappa_{\max}(L_\ell)$ with $L_\ell:=\nu_\ell/s$. (Every such $\ell$ satisfies $\ell<s$, and
+the sum is empty for $\kappa\ge1$ since $\kappa_{\max}\le1$.) Substituting into \eqref{eq:fg-start} gives
+\begin{equation}\label{eq:fg-lower}
+\begin{gathered}
+ T(\rho_N)-B(\rho_N)-\bd P(\rho_N)\ \ge\ v_0s^d\Bigl\{A_0-\delta A_1-\frac{A_2}{s^2}-\mathcal M(s)\Bigr\},\\
+ \mathcal M(s)=s^{-d}\sum_{\ell:\ \kappa_{\max}(L_\ell)>\delta}D_\ell\int_\delta^{\kappa_{\max}(L_\ell)}\floor{U_\ell(\kappa)}\dd\kappa.
+\end{gathered}
+\end{equation}
+
+\subsection{The sum over the energies}\label{sec:fg-energies}
+
+We now evaluate the energy integral $\int_\delta^{\kappa_{\max}(L)}\floor{U(\kappa)}\dd\kappa$ for each angular-momentum
+channel. Integrating the sawtooth remainder $\floor U-(U-\frac12)$ by parts twice via the periodic Bernoulli
+polynomials $\mathsf B_2$ and $\mathsf B_3$ extracts the smooth phase-space integral, the next-order correction, and
+the oscillating boundary term.
+
+\begin{lemma}\label{lem:fg-floor}
+Let $U\in C^3([a,b])$ satisfy $U'<0$, and set $\mathsf k=\frac1{U'}\bigl(\frac1{U'}\bigr)'=-\frac{U''}{U'^3}$. Then
+\[
+ \int_a^b\floor U\dd\kappa=\int_a^b\bigl(U-\tfrac12\bigr)\dd\kappa-\Bigl[\frac{\mathsf B_2(U)}{2U'}\Bigr]_a^b+\frac16\Bigl[\mathsf B_3(U)\,\mathsf k\Bigr]_a^b-\frac16\int_a^b\mathsf B_3(U)\,\mathsf k'\dd\kappa.
+\]
+\end{lemma}
+
+\begin{proof}
+Except at finitely many points, we have $\floor U=U-\frac12-\mathsf B_1(U)$ with $\mathsf B_1(x)=x-\floor x-\frac12$.
+Integrating by parts twice using $\mathsf B_2'=2\mathsf B_1$ and $\mathsf B_3'=3\mathsf B_2$ yields the identity.
+\end{proof}
+
+For $0\le L<L_{\max}$ and $0\le\delta<\kappa_{\max}(L)$, define the integrated action
+\[
+ \mathsf F_\delta(L)=\int_\delta^{\kappa_{\max}(L)}I(\kappa,L)\dd\kappa,
+\]
+and set $\mathsf F_\delta(L)=0$ whenever $\kappa_{\max}(L)\le\delta$. Applying Lemma~\ref{lem:fg-floor} to $U$ shows
+that the upper boundary term at $\kappa=\kappa_{\max}(L)$ cancels against $\Xi(\kappa_{\max},L)/s$, leaving only
+contributions from the cutoff $\kappa=\delta$.
+
+\begin{proposition}\label{prop:fg-channel}
+Let $\delta=s^{-8/5}<\kappa_{\max}(L)$. Then
+\[
+ \int_\delta^{\kappa_{\max}(L)}\floor{U(\kappa)}\dd\kappa=s\,\mathsf F_\delta(L)-\frac{\Xi(\delta,L)}s-\frac{\mathsf B_2\bigl(\frac12+sI(\delta,L)\bigr)}{2s\,J(\delta,L)}+O^*(s^{-2}).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:fg-floor} on $[\delta,\kappa_{\max}(L)]$. By Lemma~\ref{lem:fg-U},
+\[
+ \abs{\mathsf k}=O^*(s^{-2}),\qquad\abs{\mathsf k'}\le\frac{\abs{U'''}}{\abs{U'}^3}+\frac{3U''^2}{U'^4}=O^*(s^{-2}q^{-2}),\qquad\int_\delta^1\frac{\dif\kappa}{\kappa+L^2}\le\log\frac1\delta,
+\]
+so the terms involving $\mathsf B_3$ are all $O^*(s^{-2})$. Since $I_2=\partial_\kappa\Xi$, the main integral evaluates
+to $s\,\mathsf F_\delta(L)+\frac1s\bigl(\Xi(\kappa_{\max},L)-\Xi(\delta,L)\bigr)+O^*(s^{-2})$.
+
+\emph{The upper endpoint.} At $\kappa=\kappa_{\max}(L)$, we have $q\ge\frac12$ and $I=0$, so $U=\frac12+O^*(s^{-1})$ and
+$\mathsf B_2(U)=-\frac1{12}+O^*(s^{-2})$, while $\frac1{U'}=-\frac1{sJ}+O^*(s^{-3})$. The upper boundary term with
+$\mathsf B_2$ is therefore $-\frac1{24sJ}+O^*(s^{-3})$, which by Lemma~\ref{lem:fg-J}(b) cancels
+$\frac1s\Xi(\kappa_{\max},L)$.
+
+\emph{The lower endpoint.} At $\kappa=\delta$, Lemma~\ref{lem:fg-U} gives $U=\frac12+sI+O^*\bigl(\frac1{sq}\bigr)$ and
+$\frac1{U'}=-\frac1{sJ}\bigl(1+O^*(\frac1{s^2q^2})\bigr)$. Because $\mathsf B_2$ is Lipschitz and
+$\frac1{sJ}=O^*\bigl(\frac qs\bigr)$, we conclude that
+$\frac{\mathsf B_2(U)}{2U'}=-\frac{\mathsf B_2(\frac12+sI)}{2sJ}+O^*(s^{-2})$.
+\end{proof}
+
+\subsection{The sum over the angular momenta}\label{sec:fg-angular}
+
+We next sum the channel-by-channel expansion of Proposition~\ref{prop:fg-channel} over all active angular momenta $\ell$.
+Define the oscillating sum
+\begin{equation}\label{eq:fg-osc}
+ \mathrm{osc}(s)=\frac1{2\,s^{d+1}}\sum_{\ell:\ 0<L_\ell<L_{\max}}\frac{D_\ell}{J(0,L_\ell)}\,\mathsf B_2\bigl(\tfrac12+s\,I(0,L_\ell)\bigr),\qquad L_\ell=\frac{\nu_\ell}s,
+\end{equation}
+which carries the closed-orbit oscillations. The main result of this subsection shows that all non-oscillating terms in
+$\mathcal M(s)$ match $A_0-\delta A_1-A_2/s^2$ exactly, up to an error smaller than $s^{-5/2}$.
+
+\begin{proposition}\label{prop:fg-smooth}
+With $\delta=s^{-8/5}$, we have as $s\to\infty$
+\begin{equation}\label{eq:fg-Rsum}
+ \mathcal M(s)=A_0-\delta A_1-\frac{A_2}{s^2}-\mathrm{osc}(s)+O(s^{-51/20}).
+\end{equation}
+\end{proposition}
+
+Combined with \eqref{eq:fg-lower}, Proposition~\ref{prop:fg-smooth} immediately yields the lower bound
+\begin{equation}\label{eq:fg-oscbound}
+ T(\rho_N)-B(\rho_N)-\bd P(\rho_N)\ \ge\ v_0s^d\bigl\{\mathrm{osc}(s)-C\,s^{-51/20}\bigr\}.
+\end{equation}
+
+\subsubsection{Tools}
+
+To evaluate the angular-momentum sums, we need three elementary ingredients: an expansion of the spherical-harmonic
+multiplicity $D_\ell$ in powers of $\nu_\ell$, the midpoint and trapezoidal Euler--Maclaurin rules, and regularity
+bounds for $\mathsf F_\delta$.
+
+\begin{lemma}\label{lem:fg-mult}
+For all $\ell\ge0$ (and $\ell\ge1$ when $d=2$),
+\[
+ D_\ell=\frac2{(d-2)!}\bigl(\nu_\ell^{d-2}-c_d\,\nu_\ell^{d-4}\bigr)+O\bigl((1+\nu_\ell)^{d-6}\bigr),\qquad c_d=\frac{(d-2)(d-3)(d-4)}{24}.
+\]
+The error term vanishes for $d\le5$. In particular, $D_\ell=2$ for $d=2$ and $\ell\ge1$, while $D_0=1$ for $d=2$, and
+$D_\ell=2\nu_\ell$ for $d=3$.
+\end{lemma}
+
+\begin{proof}
+For $d\ge3$, the binomial formula \eqref{eq:fg-nu} simplifies to
+$D_\ell=\frac2{(d-2)!}\,\nu_\ell\prod_{i=1}^{d-3}(\ell+i)$. Writing each factor as $\ell+i=\nu_\ell+(i-\frac{d-2}2)$,
+the shifts $i-\frac{d-2}2$ are symmetric about~$0$, so the odd powers cancel and the quadratic coefficient is
+$\sum_{i=1}^{d-3}(i-\frac{d-2}2)^2=2c_d$.
+\end{proof}
+
+\begin{lemma}\label{lem:fg-em}
+Let $0<x_0\le1$, and let $f\in C^1([0,x_0])\cap C^3((0,x_0))$ satisfy $\abs{f''},\abs{f'''}\le M$ as well as
+$f(x_0)=f'(x_0)=0$, with $f=0$ on $[x_0,\infty)$. Then for every $0<\eta\le1$,
+\begin{align*}
+ \eta\sum_{n\ge0}f\bigl(\eta(n+\tfrac12)\bigr)&=\int_0^{x_0}f\dd x+\frac{\eta^2}{24}\,f'(0)+O(M\eta^3),\\
+ \eta\sum_{n\ge1}f(\eta n)&=\int_0^{x_0}f\dd x-\frac\eta2\,f(0)-\frac{\eta^2}{12}\,f'(0)+O(M\eta^3).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+On any cell $[a,a+\eta]\subset[0,x_0]$, Taylor's formula around the midpoint gives, up to an error $O(M\eta^4)$,
+\[
+ \int_a^{a+\eta}f=\eta\,f(a+\tfrac\eta2)+\tfrac{\eta^2}{24}\bigl(f'(a+\eta)-f'(a)\bigr)=\tfrac\eta2\bigl(f(a)+f(a+\eta)\bigr)-\tfrac{\eta^2}{12}\bigl(f'(a+\eta)-f'(a)\bigr).
+\]
+Summing over all cells inside $[0,x_0]$ telescopes the derivative terms. On the boundary cell containing $x_0$, the
+vanishing of $f$ and $f'$ at $x_0$ gives $\abs f\le\frac12M\eta^2$ and $\abs{f'}\le M\eta$, contributing $O(M\eta^3)$.
+\end{proof}
+
+\begin{lemma}\label{lem:fg-area}
+Let $0<\delta<\frac12$, and let $x_\delta\in(0,L_{\max})$ be the unique solution of $\kappa_{\max}(x_\delta)=\delta$.
+Then $\mathsf F_\delta\in C^1([0,x_\delta])\cap C^3((0,x_\delta))$, and
+\[
+ \mathsf F_\delta(x_\delta)=\mathsf F_\delta'(x_\delta)=0,\qquad\mathsf F_\delta'(0)=-\frac{1-\delta}2,\qquad\abs{\mathsf F_\delta''},\abs{\mathsf F_\delta'''}\le C\Bigl(\log\frac1\delta\Bigr)^K.
+\]
+In addition, $0\le\mathsf F_0-\mathsf F_\delta\le C\delta$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathsf F=\mathsf F_\delta$ and $k(L)=\kappa_{\max}(L)$, together with $P_m=\langle0,0;m\rangle$, so that $I=-P_1-\frac L2$
+and $\partial_LP_m=mL\,P_{m-2}$. Because $I(k(L),L)=0$, differentiating under the integral sign gives
+\[
+ \mathsf F'(L)=\int_\delta^{k(L)}\partial_LI\dd\kappa=-L\int_\delta^{k(L)}P_{-1}\dd\kappa-\frac{k(L)-\delta}2,
+\]
+which immediately yields the values at $L=0$ and $L=x_\delta$. Differentiating once and twice more produces integrals of
+the form $L^n\int_\delta^kP_{-j}\dd\kappa$ with $j\le n+2$ (specifically $(n,j)\in\{(0,1),(2,3),(1,3),(3,5)\}$), together
+with boundary terms where $k',k'',P_m,\langle1,0;-3\rangle$ are evaluated at $\kappa=k(L)$. These boundary
+terms are uniformly bounded because $k+L^2\ge\frac14$ and $k'=-L-(L^2+4k)^{1/2}$. Inside the integrals,
+Lemma~\ref{lem:fg-periods}(b) gives $L^n\abs{P_{-j}}\le C\mathsf l^Kq^{n-j}\le C\mathsf l^K\kappa^{-1}$, and
+$\int_\delta^1\frac{\dif\kappa}\kappa=\log\frac1\delta$. The final estimate follows directly from $0\le I\le C$.
+\end{proof}
+
+\subsubsection{The three sums}
+
+We now substitute Proposition~\ref{prop:fg-channel} into \eqref{eq:fg-lower}. Since $\sum_{\ell<s}D_\ell\le Cs^{d-1}$,
+the channelwise error $O^*(s^{-2})$ sums to $O^*(s^{-3})$. In the lemma below, all sums run over those $\ell$ with
+$\kappa_{\max}(L_\ell)>\delta$, that is, $L_\ell<x_\delta$.
+
+\begin{lemma}\label{lem:fg-threesums}
+Let $\delta=s^{-8/5}$. Then
+\begin{align}
+ s^{1-d}\sum_\ell D_\ell\,\mathsf F_\delta(L_\ell)&=\frac2{(d-2)!}\int_0^1L^{d-2}\mathsf F_\delta(L)\dd L+\frac{e_d}{s^2}+O(s^{-51/20}),\label{eq:fg-sum1}\\
+ s^{1-d}\sum_\ell D_\ell\,\Xi(\delta,L_\ell)&=\frac2{(d-2)!}\int_0^{x_\delta}L^{d-2}\,\Xi(\delta,L)\dd L+O(s^{-11/20}),\label{eq:fg-sum2}\\
+ \frac{s^{1-d}}2\sum_\ell\frac{D_\ell}{J(\delta,L_\ell)}\mathsf B_2\bigl(\tfrac12+sI(\delta,L_\ell)\bigr)&=s^2\,\mathrm{osc}(s)+O(s^{-11/20}),\label{eq:fg-sum3}
+\end{align}
+with $e_2=\dfrac1{12}$ and $e_3=\dfrac{\mathsf F_0(0)}{12}$, and
+$e_d=-\dfrac{2c_d}{(d-2)!}\displaystyle\int_0^1L^{d-4}\mathsf F_0(L)\dd L$ for $d\ge4$.
+\end{lemma}
+
+\begin{proof}
+\emph{Proof of \eqref{eq:fg-sum1}.} We apply Lemma~\ref{lem:fg-em} with $\eta=\frac1s$ and $M=O^*(1)$ (justified by
+Lemma~\ref{lem:fg-area}). When $d=2$, the sum is $\frac1s\mathsf F_\delta(0)+\frac2s\sum_{\ell\ge1}\mathsf F_\delta(\frac\ell s)$;
+the two $\mathsf F_\delta(0)$ terms cancel, and the $\mathsf F_\delta'(0)$ term gives $\frac{1-\delta}{12s^2}$. When
+$d=3$, the sum is $\frac2s\sum_\ell f(L_\ell)$ with $f(L)=L\,\mathsf F_\delta(L)$ evaluated on half-integers, and
+$f'(0)=\mathsf F_\delta(0)=\mathsf F_0(0)+O(\delta)$. When $d\ge4$, the leading term of $D_\ell$ in
+Lemma~\ref{lem:fg-mult} corresponds to $f(L)=L^{d-2}\mathsf F_\delta(L)$, for which $f(0)=f'(0)=0$. The grid
+$\nu_\ell/s$ starts at $\nu_0=\frac{d-2}2$; the omitted grid points near~$0$ lie at distance $O(\frac1s)$, where
+$f=O^*(s^{2-d})$, so they contribute $O^*(s^{-3})$. The $c_d$ term of $D_\ell$ gives a Riemann sum
+$-\frac{2c_d}{(d-2)!}s^{-2}\bigl(\int L^{d-4}\mathsf F_\delta+O^*(s^{-1})\bigr)$, and replacing $\mathsf F_\delta$ by
+$\mathsf F_0$ costs $O(\delta)$. The remaining terms of $D_\ell$ contribute $O^*(s^{-3})$.
+
+\emph{Proof of \eqref{eq:fg-sum2}.} By \eqref{eq:fg-bounds}, both $\Xi(\delta,L)$ and $\partial_L\Xi(\delta,L)$ are
+$O^*(1)$, so \eqref{eq:fg-sum2} is a Riemann sum with error $O^*(s^{-1})$, and the lower-order terms of $D_\ell$
+likewise contribute $O^*(s^{-1})$.
+
+\emph{Proof of \eqref{eq:fg-sum3}.} Consider first $\nu_\ell>0$, so that $L=L_\ell\ge\frac1{2s}$. For
+$0\le\kappa\le\delta$, we have $J=O^*\bigl(\frac1q\bigr)$ and
+$\partial_\kappa\frac1J=-\frac{\partial_\kappa J}{J^2}=O^*\bigl(\frac1q\bigr)$. Because $q\ge L$, shifting $\kappa$
+from $\delta$ to~$0$ changes both $I$ and $\frac1J$ by $O^*\bigl(\frac\delta L\bigr)$. Since $\frac1J\le4$ and
+$\mathsf B_2$ is Lipschitz, the $\ell$-th summand changes by $D_\ell\,O^*\bigl(\frac{s\delta}{L_\ell}\bigr)$. Summing
+over $\ell$ yields a total error of
+$s^{1-d}\sum_\ell D_\ell\,O^*\bigl(\frac{s^2\delta}{\nu_\ell}\bigr)=O^*(s\delta)=O^*(s^{-3/5})$. When $d=2$ and
+$\ell=0$, the left-hand summand is $O(s^{-1})$. Finally, $\mathrm{osc}(s)$ also includes any $\ell$ with
+$x_\delta\le L_\ell<L_{\max}$. By \eqref{eq:fg-kmax}, $L_{\max}-x_\delta\le\delta<\frac1s$, so at most one such index
+exists, and its contribution to $s^2\,\mathrm{osc}(s)$ is $O(s^{-1})$.
+\end{proof}
+
+\subsubsection{The constants}
+
+It remains to evaluate the two integrals in \eqref{eq:fg-sum1}--\eqref{eq:fg-sum2} explicitly and confirm that the
+Euler--Maclaurin boundary constant $e_d$ cancels out, leaving precisely $A_0$ and $-\delta A_1$ together with $A_2$.
+
+\begin{lemma}\label{lem:fg-constants}
+As $\delta\to0$,
+\begin{align}
+ \frac2{(d-2)!}\int_0^1L^{d-2}\mathsf F_\delta(L)\dd L&=A_0-\delta A_1+O(\delta^{9/5}),\label{eq:fg-const1}\\
+ \frac2{(d-2)!}\int_0^{x_\delta}L^{d-2}\,\Xi(\delta,L)\dd L&=A_2+e_d+O(\delta^{2/5}).\label{eq:fg-const2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $\operatorname{Beta}(\cdot,\cdot)$ denote the Beta function and set $G_\delta(x)=x(\ee^{-x}-\delta)$. We will use
+the standard identities (valid for $r>-1$ and $n\in\N_0$)
+\begin{equation}\label{eq:fg-beta}
+ \int_0^\infty L^n(G-L^2)_+^r\dd L=\tfrac12\operatorname{Beta}\bigl(\tfrac{n+1}2,r+1\bigr)\,G_+^{\frac{n+1}2+r},\quad
+ \Gamma\bigl(\tfrac{d-1}2\bigr)\Gamma\bigl(\tfrac d2\bigr)=2^{2-d}\sqrt\pi\,(d-2)!.
+\end{equation}
+
+\emph{Proof of \eqref{eq:fg-const1}.} Integrating the real formula for $I$ in Lemma~\ref{lem:fg-real} over
+$\kappa\in(\delta,\infty)$ first gives
+\begin{equation}\label{eq:fg-Fdelta}
+ \mathsf F_\delta(L)=\frac1{3\pi}\int_0^\infty\bigl(G_\delta(x)-L^2\bigr)_+^{3/2}\frac{\dif x}{x^2}.
+\end{equation}
+Applying \eqref{eq:fg-beta} with $n=d-2$ and $r=\frac32$, the left-hand side of \eqref{eq:fg-const1} becomes
+\[
+ \frac{\operatorname{Beta}(\frac{d-1}2,\frac52)}{3\pi\,(d-2)!}\int_0^\infty x^{\frac d2-1}(\ee^{-x}-\delta)_+^{\frac d2+1}\dd x
+ =\frac{2^{-d}}{\Gamma(\frac d2+2)}\Bigl\{\Bigl(\frac2{d+2}\Bigr)^{d/2}-\delta\Bigl(\frac d2+1\Bigr)\Bigl(\frac2d\Bigr)^{d/2}\Bigr\}+O(\delta^{9/5}).
+\]
+Here we used $\bigabs{(1-t)_+^b-1+bt}\le C\,t^{9/5}$ for $t\ge0$ and $b=\frac d2+1$, with $t=\delta\ee^x$, together with
+the finiteness of $\int_0^\infty x^{\frac d2-1}\ee^{-(b-9/5)x}\dd x$. Since $L_0=\bigl(2^d\pi^{d/2}\Gamma(\frac d2+1)\bigr)^{-1}$,
+the two leading terms match $A_0$ and $-\delta A_1$.
+
+\emph{Proof of \eqref{eq:fg-const2}.} We first verify that for almost every $L\in(0,x_\delta)$,
+\begin{equation}\label{eq:fg-Xireal}
+ \Xi(\delta,L)=-\frac1{12\pi}\int_0^\infty(x-2)\,\ee^{-x}\bigl(G_\delta(x)-L^2\bigr)_+^{-1/2}\dd x.
+\end{equation}
+For $k\in\{1,2\}$, combining Lemma~\ref{lem:fg-real} with the identity
+$(G-L^2)_+^{1/2}=\int_L^\infty M\,(G-M^2)_+^{-1/2}\dd M$ gives
+\[
+ \langle k,1;1\rangle=-\frac1{2\pi}\int_L^\infty M\int_0^\infty\ee^{-x}x^{k-1}\bigl(G_\delta(x)-M^2\bigr)_+^{-1/2}\dd x\dd M.
+\]
+Differentiating the left-hand side with respect to $L$ gives $L\,\langle k,1;-1\rangle$, while by Lebesgue's
+differentiation theorem the derivative of the right-hand side is, for almost every $L$, equal to $\frac L{2\pi}$ times
+the inner integral at $M=L$. Combining $k=1$ and $k=2$ via $\Xi=\frac13\langle1,1;-1\rangle-\frac16\langle2,1;-1\rangle$
+proves \eqref{eq:fg-Xireal}.
+
+Inserting \eqref{eq:fg-Xireal} into the left-hand side of \eqref{eq:fg-const2} and using \eqref{eq:fg-beta} with
+$r=-\frac12$ yields
+\[
+ -\frac{\operatorname{Beta}(\frac{d-1}2,\frac12)}{12\pi\,(d-2)!}\int_0^\infty(x-2)\,\ee^{-x}\,G_\delta(x)_+^{\frac d2-1}\dd x.
+\]
+At $\delta=0$, the integral evaluates to
+$\Gamma(\frac d2+1)(\frac2d)^{\frac d2+1}-2\Gamma(\frac d2)(\frac2d)^{\frac d2}=-\Gamma(\frac d2)(\frac2d)^{\frac d2}$.
+For $\delta>0$, the inequality $\abs{(1-t)_+^b-1}\le Ct^{2/5}$ ($b\ge0$) bounds the difference by $O(\delta^{2/5})$.
+Using the second identity in \eqref{eq:fg-beta}, the value at $\delta=0$ simplifies to
+\[
+ y_d:=\frac{(2/d)^{d/2}}{3\cdot2^d\,\Gamma(\frac d2)}.
+\]
+It remains to check that $y_d=A_2+e_d$. By \eqref{eq:fg-A}, we have $A_2=\frac{d-2}2\,y_d$, so the claim reduces to
+$e_d=\frac{4-d}2\,y_d$. For $d=2$, both sides equal $\frac1{12}$. For $d=3$, \eqref{eq:fg-Fdelta} gives
+$\mathsf F_0(0)=\frac1{3\pi}\int_0^\infty x^{-1/2}\ee^{-3x/2}\dd x=\frac1{3\sqrt\pi}(\frac23)^{1/2}$, so
+$e_3=\frac{(2/3)^{1/2}}{36\sqrt\pi}=\frac12y_3$. For $d\ge4$, repeating the computation for \eqref{eq:fg-const1} with
+$d-2$ in place of $d$ gives
+\[
+ \frac2{(d-4)!}\int_0^1L^{d-4}\mathsf F_0(L)\dd L=\frac{2^{2-d}}{\Gamma(\frac d2+1)}\Bigl(\frac2d\Bigr)^{\frac d2-1},\quad
+ e_d=-\frac{d-4}{24}\cdot\frac{2^{2-d}}{\Gamma(\frac d2+1)}\Bigl(\frac2d\Bigr)^{\frac d2-1}=\frac{4-d}2\,y_d.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fg-smooth}]
+Combine Proposition~\ref{prop:fg-channel} with Lemmas~\ref{lem:fg-threesums} and~\ref{lem:fg-constants}. The two terms
+$\pm e_ds^{-2}$ cancel, and the remaining errors are $O(\delta^{9/5})=O(s^{-72/25})$ and
+$s^{-2}\,O(\delta^{2/5})=O(s^{-66/25})$ together with $O(s^{-51/20})$ and $O^*(s^{-3})$, all of which are $O(s^{-51/20})$.
+\end{proof}
+
+In short, the $s^{-2}$ coefficient in $\mathcal M(s)$ matches the second-order gradient constant $A_2$ exactly. Note
+that knowing the second-order term of $T(\rho_N)$ is correct would only give a lower bound
+$\mathcal M(s)\ge A_0-\delta A_1-A_2s^{-2}-o(s^{-2})$ via \eqref{eq:fg-lower}, whereas our proof requires an
+\emph{upper} bound on $\mathcal M(s)$ with an error strictly smaller than $s^{-5/2}$.
+
+\subsection{The angle function}\label{sec:fg-angle}
+
+We now analyze the classical dynamics at energy $\kappa=0$ to isolate the resonant closed orbits in $\mathrm{osc}(s)$.
+From here on we set $\kappa=0$ and write $I(L)=I(0,L)$ and $J(L)=J(0,L)$ for $0<L\le L_{\max}$. For $0<L<L_{\max}$,
+define
+\begin{equation}\label{eq:fg-Theta}
+ \Theta(L)=\int\frac L{(r^2\ee^{-r^2}-L^2)^{1/2}}\,\frac{\dif r}r,\qquad\mathsf S(L)=I(L)-L\,I'(L),
+\end{equation}
+where the integral runs over $\{r>0:r^2\ee^{-r^2}>L^2\}$. In this subsection and the next, primes on functions of $L$
+or $\zeta$ denote ordinary derivatives. Here $\Theta(L)$ is the angle by which the direction turns between a minimum of
+$\abs x$ and the next maximum \cite[(\pref{eq:Theta})]{ClosedOrbits}. As we verify below, $I'=-\frac1\pi\Theta$, so
+$2\pi\,\mathsf S(L)=2\pi I(L)+2L\,\Theta(L)$ is the classical action of an orbit of angular momentum $L$ over one full
+radial oscillation.
+
+We first express $\mathsf S$ as a period and record regularity bounds for $\mathsf S$ and $1/J$.
+
+\begin{lemma}\label{lem:fg-S}
+We have $\mathsf S=\langle1,1;-1\rangle$. Both $\mathsf S$ and $\frac1J$ are $C^1$ in a neighborhood of $(0,L_{\max}]$
+in $(0,1)$, and the quantities $\abs{\mathsf S}$ and $\frac1J$, together with $\abs{L\,\mathsf S'}$ and
+$\bigabs{L\,(\frac1J)'}$, are bounded on $(0,L_{\max}]$.
+\end{lemma}
+
+\begin{proof}
+At $\kappa=0$, we have $p+z\ee^{-z}=L^2$, so $\langle\sqrt p\,\rangle+\langle\frac{z\ee^{-z}}{\sqrt p}\rangle=L^2\langle\frac1{\sqrt p}\rangle$.
+Since $I'=-L\langle\frac1{\sqrt p}\rangle-\frac12$, substituting into $\mathsf S=I-LI'$ gives $\mathsf S=\langle1,1;-1\rangle$.
+The regularity and derivative bounds then follow from Lemma~\ref{lem:fg-periods} with $q=L$: we have
+$L\,\mathsf S'=-L^2\langle1,1;-3\rangle=O(L\,\mathsf l^K)$ and $J'=-\frac L2\langle1,0;-3\rangle=O(L^{-2}\mathsf l^K)$,
+while Lemma~\ref{lem:fg-J} gives $\frac1J\le\min(4,CL\,\mathsf l)$.
+\end{proof}
+
+The next proposition supplies the key geometric fact: $\Theta(L)$ increases strictly from $\frac\pi2$ to
+$\frac\pi{\sqrt2}$, which picks out a unique angular momentum $L_*$ for the $(2,3)$ closed orbits and keeps their
+action $\alpha_*=3\mathsf S(L_*)$ uniformly separated from every other harmonic $k\mathsf S(L)$ with $k\ne3$.
+
+\begin{proposition}\label{prop:fg-angle}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item On $(0,L_{\max})$, we have $\Theta=-\pi I'$ and $\Theta'>0$; in addition, $\Theta(L)\to\frac\pi2$ as $L\to0$ and
+$\Theta(L)\to\frac\pi{\sqrt2}$ as $L\to L_{\max}$.
+\item On $(0,L_{\max})$, we have $\mathsf S'=\frac{L\,\Theta'}\pi>0$, and $\frac7{18}\le\mathsf S\le\frac{43}{100}$ on
+$(0,L_{\max}]$.
+\item There is a unique $L_*\in(0,L_{\max})$ with $\Theta(L_*)=\frac{2\pi}3$. Setting
+\begin{equation}\label{eq:fg-alpha}
+ \alpha_*=3\,\mathsf S(L_*)=3\,I(L_*)+2\,L_*,
+\end{equation}
+we have $\abs{k\,\mathsf S(L)-\alpha_*}\ge\frac1{20}\abs k$ for every integer $k\notin\{0,3\}$ and every
+$L\in(0,L_{\max}]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) \emph{A change of variables.} Set $\Lambda=L_{\max}$. The function $x\ee^{-x}$ attains its unique, nondegenerate
+maximum $\Lambda^2$ at $x=1$. Thus the relations $x\ee^{-x}=\Lambda^2-\zeta^2$ and
+$\operatorname{sign}\zeta=\operatorname{sign}(x-1)$ define a real-analytic increasing bijection $\zeta\mapsto x(\zeta)$
+from $(-\Lambda,\Lambda)$ onto $(0,\infty)$, with Jacobian
+\[
+ \frac{\dif x}{2x}=\mathsf u(\zeta)\dd\zeta,\qquad\mathsf u(\zeta)=\frac\zeta{(x(\zeta)-1)(\Lambda^2-\zeta^2)}.
+\]
+Write $R^2=\Lambda^2-L^2$ and substitute $\zeta=R\sin\beta$. By Lemma~\ref{lem:fg-real}---and because
+$(R^2-\zeta^2)_+^{1/2}$ is absolutely continuous in $L$ with an integrable derivative---we obtain
+\begin{gather*}
+ I(L)=\frac1\pi\int_{-R}^R(R^2-\zeta^2)^{1/2}\,\mathsf u(\zeta)\dd\zeta,\\
+ -\pi I'(L)=\int_{-R}^R\frac{L\,\mathsf u(\zeta)}{(R^2-\zeta^2)^{1/2}}\dd\zeta=\Theta(L)=\int_{-\pi/2}^{\pi/2}L\,\mathsf u(R\sin\beta)\dd\beta.
+\end{gather*}
+Next set $\tan\beta=\frac\Lambda Lt$ and $\zeta(L,t)=R\sin\beta$, so that
+\begin{equation}\label{eq:fg-zeta}
+ \zeta(L,t)^2=\frac{(\Lambda^2-L^2)\Lambda^2t^2}{L^2+\Lambda^2t^2},\qquad\Lambda^2-\zeta^2=\frac{\Lambda^2L^2(1+t^2)}{L^2+\Lambda^2t^2},\qquad\dif\beta=\frac{\Lambda L\dd t}{L^2+\Lambda^2t^2}.
+\end{equation}
+Pairing the contributions of $t$ and $-t$ yields
+\begin{equation}\label{eq:fg-Q}
+ \Theta(L)=\int_0^\infty\frac{\mathsf q(\zeta(L,t))}{1+t^2}\dd t,\qquad\mathsf q(\zeta)=\frac\zeta\Lambda\Bigl(\frac1{x(\zeta)-1}+\frac1{1-x(-\zeta)}\Bigr)\quad(0<\zeta<\Lambda).
+\end{equation}
+
+\emph{Monotonicity of $\mathsf q$.} We claim that $\mathsf q'<0$ on $(0,\Lambda)$. Set $\mathsf a=x(\zeta)-1>0$ and
+$\mathsf b=1-x(-\zeta)\in(0,1)$, and define $\eta>0$ by $\ee^{-\eta}=1-\zeta^2/\Lambda^2$. Since $\Lambda^2=\ee^{-1}$,
+we have $(1+\mathsf a)\ee^{-\mathsf a}=(1-\mathsf b)\ee^{\mathsf b}=\ee^{-\eta}$. Differentiating gives
+$\frac{\dif\mathsf a}{\dif\eta}=\frac{1+\mathsf a}{\mathsf a}$ and
+$\frac{\dif\mathsf b}{\dif\eta}=\frac{1-\mathsf b}{\mathsf b}$, together with $\zeta\frac{\dif\eta}{\dif\zeta}=2(\ee^\eta-1)$.
+Therefore
+\begin{align*}
+ \Lambda\,\mathsf q'(\zeta)&=\frac1{\mathsf a}+\frac1{\mathsf b}-2(\ee^\eta-1)\Bigl(\frac{1+\mathsf a}{\mathsf a^3}+\frac{1-\mathsf b}{\mathsf b^3}\Bigr)\\
+ &=\frac1{\mathsf a}+\frac1{\mathsf b}-\frac{2(\ee^{\mathsf a}-1-\mathsf a)}{\mathsf a^3}-\frac{2(\ee^{-\mathsf b}-1+\mathsf b)}{\mathsf b^3}<0,
+\end{align*}
+where the strict inequality follows from $\ee^{\mathsf a}>1+\mathsf a+\frac{\mathsf a^2}2+\frac{\mathsf a^3}6$ and
+$\ee^{-\mathsf b}>1-\mathsf b+\frac{\mathsf b^2}2-\frac{\mathsf b^3}6$, which make the last two terms strictly less
+than $-\frac1{\mathsf a}-\frac13$ and $-\frac1{\mathsf b}+\frac13$, respectively.
+
+\emph{Strict monotonicity of $\Theta$.} By \eqref{eq:fg-zeta}, $\zeta(L,t)$ decreases in $L$ for every $t>0$, so
+$\mathsf q(\zeta(L,t))$ increases in $L$. Fix $L\in(0,\Lambda)$. For $t\in[1,2]$ and small $\varepsilon>0$, the values
+$\zeta(L+\varepsilon,t)$ remain in a compact subset of $(0,\Lambda)$, where
+$\mathsf q(\zeta(L+\varepsilon,t))-\mathsf q(\zeta(L,t))\ge c_L\,\varepsilon$ for some $c_L>0$. Integrating over $t$
+gives $\Theta(L+\varepsilon)-\Theta(L)\ge c_L'\varepsilon$. Since $\Theta=\frac\pi L(\mathsf S-I)$ is $C^1$ by
+Lemma~\ref{lem:fg-S}, we conclude that $\Theta'(L)\ge c_L'>0$.
+
+\emph{The endpoints.} The function $\mathsf q$ is bounded on $(0,\Lambda)$. As $L\to0$ with $t>0$ fixed, we have
+$\zeta(L,t)\to\Lambda$ and $\mathsf q(\zeta)\to1$, so dominated convergence gives
+$\Theta(L)\to\int_0^\infty\frac{\dif t}{1+t^2}=\frac\pi2$. As $L\to\Lambda$, we have $\zeta(L,t)\to0$; near $\zeta=0$,
+the relation $\zeta^2\approx\frac12\Lambda^2(x-1)^2$ gives $\mathsf q(\zeta)\to\sqrt2$, and hence
+$\Theta(L)\to\frac\pi{\sqrt2}$.
+
+(b) Differentiating $\mathsf S=I-LI'$ gives $\mathsf S'=-L\,I''=\frac{L\,\Theta'}\pi>0$. As $L\to0$, we have
+$L\,\Theta(L)\to0$ and $\mathsf S(L)\to\frac1\pi\int_0^\infty(x\ee^{-x})^{1/2}\frac{\dif x}{2x}=(2\pi)^{-1/2}>\frac7{18}$.
+As $L\to L_{\max}$, we have $I(L)\to0$ and $\mathsf S(L)\to\frac{L_{\max}}{\sqrt2}=(2\ee)^{-1/2}<\frac{43}{100}$.
+
+(c) The unique existence of $L_*$ follows from (a) because $\frac12<\frac23<\frac1{\sqrt2}$. By~(b),
+$\frac76\le\alpha_*\le\frac{129}{100}$. For $k\in\{1,2\}$, we have
+$\alpha_*-k\,\mathsf S\ge\frac76-\frac{86}{100}>\frac1{10}$; for $k\ge4$, we have
+$k\,\mathsf S-\alpha_*\ge\frac7{18}k-\frac{129}{100}\ge\frac k{20}$; and for $k<0$, the inequality is immediate since
+$\mathsf S>0$ and $\alpha_*>0$.
+\end{proof}
+
+In the variables of the rescaled potential $V=\ee^{-\abs x^2}$ and parameter $s$, the number
+$2\pi\alpha_*=2\pi\cdot3I(L_*)+2\pi\cdot2L_*$ is the action of the closed orbits completing three radial oscillations
+and two turns; numerically, $L_*\approx0.2982$ and $2\pi\alpha_*\approx7.7515$. For the unrescaled potential
+$W=(\rho/L_0)^{2/d}$ of $\rho=\ee^{-\abs x^2}$ and the variable $1/h$, the action is $\sigma$ times this value because
+$s=\sigma/h$; in dimension $d=3$, this gives $37.004$, the frequency appearing in Remark~\ref{rem:fg-size}.
+
+\subsection{One Fourier coefficient}\label{sec:fg-averages}
+
+We now extract the Fourier coefficient of $\mathrm{osc}(s)$ at frequency $\alpha_*$ over a dyadic window
+$s\in[s_0,2s_0]$. Fix a weight $w\in C^2(\R)$ with $0\le w\le1$ that vanishes outside $(1,2)$ and satisfies
+$w\not\equiv0$. Throughout this subsection, constants may depend on $w$.
+
+\begin{proposition}\label{prop:fg-averages}
+As $s_0\to\infty$,
+\[
+ s_0^{3/2}\int w\Bigl(\frac s{s_0}\Bigr)\mathrm{osc}(s)\dd s\ \to\ 0,\qquad
+ s_0^{3/2}\int w\Bigl(\frac s{s_0}\Bigr)\mathrm{osc}(s)\,\ee^{-2\pi\ii\alpha_*s}\dd s\ \to\ c_*,
+\]
+where $c_*\ne0$; explicitly,
+\begin{equation}\label{eq:fg-cvalue}
+ c_*=-\frac{\ee^{-\ii\pi/4}}{18\pi^2\,(d-2)!}\,\frac{L_*^{d-2}}{J(L_*)}\Bigl(\frac\pi{3\,\Theta'(L_*)}\Bigr)^{1/2}\int_1^2x^{-5/2}w(x)\dd x.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Insert the Fourier series $\mathsf B_2(x)=\sum_{k\ne0}\frac{\ee^{2\pi\ii kx}}{2\pi^2k^2}$ into \eqref{eq:fg-osc}. For
+$\beta\in\{0,\alpha_*\}$, both integrals expand as the absolutely convergent double sum over $k\ne0$ and $\ell$ with
+$\nu=\nu_\ell>0$ of
+\begin{equation}\label{eq:fg-term}
+ \frac{(-1)^kD_\ell}{4\pi^2k^2}\int_{\nu/L_{\max}}^\infty w\Bigl(\frac s{s_0}\Bigr)\frac{s^{-d-1}}{J(\nu/s)}\,\ee^{2\pi\ii\psi(s)}\dd s,\qquad\psi(s)=k\,s\,I\Bigl(\frac\nu s\Bigr)-\beta s.
+\end{equation}
+Only indices $\ell\le2s_0$ contribute. Writing $L=\nu/s$, we differentiate the phase to find
+\begin{equation}\label{eq:fg-phase}
+ \psi'(s)=k\,\mathsf S(L)-\beta,\qquad\abs{\psi''(s)}=\frac{\abs k}s\,L\,\mathsf S'(L)\le\frac{C\abs k}s.
+\end{equation}
+
+\emph{Step 1: nonstationary terms.} For any $f\in C^1$ and $\psi\in C^2$ on an interval of length $b$ where
+$\abs{\psi'}\ge m>0$, integrating by parts once gives
+\[
+ \Bigabs{\int f\,\ee^{2\pi\ii\psi}\dd s}\le C\Bigl(\frac{\sup\abs f}m+\frac{b\,\sup\abs{f'}}m+\frac{b\,\sup\abs f\,\sup\abs{\psi''}}{m^2}\Bigr).
+\]
+In \eqref{eq:fg-term}, the support of $w$ restricts $s$ to $[s_0,2s_0]$. By Lemma~\ref{lem:fg-S}, the amplitude is at
+most $Cs_0^{-d-1}$ and its derivative is at most $Cs_0^{-d-2}$. Hence the integral in \eqref{eq:fg-term} is bounded by
+$Cs_0^{-d-1}/\abs k$ on every subinterval where $\abs{\psi'}\ge c\abs k$. Summing over $k\ne0$ and using
+$\sum_{\ell\le2s_0}D_\ell\le Cs_0^{d-1}$ shows that all such contributions total $O(s_0^{-2})$. By
+Proposition~\ref{prop:fg-angle}, this covers every term when $\beta=0$ (since $\mathsf S\ge\frac7{18}$), proving the
+first limit. When $\beta=\alpha_*$, it covers every $k\ne3$, as well as the region $\abs{L-L_*}\ge\eta$ for $k=3$ and
+any fixed small $\eta>0$, since $3\mathsf S-\alpha_*$ is strictly increasing and vanishes only at $L_*$.
+
+\emph{Step 2: the resonant contribution.} It remains to evaluate the region $\abs{L-L_*}<\eta$ for $k=3$ and
+$\beta=\alpha_*$. Substituting $s=\nu/L$ turns the phase into $\nu\,\frac{3I(L)-\alpha_*}L$; since $2\nu$ is an
+integer, we may add $2\nu$ without changing $\ee^{2\pi\ii\psi}$. The resonant part of \eqref{eq:fg-term} is therefore
+\[
+ -\frac{D_\ell\,\nu^{-d}}{36\pi^2}\int_{\abs{L-L_*}<\eta}w\Bigl(\frac\nu{Ls_0}\Bigr)\frac{L^{d-1}}{J(L)}\,\ee^{2\pi\ii\nu\vartheta(L)}\dd L,\qquad
+ \vartheta(L)=\frac{3I(L)-\alpha_*}L+2.
+\]
+By \eqref{eq:fg-alpha}, we have $\vartheta(L_*)=0$. Differentiating gives $\vartheta'=\frac{\alpha_*-3\mathsf S}{L^2}$,
+so $\vartheta'(L_*)=0$ and $\vartheta''(L_*)=-\frac{3\mathsf S'(L_*)}{L_*^2}<0$. Choosing $\eta$ sufficiently small
+ensures that
+\begin{equation}\label{eq:fg-theta}
+ c\,(L-L_*)^2\le\abs{\vartheta(L)}\le\tfrac12\qquad\text{for }\abs{L-L_*}\le\eta.
+\end{equation}
+By Lemma~\ref{lem:fg-mult}, $D_\ell\,\nu^{-d}=\frac2{(d-2)!}\nu^{-2}+O(\nu^{-3})$; because only $\nu\asymp s_0$ occur,
+the error sums to $O(s_0^{-2})$. Interchanging the sum over $\ell$ with the integral and setting $\tilde w(x)=x^{-2}w(x)$
+and
+\[
+ \mathcal K_{s_0}(L)=\frac1{Ls_0}\sum_{\ell}\tilde w\Bigl(\frac{\nu_\ell}{Ls_0}\Bigr)\ee^{2\pi\ii\nu_\ell\vartheta(L)},
+\]
+we rewrite the resonant contribution as
+\[
+ -\frac1{18\pi^2(d-2)!}\,\frac1{s_0}\int_{\abs{L-L_*}<\eta}\frac{L^{d-2}}{J(L)}\,\mathcal K_{s_0}(L)\dd L+O(s_0^{-2}).
+\]
+
+\emph{Step 3: taking the limit.} Clearly $\abs{\mathcal K_{s_0}}\le C$. Summing by parts against the geometric
+progression $\ee^{2\pi\ii\ell\vartheta}$ and using $\abs{1-\ee^{2\pi\ii\vartheta}}\ge4\abs\vartheta$ for
+$\abs\vartheta\le\frac12$ gives $\abs{\mathcal K_{s_0}}\le\frac C{s_0\abs\vartheta}$. Combining this with
+\eqref{eq:fg-theta} yields the uniform decay bound
+\[
+ \abs{\mathcal K_{s_0}(L)}\le\frac C{1+c\,s_0(L-L_*)^2}.
+\]
+Rescale around the stationary point by setting $L=L_*+s_0^{-1/2}t$ for fixed $t\in\R$. Then
+$Ls_0\,\vartheta(L)\to-c_1t^2$ with $c_1=\frac{3\,\mathsf S'(L_*)}{2L_*}$, and $\mathcal K_{s_0}(L)$ is a Riemann sum
+of a function with uniformly bounded Lipschitz constant, so
+\[
+ \mathcal K_{s_0}(L_*+s_0^{-1/2}t)\ \to\ \Phi(t):=\int_1^2\tilde w(x)\,\ee^{-2\pi\ii c_1xt^2}\dd x,\qquad\abs{\Phi(t)}\le\frac C{1+c\,t^2}.
+\]
+By dominated convergence, $s_0^{3/2}$ times the resonant contribution converges to
+\[
+ c_*=-\frac1{18\pi^2(d-2)!}\,\frac{L_*^{d-2}}{J(L_*)}\int_\R\Phi(t)\dd t.
+\]
+
+\emph{Step 4: nonvanishing of $c_*$.} Applying Fubini's theorem and the Gaussian integral formula gives
+\begin{align*}
+ \int_\R\Phi(t)\dd t&=\lim_{\varepsilon\downarrow0}\int_\R\ee^{-\varepsilon t^2}\Phi(t)\dd t=\lim_{\varepsilon\downarrow0}\int_1^2\tilde w(x)\Bigl(\frac\pi{\varepsilon+2\pi\ii c_1x}\Bigr)^{1/2}\dd x\\
+ &=\frac{\ee^{-\ii\pi/4}}{(2c_1)^{1/2}}\int_1^2x^{-5/2}w(x)\dd x.
+\end{align*}
+Since $w\ge0$ and $w\not\equiv0$, this integral is nonzero. Substituting
+$2c_1=\frac{3\,\mathsf S'(L_*)}{L_*}=\frac{3\,\Theta'(L_*)}\pi$ yields \eqref{eq:fg-cvalue}.
+\end{proof}
+
+\subsection{End of the proofs}\label{sec:fg-end}
+
+We now assemble the pieces to prove Theorem~\ref{thm:fg-main}, Corollary~\ref{cor:fg-integer}, and
+Theorem~\ref{thm:fg-atomic}. First, testing $\mathrm{osc}(s)$ against a nonnegative oscillatory weight converts the
+nonzero Fourier limit of Proposition~\ref{prop:fg-averages} into pointwise lower bounds on every large dyadic interval.
+
+\begin{lemma}\label{lem:fg-large}
+There exist constants $c>0$ and $s_1$ such that every interval $[s_0,2s_0]$ with $s_0\ge s_1$ contains a point $s$
+satisfying $\mathrm{osc}(s)\ge c\,s^{-5/2}$.
+\end{lemma}
+
+\begin{proof}
+Set $c=\frac1{16}\abs{c_*}$ and $\zeta=\overline{c_*}/\abs{c_*}$. The weight
+$\mathsf w(s)=w\bigl(\frac s{s_0}\bigr)\bigl(1+\operatorname{Re}(\zeta\,\ee^{-2\pi\ii\alpha_*s})\bigr)$ satisfies
+$0\le\mathsf w\le2$, and Proposition~\ref{prop:fg-averages} gives $s_0^{3/2}\int\mathsf w\,\mathrm{osc}\dd s\to\abs{c_*}$
+as $s_0\to\infty$. If $\mathrm{osc}(s)<c\,s^{-5/2}$ held throughout $[s_0,2s_0]$, then we would have
+$s_0^{3/2}\int\mathsf w\,\mathrm{osc}\dd s\le s_0^{3/2}\cdot s_0\cdot2c\,s_0^{-5/2}=\frac18\abs{c_*}$, a contradiction
+for large $s_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fg-main}]
+(a) As noted in Section~\ref{sec:fg-reduction}, we may take $a=1$. Choosing $s\in[s_0,2s_0]$ as in
+Lemma~\ref{lem:fg-large} with $s_0$ large, \eqref{eq:fg-oscbound} gives
+$T(\rho_N)-B(\rho_N)-\bd P(\rho_N)\ge\frac12v_0c\,s^{d-5/2}$, because $\frac{51}{20}>\frac52$. Substituting
+$s=\sigma N^{1/d}$ produces $c'N^{1-5/(2d)}$ with $c'>0$, proving \eqref{eq:fg-inN}. By \eqref{eq:fg-RN}, this yields
+$\mathcal R_h(\rho)\ge c'h^{5/2}$ along a sequence $h=N^{-1/d}\to0$.
+
+(b) The second-order term is exact by Proposition~\ref{prop:ff-second}. If $\mathcal R_h(\rho)=c\,h^4+o(h^4)$ held for
+some real $c$, then we would have $h^{-5/2}\mathcal R_h(\rho)\to0$, contradicting~(a).
+\end{proof}
+
+\begin{remark}\label{rem:fg-window}
+In fact, the proof yields a quantitative localization of the peaks: for all large $N_0$, every dyadic interval
+$[N_0,2^dN_0]$ contains an $N$ satisfying \eqref{eq:fg-inN}.
+\end{remark}
+
+To pass from real $N$ to integer particle numbers, we exploit the convexity of $N\mapsto T(N\rho)$: because the
+Thomas--Fermi term $N^{1+2/d}$ has bounded second derivative on unit intervals, a large positive excursion of the
+remainder at a real $N$ forces a comparable excursion at one of the two neighboring integer points.
+
+\begin{lemma}\label{lem:fg-integer}
+Let $d\ge2$, let $\rho>0$ be smooth and bounded with $\sqrt\rho\in H^1(\R^d)$, and let $b<d+2$ and $M>0$. If
+$\limsup_{h\to0}h^{-b}\mathcal R_h(\rho)>0$, then the limit superior along the sequence $h=(n/M)^{-1/d}$ ($n\in\N$) is
+positive as well.
+\end{lemma}
+
+\begin{proof}
+For $N>0$, set $\mathsf f(N)=N^{1+2/d}\,\mathcal R_{N^{-1/d}}(\rho)=T(N\rho)-N^{1+2/d}B(\rho)-N\bd P(\rho)$. The
+function $N\mapsto T(N\rho)$ is finite by Proposition~\ref{prop:ff-twosided} and convex, because convex combinations of
+operators $0\le\gamma\le1$ with densities $N_1\rho$ and $N_2\rho$ remain admissible. Let $N\ge\frac1M$ lie between the
+adjacent lattice points $N_-=\frac nM$ and $N_+=\frac{n+1}M$. Since $1<1+\frac2d\le2$, the chord of $N^{1+2/d}$ over
+$[N_-,N_+]$ exceeds $N^{1+2/d}$ by at most a constant $C$, whence
+\[
+ \mathsf f(N)\le\max\bigl(\mathsf f(N_-),\mathsf f(N_+)\bigr)+C\,B(\rho).
+\]
+By hypothesis, there exist $\varepsilon>0$ and arbitrarily large $N$ with $\mathsf f(N)\ge\varepsilon N^{(d+2-b)/d}$.
+Because the exponent is positive, for large such $N$ at least one of the two neighbors $N_\pm$ satisfies
+$\mathsf f(N_\pm)\ge\frac\varepsilon2N^{(d+2-b)/d}$, while $N_\pm/N\to1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fg-integer}]
+Applying Lemma~\ref{lem:fg-integer} with $b=\frac52$ and $M=\int\rho$ establishes Theorem~\ref{thm:fg-main}(a) along
+integer particle numbers, which immediately rules out any $c\,h^4+o(h^4)$ asymptotic as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fg-atomic}]
+\emph{Reduction to $T$.} We first verify that $T_{\mathrm{at}}(\rho)=T(\rho/2)$. Given any $\gamma$ admissible for
+$T_{\mathrm{at}}(\rho)$, let $\gamma'$ be half the sum of its two spin-diagonal blocks. Then $0\le\gamma'\le1$ on
+$L^2(\R^3)$, the density of $\gamma'$ is $\rho/2$, and $\Tr(-\Delta)\gamma'=\Tr(-\frac12\Delta)\gamma$. Conversely, if
+$\gamma'$ is admissible for $T(\rho/2)$, then $\gamma=\gamma'\otimes1$ is admissible for $T_{\mathrm{at}}(\rho)$ with
+the same kinetic energy $\Tr(-\Delta)\gamma'$. Likewise, $B(\rho/2)=\frac3{10}(3\pi^2)^{2/3}\int\rho^{5/3}$ and
+$\frac19P(\rho/2)=\frac1{72}\int\abs{\nabla\rho}^2/\rho$. By \eqref{eq:fg-RN}, with $h=N^{-1/3}$, we obtain
+\begin{equation}\label{eq:fg-atomicR}
+ \mathcal R^{\mathrm{at}}_N=N\,\mathcal R_h(\rho/2).
+\end{equation}
+
+\emph{The three statements.} Since $\frac12\rho=t\,\ee^{-a\abs x^2}$ for a constant $t>0$, the scaling identity
+\eqref{eq:ff-scaling} implies that Theorem~\ref{thm:fg-main} applies to $\frac12\rho$. Because $N\,h^2=N^{1/3}$ and
+$N\,h^{5/2}=N^{1/6}$, the identity \eqref{eq:fg-atomicR} gives~(a), as well as~(b) for real $N$. Applying
+Lemma~\ref{lem:fg-integer} to $\frac12\rho$ with $M=1$ and $b=\frac52$ extends~(b) to integers $N$. If
+$\mathcal R^{\mathrm{at}}_N=c\,N^{-1/3}+o(N^{-1/3})$ held either along the integers or along the real numbers, then
+$N^{-1/6}\mathcal R^{\mathrm{at}}_N\to0$ along the integers, contradicting~(b).
+
+\emph{Determinants of spin orbitals.} Let $N$ be an integer. The infimum \eqref{eq:fg-spinorbitals} over determinants
+of $N$ spin orbitals is bounded below by $T_{\mathrm{at}}(\rho_N)$, so~(b) and~(c) follow immediately. On the other
+hand, Proposition~\ref{prop:ff-determinants}(c) bounds \eqref{eq:fg-spinorbitals} above by
+$T_{\mathrm{at}}(\rho_N)+o(N^{1/3})$, which gives~(a) as well.
+\end{proof}
+
+\begin{remark}[Size of the effect]\label{rem:fg-size}
+Let $d=3$ and $a=1$. By \eqref{eq:fg-cvalue}, the $(j,k)=(2,3)$ family contributes to the lower bound for
+$\mathcal R_h(\rho)$ the oscillating term $-0.1353\,h^{5/2}\cos\bigl(\frac{37.004}h-\frac\pi4\bigr)$, where
+$37.004\approx2\pi\alpha_*\sigma$ with $\sigma$ from \eqref{eq:fg-s}. In the atomic units of
+Theorem~\ref{thm:fg-atomic}, this becomes $-0.0182\,N^{1/6}\cos\bigl(16.57\,N^{1/3}-\frac\pi4\bigr)$, compared with
+the second-order term $\frac1{12}N^{1/3}\approx0.0833\,N^{1/3}$.
+
+Heuristically, the circular orbits form a $3$-dimensional subset of the $5$-dimensional Fermi surface $\Sigma$, so by
+the dimension-counting rule of Section~\ref{sec:ff-why} they produce an additional contribution of order $h^3$ with a
+larger numerical prefactor (we do not prove an asymptotic formula containing this term). Its largest Fourier component
+is $0.587\,h^3\sin\bigl(\frac{18.193}h\bigr)$, where $18.193$ is the action of the circular orbits; it arises from the
+upper endpoint $L_{\max}$ of all three sums in Lemma~\ref{lem:fg-threesums}, with coefficient $1.134$ from
+\eqref{eq:fg-osc} and $-0.547$ from the other two sums, so part of it is absorbed into the error term of
+\eqref{eq:fg-Rsum}. Because $0.587\,h^3$ exceeds $0.1353\,h^{5/2}$ whenever $\frac1h<19$---corresponding to fewer than
+about $4\cdot10^4$ particles, or $7\cdot10^4$ electrons in the units of Theorem~\ref{thm:fg-atomic}---a plot of the lower
+bound at moderate $N$ does not isolate the $h^{5/2}$ term on its own.
+\end{remark}

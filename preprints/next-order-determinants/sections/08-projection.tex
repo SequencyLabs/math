@@ -1,0 +1,149 @@
+\section{The projection}\label{sec:ot-projection}
+
+Our goal in this section is to build a rank-$n$ spectral projection $\Pi$ of a slightly perturbed Hamiltonian $H_V=-h^2\Delta-W-hV$ whose density $h^d\diag\Pi$ matches $f$ up to a tiny error on the scale $h$. Throughout, we keep $R\ge r_0+2$ fixed; it will be chosen in Section~\ref{sec:ot-end}.
+
+For $\gamma\in\cG(V)$, let $e_\gamma=r_\gamma/h$ denote the rescaled density error on the scale $h$. By Lemma~\ref{lem:ot-weyl}(i) and \eqref{eq:ot-fk},
+\begin{equation}\label{eq:ot-ebound}
+ \abs{e_\gamma-n_0V}\le C_5\quad\text{on }\TT\qquad\text{for }V\in\cB,\ h\le h_0(R,\cB),
+\end{equation}
+with a constant $C_5$ independent of $R$ and $\cB$. Outside $B_R$, where $V=0$, Lemmas~\ref{lem:ot-weyl}(i) and~\ref{lem:ot-torus}(iv) already make the integral of $\abs{e_\gamma}$ small:
+\begin{equation}\label{eq:ot-tail}
+ \int_{\TT\setminus B_R}\abs{e_\gamma}\dd x\le A\int\dd\omega\int_R^\infty\ind_{\{t\omega\in Q_L\}}M(t\omega)^\beta\,\frac{\dd t}t\le AR^{-a_0\beta}+AM_0^\beta\log\tfrac1h\le\epsilon_1(R)
+\end{equation}
+for $h\le h_0(R,\cB)$, where $\epsilon_1(R)=2AR^{-a_0\beta}$. \emph{Both $C_5$ and $\epsilon_1(R)$ are independent of $\cB$; only $h_0$ depends on $\cB$.}
+
+We fix once and for all, independently of $R$, a smooth bump $\chi_0\in C_c^\infty(B_1)$ with $\chi_0\ge0$ and $\int\chi_0=1$. Take $R$ large enough that $\epsilon_1(R)\le\frac12$, and fix a radius $\mathsf v_R$ satisfying
+\begin{equation}\label{eq:ot-vR}
+ \mathsf v_R\,\min_{B_R}n_0>C_5\abs{B_R}^{1/2}+\norm{\chi_0}.
+\end{equation}
+For small $h$, we have $f=\rho$ on $B_{R+2}$, so $n_0$ is independent of $h$, smooth, and strictly positive there. We call a finite-dimensional real vector space $\cU\subset C_c^\infty(B_R)$ a \emph{test space}, and associate to it the closed ball
+\[
+ \cB_\cU=\{V\in\cU:\ \norm V\le\mathsf v_R\}.
+\]
+
+\emph{Strategy of this section.} We proceed in four steps. First, for any test space $\cU$ and scalar $\mu\in[-1,1]$, a minimax argument produces $V\in\cU$ and $\gamma\in\cG(V)$ such that $e_\gamma-\mu\chi_0$ is orthogonal to $\cU$ (Lemma~\ref{lem:ot-saddle}). Second, the compactness estimate of Lemma~\ref{lem:ot-compact} yields a specific test space $\cU$ for which this orthogonality forces $\norm{e_\gamma-\mu\chi_0}$ to be arbitrarily small on $B_R$ (Lemma~\ref{lem:ot-small}). Third, tuning the parameter $\mu$ adjusts the total trace to $\Tr\gamma=n$ (Lemma~\ref{lem:ot-number}). Finally, rounding a bounded number of fractional occupation numbers inside $\ker H_V$ converts $\gamma$ into a rank-$n$ projection $\Pi$ without disturbing the density (Lemma~\ref{lem:ot-final}).
+
+\begin{lemma}[Saddle points]\label{lem:ot-saddle}
+Let $\cU$ be a test space, $h\le h_0(R,\cU)$, and $\abs\mu\le1$. For $V\in\cB_\cU$ and $0\le\gamma\le1$ on $L^2(\TT)$, define the Lagrangian
+\begin{equation}\label{eq:ot-lagrange}
+\begin{aligned}
+ \cL_\mu(V,\gamma)&=h^d\Tr(-h^2\Delta)\gamma+\int(W+hV)(f-h^d\diag\gamma)\dd x+h^2\mu\int\chi_0V\dd x\\
+ &=h^d\Tr(H_V\gamma)+\int(W+hV)f\dd x+h^2\mu\int\chi_0V\dd x.
+\end{aligned}
+\end{equation}
+There is a number $A_h$ such that on $\cB_\cU\times\cC$, where $\cC=\{0\le\gamma\le1:\ \Tr(1-h^2\Delta)\gamma\le A_h\}$, there exists a saddle point $(V,\gamma)$, meaning that $\cL_\mu(V',\gamma)\le\cL_\mu(V,\gamma)\le\cL_\mu(V,\gamma')$ for all $V'\in\cB_\cU$ and $\gamma'\in\cC$. The saddle points are precisely the pairs $(V,\gamma)$ satisfying
+\begin{equation}\label{eq:ot-solution}
+ V\in\cU,\quad\norm V<\mathsf v_R,\quad\gamma\in\cG(V),\quad\int v\,(e_\gamma-\mu\chi_0)\dd x=0\ \text{ for all }v\in\cU.
+\end{equation}
+They form a product $\mathcal X_\mu\times\mathcal Y_\mu$ of two convex compact sets. If $\mu_i\to\mu$ and $(V_i,\gamma_i)\in\mathcal X_{\mu_i}\times\mathcal Y_{\mu_i}$, then a subsequence converges to a point of $\mathcal X_\mu\times\mathcal Y_\mu$, and the traces $\Tr\gamma_i$ converge along this subsequence.
+\end{lemma}
+
+We refer to any pair $(V,\gamma)$ satisfying \eqref{eq:ot-solution} as a \emph{solution} for $\cU$ and $\mu$.
+
+\begin{proof}
+\emph{Existence.} The set $\cC$ is convex and compact in the trace norm. Indeed, it is closed, and if $\Pi_s$ denotes the spectral projection onto plane waves with $\abs{hp}\le s$, then
+\[
+ \norm{\gamma-\Pi_s\gamma\Pi_s}_1\le2(\Tr\gamma)^{1/2}\bigl(\Tr(1-\Pi_s)\gamma\bigr)^{1/2}\le2A_h(1+s^2)^{-1/2}\qquad(\gamma\in\cC),
+\]
+while the operators $\Pi_s\gamma\Pi_s$ lie in a bounded subset of a finite-dimensional space. Because the potentials are bounded, $\cL_\mu$ is affine and continuous in $V$, and affine and lower semicontinuous in $\gamma$. Since $\cB_\cU$ is also convex and compact, Sion's minimax theorem \cite[Theorem~3.4]{Sion} guarantees a saddle point.
+
+\emph{Characterization \eqref{eq:ot-solution}.} For a fixed $V\in\cB_\cU$, the minimizers of $\cL_\mu(V,\cdot)$ over all $0\le\gamma\le1$ are exactly the elements of $\cG(V)$. At fixed $h$, their ranks are uniformly bounded for $V\in\cB_\cU$ and they satisfy $h^d\Tr(-h^2\Delta)\gamma\le\int(W+hV)h^d\diag\gamma$, so all of them belong to $\cC$ once $A_h$ is chosen sufficiently large.
+
+Now let $(V,\gamma)$ be a saddle point; then $\gamma\in\cG(V)$. As a function of $V'$,
+\[
+ \cL_\mu(V',\gamma)=\text{const}-h^2\int V'(e_\gamma-\mu\chi_0)\dd x,
+\]
+and $V$ maximizes this linear functional over $\cB_\cU$. We claim that $V$ cannot lie on the boundary $\norm V=\mathsf v_R$. Indeed, if $\norm V=\mathsf v_R$, comparing with $V'=0$ would force $\int V(e_\gamma-\mu\chi_0)\dd x\le0$. On the other hand, \eqref{eq:ot-ebound} and \eqref{eq:ot-vR} give
+\[
+ \int V(e_\gamma-\mu\chi_0)\dd x\ge\int n_0V^2\dd x-\bigl(C_5\abs{B_R}^{1/2}+\norm{\chi_0}\bigr)\mathsf v_R>0,
+\]
+a contradiction. Thus $V$ is an interior point of $\cB_\cU$, so the linear functional must vanish identically on $\cU$, giving \eqref{eq:ot-solution}. Conversely, if \eqref{eq:ot-solution} holds, then $\cL_\mu(V',\gamma)$ is independent of $V'\in\cU$ while $\gamma$ minimizes $\cL_\mu(V,\cdot)$, so $(V,\gamma)$ is a saddle point.
+
+\emph{Product structure and stability.} Whenever $(V,\gamma)$ and $(V',\gamma')$ are saddle points, so are $(V,\gamma')$ and $(V',\gamma)$, and the sets of first and second components are convex. The final convergence statement follows directly from the compactness of $\cB_\cU$ and $\cC$, the continuity of $\cL_\mu(V,\gamma)$ in $(V,\mu)$, and its lower semicontinuity in $\gamma$.
+\end{proof}
+
+Next, we use the compactness operator $\Kom$ from Section~\ref{sec:ot-compact} to pick a test space $\cU$ that forces $e_\gamma-\mu\chi_0$ to be small in $L^2(B_R)$. The idea is simple: approximate $\Kom$ by a finite-rank operator $\Kom_0$ with smooth range, and include $\Ran(n_0^{-1}\Kom_0)$ together with $n_0^{-1}\chi_0$ in $\cU$.
+
+\begin{lemma}[Smallness]\label{lem:ot-small}
+For every $\eta>0$, there is a test space $\cU$, depending only on $\rho$, $R$, and $\eta$, such that for $h\le h_0(R,\eta)$ and $\abs\mu\le1$, every solution $(V,\gamma)$ for $\cU$ and $\mu$ satisfies $\norm{e_\gamma-\mu\chi_0}\le\eta$.
+\end{lemma}
+
+\begin{proof}
+\emph{Setting up the compactness operator.} Let $\kappa_*^R$ and $g_*^R=\theta_-*\kappa_*^R$ be auxiliary functions as in Lemma~\ref{lem:ot-agree} associated with the time $t_1(R)$ of Section~\ref{sec:ot-compact}, and let $\lambda_*^R=\abs{\theta_--g_*^R}+\ind_{\{0\}}$. This window depends only on $\rho$ and $R$. (Note that these are distinct from the functions $\kappa_*$, $g_*$, and $\lambda_*$ of Section~\ref{sec:ot-weyl}, which used an $R$-independent time so that the constant $A$ in Lemma~\ref{lem:ot-weyl}(i)--(iii) would be independent of $R$.) Let $\Kom$ and $A_R$ be the compact operator and constant given by Lemma~\ref{lem:ot-compact} for the window $\lambda_*^R$.
+
+\emph{Choosing the test space.} Fix $\epsilon\in(0,1]$. Because $\Kom$ is compact and $C_c^\infty(B_R)$ is dense in $L^2(B_R)$, there is a finite-rank operator $\Kom_0$ such that
+\[
+ \norm{\Kom-\Kom_0}\le\epsilon,\qquad\Kom_0g\in C_c^\infty(B_R)\ \text{ for all }g\in L^2(B_R).
+\]
+Define $\cU$ to be the finite-dimensional space of all functions of the form $n_0^{-1}(\Kom_0g+s\chi_0)$ with $g\in L^2(B_R)$ and $s\in\R$. \emph{With $\cU$ now fixed}, we take $h$ small enough that \eqref{eq:ot-compact} holds for $\cB=\cB_\cU$ and this $\epsilon$.
+
+\emph{Estimating the density error.} By Lemma~\ref{lem:ot-agree}(ii) with $K=H_V$ and $K'=H'$ and $k=h$, together with Proposition~\ref{prop:sc-ground}(i), we have on $B_R$
+\begin{equation}\label{eq:ot-gdensity}
+ h^d\diag{g_*^R(H_V/h)}=L_0(W+hV)^{d/2}+O_\cU(h^2)=f+hn_0V+O_\cU(h^2).
+\end{equation}
+Let $(V,\gamma)$ be a solution, and set $e=e_\gamma-\mu\chi_0$ and $Y=\gamma-g_*^R(H_V/h)$. Then $\abs Y\le\lambda_*^R(H_V/h)$, and \eqref{eq:ot-gdensity} gives
+\begin{equation}\label{eq:ot-error}
+ e=n_0V-\mu\chi_0+h^{d-1}\diag Y+O_\cU(h)\qquad\text{on }B_R.
+\end{equation}
+By \eqref{eq:ot-solution}, $e$ is orthogonal to $\cU$. We exploit this orthogonality three times. Setting $g=e/n_0$ on $B_R$, multiplying \eqref{eq:ot-error} by $g$, and integrating over $B_R$, the first two terms on the right vanish—$\int eV=0$ and $\mu\int e\chi_0/n_0=0$—because both $V$ and $\chi_0/n_0$ belong to $\cU$. We are left with
+\[
+ \int_{B_R}\frac{e^2}{n_0}\dd x=\int g\,h^{d-1}\diag Y\dd x+O_\cU(h)\norm g.
+\]
+Using orthogonality a third time, $\ip g{\Kom_0g}=\int e\,n_0^{-1}\Kom_0g\dd x=0$, so $\ip g{\Kom g}\le\epsilon\norm g^2$. By \eqref{eq:ot-compact}, the first term on the right-hand side is therefore at most $((A_R+1)\epsilon)^{1/2}\norm g$. Since $\norm g\le A_R\norm e$ and $\norm e^2\le A_R\int_{B_R}(e^2/n_0)\dd x$, it follows that
+\[
+ \norm e\le C_R\,\epsilon^{1/2}+O_\cU(h)
+\]
+for a constant $C_R$ independent of both $\epsilon$ and $\cU$. Choosing $\epsilon$ first so that $C_R\epsilon^{1/2}\le\frac12\eta$, and then taking $h$ sufficiently small, gives $\norm e\le\eta$.
+\end{proof}
+
+So far, the total trace $\Tr\gamma$ need not equal $n$. We now adjust it by varying $\mu$, using an intermediate-value argument on the convex sets $\mathcal Y_\mu$.
+
+\begin{lemma}[Number of particles]\label{lem:ot-number}
+Let $0<\eta\le\epsilon_1(R)/(4\abs{B_R}^{1/2})$, and let $\cU$ be the test space from Lemma~\ref{lem:ot-small}. For $h\le h_0(R,\eta)$, there exist $\mu\in[-2\epsilon_1(R),2\epsilon_1(R)]$ and a solution $(V,\gamma)$ for $\cU$ and $\mu$ with $\Tr\gamma=n$.
+\end{lemma}
+
+\begin{proof}
+For every $\abs\mu\le1$ and every solution $(V,\gamma)$, Lemma~\ref{lem:ot-small} gives
+\[
+ \Bigabs{\int_{B_R}(e_\gamma-\mu\chi_0)\dd x}\le\abs{B_R}^{1/2}\eta\le\tfrac14\epsilon_1(R).
+\]
+Combining this with the tail bound \eqref{eq:ot-tail} and $\int\chi_0=1$ yields $\bigabs{\int_\TT e_\gamma\dd x-\mu}\le\frac14\epsilon_1(R)+\epsilon_1(R)<2\epsilon_1(R)$. In particular, $\int_\TT e_\gamma\dd x>0$ for every solution with $\mu=2\epsilon_1(R)$, and $\int_\TT e_\gamma\dd x<0$ for every solution with $\mu=-2\epsilon_1(R)$.
+
+For each $\mu$, the set $I_\mu=\{\int_\TT e_\gamma\dd x:\ \gamma\in\mathcal Y_\mu\}$ is a nonempty interval because $\mathcal Y_\mu$ is convex. By the compactness statement at the end of Lemma~\ref{lem:ot-saddle}, both sets
+\[
+\begin{gathered}
+ \{\mu\in[-2\epsilon_1(R),2\epsilon_1(R)]:\ I_\mu\cap[0,\infty)\ne\emptyset\},\\
+ \{\mu\in[-2\epsilon_1(R),2\epsilon_1(R)]:\ I_\mu\cap(-\infty,0]\ne\emptyset\}
+\end{gathered}
+\]
+are closed. Both are nonempty and their union is the connected interval $[-2\epsilon_1(R),2\epsilon_1(R)]$, so they must share a point $\mu$. For this $\mu$, we have $0\in I_\mu$. Finally, $\int_\TT e_\gamma\dd x=0$ means $h^d\Tr\gamma=\int_\TT f=\int\rho$, which is precisely $\Tr\gamma=n$.
+\end{proof}
+
+Notice that the Fermi level remains fixed at $0$ throughout: a global shift of the Fermi level would distort the density far out where $W$ is tiny, whereas the localized bump $\mu\chi_0$ adjusts the particle number entirely inside the bulk.
+
+Finally, we convert the mixed state $\gamma$ into an orthogonal projection $\Pi$ of rank $n$. The key point is that only the occupation numbers inside $\ker H_V$ can be fractional, and by Carath\'eodory's principle we can reduce the number of fractional occupation numbers to at most $1+\dim\cU$—independent of $h$—before rounding them to $0$ and $1$.
+
+\begin{lemma}[The projection]\label{lem:ot-final}
+For every $\eta>0$, there exist a test space $\cU$ and a threshold $h_0(R,\eta)$ such that for all $h\le h_0(R,\eta)$, there are $V\in\cB_\cU$, $\mu$ with $\abs\mu\le2\epsilon_1(R)$, and a projection $\Pi\in\cG(V)$ onto the span of $n$ eigenfunctions of $H_V$ satisfying
+\[
+ \norm{e_\Pi-\mu\chi_0}\le\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $\frac12\eta\le\epsilon_1(R)/(4\abs{B_R}^{1/2})$. Let $\cU$ be the test space provided by Lemma~\ref{lem:ot-small} for $\frac12\eta$, and let $\mu$, $V$, and $\gamma$ be given by Lemma~\ref{lem:ot-number}. Since $\gamma\in\cG(V)$, it equals $1$ on the negative eigenspaces of $H_V$ and $0$ on the positive ones. Choose an orthonormal basis $(\varphi_i)$ of $\ker H_V$ consisting of eigenvectors of $\gamma$, with eigenvalues $\theta_i\in[0,1]$. Consider all tuples of occupation numbers $\theta_i'\in[0,1]$ satisfying the $1+\dim\cU$ linear constraints
+\begin{equation}\label{eq:ot-moments}
+ \sum_i\theta_i'=\sum_i\theta_i,\qquad\sum_i\theta_i'\int v\abs{\varphi_i}^2\dd x=\sum_i\theta_i\int v\abs{\varphi_i}^2\dd x\quad\text{for all }v\in\cU.
+\end{equation}
+Replacing $\theta_i$ by $\theta_i'$ produces an operator $\gamma'\in\cG(V)$ with $\Tr\gamma'=n$ such that $(V,\gamma')$ is still a solution for $\cU$ and $\mu$; hence $\norm{e_{\gamma'}-\mu\chi_0}\le\frac12\eta$ by Lemma~\ref{lem:ot-small}.
+
+Pick such a tuple $(\theta_i')$ minimizing the number of strictly fractional entries $\theta_i'\in(0,1)$. This number is at most $1+\dim\cU$: if there were more, we could find a nonzero vector supported on those entries that lies in the kernel of the $1+\dim\cU$ linear forms in \eqref{eq:ot-moments}, and move $(\theta_i')$ along it until at least one additional entry hits $0$ or $1$. \emph{In particular, the number of fractional occupation numbers is bounded independently of $h$.} Because $n$ is an integer, the sum of these fractional entries is an integer, so we may replace them by zeros and ones with the same sum to obtain a rank-$n$ projection $\Pi\in\cG(V)$.
+
+Let $\Pi_1$ be the projection onto the span of the eigenvectors $\varphi_i$ with $\theta_i'\in(0,1)$. Then $\abs{e_\Pi-e_{\gamma'}}\le h^{d-1}\diag{\Pi_1}$ and $\Pi_1\le\ind_{\{0\}}(H_V/h)$. Applying Lemma~\ref{lem:ot-weyl}(iv) to the window $\ind_{\{0\}}$ gives
+\[
+ \norm{e_\Pi-e_{\gamma'}}^2\le A_R\,h^{d-1}\int\diag{\Pi_1}\dd x\le A_R\,h^{d-1}(1+\dim\cU)\longrightarrow0\qquad(h\to0),
+\]
+which yields $\norm{e_\Pi-\mu\chi_0}\le\eta$ for small $h$.
+\end{proof}
+
+To keep track of the dependencies, the parameters are chosen in the following order: first $\chi_0$, then $R$, then $\mathsf v_R$, $\lambda_*^R$, $\Kom$, and $A_R$, then $\eta$ and $\epsilon$, then $\cU$, and finally $h$.

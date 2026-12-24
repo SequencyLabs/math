@@ -1,0 +1,144 @@
+\section{Introduction}\label{sec:fx-intro}
+
+\subsection{The question}
+This text supplements \cite{FourthOrder}, which we call \emph{the main paper}, and also draws on several results from \cite{ClosedOrbits} on the second-order gradient correction. Whenever we cite a numbered statement from either companion paper, we specify which one is meant.
+
+We consider smooth, strictly positive periodic densities $\rho$ in dimension $d\in\{2,3\}$. In \cite{ClosedOrbits}, we determined the lowest kinetic energy of non-interacting fermions with a slowly varying density up to the order immediately following the Thomas--Fermi term. Here, as in the main paper, we ask what happens at the next order. In the notation of Section~\ref{sec:fx-notation}, the formal gradient expansion predicts
+\begin{equation}\label{eq:fx-formal}
+ T_h(\rho)=B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)+o(h^4)\qquad(h\to0),
+\end{equation}
+where $T_4(\rho)$ is the explicit fourth-order functional \eqref{eq:fx-T4} of Hodges \cite{Hodges} for $d=3$, and $T_4=0$ for $d=2$, since every term of the formal expansion beyond Thomas--Fermi vanishes in two dimensions \cite{Salasnich}. For $d=3$, whether \eqref{eq:fx-formal} holds for a fixed nonconstant density was also raised publicly in \cite{Issue}. For densities of the form $\rho_0+h^\theta\sigma$ with a constant $\rho_0>0$ and $0<\theta<\frac12$ in $d=3$, Csirik \cite[Theorem~1.1]{Csirik} proved \eqref{eq:fx-formal} with an $O(h^6)$ remainder; however, the spatial variation of such densities vanishes as $h\to0$. Here $\rho$ is held fixed.
+
+When $\rho$ depends on only one coordinate, \eqref{eq:fx-formal} is indeed true \cite[Theorem~\pref{thm:fe}]{FourthOrder}. Our main theme is that \eqref{eq:fx-formal} fails for broad classes of genuinely multidimensional densities, including many for which the second-order term is exact. The underlying obstruction is the same one identified in the main paper: closed classical orbits on the Fermi surface. Section~\ref{sec:fx-division} explains how the fourth-order results are divided between the main paper and this supplement.
+
+\subsection{Setting and notation}\label{sec:fx-notation}
+We work in the periodic setting of \cite[Section~\pref{sec:setting}]{ClosedOrbits}. Fix $d\in\{2,3\}$ and a period $\Lambda>0$, and let $\rho>0$ be a smooth $\Lambda\Z^d$-periodic function on $\R^d$. Throughout, all integrals over $x$ are taken over one fundamental cell $\R^d/\Lambda\Z^d$. For operators on $L^2(\R^d)$ that commute with translations by $\Lambda\Z^d$, we let $\Tr$ denote the trace per cell and write $\diag X(x)=X(x,x)$ for the diagonal (density) of $X$. The periodic kinetic energy functional is
+\[
+ T(\rho)=\inf\bigl\{\Tr(-\Delta)\gamma:\ 0\le\gamma\le1,\ \gamma\text{ commutes with translations by }\Lambda\Z^d,\ \diag\gamma=\rho\bigr\}.
+\]
+We write the Thomas--Fermi and Weizs\"acker gradient functionals as
+\[
+ B(\rho)=\cTF\int\rho^{1+2/d}\dd x,\qquad P(\rho)=\int\abs{\nabla\sqrt\rho}^2\dd x,\qquad\bd=\frac{d-2}{3d},
+\]
+so that $\bd=0$ for $d=2$ and $\bd=\frac19$ for $d=3$. Here $\cTF=\frac{d}{d+2}(2\pi)^2\abs{B_1}^{-2/d}$, where $\abs{B_1}$ is the volume of the unit ball in $\R^d$. For $h>0$, we set
+\[
+ T_h(\rho)=h^{d+2}\,T(h^{-d}\rho)=\inf\bigl\{h^d\Tr(-h^2\Delta)\gamma:\ 0\le\gamma\le1,\ \gamma\text{ as above},\ h^d\diag\gamma=\rho\bigr\}.
+\]
+Equivalently, setting $N=h^{-d}$ and $\rho_N(x)=\rho(N^{-1/d}x)$ gives a density whose fundamental cell has side length $N^{1/d}\Lambda$ and contains $N\int\rho$ particles. Measuring energies per cell of $\rho_N$, we have $T(\rho_N)=N\,T_h(\rho)$, so an $h^k$ term in $T_h(\rho)$ corresponds to an $N^{1-k/d}$ term in $T(\rho_N)$. The parameters $h$ and $N$ range over all positive real numbers; Lemma~\ref{lem:fx-integer} addresses the restriction to integer particle numbers per cell.
+
+Next, set $L_0=(2\pi)^{-d}\abs{B_1}$ (so $L_0=\frac1{4\pi}$ for $d=2$ and $L_0=\frac1{6\pi^2}$ for $d=3$) and define the semiclassical potential
+\[
+ W=(\rho/L_0)^{2/d},\qquad\text{so that}\qquad\rho=L_0W^{d/2},\qquad B(\rho)=\frac d{d+2}\int W\rho\dd x.
+\]
+The associated classical Hamiltonian on $\R^{2d}$ is $H(x,p)=\abs p^2-W(x)$, with Hamilton equations $\dot x=2p$ and $\dot p=\nabla W(x)$. We also write $H$ for the semiclassical Schr\"odinger operator $-h^2\Delta-W$. The Fermi surface is the zero-energy shell $\Sigma=\{H=0\}$. \emph{We call an orbit on $\Sigma$ closed only if it closes in $\R^{2d}$}, not merely modulo the lattice $\Lambda\Z^d$. Its classical action is $\act=\int p\cdot\dif x>0$. When we say that the closed orbits have measure~$0$, we refer to the set of all points of $\Sigma$ lying on closed orbits with respect to the Liouville measure $\delta(H)\dd x\dd p$ on $\Sigma$.
+
+We say that \emph{the second-order term is correct} if
+\begin{equation}\label{eq:fx-second}
+ T_h(\rho)=B(\rho)+h^2\bd P(\rho)+o(h^2)\qquad(h\to0);
+\end{equation}
+in \cite{ClosedOrbits,Determinants}, this property is called ``the expected term holds.'' By \cite{ClosedOrbits}, the expansion \eqref{eq:fx-second} holds for every nonconstant $\rho$ whose closed orbits have measure~$0$ \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits}---in particular, for every nonconstant real-analytic $\rho$ \cite[Corollary~\pref{cor:atoms}(c)]{ClosedOrbits}, and for every $\rho$ in a dense $G_\delta$ subset of the space of smooth positive $\Lambda\Z^d$-periodic functions \cite[Corollary~\pref{cor:generic}]{ClosedOrbits}. On the other hand, \eqref{eq:fx-second} can fail for certain smooth densities. Of course, a statement about the fourth-order term has genuine content only when \eqref{eq:fx-second} holds.
+
+\subsection{Main results}\label{sec:fx-results}
+
+Our results fall into five groups.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt]
+\item \emph{One closed orbit is enough} (Theorem~\ref{thm:fx-c1}). Let $d=2$, or let $d=3$ with $\rho$ depending only on $(x_1,x_2)$. If $\Sigma$ contains a single closed orbit, then the remainder after the two-term expansion of $T_h(\rho)$ is not $o(h^{2+d/2})$. In particular, no expansion with a fourth-order term $c\,h^4$ can hold for any $c\in\R$. No nondegeneracy or isolation assumption is placed on the closed orbit.
+\item \emph{Explicit real-analytic examples} (Theorem~\ref{thm:fx-c2} and Corollary~\ref{cor:fx-c2-cos}). For the explicit densities $\rho(x)=\exp(\alpha(\cos x_1+\cos x_2))$ with $\alpha\ge1.1$ in $d=2$ and $\alpha\ge1.65$ in $d=3$, the second-order term is correct, yet no fourth-order coefficient is. (Both dimensions reduce to the same planar geodesic problem; see Remark~\ref{rem:fx-c2}(b).)
+\item \emph{Densities of three variables} (Theorem~\ref{thm:fx-c3}). For $d=3$, there is a nonempty open set of densities of all three variables for which \eqref{eq:fx-formal} fails with Hodges' functional $T_4(\rho)$. On a dense $G_\delta$ subset of this open set, the second-order term is correct. By (5), every coefficient smaller than $T_4(\rho)$ fails as well, though that holds for every density.
+\item \emph{Separable sums in two dimensions} (Theorem~\ref{thm:fx-c4}). If $d=2$ and $\rho(x)=\rho_1(x_1)+\rho_2(x_2)$, then $T_h(\rho)=B(\rho)+O(h^M)$ for every $M$. Here $\Sigma$ contains no closed orbits at all.
+\item \emph{A general lower bound in the mean} (Corollary~\ref{cor:fx-mean}). For every smooth, strictly positive periodic density, averaging $T_h(\rho)$ over $1/h$ with suitable weights yields at least the formal expansion through fourth order, up to an error of $O(h^5)$ for $d=3$ and $O(h^M)$ for every $M$ for $d=2$. In particular, no fourth-order coefficient smaller than the formal one can hold: none below $T_4(\rho)$ for $d=3$, and no negative coefficient for $d=2$. This requires no dynamical assumption on $\Sigma$.
+\end{enumerate}
+
+Table~\ref{tab:fx} summarizes these results. Outside of the main paper, we are not aware of comparable results on $T(\rho)$ for a fixed nonconstant density in dimension $d\ge2$. In dimension one, Carvalho Corso and Garrigue \cite{CCG} obtained an exact energy formula on the circle for a family of smooth nonconstant densities and every particle number. The existence of closed orbits in (2) is a special case of classical theorems on closed geodesics, which we cite in Section~\ref{sec:fx-c2}.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Summary of the fourth-order results in this supplement. Here ``generic'' means on a dense $G_\delta$ subset of an open set of such densities; see Theorem~\ref{thm:fx-c3}.}\label{tab:fx}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+Density & Second-order term & Fourth order\\
+\midrule
+every $\rho$, with or without closed orbits & correct or wrong & every coefficient smaller than the formal one is wrong ($0$ for $d=2$ and $T_4(\rho)$ for $d=3$)\\
+Dimension $2$, with a closed orbit on $\Sigma$ & correct if $\rho$ is real analytic, or if closed orbits have measure~$0$ & every coefficient is wrong; the two-term error is not $o(h^3)$ in $T_h(\rho)$ and not $o(N^{-1/2})$ in $T(\rho_N)$\\
+Dimension $3$ with $\rho=\rho(x_1,x_2)$ and a closed orbit on $\Sigma$ & correct & every coefficient is wrong; the two-term error is not $o(h^{7/2})$ in $T_h(\rho)$ and not $o(N^{-1/6})$ in $T(\rho_N)$\\
+Dimension $3$, all shortest closed orbits equivalent and nondegenerate & correct for generic $\rho$ & Hodges' coefficient $T_4(\rho)$ is wrong too\\
+Dimension $2$ with $\rho=\rho_1(x_1)+\rho_2(x_2)$ & correct & correct; $T_h(\rho)=B(\rho)+O(h^M)$ for every $M$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof outline}\label{sec:fx-outline}
+
+To see why a single closed orbit on $\Sigma$ already destroys every fourth-order coefficient in $d=2$ and for two-variable densities in $d=3$---even without any nondegeneracy assumption---and how the rest of the supplement fits together, it helps to trace the main mechanism step by step.
+
+\paragraph{Duality and the two-variable lift.}
+Set $\lambda=1/h$, so that $T(\lambda^d\rho)=\lambda^{d+2}T_h(\rho)$. For any smooth periodic test potential $U$, Legendre duality (Lemma~\ref{lem:fx-dual}) gives the lower bound
+\[
+ T(\lambda^d\rho)\ge\lambda^d\int(\lambda^2W+U)\rho\dd x-R_U(\lambda),\qquad R_U(\lambda)=\Tr(-\Delta-\lambda^2W-U)_-.
+\]
+At first sight, $R_U(\lambda)$ is awkward because $\lambda^2$ multiplies the nonconstant function $W$, so the eigenvalues of $-\Delta-\lambda^2W-U$ depend nonlinearly on $\lambda$. The trick of Section~\ref{sec:fx-lift} is to introduce two auxiliary flat coordinates $z\in\R^2$, write $X=(x,z)\in\R^n$ with $n=d+2$, and set $\mathsf P_U=W^{-1/2}(-\Delta_x-\Delta_z-U)W^{-1/2}$. Integrating out the two Fourier variables dual to $z$ turns $R_U(\lambda)$ into $4\pi$ times the eigenvalue counting function $\mathsf N_U(\lambda)=\Tr\ind(\mathsf P_U<\lambda^2)$ of a \emph{single} operator (Lemma~\ref{lem:fx-lift}). Better yet, conjugating by $W^{-n/4}$ makes $\mathsf P_U$ unitarily equivalent to $-\Delta_g-E$ for the conformally flat metric $g=W(x)\abs{\dif X}^2$ on $\R^n$. In this metric, classical orbits on $\Sigma$ correspond directly to geodesics of $W\abs{\dif x}^2$, with classical action $\act$ equal to geodesic length (Lemma~\ref{lem:fx-geodesics}).
+
+\paragraph{Heat invariants, mean bounds, and the Fourier criterion.}
+Subtracting the Weyl polynomial $p_U(\lambda)$ from $R_U(\lambda)$ leaves a remainder $k_U(\lambda)=R_U(\lambda)-p_U(\lambda)$. Using Hadamard's short-time wave parametrix and the first three heat invariants of $-\Delta_g-E$, Proposition~\ref{prop:fx-mean} shows that $k_U$ oscillates around $0$ in the mean over $\lambda$. Computing the heat coefficients explicitly (Lemma~\ref{lem:fx-coeff}) recovers $B(\rho)$ and $\bd P(\rho)$ for every $U$, and for $d=3$ a special choice $U=U_*$ makes the third coefficient equal to $-T_4(\rho)$ (while for $d=2$ and $U=0$, the fourth-order heat invariant $\vartheta_2$ vanishes identically).
+
+With this identity in hand, two consequences follow immediately:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Averaging the duality bound against a nonnegative Schwartz weight immediately gives the general lower bound in the mean (Corollary~\ref{cor:fx-mean}), ruling out any fourth-order coefficient below the formal one for every density.
+\item Suppose instead that $T_h(\rho)$ satisfies an upper bound $B(\rho)+h^2\bd P(\rho)+o(h^\kappa)$ for some $\kappa\in(2,4)$. Then duality forces $k_0(\lambda)\ge-o(\lambda^{d+2-\kappa})$. Because $k_0$ has mean~$0$, a one-sided lower bound controls $\abs{k_0}$ itself in the mean (Lemma~\ref{lem:fx-one-sided}), forcing every smoothed Fourier coefficient $I_\lambda=\int_0^\infty\Phi(\ell-\lambda)k_0(\ell)\dd\ell$ at frequency $\act>0$ to be $o(\lambda^{d+2-\kappa})$ (Proposition~\ref{prop:fx-criterion}).
+\end{itemize}
+In short, to prove Theorem~\ref{thm:fx-c1} with $\kappa=2+d/2<4$, it suffices to find a single frequency $\act>0$ where $I_\lambda\ne o(\lambda^{d/2})$.
+
+\paragraph{Why one closed orbit is enough.}
+In a standard long-time wave trace formula, distinct or degenerate closed orbits of the same length can carry different Maslov phases and cancel. To avoid both long-time parametrices and phase cancellation, we choose $\act$ to be the \emph{shortest} action of a closed orbit on $\Sigma$ and split the time $\act$ into $N$ short steps of length $s_0=\act/N$ below the injectivity radius. Multiplying $N$ copies of the short-time Hadamard parametrix expresses $I_\lambda$ as an oscillatory integral over closed $N$-gons $X=(X_1,\dots,X_N)$ with phase $-\lambda L(X)$, where $L$ is the polygon length and the leading amplitude $a_0$ is \emph{nonnegative} and strictly positive near equidistant polygons (Lemma~\ref{lem:fx-trace}).
+
+The key geometric fact in the plane (Lemma~\ref{lem:fx-c1-shortest}) is that every shortest closed geodesic $\gamma$ of $(\R^2,W\abs{\dif x'}^2)$ is automatically a simple closed curve that minimizes length among all loops in its closed exterior winding around its interior. Thanks to this minimality, the second variation $I(f)$ of length along $\gamma$ is nonnegative, with a strictly positive first eigenfunction $f_0>0$. When we pass to $N$-gons near $\gamma$ and hold the first vertex $x'_1$ fixed as a parameter, the condition $f(s_1^0)=0$ kills the zero mode $f_0$, so the Hessian $\partial_u^2 L$ in the remaining transverse variables $u$ is strictly positive definite (Morse index $m_-=0$) at \emph{every} shortest closed polygon---even if $\gamma$ itself is degenerate!
+
+Integrating out only $u$ by stationary phase (leaving the basepoint and arc-length variables $Y$ as parameters) therefore gives every critical polygon the exact same phase factor and a nonnegative reduced amplitude $b_k(Y)\ge0$, strictly positive near an equidistant polygon on $\gamma$. Because all terms are nonnegative, averaging the reduced oscillatory integral against a nonnegative test function $\Theta$ localized around $l_k(Y)=\act$ prevents any cancellation among degenerate or distinct shortest geodesics and forces $I_\lambda\ne o(\lambda^{d/2})$. Since $2+d/2<4$, no fourth-order coefficient can survive.
+
+\paragraph{How the rest of the supplement fits together.}
+With the tools of Section~\ref{sec:fx-tools} and the planar mechanism of Section~\ref{sec:fx-c1} established, the remaining sections round out the picture:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Explicit examples (Section~\ref{sec:fx-c2}).} Whenever $r^d\rho(x_0+r\omega)$ decreases radially across a circle $\abs{x'-x_0}=r_0$, the exterior of that disc is locally convex for $W\abs{\dif x'}^2$, so minimizing length among loops winding around the hole yields a closed geodesic (Lemma~\ref{lem:fx-hole}). This produces an open set of densities, including the explicit real-analytic cosine densities of Corollary~\ref{cor:fx-c2-cos}.
+\item \emph{Three-variable densities (Section~\ref{sec:fx-c3}).} In $\R^3$, a shortest closed geodesic need not be a local minimum of length, so the positivity trick of Section~\ref{sec:fx-c1} no longer prevents cancellation. Instead, Birkhoff's min--max argument (Appendix~\ref{sec:fx-birkhoff}) produces a shortest closed orbit on an open set $\mathcal O$, and restricting to the open dense subset $\mathcal G\subset\mathcal O$ where all shortest closed orbits are equivalent and nondegenerate restores a non-canceling stationary-phase leading term for $k_{U_*}$, refuting Hodges' coefficient $T_4(\rho)$ directly.
+\item \emph{Separable two-dimensional sums (Section~\ref{sec:fx-c4}).} Finally, for $\rho(x)=\rho_1(x_1)+\rho_2(x_2)$ in $d=2$, the operator $H=H_1+H_2$ separates into commuting one-dimensional operators. Whenever $E_1+E_2$ is near~$0$, at least one of $E_1$ and $E_2$ lies strictly above its potential barrier, so its one-dimensional spectral measure has no turning points and admits a smooth $h^2$-expansion up to $O(h^\infty)$. As a result, the density of $\ind(H<0)$ has a complete $h^2$-expansion whose terms beyond Thomas--Fermi all vanish in two dimensions.
+\end{itemize}
+
+\subsection{Division of results with the main paper}\label{sec:fx-division}
+\emph{The main paper} \cite{FourthOrder} proves three theorems on the fourth-order term for special densities, all formally verified in Lean:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Radial Gaussian densities} \cite[Theorem~\pref{thm:fg-main}]{FourthOrder}. For $\rho(x)=\ee^{-a\abs x^2}$ on $\R^d$ with $d\ge2$ and $a>0$, the second-order term is correct, the remainder after it is not $o(h^{5/2})$, and no fourth-order coefficient holds.
+\item \emph{Parallel rods and discs} \cite[Theorem~\pref{thm:fr-rods}]{FourthOrder}. For one explicit smooth periodic density in each of $d=2$ and $d=3$ (up to a constant factor)---a crystal of parallel rods depending on $(x_1,x_2)$ in $d=3$, and an array of discs in $d=2$---the remainder after the second-order term is not $o(h^{7/2})$ in $d=3$ (where the second-order term is correct) and not $o(h^3)$ in $d=2$ (where the second-order term is open), so no fourth-order coefficient holds.
+\item \emph{Densities of one variable} \cite[Theorem~\pref{thm:fe}]{FourthOrder}. For every $d\ge2$ and every smooth positive periodic function of one coordinate, \eqref{eq:fx-formal} holds with an $O(h^5)$ remainder. In particular, Hodges' coefficient is exact for $d=3$ (and an analogous functional holds for $d\ge4$).
+\end{itemize}
+
+\emph{This supplement} proves results (1)--(5) for broad classes of densities. No proof here relies on the three theorems of the main paper, nor do their proofs rely on this supplement. The two sets of results complement each other as follows:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The lower bounds for rods and discs in the main paper are special cases of (1) with the same powers of $h$, proved there by exploiting the explicit geometry of circular orbits (which are nondegenerate and equivalent under symmetry). Here, (1) requires only a single closed orbit of any kind, and the real-analytic densities of (2) ensure that the second-order term holds for $d=2$ as well.
+\item Since this supplement works exclusively in the periodic setting, it does not cover the whole-space radial Gaussian theorem.
+\item In $d=2$, a one-variable density is a sum as in (4) with $\rho_2$ constant, so (4) strengthens the main paper's one-variable theorem in $d=2$ from $O(h^5)$ to $O(h^M)$ for every $M$. For $d=3$, the one-variable theorem appears only in the main paper.
+\item The one-variable theorem shows that the lower bound (5) is sharp across all densities: for one-variable densities, the smallest coefficient allowed by (5) is actually attained.
+\item Results (3) and (5) have no counterpart in the main paper.
+\end{itemize}
+
+\subsection{Limitations and open questions}\label{sec:fx-notproved}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item In (3), we do not rule out an expansion with a constant strictly larger than $T_4(\rho)$, so for three-variable densities in $d=3$ we do not prove that no fourth-order term exists.
+\item For $d=3$, this supplement does not prove that Hodges' coefficient holds for any nonconstant density. That is established for one-variable densities in \cite[Theorem~\pref{thm:fe}]{FourthOrder}, while fixed densities depending on two or three variables remain open. (As an independent numerical check of the one-variable theorem, we computed $T_h(\rho)$ for three one-variable densities at $h=0.3$; the ratio $(T_h(\rho)-B(\rho)-\frac19h^2P(\rho))/(h^4T_4(\rho))$ was $1.0010$, $1.0062$, and $1.0012$. The scripts for this check and for Remark~\ref{rem:fx-c2}(c) are stored in the folder \path{numerics} alongside the source of this text.)
+\item Results (1)--(3) give lower bounds on limits superior as $h\to0$ through real numbers. By Lemma~\ref{lem:fx-integer}, these remain valid when restricted to values of $h$ for which the particle number per cell is an integer, though the proofs identify neither an explicit sequence of $h$ nor a quantitative lower bound on the amplitude. The same integer-particle restriction applies to (5) for $d=3$, whereas for $d=2$ Lemma~\ref{lem:fx-integer} does not apply and we make no such claim.
+\item Outside of (4), we obtain no upper bound on $T_h(\rho)$ beyond second order, and we do not determine the true next term.
+\item For $d=2$, we do not claim that the second-order term is correct for every smooth density possessing a closed orbit.
+\item We treat only periodic densities here; see the main paper for whole-space radial Gaussians.
+\item Remarks contain commentary and immediate consequences and are not used in any proof.
+\end{itemize}
+
+\subsection{Dependencies and cited facts}\label{sec:fx-status}
+Unlike the three theorems of the main paper, which are formally verified in the companion Lean project \cite{LeanProof}, the general results of this supplement are proved on paper only.
+
+\paragraph{Logical dependencies.}
+Section~\ref{sec:fx-tools} develops the shared machinery for Sections~\ref{sec:fx-c1} and~\ref{sec:fx-c3} and proves result~(5) (Corollary~\ref{cor:fx-mean}) without invoking either companion paper. The existence of closed orbits in Section~\ref{sec:fx-c2} uses only Lemmas~\ref{lem:fx-geodesics}(a) and~\ref{lem:fx-hole}. Section~\ref{sec:fx-c3} uses Section~\ref{sec:fx-tools}, Lemma~\ref{lem:fx-convex}, inequality \eqref{eq:fx-sin} from Section~\ref{sec:fx-c2}, and Appendix~\ref{sec:fx-birkhoff}, and does not depend on Section~\ref{sec:fx-c1}. Section~\ref{sec:fx-c4} is self-contained apart from Lemma~\ref{lem:fx-dual} and the Weyl-calculus results cited from \cite{ClosedOrbits}.
+
+\paragraph{Cited facts.}
+From the general literature we invoke Hadamard's short-time wave parametrix, the first three heat invariants, stationary phase with parameters (collected as (F1)--(F3) in Section~\ref{sec:fx-tools}), the curvature formulas for a conformally flat metric, and Bernard's theorem on generic potentials (used only in Section~\ref{sec:fx-c3-b}). From \cite{ClosedOrbits} we use Corollaries~\pref{cor:bounds}, \pref{cor:atoms}(c), and~\pref{cor:generic} solely to certify that the second-order term holds (all three are Lean-verified), and in Section~\ref{sec:fx-c4} we also use Lemma~\pref{lem:short}, Proposition~\pref{prop:sc-smooth}, and facts (N2)--(N3) of \cite{ClosedOrbits}. The main paper is not used in any proof.

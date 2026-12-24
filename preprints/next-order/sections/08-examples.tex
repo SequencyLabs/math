@@ -19,10 +19,10 @@ Combine \eqref{eq:quotient} with the bounds \eqref{eq:mbounds} on $m_h(\rho)$ an
 \end{proof}
 
 \begin{remark}
-The endpoints of the larger interval in Corollary~\ref{cor:bounds} are $\frac{d^2-3d+1}{3d^2}$ and $\frac13-\frac2{3d^2}$. Thus, for each fixed $\rho$ as above, we have $T(\rho_N)\le B(\rho_N)+\frac13P(\rho_N)$ for all sufficiently large $N$, and for $d\ge3$ we also have $T(\rho_N)>B(\rho_N)$ for all sufficiently large $N$. This is consistent with two conjectures for general densities: the upper bound $T\le B+P$ proposed by March and Young (see \cite[(13)]{GN} and \cite{LLS20}), and the Lieb--Thirring conjecture $T\ge B$ for $d\ge3$ (see \cite{FrankLT}; a proof for all sufficiently large $d$ was announced in \cite{Peteranderl}). Because the threshold on $N$ depends on $\rho$, nothing follows directly for these conjectures.
+The endpoints of the larger interval in Corollary~\ref{cor:bounds} are $\frac{d^2-3d+1}{3d^2}$ and $\frac13-\frac2{3d^2}$. Thus, for each fixed $\rho$ as above, we have $T(\rho_N)\le B(\rho_N)+\frac13P(\rho_N)$ for all sufficiently large $N$, and for $d\ge3$ we also have $T(\rho_N)>B(\rho_N)$ for all sufficiently large $N$. This is consistent with two conjectures for general densities: the upper bound $T\le B+P$ proposed by March and Young \cite{MarchYoung} (see \cite[(13)]{GN} and \cite{LLS20}), and the Lieb--Thirring conjecture $T\ge B$ for $d\ge3$ (see \cite{FrankLT}; a proof for all sufficiently large $d$ was announced in \cite{Peteranderl}). Because the threshold on $N$ depends on $\rho$, nothing follows directly for these conjectures. A threshold on $N$ is indeed necessary for the bound with $\frac13P$: for a single particle one has $T=P$, and there exist densities with $B<\frac23P$.
 \end{remark}
 
-When all closed orbits share the same action and Maslov index, they oscillate in lockstep as $h\to0$. In that case, the phase $\ph$ is constant on $\cZ$, and the full interval in Corollary~\ref{cor:bounds} is attained.
+When all closed orbits share the same action and Maslov index, they oscillate in lockstep as $h\to0$. In that case, the phase $\ph$ is constant on $\cZ$, and every point of the smaller interval in Corollary~\ref{cor:bounds} is a limit point.
 
 \begin{corollary}\label{cor:onephase}
 Suppose that $\sigma(\cZ)>0$ and that the functions $\act$ and $\mas$ are constant $\sigma$-almost everywhere on $\cZ$. Then the set of limit points of $\Exc(\rho_N)/P(\rho_N)$ as $N\to\infty$ is precisely the interval
@@ -37,7 +37,7 @@ By assumption, the phase $\ph=-\frac{\act}{2\pi h}+\frac{\mas}2$ is constant on 
 \item When $\ph\equiv0\pmod1$, we have $J_h(0)=\frac12\cA(\rho)\mathsf B_2(0)=\frac1{12}\cA(\rho)$, which already matches the upper bound in \eqref{eq:mbounds} and therefore equals $m_h(\rho)$.
 \item When $\ph\equiv\frac12\pmod1$, we have $\mathsf B_1(\ph)=0$, so the derivative of $J_h$ at $V=0$ vanishes. Because $J_h$ is concave, its maximum is attained at $V=0$, giving $m_h(\rho)=J_h(0)=\frac12\cA(\rho)\mathsf B_2(\frac12)=-\frac1{24}\cA(\rho)$.
 \end{itemize}
-Thus both endpoints of the interval are limit points of $\Exc(\rho_N)/P(\rho_N)$. On the other hand, the function $N\mapsto T(N\rho)$ is convex and finite, hence continuous. Using \eqref{eq:scaling} and the intermediate value theorem, we see that every number between the two endpoints is also a limit point. By Corollary~\ref{cor:bounds}, there are no others.
+Thus both endpoints of the interval are limit points of $\Exc(\rho_N)/P(\rho_N)$. In addition, the function $N\mapsto T(N\rho)$ is convex and finite, hence continuous. Using \eqref{eq:scaling} and the intermediate value theorem, we see that every number between the two endpoints is also a limit point. By Corollary~\ref{cor:bounds}, there are no others.
 \end{proof}
 
 \begin{remark}[Atomic units]\label{rem:atomic}
@@ -121,7 +121,7 @@ For a uniformly random $2$-plane in $\R^{d+1}$, the variable $\ell_0^2$ has dens
  \cA(\rho_\infty)=\frac{4}{(d-1)!}\cdot\frac{d-1}{d+2}\qquad\text{and}\qquad\frac{\cA(\rho_\infty)}{12P(\rho_\infty)}=\frac{4(d-1)}{(d-1)!\,(d+2)}\cdot\frac{2(d+1)!}{12\,d^3}=q_d.
 \]
 
-\emph{(b)} Now let $W$ be the potential associated with $\rho_R$, and set $L_R=\frac{2R}{1+R^2}<1$. The key point is that orbits with angular momentum $L>L_R$ stay trapped inside the ball $\{r<R\}$ where $\rho_R$ agrees with $\rho_\infty$, so they remain closed great circles with the same action and Maslov index as in part~(a), whereas orbits with $L<L_R$ enter the outer region $\{r>R\}$ where the Gaussian cutoff breaks the spherical symmetry.
+\emph{(b)} Now let $W$ be the potential associated with $\rho_R$, and set $L_R=\frac{2R}{1+R^2}<1$. The key point is that orbits with angular momentum $L>L_R$ stay trapped inside the ball $\{r<R\}$ where $\rho_R$ agrees with $\rho_\infty$, so they remain closed great circles with the same action and Maslov index as in part~(a), whereas orbits with $L<L_R$ enter the outer region $\{r>R\}$ where the Gaussian cutoff breaks the symmetry of the sphere $\Sph^d$.
 
 To check the trapping threshold, write $s=r^2/R^2$ and compute
 \[

@@ -1,0 +1,104 @@
+\section{Densities with closed orbits}\label{sec:fx-c2}
+
+Theorem~\ref{thm:fx-c1} shows that a single closed orbit on $\Sigma$ already prevents the kinetic energy from admitting a fourth-order expansion in $h$. Our goal in this section is to give an elementary geometric criterion guaranteeing such an orbit and to exhibit explicit real-analytic periodic densities that satisfy it. The results below are proved on paper rather than in Lean: the existence of closed orbits relies only on Lemmas~\ref{lem:fx-geodesics}(a) and~\ref{lem:fx-hole}, while the consequences for $T_h$ use Theorem~\ref{thm:fx-c1} together with \cite[Corollaries~\pref{cor:bounds} and~\pref{cor:atoms}(c)]{ClosedOrbits} for the second-order term.
+
+\subsection{Results}\label{sec:fx-c2-results}
+
+As in Theorem~\ref{thm:fx-c1}, let $d\in\{2,3\}$ and let $\rho>0$ be smooth and $\Lambda\Z^d$-periodic; when $d=3$, we assume that $\rho$ depends only on $x'=(x_1,x_2)$. Both $\rho$ and $W=(\rho/L_0)^{2/d}$ may therefore be viewed as functions on $\R^2$, where we set $x'=x$ in dimension $d=2$.
+
+To see how a closed geodesic arises in the plane, picture a circle $\abs{x'-x_0}=r_0$ whose arcs all shrink in the metric $W\abs{\dif x'}^2$ when nudged slightly outward. That shrinking property acts as a barrier: short geodesics with endpoints in the exterior $\{\abs{x'-x_0}\ge r_0\}$ cannot dip inside the disk, so minimizing length over loops in the exterior that wind once around $x_0$ produces a genuine closed geodesic. The next theorem makes this criterion precise.
+
+\begin{theorem}\label{thm:fx-c2}
+Suppose that there are $x_0\in\R^2$ and $r_0>0$ such that
+\begin{equation}\label{eq:fx-c2-cond}
+ \frac{\dif}{\dif r}\Bigl[r^d\rho(x_0+r\omega)\Bigr]_{r=r_0}<0\qquad\text{for all unit vectors }\omega\in\R^2.
+\end{equation}
+Then $\Sigma$ contains a closed orbit. Hence, by Theorem~\ref{thm:fx-c1},
+\begin{equation}\label{eq:fx-c2-limsup}
+ \limsup_{h\to0}h^{-(2+d/2)}\bigl(T_h(\rho)-B(\rho)-h^2\bd P(\rho)\bigr)>0.
+\end{equation}
+\end{theorem}
+
+In other words, condition \eqref{eq:fx-c2-cond} states that $r^2W(x_0+r\omega)$ is strictly decreasing at $r=r_0$: every arc of the circle $\abs{x'-x_0}=r_0$ becomes shorter in the metric $W\abs{\dif x'}^2$ when pushed slightly outward in the radial direction. Notice that the circle need not fit inside a single period cell of the lattice.
+
+Condition \eqref{eq:fx-c2-cond} is also robust and easy to enforce. Because it is a strict inequality on a compact circle, it survives small $C^1$ perturbations; and around any nondegenerate local maximum of $\rho$, raising $\rho$ to a sufficiently high power steepens the radial decay enough to beat the factor $r^d$.
+
+\begin{proposition}\label{prop:fx-c2-open}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Among the densities as above, those that satisfy \eqref{eq:fx-c2-cond} for some $x_0$ and $r_0$ form an open set with respect to the $C^1$ norm.
+\item Suppose that $\partial_r\rho(x_0+r\omega)<0$ at $r=r_0$ for all unit vectors $\omega\in\R^2$. This holds for all small $r_0>0$ if $\rho$, as a function on $\R^2$, has a nondegenerate local maximum at $x_0$. Then for all sufficiently large $s$ the density $\rho^s$ satisfies \eqref{eq:fx-c2-cond} with the same $x_0$ and $r_0$.
+\end{enumerate}
+\end{proposition}
+
+With Theorem~\ref{thm:fx-c2} in hand, we can write down an explicit family of real-analytic periodic densities for which the second-order gradient correction holds while any fourth-order expansion fails.
+
+\begin{corollary}\label{cor:fx-c2-cos}
+Let $\rho(x)=\ee^{\alpha(\cos x_1+\cos x_2)}$ with period $\Lambda=2\pi$, where $\alpha\ge1.1$ if $d=2$ and $\alpha\ge1.65$ if $d=3$. Then the second-order term is correct, that is, \eqref{eq:fx-second} holds, and \eqref{eq:fx-c2-limsup} holds. In particular, there is no real $c$ with $T_h(\rho)=B(\rho)+h^2\bd P(\rho)+c\,h^4+o(h^4)$.
+\end{corollary}
+
+In terms of the rescaled densities $\rho_N$, Corollary~\ref{cor:fx-c1}(a) then shows that the remainder in the two-term expansion of $T(\rho_N)$ is not $o(N^{-1/2})$ for $d=2$ and not $o(N^{-1/6})$ for $d=3$, even when we restrict to integer particle numbers per cell. For comparison, in dimension $d=3$ the formal fourth-order term is of size $N^{-1/3}$, a full factor of $N^{-1/6}$ smaller.
+
+\emph{Relation to known results.} The existence of a closed geodesic in Theorem~\ref{thm:fx-c2} is a special case of a theorem of Bangert \cite[Theorem~3]{Bangert}: a complete plane admits infinitely many closed geodesics whenever it contains a locally convex neighborhood of infinity whose boundary is nonempty and not totally geodesic. Here the metric is $W\abs{\dif x'}^2$ and the neighborhood of infinity is $\{\abs{x'-x_0}\ge r_0\}$. This set is locally convex by Lemma~\ref{lem:fx-convex}, and its boundary circle cannot be a geodesic because $\abs{x'-x_0}^2$ would be constant along it, contradicting \eqref{eq:fx-c2-concave}. Earlier, Thorbergsson \cite[Theorem~3.2(i)]{Thorbergsson} proved that any complete noncompact surface not homeomorphic to the plane or the cylinder carries a closed geodesic, and Dey \cite[Theorem~1.3]{Dey} established the existence of a closed geodesic on complete manifolds of arbitrary dimension containing a bounded open set with a locally convex complement, under additional topological assumptions. Since we need only a single closed geodesic in the plane, a direct minimization argument suffices, and we include the short proof below for completeness.
+
+\subsection{The exterior of a ball}\label{sec:fx-c2-convex}
+
+We state the next local convexity lemma in $\R^k$ for both $k=2$ and $k=3$, since we apply it with $k=2$ here and with $k=3$ in Section~\ref{sec:fx-c3}. The idea is a second-derivative barrier test: along any geodesic passing near the sphere $\abs{x-x_0}=r_0$, the squared distance $\abs{x(t)-x_0}^2$ is strictly concave, so a short geodesic joining two exterior points can never attain an interior minimum inside the ball.
+
+\begin{lemma}\label{lem:fx-convex}
+Let $k\in\{2,3\}$, let $W>0$ be a smooth $\Lambda\Z^k$-periodic function on $\R^k$, and let $\dist$ be the distance of the metric $W\abs{\dif x}^2$ on $\R^k$. Suppose that there are $x_0\in\R^k$ and $r_0>0$ with
+\begin{equation}\label{eq:fx-convex-cond}
+ \frac{\dif}{\dif r}\Bigl[r^2W(x_0+r\omega)\Bigr]_{r=r_0}<0\qquad\text{for all unit vectors }\omega\in\R^k.
+\end{equation}
+Let $\mathcal X=\{x\in\R^k:\abs{x-x_0}\ge r_0\}$. Then for every sufficiently small $\eps>0$ the following holds. If $y,y^*\in\mathcal X$ and $\dist(y,y^*)\le\eps$, then every shortest curve of $\R^k$ from $y$ to $y^*$ lies in $\mathcal X$.
+\end{lemma}
+\begin{proof}
+Because $\min W>0$, the metric $W\abs{\dif x}^2$ is complete, so shortest curves exist and are geodesics. Recall that the proof of Lemma~\ref{lem:fx-geodesics}(a) uses only the smoothness and positivity of $W$; up to reparametrization, the geodesics are therefore the spatial projections $x(t)$ of solutions to $\dot x=2p$ and $\dot p=\nabla W(x)$ with $\abs p^2=W(x)$. For such a solution, set $r=\abs{x-x_0}$ and $F(t)=\abs{x(t)-x_0}^2$. Using $\ddot x=2\nabla W$ and $\abs{\dot x}^2=4W$, we compute
+\begin{equation}\label{eq:fx-c2-concave}
+ \ddot F=2\abs{\dot x}^2+2(x-x_0)\cdot\ddot x=8W+4(x-x_0)\cdot\nabla W=\frac4r\,\partial_r(r^2W)\qquad(r>0).
+\end{equation}
+The right-hand side is continuous in $x$ and, by \eqref{eq:fx-convex-cond}, strictly negative on the compact sphere $r=r_0$. Hence there exists $\eta\in(0,r_0)$ such that $\ddot F<0$ throughout the shell $r_0-\eta\le\abs{x-x_0}\le r_0$. Choose $\eps<\eta\min W^{1/2}$.
+
+Now let $x\colon[t_1,t_2]\to\R^k$ be a shortest curve joining $y,y^*\in\mathcal X$ with $\dist(y,y^*)\le\eps$. Its Euclidean length is strictly less than $\eta$, so it cannot penetrate deeper than $\eta$ into the ball; in particular, $\abs{x(t)-x_0}>r_0-\eta$ for all $t\in[t_1,t_2]$. If the curve ever left $\mathcal X$, then $F$ would attain a minimum strictly smaller than $r_0^2$ on $[t_1,t_2]$. Since $F(t_1)\ge r_0^2$ and $F(t_2)\ge r_0^2$, this minimum would occur at an interior point $t_0\in(t_1,t_2)$, where $\ddot F(t_0)\ge0$. On the other hand, $r_0-\eta<\abs{x(t_0)-x_0}<r_0$, which forces $\ddot F(t_0)<0$, a contradiction.
+\end{proof}
+
+\subsection{Proofs}\label{sec:fx-c2-proofs}
+
+We now assemble the proofs of Theorem~\ref{thm:fx-c2}, Proposition~\ref{prop:fx-c2-open}, and Corollary~\ref{cor:fx-c2-cos}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fx-c2}]
+Equip $\R^2$ with the metric $g=W\abs{\dif x'}^2$ and consider the planar Hamiltonian $H'(x',p')=\abs{p'}^2-W(x')$ on $\R^4$, whose flow is given by $\dot x'=2p'$ and $\dot p'=\nabla W(x')$. By the proof of Lemma~\ref{lem:fx-geodesics}(a), closed orbits on $\{H'=0\}$ correspond to closed geodesics of $(\R^2,g)$. When $d=2$ we have $H'=H$ directly, while when $d=3$ the independence of $W$ on $x_3$ means that any closed orbit $(x',p')$ on $\{H'=0\}$ lifts to a closed orbit $(x',x_3,p',0)$ on $\Sigma$ with constant $x_3$. In either dimension, it suffices to find a closed geodesic of $(\R^2,g)$.
+
+Since $\rho=L_0W^{d/2}$, we have $r^d\rho=L_0(r^2W)^{d/2}$, so \eqref{eq:fx-c2-cond} is equivalent to \eqref{eq:fx-convex-cond} for $k=2$. Let $\mathcal X$ and $\eps$ be given by Lemma~\ref{lem:fx-convex}. We apply Lemma~\ref{lem:fx-hole} with $p_0=x_0$, the closed set $\mathcal X$, and the inclusion $j\colon\mathcal X\to\R^2$. Let $d_{\mathcal X}(x,y)\ge\dist(x,y)$ denote the infimum of the $g$-lengths of curves in $\mathcal X$ connecting $x$ to $y$. Whenever $\dist(x,y)\le\eps$, Lemma~\ref{lem:fx-convex} guarantees that $d_{\mathcal X}(x,y)=\dist(x,y)$. Thanks to this, $d_{\mathcal X}$ induces the usual topology and the usual curve lengths on $\mathcal X$, and $x_0\notin\mathcal X$. This verifies condition~(i) of Lemma~\ref{lem:fx-hole}, while condition~(ii) is Lemma~\ref{lem:fx-convex} itself. Finally, the circle $\abs{x'-x_0}=r_0$ is a closed curve in $\mathcal X$ with winding number~$1$ around $x_0$. Lemma~\ref{lem:fx-hole} therefore produces a shortest closed curve in $\mathcal X$ with nonzero winding number around $x_0$, which is a nonconstant closed geodesic of $(\R^2,g)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fx-c2-open}]
+For part~(a), fix $x_0$ and $r_0$ satisfying \eqref{eq:fx-c2-cond}. Expanding the radial derivative rewrites \eqref{eq:fx-c2-cond} as $d\,\rho(x')+(x'-x_0)\cdot\nabla\rho(x')<0$ on the compact circle $\abs{x'-x_0}=r_0$. Because the left-hand side is continuous, this strict inequality persists for every density sufficiently close to $\rho$ in the $C^1$ norm.
+
+For part~(b), differentiating $r^d\rho^s$ at $r=r_0$ gives
+\[
+ r^{1-d}\rho^{-s}\,\frac{\dif}{\dif r}\bigl[r^d\rho^s\bigr]=d+s\,r_0\,\partial_r\log\rho.
+\]
+By hypothesis, $\partial_r\log\rho\le-c$ on the circle for some $c>0$, so the right-hand side is strictly negative whenever $s>d/(c\,r_0)$. If $\rho$ has a nondegenerate local maximum at $x_0$, then Taylor's formula gives $\partial_r\rho(x_0+r\omega)=r\,\omega\cdot D^2\rho(x_0)\,\omega+O(r^2)<0$ uniformly in $\omega$ for all sufficiently small $r>0$, so the hypothesis holds for every small $r_0>0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fx-c2-cos}]
+Because $\rho$ is real analytic, periodic, and nonconstant, the second-order expansion \eqref{eq:fx-second} holds by \cite[Corollary~\pref{cor:atoms}(c)]{ClosedOrbits}. (That corollary assumes that the actions of all closed orbits are bounded below by a positive constant, which holds automatically for every periodic density, as noted after \cite[Theorem~\pref{thm:criterion}]{ClosedOrbits}.)
+
+It remains to check \eqref{eq:fx-c2-cond} at $x_0=0$ and $r_0=2$. We establish the following elementary trigonometric bound for both $k=2$ and $k=3$, since Section~\ref{sec:fx-c3} uses the $k=3$ case:
+\begin{equation}\label{eq:fx-sin}
+ \sum_{i=1}^kx_i\sin x_i\ \ge\ 2\sin2\ >\ 1.8185\qquad\text{for all }x\in\R^k\text{ with }\abs x=2.
+\end{equation}
+To prove \eqref{eq:fx-sin}, consider $q(s)=\sqrt s\,\sin\sqrt s$ on $[0,4]$. Writing $t=\sqrt s$, we have $q'(s)=\frac12\bigl(\frac{\sin t}t+\cos t\bigr)$, and both summands are strictly decreasing on $(0,\pi)$. Thus $q$ is concave on $[0,4]$. Since $q(0)=0$, concavity gives $q(s)\ge\frac s4\,q(4)$ for all $s\in[0,4]$. Evaluating at $s=x_i^2$ and summing over $i=1,\dots,k$ yields $\sum_iq(x_i^2)\ge q(4)=2\sin2$, because $\sum_ix_i^2=4$.
+
+For $\rho(x)=\ee^{\alpha(\cos x_1+\cos x_2)}$, we have $r\partial_r\log\rho=-\alpha(x_1\sin x_1+x_2\sin x_2)$, so \eqref{eq:fx-c2-cond} at $r_0=2$ becomes $\alpha(x_1\sin x_1+x_2\sin x_2)>d$ for $\abs{x'}=2$. By \eqref{eq:fx-sin}, this holds whenever $\alpha\ge1.1$ for $d=2$ and $\alpha\ge1.65$ for $d=3$, since $1.1\cdot1.8185>2$ and $1.65\cdot1.8185>3$. Theorem~\ref{thm:fx-c2} then gives \eqref{eq:fx-c2-limsup}, and because $2+\frac d2<4$, Lemma~\ref{lem:fx-coefficient} rules out an expansion with error $o(h^4)$ for any real $c$.
+\end{proof}
+
+\begin{remark}\label{rem:fx-c2}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item When $d=3$, Corollary~\ref{cor:fx-c1}(c) guarantees that the second-order term is correct for \emph{every} density covered by Theorem~\ref{thm:fx-c2}. Combining this with Proposition~\ref{prop:fx-c2-open}(a), we see that for $d=3$ and any fixed $\alpha\ge1.65$, every smooth $2\pi$-periodic density $\rho(x_1,x_2)>0$ sufficiently $C^1$-close to the cosine density of Corollary~\ref{cor:fx-c2-cos} enjoys both properties: the second-order term is correct and \eqref{eq:fx-c2-limsup} holds. For $d=2$, a non-analytic perturbation still satisfies \eqref{eq:fx-c2-limsup}, while the second-order term is known to hold provided the closed orbits have measure~$0$ by \cite[Corollary~\pref{cor:bounds}]{ClosedOrbits}.
+
+\item In Corollary~\ref{cor:fx-c2-cos}, the potential $W$ is a constant multiple of $\exp\bigl(\frac{2\alpha}d(\cos x_1+\cos x_2)\bigr)$. Thus $\alpha=1.1$ in dimension $d=2$ and $\alpha=1.65$ in dimension $d=3$ define the same metric up to an overall constant factor and hence the same closed geodesics. Condition \eqref{eq:fx-c2-cond} is only sufficient, not necessary, and even within our proof the thresholds $1.1$ and $1.65$ can be sharpened slightly: the same concavity argument proves \eqref{eq:fx-sin} on $\abs x=r\le\pi$ with $r\sin r$ in place of $2\sin2$, and choosing $r_0=2.03$ lowers the thresholds to $\alpha\ge1.0991$ and $\alpha\ge1.6487$. Our argument does not address smaller values of $\alpha$, nor does it determine the closed orbit explicitly or estimate the size of the limit superior.
+
+\item \emph{Numerical illustration (not used in any proof).} For the cosine densities of Corollary~\ref{cor:fx-c2-cos}, numerical search finds closed orbits with the symmetries of a square already for $\alpha\approx0.81$ when $d=2$ and $\alpha\approx1.21$ when $d=3$. At $d=2$ and $\alpha=1.1$, the shortest closed orbit found numerically has action $50.75$ and is strongly unstable, with linearized Poincar\'e map of trace about $1.06\cdot10^5$. According to the trace formula for isolated orbits, it contributes to the lower bound \eqref{eq:fx-key} an oscillation of amplitude only $5\cdot10^{-4}h^3$, whereas other closed orbits with actions between $58.2$ and $58.9$ produce amplitudes between $0.4\,h^3$ and $0.93\,h^3$. In short, the shortest orbits driving the proof of Theorem~\ref{thm:fx-c1} need not be the ones whose oscillations are largest in practice.
+\end{enumerate}
+\end{remark}

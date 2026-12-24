@@ -1,0 +1,74 @@
+\section{The energy after the map}\label{sec:ot-energy}
+
+With the transport map $G=(\mathrm{id}-w)^{-1}$ of Lemma~\ref{lem:ot-map} in hand, we now push forward the orbitals of $\Pi$ so that they reproduce the exact target density $f$. The key point of the next lemma is that this adjustment does not introduce a first-order error in the density residual $r$ without an extra factor of $h$: the kinetic energy of the mapped orbitals is bounded above by $h^d\Tr H_V\Pi+\int(W+hV)f$, up to an error of order $\cN_0(r)^2+h\,\cN_0(r)+h^{2+c}$. To see why the leading linear term cancels, recall that $\Ran\Pi$ is spanned by eigenfunctions of $H_V$, so the first variation of $\Tr H_V\Pi$ under smooth deformations of the orbitals vanishes; the resulting linear change in the kinetic energy matches $-\int(W+hV)r$ and cancels out when we rewrite the kinetic energy in terms of $H_V$.
+
+\begin{lemma}\label{lem:ot-energy}
+Let $V\in\cB$, let $\Pi\in\cG(V)$ be a projection of rank $n=h^{-d}\int f$, let $r=h^d\diag\Pi-f$, and suppose that $\cN_0(r)\le h$. For $h\le h_0(R,\cB)$, Lemma~\ref{lem:ot-map} applies to $r$. Let $G=(\mathrm{id}-w)^{-1}$ be the resulting map, let $u_1,\dots,u_n$ be an orthonormal basis of $\Ran\Pi$ consisting of eigenfunctions of $H_V$, and set
+\[
+ f_u=f+r=h^d\sum_i\abs{u_i}^2,\qquad v_i=f^{1/2}\,\bigl(f_u^{-1/2}u_i\bigr)\circ G.
+\]
+Then $v_1,\dots,v_n$ satisfy the hypotheses of Lemma~\ref{lem:ot-pullback} with a constant $A_1$ that is independent of $R$ and $\cB$, and
+\begin{equation}\label{eq:ot-energy}
+ \int_\TT t_v\dd x\le h^d\Tr H_V\Pi+\int_\TT(W+hV)f\dd x+A\bigl\{\cN_0(r)^2+h\,\cN_0(r)\bigr\}+h^{2+c},
+\end{equation}
+with a constant $A$ that is \emph{independent of $R$ and $\cB$}.
+\end{lemma}
+
+\begin{proof}
+We first check that Lemma~\ref{lem:ot-map} applies. Since $\Pi$ has rank $n=h^{-d}\int f$, the residual $r$ has mean zero: $\int r=h^dn-\int f=0$. By Lemma~\ref{lem:ot-weyl}, we have $\abs r/f\le Ak+h\abs{n_0V}/f\le Ah^{1/4}+A_\cB h\le h^{1/8}$ for small $h$, as well as $\abs{\nabla r}\le Af/l$. Lemma~\ref{lem:ot-map} therefore applies with $c_1=\frac18$, giving the density lower bound $f_u\ge\frac12f$, the derivative bound $\abs{DG}\le2$, and the displacement bound $\abs{G(x)-x}\le l(x)$. In addition, Lemma~\ref{lem:ot-weyl}(iii) yields the kinetic energy density bound $t_u:=h^{d+2}\sum_i\abs{\nabla u_i}^2\le AfW$.
+
+\emph{Verifying the hypotheses of Lemma~\ref{lem:ot-pullback}.} This follows directly from the change-of-variables identity \eqref{eq:ot-identity} applied to $\phi_i=f_u^{-1/2}u_i$ with $g'=f_u$. Taking $g=f_u$ and $\Psi=\mathrm{id}$ yields $\Tr\skin\le t_u/f_u\le AW$. Taking $g=f$ and $\Psi=G$ shows that the orbitals $v_i$ are orthonormal, that their density is $h^d\sum_i\abs{v_i}^2=f$, and that their kinetic energy density satisfies
+\[
+ t_v=h^2\bigabs{\nabla f^{1/2}}^2+f\,\Tr\bigl(DG\,DG^T\,\skin\circ G\bigr)\le A\,h^2f\,l^{-2}+A\,f\,W\circ G\le A\,f\,W,
+\]
+where the last step uses $h^2l^{-2}=Wk^2$.
+
+\emph{Notation.} To keep the formulas compact, we set $U=W+hV$, denote the Jacobian of $G$ by $\mathcal J=\det DG$, and define the kinetic stress tensor $\tkin_{ab}=h^{d+2}\re\sum_i\overline{\partial_au_i}\,\partial_bu_i$. Notice that $\tkin\ge0$ and $\Tr\tkin=t_u$.
+
+\emph{Step 1: expanding the kinetic energy in $Dw$.} Our first goal is to express $\int t_v$ in terms of $\tkin$ and $Dw$, discarding a negative Jacobian term and linearizing the metric factor in $Dw$ up to a quadratic error $\cN_2(w)^2$. Because $G$ pushes $f$ forward to $f_u$, we have $f=\mathcal J\,f_u\circ G$, which simplifies the mapped orbitals to $v_i=\mathcal J^{1/2}\,u_i\circ G$. Differentiating gives
+\[
+ \nabla v_i=\mathcal J^{1/2}\bigl\{DG^T\,(\nabla u_i)\circ G+\tfrac12(\nabla\log\mathcal J)\,u_i\circ G\bigr\}.
+\]
+We also have $h^d\sum_i\re\overline{u_i}\nabla u_i=\frac12\nabla f_u$ and $\mathcal J\,\nabla(f_u\circ G)=\nabla f-f\,\nabla\log\mathcal J$. Introducing the matrix $\mathsf P=(DG\,DG^T)\circ G^{-1}=(1-Dw)^{-1}(1-Dw)^{-T}$ and changing variables via $y=G(x)$ in the leading term, we obtain the exact identity
+\begin{equation}\label{eq:ot-exact}
+ \int_\TT t_v\dd x=\int_\TT\Tr(\mathsf P\,\tkin)\dd y+\frac{h^2}2\int_\TT\nabla f\cdot\nabla\log\mathcal J\dd x-\frac{h^2}4\int_\TT f\,\abs{\nabla\log\mathcal J}^2\dd x.
+\end{equation}
+The last term in \eqref{eq:ot-exact} is nonpositive and can be dropped. Integrating the second term by parts rewrites it as $-\frac12h^2\int\log\mathcal J\,\Delta f$. Since $\abs{\log\mathcal J}\le A\abs{Dw}\circ G$, Cauchy--Schwarz bounds its magnitude by
+\begin{equation}\label{eq:ot-secondterm}
+ A\,h^2\int_\TT f\,l^{-2}\abs{Dw}\dd y\le A\,h^2\Bigl(\int_\TT f\,W^{-1}l^{-4}\dd y\Bigr)^{1/2}\cN_2(w).
+\end{equation}
+By \eqref{eq:ot-scales}, the integrand $fW^{-1}l^{-4}$ is a constant multiple of $M^{1-2/d-4\nu}j^{-d-2}$. For $d\ge3$, the exponent of $M$ is positive and the integral is uniformly bounded. For $d=2$, the exponent is $-4\nu=-\frac18$, and since $M_0=h^{4/3}$, the integral is at most $AM_0^{-(1+\delta)/8}\le h^{-1/5}$. Combining this with $\cN_2(w)\le A\,\cN_0(r)\le Ah$ shows that \eqref{eq:ot-secondterm} is at most $Ah^{3-1/10}\le h^{2+c}$.
+
+For the first term of \eqref{eq:ot-exact}, we expand $\mathsf P$ around the identity using $\abs{\mathsf P-1-Dw-Dw^T}\le A\abs{Dw}^2$ together with $\Tr\tkin\le AfW$. This yields
+\begin{equation}\label{eq:ot-linear}
+ \int_\TT\Tr(\mathsf P\,\tkin)\dd y\le\int_\TT\Tr\tkin\dd y+2\sum_{a,b}\int_\TT\tkin_{ab}\,\partial_aw_b\dd y+A\,\cN_2(w)^2.
+\end{equation}
+
+\emph{Step 2: identifying the linear term.} To evaluate the linear term in \eqref{eq:ot-linear}, we use the eigenfunction equation $H_Vu=Eu$, which reads $h^2\Delta u=-(U+E)u$. Multiplying by $\overline u$ gives $h^2\abs{\nabla u}^2=\frac12h^2\Delta\abs u^2+(U+E)\abs u^2$, and computing the divergence of the single-orbital stress tensor yields
+\begin{equation}\label{eq:ot-stress}
+\begin{aligned}
+ 2h^2\sum_a\partial_a\re(\overline{\partial_au}\,\partial_bu)&=2\re\bigl(h^2\Delta\overline u\,\partial_bu\bigr)+\partial_b\bigl(h^2\abs{\nabla u}^2\bigr)\\
+ &=\abs u^2\,\partial_bU+\tfrac12h^2\,\partial_b\Delta\abs u^2.
+\end{aligned}
+\end{equation}
+Notice that the eigenvalue $E$ has dropped out completely. In other words, because $\Ran\Pi$ is spanned by eigenfunctions of $H_V$, the first variation of $\Tr H_V\Pi$ under smooth coordinate deformations vanishes; the stronger fact that $\Pi$ actually minimizes $\Tr H_V\gamma$ is needed only in Section~\ref{sec:ot-end}.
+
+Summing \eqref{eq:ot-stress} over $i$ and integrating by parts turns the linear term in \eqref{eq:ot-linear} into
+\begin{equation}\label{eq:ot-linear2}
+ -\int_\TT(f+r)\,\nabla U\cdot w\dd y+\frac{h^2}2\int_\TT\Delta(f+r)\,\dv w\dd y.
+\end{equation}
+To relate $\dv(fw)$ to $r$, define the linearization error $\mathsf R_w=f(\,\cdot-w)\det(1-Dw)-f+\dv(fw)$. By \eqref{eq:ot-map}, we have $\dv(fw)=\mathsf R_w-r$, while Taylor's formula and Lemma~\ref{lem:ot-torus}(iii) give the quadratic bound $\abs{\mathsf R_w}\le Af(\abs{Dw}^2+l^{-2}\abs w^2)$. We now estimate each contribution to \eqref{eq:ot-linear2} in turn:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Integrating the leading $W$-term by parts gives $-\int f\,\nabla W\cdot w=\int W\dv(fw)=-\int Wr+\int W\mathsf R_w$, where the remainder satisfies $\int W\abs{\mathsf R_w}\le A\,\cN_2(w)^2$.
+\item For the quadratic $r\nabla W$ term, Cauchy--Schwarz and \eqref{eq:ot-compare} yield $\bigabs{\int r\,\nabla W\cdot w}\le A\int\abs r\,W\,l^{-1}\abs w\le A\bigl(\int r^2W/f\bigr)^{1/2}\cN_2(w)\le A\,\cN_0(r)^2$.
+\item Integrating the $V$-term by parts gives $-h\int(f+r)\,\nabla V\cdot w=-h\int Vr+h\int V\mathsf R_w-h\int r\,\nabla V\cdot w$. On $B_R$, all weights lie between two positive numbers depending on $R$, so the last two terms are bounded by $A_\cB h\,\cN_0(r)^2\le A_\cB h^3$.
+\item The smooth Laplacian term satisfies $\frac12h^2\bigabs{\int\Delta f\,\dv w}\le h^{2+c}$, by the same estimate as in Step~1.
+\item For the residual Laplacian term, Lemma~\ref{lem:ot-weyl}(ii) gives $\frac12h^2\bigabs{\int\Delta r\,\dv w}\le A\int fWk\,\abs{Dw}\le A\bigl(\int fWk^2\bigr)^{1/2}\cN_2(w)$. Since $Wk^2=h^2l^{-2}$, the integral $\int fWk^2$ is a constant multiple of $h^2\int M^{1-2\nu}j^{-d-2}$ and is therefore at most $Ah^2$. This term is thus at most $Ah\,\cN_0(r)$.
+\end{itemize}
+
+\emph{Step 3: combining the estimates.} Putting Steps~1 and~2 together gives
+\[
+ \int_\TT t_v\dd x\le\int_\TT\Tr\tkin\dd y-\int_\TT Wr\dd y-h\int_\TT Vr\dd y+A\bigl\{\cN_0(r)^2+h\,\cN_0(r)\bigr\}+h^{2+c}.
+\]
+Finally, since $\int\Tr\tkin=h^d\Tr(-h^2\Delta)\Pi=h^d\Tr H_V\Pi+\int U(f+r)$ and $U=W+hV$, the terms $\int Wr$ and $h\int Vr$ cancel, yielding \eqref{eq:ot-energy}.
+\end{proof}

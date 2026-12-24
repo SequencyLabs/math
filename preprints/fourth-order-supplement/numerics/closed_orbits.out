@@ -1,0 +1,27 @@
+1. Closed orbits with the symmetries of the square (sign change of the shooting function on 0.05 < r < 3.1)
+   b =  0.50: 0
+   b =  0.70: 0
+   b =  0.80: 0
+   b =  0.82: 2
+   b =  0.85: 2
+   b =  0.90: 2
+   b =  1.00: 2
+   b =  1.10: 2
+   b =  1.50: 2
+   b =  2.00: 1
+   b =  3.00: 1
+   b =  5.00: 1
+   b = 10.00: 1
+   smallest value: b = 0.8067, that is alpha = 0.8067 for d = 2 and alpha = 1.2100 for d = 3
+2. r sin r = 1.819704 at r = 2.03: alpha > 1.09908 for d = 2, alpha > 1.64862 for d = 3
+3. Shortest closed orbits for b = 1.1, with W0 = 4 pi (d = 2, alpha = 1.1).
+   amplitude = 2/(pi T sqrt|2 - trace|): coefficient of h^3 from both directions of one orbit (trace formula, d = 2)
+   action 50.7489  starts on the diagonal at r = 3.20316  period 3.9236  trace 106149.9044  amplitude 0.00050
+   action 50.7489  starts on the axis     at r = 2.91105  period 3.9236  trace 106150.2042  amplitude 0.00050
+   action 58.2522  starts on the axis     at r = 2.57076  period 1.3879  trace 0.7240  amplitude 0.40606
+   action 58.2522  starts on the axis     at r = 1.01540  period 1.3879  trace 0.7240  amplitude 0.40606
+   action 58.3133  starts on the diagonal at r = 2.69938  period 1.3263  trace 2.9562  amplitude 0.49087
+   action 58.3133  starts on the diagonal at r = 1.01624  period 1.3263  trace 2.9562  amplitude 0.49087
+   action 58.8124  starts on the diagonal at r = 1.61011  period 0.8569  trace 1.3553  amplitude 0.92531
+   action 58.8124  starts on the axis     at r = 1.58354  period 0.8569  trace 1.3553  amplitude 0.92531
+   action 97.0797  starts on the axis     at r = 0.76459  period 3.6354  trace 2971.0047  amplitude 0.00321

@@ -1,0 +1,116 @@
+\section{Notation and facts from the companion papers}\label{sec:ff-facts}
+
+\subsection{The scaled energy}\label{sec:ff-setting}
+
+We write $\diag X(x)=X(x,x)$ for the diagonal (density) of an operator $X$ on $L^2(\R^d)$. For $h>0$, we define the semiclassically rescaled kinetic energy
+\[
+ T_h(\rho)=h^{d+2}\,T(h^{-d}\rho)=\inf\bigl\{h^d\Tr(-h^2\Delta)\gamma:\ 0\le\gamma\le1,\ h^d\diag\gamma=\rho\bigr\},
+\]
+where in the periodic setting the admissible operators $\gamma$ commute with the lattice translations and the trace is taken per unit cell. We denote the error after the second-order term by
+\begin{equation}\label{eq:ff-R}
+ \mathcal R_h(\rho)=T_h(\rho)-B(\rho)-h^2\bd P(\rho).
+\end{equation}
+The unitary dilation $f(x)\mapsto N^{1/2}f(N^{1/d}x)$ maps operators with density $\rho_N$ to operators with density $N\rho$ while multiplying the kinetic energy by $N^{2/d}$. With $h=N^{-1/d}$, this yields
+\begin{equation}\label{eq:fg-RN}
+ T(\rho_N)-B(\rho_N)-\bd P(\rho_N)=N\,\mathcal R_h(\rho),\qquad h=N^{-1/d},
+\end{equation}
+where in the periodic case the left-hand side is evaluated over a cell of $\rho_N$ and $\mathcal R_h(\rho)$ over a cell of $\rho$. In other words, a term of order $h^k$ in $T_h(\rho)$ corresponds directly to a term of order $N^{1-k/d}$ in $T(\rho_N)$. The second-order term is correct if and only if $\mathcal R_h(\rho)=o(h^2)$, and a fourth-order coefficient $c$ is correct if and only if
+\begin{equation}\label{eq:ff-ch}
+ \mathcal R_h(\rho)=c\,h^4+o(h^4)\qquad(h\to0).
+\end{equation}
+In particular, if $\limsup_{h\to0}h^{-\nu}\mathcal R_h(\rho)>0$ for some $\nu<4$, then \eqref{eq:ff-ch} fails for every real number $c$. Throughout the paper, the parameters $h$ and $N$ are real unless stated otherwise.
+
+Now let $t>0$ be a constant, and set $h'=t^{-1/d}h$. Directly from the definition of $T_h$, we have $T_h(t\rho)=t^{1+2/d}\,T_{h'}(\rho)$. Since $B(t\rho)=t^{1+2/d}B(\rho)$ and $h^2P(t\rho)=t^{1+2/d}h'^2P(\rho)$, it follows that
+\begin{equation}\label{eq:ff-scaling}
+ \mathcal R_h(t\rho)=t^{1+2/d}\,\mathcal R_{t^{-1/d}h}(\rho).
+\end{equation}
+Thanks to \eqref{eq:ff-scaling}, both the validity of the second-order term and the lower bound $\limsup_{h\to0}h^{-\nu}\mathcal R_h(\rho)>0$ are invariant under multiplying $\rho$ by any positive constant $t$.
+
+Recall from the introduction that $W=(\rho/L_0)^{2/d}$, so that $\rho=L_0W^{d/2}$, and $H(x,p)=\abs p^2-W(x)$. Writing $(\eps)_-=\max(-\eps,0)$, we introduce the semiclassical pressure
+\begin{equation}\label{eq:ff-e}
+ \mathfrak e(v)=\frac2{d+2}\,L_0\,v^{1+d/2}\quad(v\ge0),\qquad\text{so that}\qquad(2\pi)^{-d}\int_{\R^d}\bigl(\abs p^2-v\bigr)_-\dd p=\mathfrak e(v).
+\end{equation}
+Then $B(\rho)=\frac d{d+2}\int W\rho\dd x$, and the Legendre relation takes the form $\int W\rho\dd x=B(\rho)+\int\mathfrak e(W)\dd x$.
+
+\subsection{Facts on the energies}\label{sec:ff-energies}
+
+We collect three results from the companion papers \cite{TwoSided,ClosedOrbits,Determinants}.
+
+\begin{proposition}[Two-sided bounds]\label{prop:ff-twosided}
+Let $d\ge2$. There is a constant $C_d<\infty$ such that $\abs{T(\rho)-B(\rho)}\le C_dP(\rho)$ for every $\rho\ge0$ with $\sqrt\rho\in H^1(\R^d)$. The same bound holds per unit cell for every periodic $\rho\ge0$ with $\sqrt\rho\in H^1_{\mathrm{loc}}(\R^d)$.
+\end{proposition}
+The whole-space bound is the main theorem of \cite{TwoSided}, and the periodic version is \cite[Lemma~\pref{lem:percell}]{ClosedOrbits}.
+
+\begin{proposition}[The second-order term]\label{prop:ff-second}
+Let $d\ge2$, and let $\rho>0$ be smooth and either periodic or bounded with $\sqrt\rho\in H^1(\R^d)$. If the points on closed orbits have Liouville measure $0$ in $\Sigma$, then the second-order term is correct for $\rho$. In particular, it is correct for $\rho(x)=\ee^{-a\abs x^2}$ with $a>0$.
+\end{proposition}
+This combines \cite[Corollary~\pref{cor:bounds} and Theorem~\pref{thm:power}]{ClosedOrbits}. (When $\rho$ is constant, averaging over translations directly gives $T(\rho)=B(\rho)$.)
+
+\begin{proposition}[Slater determinants]\label{prop:ff-determinants}
+The kinetic energies of Slater determinants and of mixed states are related as follows.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $\TS(\rho)=T(\rho)$ per unit cell for every periodic density $\rho\ge0$, where both sides may be infinite.
+\item Let $d\ge2$ and $\rho(x)=\ee^{-a\abs x^2}$ with $a>0$. Then $\TS(\rho_N)\le T(\rho_N)+o(N^{1-2/d})$ as $N\to\infty$ through the values for which $N\int_{\R^d}\rho$ is an integer.
+\item Let $\rho$ and $T_{\mathrm{at}}$ be as in Theorem~\ref{thm:fg-atomic} below. As $N\to\infty$ through the integers, the lowest energy \eqref{eq:fg-spinorbitals} of determinants of $N$ spin orbitals with density $\rho_N$ is at most $T_{\mathrm{at}}(\rho_N)+o(N^{1/3})$.
+\end{enumerate}
+\end{proposition}
+Parts~(a) and~(b) are contained in \cite[Theorem~\pref{thm:ot-main}]{Determinants}, and part~(c) follows from \cite[Corollary~\pref{cor:ot-atomic}]{Determinants}, since $T_{\mathrm{at}}(\rho_N)$ obeys the same expansion \cite[Remark~\pref{rem:atomic}]{ClosedOrbits}. We invoke this proposition only for the statements on determinants.
+
+\subsection{Semiclassical facts}\label{sec:ff-semiclassical}
+
+The two semiclassical results below are used only in Section~\ref{sec:fr}. The first provides an asymptotic expansion for short times, before any classical orbit can return. Fix $v_0,v_1>0$ and $\Lambda>0$, together with bounds $M_\alpha<\infty$ for all multi-indices $\alpha$. Let $\cV$ be the class of all $\Lambda\Z^d$-periodic real functions $U\in C^\infty(\R^d)$ satisfying $U\ge v_0$, $\abs{\nabla U}\le v_1$, and $\abs{\partial^\alpha U}\le M_\alpha$ for every $\alpha$, and set
+\begin{equation}\label{eq:ff-t0}
+ t_0=\min\bigl(1,(v_0/2)^{1/2}/v_1\bigr).
+\end{equation}
+Near the energy surface $\{\abs p^2=U(x)\}$, no classical orbit returns to its starting position within a time $0<\abs t\le t_0$.
+
+\begin{proposition}[Short times]\label{prop:ff-short}
+Let $\kappa_*$ be a real, even Schwartz function on $\R$ with $\int\kappa_*=1$ whose Fourier transform is supported in a compact subset of $(-t_0,t_0)$, and let $g_*(\eps)=\int_\eps^\infty\kappa_*(s)\dd s$. For $U\in\cV$, set $H_U=-h^2\Delta-U$ and $\rho_U=L_0U^{d/2}$. Then for $0<h\le1$, per unit cell,
+\[
+ h^d\Tr H_U\,g_*(H_U/h)=-\int\mathfrak e(U)\dd x+h^2\Bigl\{\bd P(\rho_U)+\frac d4\,L_0\int s^2\kappa_*(s)\dd s\int U^{d/2-1}\dd x\Bigr\}+O(h^4),
+\]
+where the implied constant in $O(h^4)$ depends only on $\cV$, $\Lambda$, and $\kappa_*$, and not on $U$.
+\end{proposition}
+This is \cite[Proposition~\pref{prop:sc-ground}(ii)]{ClosedOrbits}.
+
+The second result states that a coherent wave packet tracks its classical orbit. For $z=(q,\xi)\in\R^{2d}$, define the unitary Weyl translation operator $\mathsf U_z$ on $L^2(\R^d)$ by
+\begin{equation}\label{eq:ff-U}
+ (\mathsf U_zu)(x)=h^{-d/4}\,\ee^{\ii\xi\cdot(x-q)/h}\,u\bigl((x-q)/\sqrt h\bigr),
+\end{equation}
+and for $k\in\N_0$, define the Schwartz seminorms
+\begin{equation}\label{eq:ff-norms}
+ \norm u_{(k)}=\sum_{\abs\alpha+\abs\beta\le k}\norm{y^\alpha\partial^\beta u}.
+\end{equation}
+
+\begin{lemma}\label{lem:ff-orbit}
+Let $U,V\in C^\infty(\R^d)$ be real functions that are bounded together with all their derivatives. Let $\Phi^t$ be the Hamiltonian flow of $H(x,p)=\abs p^2-U(x)$. Given $z\in\R^{2d}$, set $(q_t,p_t)=\Phi^t(z)$ and $\delta_t=\int_0^t(p_s\cdot\dot q_s-H(z))\dd s$, and define the unitary operators $K_h(t)$ by
+\[
+ \ee^{-\ii t(-h^2\Delta-U-hV)/h}\,\mathsf U_z=\ee^{\ii\delta_t/h}\,\mathsf U_{\Phi^t(z)}\,K_h(t).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For $\abs t\le M$ and $0<h\le1$, uniformly in $z\in\R^{2d}$, we have $\norm{K_h(t)u}_{(k)}\le A\,\norm u_{(k)}$, where the constant $A$ depends only on $k$, $M$, $d$, and bounds on the derivatives of $U$ and $V$.
+\item Let $K_0(t)$ be the unitary propagator solving
+\begin{equation}\label{eq:ff-K0}
+ \ii\,\partial_tK_0(t)=\bigl(-\Delta_y-\tfrac12\,y\cdot U''(q_t)\,y\bigr)K_0(t),\qquad K_0(0)=1.
+\end{equation}
+For each fixed $z$ and $t$, we have $K_h(t)\to\exp\bigl(\ii\int_0^tV(q_s)\dd s\bigr)K_0(t)$ strongly on $L^2(\R^d)$ as $h\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This is part of the proof of \cite[(\pref{eq:CR})--(\pref{eq:Klimit})]{ClosedOrbits}; periodicity is assumed there but plays no role in the argument, which we recall here for completeness. Substitute the ansatz $\psi(t)=\ee^{\ii\delta_t/h}\,\mathsf U_{\Phi^t(z)}v(t)$ into the Schr\"odinger equation $\ii h\partial_t\psi=(-h^2\Delta-U-hV)\psi$. Using the Hamilton equations $\dot q=2p$ and $\dot p=\nabla U(q)$, the terms of orders $h^0$ and $h^{1/2}$ cancel, leaving
+\begin{equation}\label{eq:ff-wh}
+\begin{gathered}
+ \ii\,\partial_tv=\bigl(-\Delta_y-w_h(t,y)-V(q_t+\sqrt h\,y)\bigr)v,\\
+ w_h(t,y)=\frac1h\bigl(U(q_t+\sqrt h\,y)-U(q_t)-\sqrt h\,\nabla U(q_t)\cdot y\bigr).
+\end{gathered}
+\end{equation}
+
+For part~(a), Taylor's theorem gives $\abs{\nabla_yw_h}\le A\abs y$, while all derivatives of $w_h$ of order at least~$2$ and all $y$-derivatives of $V(q_t+\sqrt h\,y)$ are bounded uniformly in $(z,t,h)$. The commutators of the generator in \eqref{eq:ff-wh} with $y_j$ and $\partial_j$ are $-2\partial_j$ and $\partial_j(w_h+V(q_t+\sqrt h\,\cdot\,))$, respectively. Its commutator with any monomial $y^\alpha\partial^\beta$ of total order $\abs\alpha+\abs\beta\le k$ is therefore a linear combination of such monomials of order at most $k$ with uniformly bounded coefficients. Applying Gronwall's lemma to the vector of $L^2$-norms of $y^\alpha\partial^\beta v(t)$ yields the bound.
+
+For part~(b), let $K_\infty(t)$ denote the claimed limit. It solves $\ii\partial_tK_\infty=(-\Delta_y-\frac12y\cdot U''(q_t)y-V(q_t))K_\infty$, and the same commutator argument as in part~(a) shows that $K_\infty(t)$ maps Schwartz functions to Schwartz functions, uniformly for $\abs t\le M$. For any Schwartz function $u$, Duhamel's formula bounds $\norm{(K_h(t)-K_\infty(t))u}$ by the integral over $s$ between $0$ and $t$ of the $L^2$-norm of
+\[
+ \bigl(w_h(s,y)-\tfrac12\,y\cdot U''(q_s)\,y+V(q_s+\sqrt h\,y)-V(q_s)\bigr)K_\infty(s)u.
+\]
+The factor in parentheses is bounded by $A(1+\abs y^2)$ and converges pointwise to~$0$ as $h\to0$, so the integral tends to~$0$ by dominated convergence. Since all operators $K_h(t)$ and $K_\infty(t)$ are unitary, this extends by density to strong convergence on $L^2(\R^d)$.
+\end{proof}

@@ -1,0 +1,46 @@
+\section{End of the proof, and remarks}\label{sec:ot-end}
+
+\subsection{End of the proof of Theorem~\ref{thm:ot-main}}
+
+We now assemble the pieces to prove Theorem~\ref{thm:ot-main}(b) and~(c). The argument is short: Lemma~\ref{lem:ot-final} supplies a potential $V$ and a ground-state projection $\Pi\in\cG(V)$ whose density error $r$ is small in $\cN_0$; Lemmas~\ref{lem:ot-energy} and~\ref{lem:ot-pullback} then convert $\Pi$ into an exact-density determinant on $\R^d$ at a cost controlled by $\cN_0(r)$; and Lemma~\ref{lem:ot-mixed} compares the grand-canonical energy of $\Pi$ directly with the mixed-state energy $T_h(\rho)$.
+
+Fix a large radius $R$ and a small tolerance $\eta>0$, and let $\cU$ be the test space of Lemma~\ref{lem:ot-final}. For $h\le h_0(R,\eta)$, take the potential $V$, the multiplier $\mu$, and the projection $\Pi$ provided by Lemma~\ref{lem:ot-final}, and set $r=h^d\diag\Pi-f=h\,e_\Pi$. Splitting $r$ across $B_R$ and its complement gives
+\[
+ r=h\mu\chi_0+h\,(e_\Pi-\mu\chi_0)\,\ind_{B_R}+r\,\ind_{\TT\setminus B_R},\qquad\abs r\le A\,f\,k\ \text{ outside }B_R.
+\]
+Recall that $\chi_0$ vanishes outside $B_1$ and does not depend on $R$. Because $\cN_0$ is a seminorm that depends only on $\abs r$ and is monotone in it, Lemma~\ref{lem:ot-size} bounds the residual by
+\[
+ \cN_0(r)\le A\,h\,\epsilon(R,\eta),\qquad\epsilon(R,\eta)=\epsilon_1(R)+\epsilon_2(R)+A_R\,\eta.
+\]
+Choosing $R$ large and then $\eta$ small makes this right-hand side at most $h$. Thanks to this, Lemmas~\ref{lem:ot-energy} and~\ref{lem:ot-pullback} both apply, yielding
+\begin{equation}\label{eq:ot-almost}
+ \TSh(\rho)\le h^d\Tr H_V\Pi+\int_\TT(W+hV)f\dd x+A\,h^2\bigl(\epsilon(R,\eta)+\epsilon(R,\eta)^2\bigr)+2h^{2+c}.
+\end{equation}
+
+Now let $\gamma_f$ be the mixed state constructed in Lemma~\ref{lem:ot-mixed}. Because $\Pi\in\cG(V)$ minimizes $\Tr H_V\gamma$ among all admissible states, we have $\Tr H_V\Pi\le\Tr H_V\gamma_f$. Using $h^d\diag{\gamma_f}=f$, we can rewrite the right-hand side as
+\[
+ h^d\Tr H_V\gamma_f+\int_\TT(W+hV)f\dd x=h^d\Tr(-h^2\Delta)\gamma_f\le T_h(\rho)+h^{2+c}.
+\]
+Substituting this bound into \eqref{eq:ot-almost} and dividing by $h^2$ gives
+\[
+ \limsup_{h\to0}h^{-2}\bigl(\TSh(\rho)-T_h(\rho)\bigr)\le A\,\bigl(\epsilon(R,\eta)+\epsilon(R,\eta)^2\bigr),
+\]
+with a constant $A$ independent of $R$ and $\eta$. Letting $\eta\to0$ and then $R\to\infty$ establishes \eqref{eq:ot-goal}, which is part~(b) of Theorem~\ref{thm:ot-main}. Finally, part~(c) follows immediately from parts~(a) and~(b) together with the expansion \eqref{eq:ot-expansion} of $T$, which applies to every $\rho\in\cD$ by Proposition~\ref{prop:ot-class}(iii).\qed
+
+\subsection{Remarks}\label{sec:ot-remarks}
+
+\begin{remark}[Duality]\label{rem:ot-duality}
+The resulting determinant has a remarkably simple structure: up to two changes of variables, it consists of $n$ lowest eigenfunctions of $-h^2\Delta-W-hV$ on the torus. What is not explicit is the potential $V$ itself, together with the choice of eigenfunctions inside the zero eigenspace, both of which arise from a minimax argument and finitely many linear conditions. In fact, the proof establishes something stronger than Theorem~\ref{thm:ot-main}(b): taking the supremum over all smooth real potentials $V$ on $\TT$, we have
+\[
+ \TSh(\rho)\le\sup_V\Bigl\{\int_\TT(W+hV)f\dd x+h^d\Tr H_V\ind(H_V<0)\Bigr\}+o(h^2),
+\]
+while every term inside the supremum is at most $T_h(\rho)+h^{2+c}$ by Lemma~\ref{lem:ot-mixed}. In short, strong duality holds up to $o(h^2)$.
+\end{remark}
+
+\begin{remark}[Where \textup{(D2)} is used]\label{rem:ot-D2}
+Hypothesis~\textup{(D2)} enters the proof in three ways: through \eqref{eq:ot-decay} (polynomial decay and the ability to trade small powers of $1/\rho$ and $1/M_\rho$), through the fact that $\Omega$ is star-shaped, and through the tail integrals. At two specific points, weakening \textup{(D2)} would require a genuinely new idea. First, in Lemma~\ref{lem:ot-torus}, each ray must carry enough mass to fill the remainder of the torus. Second, in Lemma~\ref{lem:ot-size}, mass errors in the tail are transported inward along rays to the bulk; if a deep valley of very small density separates two regions carrying many particles, the mass error in the outer region cannot be pushed across the valley without paying a large transport cost.
+\end{remark}
+
+\begin{remark}[Where $d\ge2$ is used]
+The restriction $d\ge2$ enters in four places: in \eqref{eq:ot-exponents}, in the signs of the exponents in \eqref{eq:ot-betaupsilon}, in Lemma~\ref{lem:ot-limit} (where a curve must have measure zero), and in Lemma~\ref{lem:ot-final} (where we need $h^{d-1}\to0$).
+\end{remark}

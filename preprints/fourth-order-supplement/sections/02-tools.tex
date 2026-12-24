@@ -1,0 +1,384 @@
+\section{Tools}\label{sec:fx-tools}
+
+This section builds the self-contained analytic and geometric machinery used throughout the supplement: Legendre duality, the two-variable lift to a Riemannian eigenvalue counting function, short-time wave and heat asymptotics, averaging over $1/h$ (which already proves the general lower bound in the mean, Corollary~\ref{cor:fx-mean}), and a short-time polygon trace formula for the Fourier coefficients of the remainder. None of the proofs here uses results from the companion papers.
+
+\subsection{Further notation}\label{sec:fx-setting}
+We adopt the setting of Section~\ref{sec:fx-notation} and write
+\[
+ \lambda=\frac1h,\qquad\text{so that}\qquad T(\lambda^d\rho)=\lambda^{d+2}\,T_h(\rho).
+\]
+Our Fourier transform convention is $\hat f(t)=\int f(\eps)\ee^{-\ii\eps t}\dd\eps$. Throughout, the letter $A$ denotes positive constants independent of $\lambda$ that may change from line to line, and we write $O(\lambda^{-\infty})$ to mean $O(\lambda^{-M})$ for every $M$.
+
+\paragraph{Notation conventions.}
+To avoid confusion between similar symbols, we record their roles here: $P(\rho)$ is the Weizs\"acker gradient functional and $p$ is a classical momentum, whereas $\mathsf P_U$ is the lifted operator of Section~\ref{sec:fx-lift} and $p_U$ is the Weyl polynomial \eqref{eq:fx-pU}. The symbol $R_U$ denotes a negative-eigenvalue sum, $\mathrm{scal}$ denotes scalar curvature, and $\mathcal R_J$ denotes a wave-kernel remainder. The coefficients $\vartheta_\nu$ are heat invariants, while $a$ and $a_j$ are oscillatory-integral amplitudes. The letter $E$ denotes the potential in \eqref{eq:fx-conf}, whereas in Section~\ref{sec:fx-c1} the map $E(s,t)$ gives Fermi coordinates and in Section~\ref{sec:fx-c4} it denotes an energy variable. Finally, $\mathsf N_U$ is an eigenvalue counting function, while $N$ denotes the number of sides of a polygon inside proofs and the particle-scaling parameter of Section~\ref{sec:fx-notation} in statements about $\rho_N$.
+
+Throughout, $U$ denotes a smooth, real, $\Lambda\Z^d$-periodic function on $\R^d$. We define the sum of the absolute values of the negative eigenvalues per cell by
+\[
+ R_U(\lambda)=\Tr\bigl(-\Delta-\lambda^2W-U\bigr)_-,\qquad (s)_-=\max(-s,0).
+\]
+
+\begin{lemma}[Duality]\label{lem:fx-dual}
+For all $\lambda>0$ and every smooth, real, $\Lambda\Z^d$-periodic function $U$,
+\[
+ T(\lambda^d\rho)\ge\lambda^d\int(\lambda^2W+U)\rho\dd x-R_U(\lambda).
+\]
+\end{lemma}
+\begin{proof}
+Let $0\le\gamma\le1$ be an operator commuting with translations by $\Lambda\Z^d$ that has density $\lambda^d\rho$ and finite kinetic energy. Setting $H_\lambda=-\Delta-\lambda^2W-U$, we have
+\[
+ \Tr(-\Delta)\gamma=\int(\lambda^2W+U)\lambda^d\rho\dd x+\Tr(H_\lambda\gamma).
+\]
+Since $0\le\gamma\le1$, the variational inequality $\Tr(H_\lambda\gamma)\ge-\Tr(H_\lambda)_-$ holds, which gives the claim.
+\end{proof}
+
+\subsection{Two more variables}\label{sec:fx-lift}
+Because $\lambda^2$ multiplies the nonconstant potential $W$, the eigenvalues of $-\Delta-\lambda^2W-U$ depend nonlinearly on $\lambda$. Introducing two auxiliary flat variables turns $R_U(\lambda)$ into the eigenvalue counting function of a \emph{single} $\lambda$-independent operator. Set
+\[
+ n=d+2,\qquad X=(x,z)\in\R^d\times\R^2,\qquad \mathsf P_U=W^{-1/2}\bigl(-\Delta_x-\Delta_z-U\bigr)W^{-1/2}\quad\text{on }L^2(\R^n),
+\]
+where $W=W(x)$ and $U=U(x)$ depend only on $x$. The operator $\mathsf P_U$ is self-adjoint and bounded below, and it commutes with translations by $\Lambda\Z^d$ in $x$ and with all translations in $z$. For operators with this invariance, $\Tr$ denotes the trace per cell in $x$ and per unit area in $z$. We define the counting function $\mathsf N_U(\lambda)=\Tr\ind(\mathsf P_U<\lambda^2)$.
+
+\begin{lemma}\label{lem:fx-lift}
+For all $\lambda>0$, we have $R_U(\lambda)=4\pi\,\mathsf N_U(\lambda)$.
+\end{lemma}
+\begin{proof}
+Take a Fourier transform in $z$ with dual variable $\eta\in\R^2$, and a Bloch decomposition in $x$ with quasimomentum $\theta$. Then $\mathsf P_U$ decomposes as the direct integral of $W^{-1/2}(D_\theta+\abs\eta^2)W^{-1/2}$, where $D_\theta=(-\ii\nabla+\theta)^2-U$ acts on the torus $\R^d/\Lambda\Z^d$. Substituting $u=W^{-1/2}v$ shows that the number of eigenvalues of $W^{-1/2}(D_\theta+\abs\eta^2)W^{-1/2}$ below $\lambda^2$ is the maximal dimension of a subspace on which $\ip u{(D_\theta+\abs\eta^2)u}<\lambda^2\int W\abs u^2$. This is precisely the number of negative eigenvalues of $D_\theta+\abs\eta^2-\lambda^2W$, or equivalently, the number of eigenvalues $E_j(\theta)$ of $D_\theta-\lambda^2W$ satisfying $E_j(\theta)<-\abs\eta^2$. Integrating over $\eta$ yields
+\[
+ \int_{\R^2}\ind\bigl(E_j(\theta)+\abs\eta^2<0\bigr)\frac{\dd\eta}{(2\pi)^2}=\frac{(E_j(\theta))_-}{4\pi}.
+\]
+Summing over $j$ and averaging over $\theta$ gives the identity.
+\end{proof}
+
+\paragraph{The conformal metric.}
+Define the conformally flat metric $g=W(x)\abs{\dif X}^2$ on $\R^n$, and set $f=\frac12\log W$ so that $g=\ee^{2f}\abs{\dif X}^2$. Let $\Delta_g$ be its Laplace--Beltrami operator and $\mathrm{scal}$ its scalar curvature, given by
+\begin{equation}\label{eq:fx-R}
+ \mathrm{scal}=-(n-1)\,\ee^{-2f}\bigl(2\Delta f+(n-2)\abs{\nabla f}^2\bigr).
+\end{equation}
+The map $u\mapsto W^{-n/4}u$ is unitary from $L^2(\dd X)$ to $L^2(\dd\mathrm{vol}_g)$ and conjugates $\mathsf P_U$ to
+\begin{equation}\label{eq:fx-conf}
+ W^{-(n+2)/4}\bigl(-\Delta_X-U\bigr)W^{(n-2)/4}=-\Delta_g-E,\qquad E=\frac UW-\frac{n-2}{4(n-1)}\,\mathrm{scal}.
+\end{equation}
+To verify \eqref{eq:fx-conf}, write $m=W^{(n-2)/4}=\ee^{(n-2)f/2}$; then $\Delta_gu=\ee^{-nf}\nabla\cdot(m^2\nabla u)=\ee^{-nf}m\bigl(\Delta(mu)-u\Delta m\bigr)$, and $\Delta m=\frac{n-2}4m\bigl(2\Delta f+(n-2)\abs{\nabla f}^2\bigr)$. Thus $\mathsf P_U$ is unitarily equivalent to a Laplace--Beltrami operator plus a smooth translation-invariant potential.
+
+\begin{lemma}\label{lem:fx-geodesics}
+\textup{(a)} The spatial projections $x(t)$ of the classical orbits on $\Sigma$ are the geodesics of $(\R^d,W\abs{\dif x}^2)$. Closed orbits correspond to closed geodesics, and the action $\act=\int p\cdot\dif x$ equals the geodesic length.
+\textup{(b)} The closed geodesics of $(\R^n,g)$ are precisely the curves $(\gamma,z_0)$, where $\gamma$ is a closed geodesic of $(\R^d,W\abs{\dif x}^2)$ and $z_0\in\R^2$ is constant; they have the same length as $\gamma$.
+\end{lemma}
+\begin{proof}
+(a) Put $G=\abs p^2/W-1$, so that $H=WG$. On $\Sigma=\{G=0\}$, the Hamiltonian vector fields satisfy $X_H=WX_G$; hence the orbits of $H$ and $G$ coincide up to reparameterization, and the orbits of $G$ are the geodesics of $W\abs{\dif x}^2$. Since $\dot x=2p$ and $\abs p^2=W$ on $\Sigma$, both $p\cdot\dot x$ and $W^{1/2}\abs{\dot x}$ equal $2W$, so the action equals the length.
+
+(b) Because $g$ is independent of $z$, the momentum $p_z$ is conserved and $\dot z$ is a positive multiple of $p_z$. On any closed geodesic we must therefore have $p_z=0$, so $z$ is constant.
+\end{proof}
+
+We write $\dist$ for the Riemannian distance of $g$. Fix a constant $i_0\in(0,1)$ (which may depend on $W$ and $U$) such that the injectivity radii of $(\R^n,g)$ and of its quotient $\R^n/\Lambda\Z^n$ both exceed $2i_0$, and such that fact~(F1) below holds for all $\abs t\le i_0$.
+
+\subsection{Two cited facts}\label{sec:fx-facts}
+Let $M$ be a closed Riemannian manifold of dimension $n$ with metric $g$, and let $E$ be a smooth real function on $M$. We will apply the next two standard facts to $M=\R^n/\Lambda\Z^n$ with $g$ and $E$ as in \eqref{eq:fx-conf}.
+
+\paragraph{(F1) Short-time wave kernel (Hadamard).}
+Write $r=\dist(X,Y)$, and let $\chi_+^a(s)=\max(s,0)^a/\Gamma(a+1)$, extended analytically to all $a\in\C$. For $\abs t\le i_0$, the integral kernel of $\cos(t\sqrt{-\Delta_g-E})$ with respect to $\dd\mathrm{vol}_g$ vanishes whenever $r>\abs t$, and takes the form
+\begin{equation}\label{eq:fx-hadamard}
+ \cos\bigl(t\sqrt{-\Delta_g-E}\bigr)(X,Y)=\abs t\sum_{j\le J}w_j(X,Y)\,\chi_+^{\,j-\frac{n+1}2}\bigl(t^2-r^2\bigr)+\mathcal R_J(t;X,Y).
+\end{equation}
+Here each $w_j$ is smooth for $r<2i_0$ with $w_0>0$, and $\mathcal R_J$ is of class $C^k$ in $(t,X,Y)$ for $\abs t\le i_0$, with $k\to\infty$ as $J\to\infty$. Each term in the sum is a distribution in $t$ depending on the parameter $r$ (including $r=0$), defined as follows: for $\phi\in C_c^\infty(\R)$, let $\phi_{\mathrm e}$ be the smooth function on $[0,\infty)$ satisfying $\phi_{\mathrm e}(t^2)=\frac12(\phi(t)+\phi(-t))$, and set
+\begin{equation}\label{eq:fx-pairing}
+ \int\phi(t)\,\abs t\,\chi_+^a(t^2-r^2)\dd t=\int\phi_{\mathrm e}(s+r^2)\,\chi_+^a(s)\dd s.
+\end{equation}
+For $\operatorname{Re}a>-1$, this follows from the substitution $t^2=s+r^2$, and the right-hand side is analytic in $a\in\C$ and smooth in $r^2$.
+
+\emph{Source of (F1).} We apply \cite[Propositions~2.3.1 and~2.5.1]{BGP} to the wave operator $\partial_t^2-\Delta_g-E$ on the globally hyperbolic spacetime $(\R\times M,-\dif t^2+g)$. Its advanced and retarded fundamental solutions at $(0,X)$ are $\pm\ind(\pm t>0)\,(-\Delta_g-E)^{-1/2}\sin\bigl(t\sqrt{-\Delta_g-E}\bigr)(X,Y)$; they are unique and vanish for $r>\abs t$ \cite[Corollary~3.1.4, Theorem~3.3.1]{BGP}. To match \cite[Proposition~2.5.1]{BGP} on small domains, pick $X_0\in M$ and a small $a>0$, and set $\Omega=\{(t,Y):\abs t+\dist(X_0,Y)<a\}$. By the triangle inequality, every causal curve with endpoints in $\Omega$ stays in $\Omega$, so $\Omega$ is a globally hyperbolic causal domain in the sense of \cite[Definition~1.3.3]{BGP}. For $(0,X)\in\Omega$, the restrictions of our two fundamental solutions to $\Omega$ remain advanced and retarded solutions on $\Omega$, so by uniqueness \cite[Corollary~3.1.4]{BGP} they agree with the parametrix of \cite[Proposition~2.5.1]{BGP}. Whenever $\dist(X_0,X)+2i_0<a$, the domain $\Omega$ contains all $(t,Y)$ with $r\le\abs t\le i_0$. For $\abs t\le i_0$, each fundamental solution therefore equals $\ind(\pm t>0)\sum_{j\le J}c_jV_j(X,Y)\,\chi_+^{\,j-\frac{n-1}2}(t^2-r^2)$ up to a $C^k$ function in $(t,X,Y)$, and vanishes for $r>\abs t$. Here $c_j>0$ depends only on $j$ and $n$, each $V_j$ is smooth with $V_0>0$, and the products with $\ind(\pm t>0)$ are the Riesz distributions of \cite[Definition~1.4.1]{BGP} defined by analytic continuation in the exponent. The coefficients $V_j$ are independent of $t$: for the product metric $-\dif t^2+g$, the Jacobian $\mu$ of the exponential map at $(0,X)$ in \cite[Proposition~2.3.1]{BGP} coincides with that of $(M,g)$ at $X$, and geodesics from $(0,X)$ to $(t,Y)$ project to geodesics of $M$ from $X$ to $Y$, so the transport recursion there proves $t$-independence by induction on $j$. By compactness of $M$, a single $i_0$ works for all $X$. Taking the $t$-derivative of the difference of the two fundamental solutions yields the cosine kernel, and $\partial_t\bigl[\operatorname{sgn}(t)\,\chi_+^{a+1}(t^2-r^2)\bigr]=2\abs t\,\chi_+^a(t^2-r^2)$ (first for large $\operatorname{Re}a$, then by analytic continuation) produces \eqref{eq:fx-hadamard}. For $E=0$, this is \cite[(55)]{ZelditchSurvey}; see also \cite[Section~17.4]{HormanderIII}.
+
+\paragraph{(F2) Heat invariants.}
+As $s\downarrow0$, the heat trace satisfies $\Tr\ee^{-s(-\Delta_g-E)}=\sum_{\nu\le2}\vartheta_\nu\,s^{\nu-n/2}+O(s^{3-n/2})$, where
+\begin{equation}\label{eq:fx-heat}
+\begin{gathered}
+ \vartheta_0=(4\pi)^{-n/2}\!\int\!\dd\mathrm{vol}_g,\qquad \vartheta_1=(4\pi)^{-n/2}\!\int\Bigl(E+\frac{\mathrm{scal}}6\Bigr)\dd\mathrm{vol}_g,\\
+ \vartheta_2=(4\pi)^{-n/2}\!\int\Bigl\{\frac12\Bigl(E+\frac{\mathrm{scal}}6\Bigr)^2+\frac1{180}\bigl(\abs{\mathrm{Riem}}^2-\abs{\mathrm{Ric}}^2\bigr)\Bigr\}\dd\mathrm{vol}_g.
+\end{gathered}
+\end{equation}
+See \cite[(2.21), (4.26)--(4.28)]{Vassilevich}; our curvature sign convention is the geometric one in which spheres have $\mathrm{scal}>0$.
+
+Both (F1) and (F2) carry over immediately to $\R^n$ with the per-volume trace of Section~\ref{sec:fx-lift}. Indeed, the kernel of $\cos(t\sqrt{\mathsf P_U})$ on $\R^n$ still vanishes for $\dist(X,Y)>\abs t$, so for $\abs t\le i_0$ it depends only on $g$ and $E$ in balls of radius $i_0$, and \eqref{eq:fx-hadamard} holds uniformly on $\R^n$. Since $\ee^{-sP}=(4\pi s)^{-1/2}\int\ee^{-t^2/4s}\cos(t\sqrt P)\dd t$, the diagonal heat kernels on $\R^n$ and on $\R^n/\Lambda\Z^n$ differ only through times $\abs t\ge\frac12i_0$. By the bound \eqref{eq:fx-Es} below (which holds in both settings and does not rely on this remark), the two traces per volume differ by $O(\ee^{-c/s})$ for some $c>0$.
+
+\subsection{The smooth part}\label{sec:fx-smooth}
+Let $\vartheta_\nu$ be the heat invariants \eqref{eq:fx-heat} of $\mathsf P_U$, integrated per cell in $x$ and per unit area in $z$, and define the Weyl polynomial and remainder by
+\begin{equation}\label{eq:fx-pU}
+ p_U(\lambda)=\sum_{0\le\nu<n/2}r_\nu\,\lambda^{n-2\nu},\qquad r_\nu=\frac{4\pi\,\vartheta_\nu}{\Gamma(\frac n2-\nu+1)},\qquad k_U(\lambda)=R_U(\lambda)-p_U(\lambda).
+\end{equation}
+The sum runs over $\nu\in\{0,1\}$ for $d=2$ and over $\nu\in\{0,1,2\}$ for $d=3$.
+
+\begin{proposition}\label{prop:fx-mean}
+Let $\Psi$ be an even real Schwartz function with $\hat\Psi\in C_c^\infty((-i_0,i_0))$. Then $\int_0^\infty\Psi(\ell-\lambda)\,k_U(\ell)\dd\ell=O(1)$ as $\lambda\to\infty$. For $d=2$ we have, more precisely,
+\begin{equation}\label{eq:fx-mean2}
+ \int_0^\infty\Psi(\ell-\lambda)\,k_U(\ell)\dd\ell=4\pi\,\vartheta_2\int_\R\Psi\dd\ell+O(\lambda^{-\infty}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $\mathsf P$ for $\mathsf P_U$. Because $\mathsf P$ is bounded below, on its negative spectrum we may write $\sqrt{\mathsf P}=\ii\kappa$ with $0<\kappa\le\kappa_0$, so $F(\sqrt{\mathsf P})$ is well defined for every even entire function $F$.
+
+\emph{Step 1.} The function $F_\lambda(\mu)=\int_{-\lambda}^\lambda\Psi(\mu-\ell)\dd\ell$ is even and entire, with Fourier transform $\hat F_\lambda(t)=\frac{2\sin\lambda t}t\hat\Psi(t)$. We claim that
+\[
+ \int_0^\infty\Psi(\ell-\lambda)\mathsf N_U(\ell)\dd\ell=\Tr F_\lambda(\sqrt{\mathsf P})+O(\lambda^{-\infty}).
+\]
+Indeed, a spectral state with $\mathsf P=\mu^2$ ($\mu\ge0$) contributes $\int_\mu^\infty\Psi(\ell-\lambda)\dd\ell$ on the left and $\int_{\mu-\lambda}^{\mu+\lambda}\Psi$ on the right, whose difference is $\int_{\mu+\lambda}^\infty\Psi=O((\lambda+\mu)^{-\infty})$. A state with $\mathsf P=-\kappa^2$ contributes $\int_0^\infty\Psi(\ell-\lambda)\dd\ell$ on the left and $\int_{-\lambda}^\lambda\Psi(\ii\kappa-\ell)\dd\ell$ on the right; both equal $\hat\Psi(0)+O(\lambda^{-\infty})$ because $\Psi$ is entire and rapidly decreasing on horizontal lines. Since the number of states with $\mathsf P\le\mu^2$ grows at most polynomially in $\mu$, the claim follows.
+
+\emph{Step 2.} Consider the even distribution $\omega(t)=\Tr\cos(t\sqrt{\mathsf P})$. On $(-i_0,i_0)$, we compute $\omega$ from \eqref{eq:fx-hadamard} by pairing with a test function $\phi(t)$, setting $Y=X$, and integrating over $X$. By \eqref{eq:fx-pairing}, the $t$-integrals are smooth in $r^2$, so we may evaluate at $r=0$. The $j$-th term then produces a constant multiple of $\int\phi_{\mathrm e}(s)\chi_+^a(s)\dd s$ with $a=j-\frac{n+1}2$, which as a distribution in $t$ is even and homogeneous of degree $2a+1=2j-n$. When $2j\ge n$, we have $a>-1$, so \eqref{eq:fx-pairing} identifies it as a multiple of $\abs t^{2j-n}$. When $2j<n$, because the space of even homogeneous distributions of a given degree on $\R$ is one-dimensional, it is a multiple of the distribution
+\[
+ C_j(t)=\int_0^\infty\cos(t\mu)\,\mu^{n-1-2j}\dd\mu.
+\]
+Thus there exist constants $\alpha_\nu$ such that
+\begin{equation}\label{eq:fx-w}
+ \omega=\sum_{\nu<n/2}\alpha_\nu C_\nu+b\quad\text{on }(-i_0,i_0),\qquad b\text{ bounded},\quad\abs{b(t)-b(0)}\le A\abs t.
+\end{equation}
+When $d=2$ (so $n=4$), only even powers $t^{2j-4}$ appear for $2j\ge n$; since $J$ in (F1) is arbitrary, $b$ is then smooth on $(-i_0,i_0)$.
+
+\emph{Step 3.} Substituting \eqref{eq:fx-w} into $\Tr F_\lambda(\sqrt{\mathsf P})=\frac1{2\pi}\int\hat F_\lambda(t)\,\omega(t)\dd t$, we see that $b$ contributes
+\[
+ \frac1\pi\int\frac{\sin\lambda t}t\,\hat\Psi(t)\bigl(b(0)+O(\abs t)\bigr)\dd t=O(1).
+\]
+When $d=2$, this contribution sharpens to $b(0)\hat\Psi(0)+O(\lambda^{-\infty})$: for $\phi=\hat\Psi b\in C_c^\infty(\R)$, the integral $\frac1\pi\int\frac{\sin\lambda t}t\,\phi(t)\dd t$ converges to $\phi(0)$ as $\lambda\to\infty$, and its $\lambda$-derivative $\frac1\pi\int\cos(\lambda t)\,\phi(t)\dd t$ is $O(\lambda^{-\infty})$. Meanwhile, by the calculation in Step~1, each $C_\nu$ contributes
+\[
+ \int_0^\infty F_\lambda(\mu)\,\mu^{n-1-2\nu}\dd\mu=\int_0^\infty\Psi(\ell-\lambda)\,\frac{\ell^{n-2\nu}}{n-2\nu}\dd\ell+O(\lambda^{-\infty}).
+\]
+
+\emph{Step 4.} It remains to verify that $\alpha_\nu/(n-2\nu)=\vartheta_\nu/\Gamma(\frac n2-\nu+1)$. Choose an even cutoff $\chi\in C_c^\infty((-i_0,i_0))$ with $\chi=1$ on $[-\frac{i_0}2,\frac{i_0}2]$. In the representation $\Tr\ee^{-s\mathsf P}=(4\pi s)^{-1/2}\int\ee^{-t^2/4s}\omega(t)\dd t$, the contribution of $1-\chi$ equals $\Tr E_s(\sqrt{\mathsf P})$, where
+\[
+ E_s(\mu)=(4\pi s)^{-1/2}\int(1-\chi(t))\,\ee^{-t^2/4s}\cos(t\mu)\dd t.
+\]
+There is a constant $c>0$ such that for every $M$ and all $0<s\le1$,
+\begin{equation}\label{eq:fx-Es}
+ \abs{E_s(\mu)}\le A\,\ee^{-c/s}(1+\mu)^{-M}\quad(\mu\ge0),\qquad\abs{E_s(\ii\kappa)}\le A\,\ee^{-c/s}\quad(0\le\kappa\le\kappa_0),
+\end{equation}
+with $A$ depending on $M$. The first estimate follows from repeated integration by parts; the second follows from $\abs t\kappa\le\frac{t^2}{8s}+2s\kappa^2$, which yields $\ee^{-t^2/4s}\cosh(t\kappa)\le A\,\ee^{-t^2/8s}$. By polynomial growth of the spectrum, $\Tr E_s(\sqrt{\mathsf P})=O(\ee^{-c/s})$, and the same holds with each $C_\nu$ in place of $\omega$. Inserting \eqref{eq:fx-w} therefore gives
+\[
+ \Tr\ee^{-s\mathsf P}=\sum_{\nu<n/2}\alpha_\nu\int_0^\infty\ee^{-s\mu^2}\mu^{n-1-2\nu}\dd\mu+O(1)=\sum_{\nu<n/2}\tfrac12\alpha_\nu\,\Gamma\bigl(\tfrac n2-\nu\bigr)s^{\nu-n/2}+O(1).
+\]
+Comparing with (F2) yields $\vartheta_\nu=\frac12\alpha_\nu\Gamma(\frac n2-\nu)$, which is the desired relation. When $d=2$, the $O(1)$ term is $(4\pi s)^{-1/2}\int\chi(t)\,\ee^{-t^2/4s}\,b(t)\dd t+O(\ee^{-c/s})$, which tends to $b(0)$ as $s\downarrow0$, so (F2) also identifies $b(0)=\vartheta_2$. Multiplying by $4\pi$, applying Lemma~\ref{lem:fx-lift}, and noting that $\hat\Psi(0)=\int\Psi$ completes the proof.
+\end{proof}
+
+We now compute the coefficients $r_\nu=r_\nu(U)$ explicitly. For $d=3$, define
+\begin{equation}\label{eq:fx-T4}
+ T_4(\rho)=\frac{L_0^{2/3}}{270}\int\rho^{1/3}\Bigl\{\Bigl(\frac{\Delta\rho}\rho\Bigr)^2-\frac98\,\frac{\Delta\rho}\rho\,\frac{\abs{\nabla\rho}^2}{\rho^2}+\frac13\,\frac{\abs{\nabla\rho}^4}{\rho^4}\Bigr\}\dd x.
+\end{equation}
+This is Hodges' fourth-order functional \cite{Hodges} as quoted in \cite[(2)]{Csirik}, where the prefactor is written $1/(450\,\cTF)$; indeed, $450\,\cTF=270\,L_0^{-2/3}$ since $L_0=1/(6\pi^2)$. For $d=2$, the sum \eqref{eq:fx-pU} has no $\nu=2$ term, so we set $r_2(U)=0$.
+
+\begin{lemma}\label{lem:fx-coeff}
+Let $U$ be smooth, real, and $\Lambda\Z^d$-periodic.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item We have $\int W\rho\dd x-r_0=B(\rho)$ and $\int U\rho\dd x-r_1=\bd P(\rho)$.
+\item Let $d=3$ and set $U_*=\frac1{48}\,\mathrm{scal}\,W=-\frac1{12}\bigl(2\Delta f+3\abs{\nabla f}^2\bigr)$. For $U=U_*$, we have $r_2=-T_4(\rho)$.
+\item Let $d=2$. For $U=0$, we have $\vartheta_2=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Recall that $(4\pi)^{-d/2}/\Gamma(\frac d2+1)=L_0$ and $\dd\mathrm{vol}_g=W^{n/2}\dd X$ with $\frac n2=\frac d2+1$. Thus
+\[
+ r_0=\frac{4\pi(4\pi)^{-n/2}}{\Gamma(\frac d2+2)}\int W^{\frac d2+1}\dd x=\frac2{d+2}\int W\rho\dd x,
+\]
+whence $\int W\rho-r_0=\frac d{d+2}\int W\rho=B(\rho)$. By \eqref{eq:fx-conf}, we have $E+\frac16\mathrm{scal}=\frac UW-\frac{d-2}{12(d+1)}\mathrm{scal}$, so
+\[
+ r_1=L_0\int\Bigl(\frac UW-\frac{d-2}{12(d+1)}\mathrm{scal}\Bigr)W^{\frac d2+1}\dd x=\int U\rho\dd x-\frac{(d-2)L_0}{12(d+1)}\int\mathrm{scal}\,W^{\frac d2+1}\dd x.
+\]
+Using \eqref{eq:fx-R} and integrating by parts gives
+\[
+ \int\mathrm{scal}\,\ee^{nf}\dd x=(n-1)(n-2)\!\int\!\ee^{(n-2)f}\abs{\nabla f}^2\dd x=\frac{d(d+1)}4\!\int\! W^{\frac d2-2}\abs{\nabla W}^2\dd x=\frac{4(d+1)}{d\,L_0}P(\rho),
+\]
+since $P(\rho)=\frac{d^2}{16}L_0\int W^{d/2-2}\abs{\nabla W}^2$. Hence $r_1=\int U\rho-\frac{d-2}{3d}P(\rho)$.
+
+(b) Here $n=5$, and the choice $U=U_*$ makes $E+\frac16\mathrm{scal}=0$, so $\mathsf P_{U_*}$ is unitarily equivalent to $-\Delta_g+\frac16\mathrm{scal}$. Since $4\pi(4\pi)^{-5/2}/\Gamma(\frac32)=\frac32L_0$, we find
+\begin{equation}\label{eq:fx-r2}
+ r_2=\frac{L_0}{120}\int\bigl(\abs{\mathrm{Riem}}^2-\abs{\mathrm{Ric}}^2\bigr)W^{5/2}\dd x.
+\end{equation}
+In the coordinates $X$, introduce the symmetric tensor $Q_{ij}=-\partial_{ij}f+\partial_if\,\partial_jf-\frac12\abs{\nabla f}^2\delta_{ij}$. The curvature tensor of $\ee^{2f}\abs{\dif X}^2$ is
+\[
+ \mathrm{Riem}_{ijkl}=\ee^{2f}\bigl(Q_{ik}\delta_{jl}+Q_{jl}\delta_{ik}-Q_{il}\delta_{jk}-Q_{jk}\delta_{il}\bigr),
+\]
+which follows from the Christoffel symbols $\Gamma_{ij}^k=\delta_{ik}\partial_jf+\delta_{jk}\partial_if-\delta_{ij}\partial_kf$ by direct computation \cite[(1)--(5)]{DerdzinskiCF} (see also \cite[Theorem~1.159]{Besse}). Writing $\tau=\operatorname{tr}Q$ and using Euclidean norms, we obtain $\abs{\mathrm{Riem}}^2=\ee^{-4f}(4(n-2)\abs Q^2+4\tau^2)$; similarly, $\mathrm{Ric}=(n-2)Q+\tau\cdot1$ gives $\abs{\mathrm{Ric}}^2=\ee^{-4f}((n-2)^2\abs Q^2+(3n-4)\tau^2)$ (taking the trace of $\mathrm{Ric}$ recovers \eqref{eq:fx-R}). For $n=5$, the integrand of \eqref{eq:fx-r2} therefore simplifies to $\ee^f(3\abs Q^2-7\tau^2)$.
+
+Put $v=\abs{\nabla f}^2$. Because $f$ depends only on $x\in\R^3$, the two $z$-directions contribute $2(\frac12v)^2$ to $\abs Q^2$, giving
+\[
+ \abs Q^2=\abs{D^2f}^2-2D^2f(\nabla f,\nabla f)+v\Delta f+\tfrac54v^2,\qquad\tau=-\Delta f-\tfrac32v.
+\]
+Integrating by parts against the weight $\ee^f$ gives
+\begin{align*}
+ \int\ee^fD^2f(\nabla f,\nabla f)&=\tfrac12\int\ee^f\nabla f\cdot\nabla v=-\tfrac12\int\ee^f(v\Delta f+v^2),\\
+ \int\ee^f\abs{D^2f}^2&=\int\ee^f\bigl(\tfrac12\Delta v-\nabla f\cdot\nabla\Delta f\bigr)=\int\ee^f\bigl((\Delta f)^2+\tfrac32v\Delta f+\tfrac12v^2\bigr).
+\end{align*}
+Combining these identities yields
+\[
+ r_2=\frac{L_0}{120}\int\ee^f(3\abs Q^2-7\tau^2)\dd x=-\frac{L_0}{120}\int\ee^f\Bigl(4(\Delta f)^2+\tfrac{21}2v\Delta f+\tfrac{15}2v^2\Bigr)\dd x.
+\]
+Now $f=\frac13\log\rho+\mathrm{const}$ and $\ee^f=W^{1/2}=(\rho/L_0)^{1/3}$. Setting $l_1=\abs{\nabla\rho}^2/\rho^2$ and $l_2=\Delta\rho/\rho$, we have $v=\frac19l_1$ and $\Delta f=\frac13(l_2-l_1)$, so the expression in parentheses becomes $\frac49\bigl(l_2^2-\frac98l_1l_2+\frac13l_1^2\bigr)$. Since $\frac49\cdot\frac1{120}=\frac1{270}$, this gives $r_2=-T_4(\rho)$.
+
+(c) Here $n=4$, and for $U=0$ we already have $E+\frac16\mathrm{scal}=0$ by \eqref{eq:fx-conf}. Using the tensor $Q$ and curvature formulas from part~(b), we find $(\abs{\mathrm{Riem}}^2-\abs{\mathrm{Ric}}^2)W^{n/2}=4(\abs Q^2-\tau^2)$. Since $f$ depends only on $x\in\R^2$, writing $v=\abs{\nabla f}^2$ gives
+\[
+ \abs Q^2=\abs{D^2f}^2-2D^2f(\nabla f,\nabla f)+v\Delta f+v^2,\qquad\tau=-\Delta f-v.
+\]
+Therefore
+\[
+ \vartheta_2=\frac{(4\pi)^{-2}}{45}\int\bigl(\abs{D^2f}^2-(\Delta f)^2-2D^2f(\nabla f,\nabla f)-v\Delta f\bigr)\dd x=0,
+\]
+because $\int\abs{D^2f}^2=\int(\Delta f)^2$ and $2\int D^2f(\nabla f,\nabla f)=\int\nabla f\cdot\nabla v=-\int v\Delta f$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:fx-dual} and~\ref{lem:fx-coeff}(a) yields the fundamental inequality on which all our lower bounds rest: for every $\lambda>0$ and every smooth periodic $U$, with $h=1/\lambda$,
+\begin{equation}\label{eq:fx-key}
+ \lambda^{d+2}\bigl\{T_h(\rho)-B(\rho)-h^2\bd P(\rho)\bigr\}\ \ge\ -r_2(U)\,\lambda^{d-2}-k_U(\lambda).
+\end{equation}
+
+\subsection{Averages over \texorpdfstring{$1/h$}{1/h}}\label{sec:fx-averages}
+By Proposition~\ref{prop:fx-mean}, the remainder $k_U$ has mean value $0$ up to $O(1)$. If an asymptotic expansion with a given coefficient provided an upper bound on $T_h(\rho)$, then \eqref{eq:fx-key} would bound $k_U$ from below; combined with its vanishing mean, this would force $\abs{k_U}$ itself to be small on average, suppressing all its Fourier coefficients.
+
+\begin{lemma}\label{lem:fx-one-sided}
+Let $\sigma>0$, and suppose that $k_U(\lambda)\ge-\eps(\lambda)\lambda^\sigma$ with $\eps(\lambda)\to0$ as $\lambda\to\infty$. Then $\int_0^\infty\abs{\Phi(\ell-\lambda)}\,\abs{k_U(\ell)}\dd\ell=o(\lambda^\sigma)$ for every Schwartz function $\Phi$.
+\end{lemma}
+\begin{proof}
+Choose a nonnegative function $\Psi$ as in Proposition~\ref{prop:fx-mean} satisfying $\Psi\ge1$ on $[-1,1]$: for instance, pick an even nonnegative $\chi\in C_c^\infty((-\frac{i_0}2,\frac{i_0}2))$ with $\int\chi=1$ and set $\Psi(\mu)=2\bigabs{\int\chi(t)\ee^{\ii t\mu}\dd t}^2$ (for $\abs\mu\le1$, the integral is at least $\cos\frac12>2^{-1/2}$). Without loss of generality, $\eps\ge0$. Writing $\abs{k_U}=k_U+2(k_U)_-$ and applying Proposition~\ref{prop:fx-mean} gives
+\[
+ \int_{\lambda-1}^{\lambda+1}\abs{k_U}\dd\ell\le\int_0^\infty\Psi(\ell-\lambda)\abs{k_U(\ell)}\dd\ell\le O(1)+2\int_0^\infty\Psi(\ell-\lambda)(k_U)_-(\ell)\dd\ell=o(\lambda^\sigma),
+\]
+where the contribution of small $\ell$ is $O(\lambda^{-\infty})$ because $k_U$ grows at most polynomially. Covering $(0,\infty)$ by intervals of length~$2$ and using the rapid decay of $\Phi$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Criterion]\label{prop:fx-criterion}
+Let $\Phi$ be a Schwartz function, and let $k_0$ denote $k_U$ for $U=0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Let $2<\kappa<4$. If $\limsup_{h\to0}h^{-\kappa}\bigl(T_h(\rho)-B(\rho)-h^2\bd P(\rho)\bigr)\le0$, then
+\[
+ \int_0^\infty\Phi(\ell-\lambda)\,k_0(\ell)\dd\ell=o(\lambda^{d+2-\kappa})\qquad(\lambda\to\infty).
+\]
+\item Let $d=3$. If $\limsup_{h\to0}h^{-4}\bigl(T_h(\rho)-B(\rho)-\tfrac19h^2P(\rho)\bigr)\le T_4(\rho)$, then $\int_0^\infty\Phi(\ell-\lambda)\,k_{U_*}(\ell)\dd\ell=o(\lambda)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Set $\sigma=d+2-\kappa$. Then $\sigma>d-2\ge0$, so $r_2(0)\lambda^{d-2}=o(\lambda^\sigma)$. Inequality \eqref{eq:fx-key} with $U=0$ therefore gives $k_0(\lambda)\ge-o(\lambda^\sigma)$, and Lemma~\ref{lem:fx-one-sided} applies.
+
+(b) Combining \eqref{eq:fx-key} with Lemma~\ref{lem:fx-coeff}(b) gives $\lambda^5\{T_h-B-\frac19h^2P-h^4T_4\}\ge-k_{U_*}(\lambda)$, so $k_{U_*}(\lambda)\ge-o(\lambda)$, and Lemma~\ref{lem:fx-one-sided} applies with $\sigma=1$.
+\end{proof}
+
+The exact same inequality yields a general lower bound in the mean, requiring no dynamical assumption on the closed orbits.
+
+\begin{corollary}[Lower bound in the mean]\label{cor:fx-mean}
+Let $\rho>0$ be smooth and periodic, and let $\Psi\ge0$ be as in Proposition~\ref{prop:fx-mean} with $\int\Psi=1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $d=3$, then for all $\lambda\ge1$,
+\[
+ \int_0^\infty\Psi(\ell-\lambda)\,\ell^5\bigl\{T_h(\rho)-B(\rho)-\tfrac19h^2P(\rho)-h^4T_4(\rho)\bigr\}_{h=1/\ell}\dd\ell\ge-A.
+\]
+\item If $d=2$, then for every $M$ there exists a constant $A_M$ such that for all $\lambda\ge1$,
+\[
+ \int_0^\infty\Psi(\ell-\lambda)\,\ell^4\bigl\{T_h(\rho)-B(\rho)\bigr\}_{h=1/\ell}\dd\ell\ge-A_M\lambda^{-M}.
+\]
+\item We have
+\[
+ \limsup_{h\to0}h^{-4}\bigl(T_h(\rho)-B(\rho)-h^2\bd P(\rho)\bigr)\ \ge\ \begin{cases}T_4(\rho)&\text{for }d=3,\\0&\text{for }d=2.\end{cases}
+\]
+In particular, no fourth-order coefficient smaller than the formal one can hold: if $T_h(\rho)=B(\rho)+h^2\bd P(\rho)+c\,h^4+o(h^4)$ for some $c\in\R$, then $c\ge T_4(\rho)$ for $d=3$ and $c\ge0$ for $d=2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a), (b) Integrate \eqref{eq:fx-key} against $\Psi(\ell-\lambda)$ with $U=U_*$ for $d=3$ and $U=0$ for $d=2$, and apply Proposition~\ref{prop:fx-mean}. For $d=3$, we have $r_2(U_*)=-T_4(\rho)$ by Lemma~\ref{lem:fx-coeff}(b). For $d=2$, we have $\bd=0$ and $r_2(0)=0$, and the right-hand side of \eqref{eq:fx-mean2} is $O(\lambda^{-\infty})$ by Lemma~\ref{lem:fx-coeff}(c).
+
+(c) Suppose to the contrary that the inequality fails. Then there exist $\eps>0$ and $\ell_0\ge1$ such that for all $\ell\ge\ell_0$, the factor multiplying $\Psi(\ell-\lambda)$ is at most $-\eps\ell$ in (a) and at most $-\eps$ in (b). On $0<\ell\le\ell_0$, these factors are bounded because $\ell^{d+2}T_{1/\ell}(\rho)=T(\ell^d\rho)$ is bounded there (since $s\mapsto T(s\rho)$ is convex with $T(0)=0$), so the integral over $(0,\ell_0]$ is $O(\lambda^{-\infty})$. For large $\lambda$, the integral is therefore at most $-\frac12\eps\lambda$ in (a) and at most $-\frac12\eps$ in (b), contradicting parts~(a) and~(b). Finally, if the expansion with coefficient $c$ holds, then the limit superior equals $c$.
+\end{proof}
+
+In short, in the mean over $1/h$, the energy $T_h(\rho)$ is bounded below by the formal expansion through fourth order, up to $O(h^5)$ for $d=3$ and up to $O(h^M)$ for every $M$ for $d=2$. By the same argument, part~(b) implies $\limsup_{h\to0}h^{-\kappa}(T_h(\rho)-B(\rho))\ge0$ for $d=2$ and every $\kappa>0$, ruling out any expansion $T_h(\rho)=B(\rho)+c\,h^\kappa+o(h^\kappa)$ with $c<0$. Note that all of these are lower bounds in the mean and say nothing about individual values of $h$.
+
+Corollary~\ref{cor:fx-mean} is stated for real $h>0$. For $d=3$, part~(c) remains valid when $h\to0$ is restricted to integer particle numbers per cell, by Lemma~\ref{lem:fx-integer} below with $c=T_4(\rho)$ and $\sigma=1$. For $d=2$, the same reduction would require $\sigma=0$, which Lemma~\ref{lem:fx-integer} does not cover, so we do not claim the restricted statement in two dimensions.
+
+\subsection{The contribution of a length}\label{sec:fx-trace}
+Fix $\act>0$. We now compute the Fourier coefficient of $k_U$ at frequency $\act$ over windows of fixed width. Instead of invoking a long-time wave trace formula, we express the smoothed operator as a product of $N$ short-time operators. This represents the trace as an integral over closed $N$-gons whose leading amplitude is nonnegative---a positivity we will exploit to handle degenerate orbits without cancellation.
+
+Fix an integer $N>2\act/i_0$, set $s_0=\act/N<\frac12i_0$, and choose $\delta\in(0,\frac12s_0)$. Let $\psi_0$ be a Schwartz function whose Fourier transform satisfies $\hat\psi_0\in C_c^\infty((-\delta,\delta))$ with $\hat\psi_0\ge0$ everywhere and $\hat\psi_0>0$ on $(-\frac\delta2,\frac\delta2)$. Define
+\[
+ \psi=\psi_0^N,\qquad\Phi(\ell)=-\frac{\mathrm d}{\mathrm d\ell}\bigl(\psi(\ell)\ee^{\ii\act\ell}\bigr),\qquad I_\lambda=\int_0^\infty\Phi(\ell-\lambda)\,k_U(\ell)\dd\ell.
+\]
+For points $X_1,\dots,X_N\in\R^n$, set $X_{N+1}=X_1$ and $r_i=\dist(X_i,X_{i+1})$, and define the polygon length $L(X_1,\dots,X_N)=\sum_{i=1}^N r_i$ (the genuine geodesic polygon length whenever all $r_i<i_0$). Because $L$ is invariant under simultaneous translations of all $X_i=(x_i,z_i)$ by $\Lambda\Z^d$ in $x$ and by $\R^2$ in $z$, it descends to the quotient $\mathfrak X$ of $(\R^n)^N$ by these translations, equipped with the measure $\dd X=\dd x_1\dd X_2\cdots\dd X_N$ (obtained by fixing $z_1=0$).
+
+\begin{lemma}\label{lem:fx-trace}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item There exists a nonzero constant $c$, depending only on $n$ and $N$, such that
+\begin{equation}\label{eq:fx-trace}
+ I_\lambda=c\,\lambda^{N(n-1)/2}\int_{\mathfrak X}\ee^{-\ii\lambda L(X)}\,a(X,\lambda)\dd X+O(\lambda^{-\infty}).
+\end{equation}
+Here $a$ is smooth in $X$ and vanishes unless $\abs{r_i-s_0}\le\delta$ for all $i$. It admits a uniform asymptotic expansion $a\sim\sum_{j\ge0}\lambda^{-j}a_j(X)$ (together with all derivatives), where $a_0\ge0$ everywhere and $a_0>0$ whenever $\abs{r_i-s_0}<\frac\delta2$ for all $i$.
+\item On the open set where $0<r_i<i_0$ for all $i$---and in particular on $\supp a$---the function $L$ is smooth, and $X$ is a critical point of $L$ if and only if the polygon is a closed geodesic of $(\R^n,g)$ of length $L(X)$ (possibly a shorter one traversed multiple times).
+\item Let $\mathfrak C$ be the compact set of all critical points of $L$ with $L(X)=\act$ and $\abs{r_i-s_0}\le\frac14s_0$ for all $i$, and let $\mathfrak U\subset\mathfrak X$ be an open neighborhood of $\mathfrak C$. (Here $N$ and $s_0$ are fixed, so $\mathfrak C$ and $\mathfrak U$ do not depend on $\delta$.) If $\delta$ is sufficiently small depending on $\mathfrak U$, then for every choice of $\psi_0$ as above, \eqref{eq:fx-trace} remains valid with $\zeta a$ in place of $a$ for any compactly supported smooth cutoff $\zeta$ that equals $1$ on $\mathfrak U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) \emph{Step 1: writing $I_\lambda$ as a trace.} Set $G_\lambda(\mu)=\psi(\mu-\lambda)\ee^{\ii\act\mu}$ and $G_\lambda^{\mathrm e}(\mu)=G_\lambda(\mu)+G_\lambda(-\mu)$, so that $\ee^{\ii\act\lambda}\Phi(\ell-\lambda)=-G_\lambda'(\ell)$. Writing $\mathsf P=\mathsf P_U$, we claim that
+\begin{equation}\label{eq:fx-tr1}
+ \ee^{\ii\act\lambda}I_\lambda=4\pi\Tr G_\lambda^{\mathrm e}(\sqrt{\mathsf P})+O(\lambda^{-\infty}).
+\end{equation}
+A spectral state with $\mathsf P=\mu^2$ ($\mu\ge0$) contributes $-\int_\mu^\infty G_\lambda'\dd\ell=G_\lambda(\mu)$ to $-\int_0^\infty G_\lambda'\mathsf N_U\dd\ell$, while $G_\lambda(-\mu)=O((\lambda+\mu)^{-\infty})$. A state with $\mathsf P=-\kappa^2\le0$ contributes $G_\lambda(0)$, and both $G_\lambda(0)$ and $G_\lambda(\pm\ii\kappa)$ are $O(\lambda^{-\infty})$ for bounded $\kappa$ because $\psi$ is entire and rapidly decaying on horizontal lines. Meanwhile, the polynomial $-p_U$ in $k_U$ contributes $-\int_0^\infty G_\lambda p_U'\dd\ell+O(\lambda^{-\infty})=-\int_\R G_\lambda p_U'\dd\ell+O(\lambda^{-\infty})$, which is $O(\lambda^{-\infty})$ because $\int_\R\psi(\ell-\lambda)\ell^j\ee^{\ii\act\ell}\dd\ell=0$ for all $j$: indeed, $\hat\psi$ is supported in $[-N\delta,N\delta]\subset(-\frac12\act,\frac12\act)$ and thus vanishes near $-\act$. Combining this with Lemma~\ref{lem:fx-lift} gives \eqref{eq:fx-tr1}.
+
+\emph{Step 2: factoring into $N$ short-time operators.} Put $K_\lambda(\mu)=\psi_0(\mu-\lambda)\ee^{\ii s_0\mu}$ and $K_\lambda^{\mathrm e}(\mu)=K_\lambda(\mu)+K_\lambda(-\mu)$, so that $K_\lambda^N=G_\lambda$. In $(K_\lambda^{\mathrm e})^N$, every cross term contains a factor $K_\lambda(\mu)K_\lambda(-\mu)$, which is $O((\lambda+\abs\mu)^{-\infty})$ for real $\mu$ and $O(\lambda^{-\infty})$ for $\mu=\ii\kappa$ with bounded $\kappa$. Hence $\Tr G_\lambda^{\mathrm e}(\sqrt{\mathsf P})=\Tr K_\lambda^{\mathrm e}(\sqrt{\mathsf P})^N+O(\lambda^{-\infty})$, where
+\begin{equation}\label{eq:fx-K}
+ K_\lambda^{\mathrm e}(\sqrt{\mathsf P})=\frac1\pi\int\hat\psi_0(t-s_0)\,\ee^{\ii\lambda(s_0-t)}\cos(t\sqrt{\mathsf P})\dd t.
+\end{equation}
+
+\emph{Step 3: computing the kernel.} Only times with $\abs{t-s_0}<\delta$ contribute to \eqref{eq:fx-K}, a compact subset of $(0,i_0)$. Inserting \eqref{eq:fx-hadamard} and writing $r=\dist(X,Y)$, we see that the kernel vanishes whenever $r>s_0+\delta$. Near $t=r>0$, we factor $\chi_+^\alpha(t^2-r^2)=(t+r)^\alpha\chi_+^\alpha(t-r)$ and use
+\[
+ \int\ee^{-\ii\lambda v}\chi_+^\alpha(v)\dd v=\ee^{-\ii\pi(\alpha+1)/2}\lambda^{-\alpha-1}.
+\]
+Expanding the smooth factors in Taylor series around $t=r$, the $j$-th term of \eqref{eq:fx-hadamard} has $\alpha=j-\frac{n+1}2$ and produces $\lambda^{\frac{n-1}2-j}\ee^{\ii\lambda(s_0-r)}$ times a smooth amplitude expandable in powers of $\lambda^{-1}$ whose coefficients vanish unless $\abs{r-s_0}\le\delta$. Therefore
+\[
+ K_\lambda^{\mathrm e}(\sqrt{\mathsf P})(X,Y)=c_1\lambda^{\frac{n-1}2}\,\ee^{\ii\lambda(s_0-r)}\,b(X,Y,\lambda)+O(\lambda^{-\infty}),\qquad c_1=\tfrac1\pi\ee^{\ii\pi(n-1)/4},
+\]
+where $b\sim\sum_j\lambda^{-j}b_j$ with leading term $b_0=\hat\psi_0(r-s_0)\,r\,(2r)^{-\frac{n+1}2}w_0(X,Y)\ge0$, and the $O(\lambda^{-\infty})$ remainder has a smooth kernel supported in $r\le s_0+\delta$. (Here the kernel is taken with respect to $\dd\mathrm{vol}_g$ for \eqref{eq:fx-conf}; converting to $\dd X$ multiplies by the positive factor $W(X)^{n/4}W(Y)^{n/4}$.) Multiplying $N$ copies of this kernel, taking the trace per cell and per unit area, and using $\sum_i(s_0-r_i)=\act-L$, we see that the factor $\ee^{\ii\lambda\act}$ cancels the one in \eqref{eq:fx-tr1}.
+
+(b) On $\supp a$ we have $0<s_0-\delta\le r_i\le s_0+\delta<i_0$, and the Riemannian distance between two points is smooth whenever it lies in $(0,i_0)$. By translation invariance in $z$, a critical point of $L$ on $\mathfrak X$ is critical with respect to every vertex $X_i\in\R^n$. The gradient of $L$ with respect to $X_i$ is the sum of the two unit tangent vectors at $X_i$ pointing away from the neighboring vertices $X_{i-1}$ and $X_{i+1}$; it vanishes if and only if these vectors are opposite, meaning that the polygon has no corner at $X_i$.
+
+(c) The set of polygons in $\mathfrak X$ with $\abs{r_i-s_0}\le\frac14s_0$ for all $i$ is compact, and $\mathfrak C$ is a closed subset of it. If there were a sequence $\delta_k\to0$ and critical points $X^{(k)}\notin\mathfrak U$ of $L$ with $\abs{r_i-s_0}\le\delta_k$ for all $i$, a subsequence would converge to a critical point with $r_i=s_0$ for all $i$. Such a limit has length $Ns_0=\act$ and thus lies in $\mathfrak C$, contradicting the openness of $\mathfrak U$. For sufficiently small $\delta$, the length $L$ therefore has no critical points on the compact set $\supp((1-\zeta)a)$, so repeated integration by parts shows that the contribution of $(1-\zeta)a$ is $O(\lambda^{-\infty})$.
+\end{proof}
+
+\paragraph{(F3) Stationary phase with parameters.}
+Let $\varphi(u,Y)$ be smooth and real near $(u_0,Y_0)\in\R^m\times\R^{m'}$ such that $\partial_u\varphi(u_0,Y_0)=0$ and the Hessian $\partial_u^2\varphi(u_0,Y_0)$ is nondegenerate with $m_-$ negative eigenvalues. Let $u(Y)$ denote the unique critical point of $\varphi(\cdot,Y)$ near $u_0$. If $a(u,Y,\lambda)\sim\sum_j\lambda^{-j}a_j(u,Y)$ is supported sufficiently close to $(u_0,Y_0)$, then uniformly in $Y$,
+\begin{equation}\label{eq:fx-stat}
+ \int\ee^{-\ii\lambda\varphi(u,Y)}a\dd u=\Bigl(\frac{2\pi}\lambda\Bigr)^{\!\frac m2}\ee^{-\ii\pi(m-2m_-)/4}\,\ee^{-\ii\lambda\varphi^*(Y)}\Bigl\{\frac{a_0(u(Y),Y)}{\mathsf D(Y)^{1/2}}+O\Bigl(\frac1\lambda\Bigr)\Bigr\},
+\end{equation}
+where $\varphi^*(Y)=\varphi(u(Y),Y)$ and $\mathsf D(Y)=\abs{\det\partial_u^2\varphi(u(Y),Y)}$. See \cite[Theorem~4.9]{KRR}, quoting \cite[Theorems~7.7.5 and~7.7.6]{HormanderI}.
+
+\subsection{Shortest curves around a hole}\label{sec:fx-hole}
+We will use the following planar minimization lemma twice: first to analyze shortest closed geodesics in Section~\ref{sec:fx-c1}, and again to construct closed orbits in Section~\ref{sec:fx-c2}.
+
+\begin{lemma}\label{lem:fx-hole}
+Let $g$ be a smooth lattice-periodic metric on $\R^2$, let $p_0\in\R^2$, let $\mathcal X$ be a metric space whose distance $d_{\mathcal X}$ is the infimum of lengths of curves, and let $j:\mathcal X\to\R^2$ be continuous. Suppose:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The length of every curve in $\mathcal X$ equals the $g$-length of its image under $j$, preimages of compact sets under $j$ are compact, and $p_0\notin j(\mathcal X)$.
+\item There exists $\eps>0$ such that any two points $x,y\in\mathcal X$ with $d_{\mathcal X}(x,y)<\eps$ are joined by a curve in $\mathcal X$ whose image is a shortest curve of $(\R^2,g)$ between $j(x)$ and $j(y)$.
+\end{enumerate}
+For a closed Lipschitz curve $\beta$ in $\mathcal X$, let $\mathsf w(\beta)\in\Z$ denote the winding number of $j\circ\beta$ around $p_0$. If there exists at least one closed Lipschitz curve with $\mathsf w(\beta)\ne0$, then among all such curves there is a shortest one. The image of every such shortest curve, parameterized by arc length, is a closed geodesic of $(\R^2,g)$.
+\end{lemma}
+\begin{proof}
+By (i), the image $j(\mathcal X)$ is closed and therefore stays at a positive distance from $p_0$. Whenever $\mathsf w(\beta)\ne0$, for every point $q$ on $j\circ\beta$ the curve must cross the ray from $p_0$ in the direction opposite to $q$, so its Euclidean length is at least $2\abs{q-p_0}$. Because $g$ is uniformly comparable to the Euclidean metric, the lengths of all curves with $\mathsf w(\beta)\ne0$ are bounded below by some $m_0>0$, and those of length at most $A$ stay inside a fixed compact subset of $\mathcal X$. Parameterizing a minimizing sequence on $[0,1]$ proportionally to arc length and applying the Arzel\`a--Ascoli theorem yields a uniformly convergent subsequence. Since winding numbers stabilize for large indices and length is lower semicontinuous, the limit $\beta$ is a shortest curve with $\mathsf w(\beta)\ne0$.
+
+Now let $\beta'$ be any arc of $\beta$ of length strictly less than $\min(\eps,\frac12m_0)$, with endpoints $x$ and $y$, and replace $\beta'$ by the curve $\beta''$ given by (ii). The closed loop formed by $\beta'$ and $\beta''$ has length less than $m_0$, so its winding number is $0$; replacing $\beta'$ by $\beta''$ therefore preserves $\mathsf w(\beta)$. By minimality of $\beta$, the arc $\beta'$ is no longer than $\beta''$, so $j\circ\beta'$ is a shortest curve of $(\R^2,g)$ between its endpoints and hence a geodesic. Since this applies to every short arc (including arcs crossing the basepoint of $\beta$), $j\circ\beta$ is a closed geodesic.
+\end{proof}
+
+\subsection{From a limit superior to coefficients and integers}\label{sec:fx-remarks}
+
+\begin{lemma}[No fourth-order coefficient]\label{lem:fx-coefficient}
+If $\limsup_{h\to0}h^{-\kappa}(T_h(\rho)-B(\rho)-h^2\bd P(\rho))>0$ for some $\kappa<4$, then there is no real number $c$ such that $T_h(\rho)=B(\rho)+h^2\bd P(\rho)+c\,h^4+o(h^4)$.
+\end{lemma}
+\begin{proof}
+Such an expansion would imply $T_h(\rho)-B(\rho)-h^2\bd P(\rho)=O(h^4)=o(h^\kappa)$, forcing the limit superior to be~$0$.
+\end{proof}
+
+Of course, this conclusion is nontrivial only when the second-order term \eqref{eq:fx-second} holds.
+
+\begin{lemma}[Integer particle numbers]\label{lem:fx-integer}
+Let $c\in\R$ and $\sigma>0$, and set
+\[
+ \mathcal Q(\lambda)=\lambda^{d+2}\bigl\{T_h(\rho)-B(\rho)-h^2\bd P(\rho)-c\,h^4\bigr\}_{h=1/\lambda}.
+\]
+The limit superior of $\lambda^{-\sigma}\mathcal Q(\lambda)$ as $\lambda\to\infty$ over all real numbers equals the limit superior over those $\lambda$ for which the particle number per cell $\lambda^d\int\rho$ is an integer.
+\end{lemma}
+\begin{proof}
+Put $s=\lambda^d$ and write $\mathcal Q[s]=\mathcal Q(s^{1/d})$. The function $s\mapsto T(s\rho)$ is convex, and $T(s\rho)=\mathcal G(s)+\mathcal Q[s]$ with $\mathcal G(s)=s^{1+2/d}B(\rho)+s\bd P(\rho)+c\,s^{1-2/d}$. For $s\ge1$, we have $\abs{\mathcal G''(s)}\le As^{2/d-1}\le A$. Given $s\ge1$, bracket it by $s'<s<s''$ corresponding to consecutive integer particle numbers, so that $s''-s'=1/\int\rho$. By convexity, $T(s\rho)$ lies below its chord between $s'$ and $s''$, whereas $\mathcal G$ differs from its chord by at most $A$. Hence $\mathcal Q[s]\le\max\{\mathcal Q[s'],\mathcal Q[s'']\}+A$. Since $\sigma>0$ and $s''/s'\to1$, dividing by $s^{\sigma/d}$ proves the lemma.
+\end{proof}
+
+\begin{remark}[Other functionals]\label{rem:fx-functionals}
+Every result in this supplement asserting that $T_h(\rho)$ is large---namely Corollary~\ref{cor:fx-mean} and the lower bounds on limits superior in Sections~\ref{sec:fx-c1}--\ref{sec:fx-c3}---uses $T$ only through a lower bound. Each of them therefore remains valid for any functional that is at least $T$, such as the infimum over orthogonal projections $\gamma=\gamma^2$ (Slater determinants with infinitely many orbitals). In fact, for every periodic density, the lowest energy per cell of projections coincides with $T(\rho)$ \cite[Theorem~\pref{thm:ot-main}(a)]{Determinants}, so all results of this supplement apply directly to them. (This says nothing about finitely many orbitals on a torus.)
+\end{remark}

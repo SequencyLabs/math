@@ -1,0 +1,22 @@
+% Numbers of statements in the companion papers. In the text they occur only as \pref{label}, where "label" is the label in the source of the companion paper.
+% The first argument of \papernumber is the key of that paper in the bibliography. check-numbers.py compares this list with the .aux files of the companion papers.
+\newcommand{\papernumber}[3]{\expandafter\def\csname paper@#2\endcsname{#3}}
+\newcommand{\pref}[1]{\ifcsname paper@#1\endcsname\csname paper@#1\endcsname\else\errmessage{Unknown label of a companion paper: #1}\fi}
+% Closed orbits and the gradient correction to the kinetic energy at fixed density
+\papernumber{ClosedOrbits}{thm:main1}{1.1}
+\papernumber{ClosedOrbits}{thm:main3}{1.3}
+\papernumber{ClosedOrbits}{eq:CR}{5.3}
+\papernumber{ClosedOrbits}{eq:Klimit}{5.6}
+\papernumber{ClosedOrbits}{sec:expansion}{6}
+\papernumber{ClosedOrbits}{lem:percell}{6.2}
+\papernumber{ClosedOrbits}{cor:bounds}{8.1}
+\papernumber{ClosedOrbits}{eq:Theta}{8.2}
+\papernumber{ClosedOrbits}{rem:atomic}{8.4}
+\papernumber{ClosedOrbits}{thm:power}{8.5}
+\papernumber{ClosedOrbits}{thm:criterion}{9.1}
+\papernumber{ClosedOrbits}{cor:generic}{9.4}
+\papernumber{ClosedOrbits}{prop:sc-ground}{A.7}
+\papernumber{ClosedOrbits}{sec:lean}{C}
+% The next-order kinetic energy of Slater determinants at fixed density
+\papernumber{Determinants}{thm:ot-main}{1.3}
+\papernumber{Determinants}{cor:ot-atomic}{1.8}

@@ -10,7 +10,7 @@ To bound this quotient from below without solving the constrained problem direct
 \begin{equation}\label{eq:num-dual}
  \frac{\Exc(h^{-d}\rho)}{P(h^{-d}\rho)}\ \ge\ D_h(\rho):=\frac{\int W\rho\dd x-h^d\Tr H_--B(\rho)}{h^2P(\rho)}.
 \end{equation}
-In other words, $D_h(\rho)$ is the dual lower bound obtained by setting $V=0$ in \eqref{eq:J}.
+In other words, $D_h(\rho)$ is the dual lower bound obtained by setting $V=0$ in the whole-space analog of \eqref{eq:duality}.
 
 Let $q_d$ and $\theta_R$ be the constants from \eqref{eq:qd}, with $\theta_\infty=1$. For $d=3$ and $R=3$, we have $\theta_R\approx0.9184$. Below the first row, the final column of Table~\ref{tab:dual} lists the values
 \begin{equation}\label{eq:num-limits}
@@ -24,6 +24,7 @@ Because $W$ is radial, we decompose $H$ into partial waves, yielding one radial 
 
 \begin{table}[ht]
 \caption{Lower bounds on $\Exc/P$ at the density $h^{-d}\rho$. The first row gives the elementary bound \eqref{eq:d3}, exact and rounded; the remaining rows give $D_h(\rho)$. The expected coefficient $\bd$ is $0.1111$ for $d=3$ and $0$ for $d=2$.}\label{tab:dual}
+\smallskip
 \begin{tabular}{@{}cllrrrrr@{}}
 \toprule
 $d$ & density & $1/h$ & $n=10$ & $n=20$ & $n=40$ & $n=80$ & limit\\
@@ -49,13 +50,14 @@ Because $D_h$ is only a lower bound, the rows with $1/h=n+\frac12$ in Table~\ref
 \begin{equation}\label{eq:num-G}
  T_h(\rho)\ \ge\ \int(W+U)\rho\dd x-h^3\Tr(-h^2\Delta-W-U)_-.
 \end{equation}
-The right-hand side is concave in $U$, so we can maximize it reliably. We maximized it over cubic splines $U$ in the compactified radial variable $2\arctan\abs x$, applying Newton's method to a version smoothed with a small temperature. Table~\ref{tab:T} reports the resulting maxima of \eqref{eq:num-G}, converted to units of $\Exc/P$, using $40$ splines and matrices of size $220$; reducing to $20$ splines or matrices of size $140$ changes the values by at most $10^{-4}$.
+The right-hand side is concave in $U$, so we can maximize it reliably. We maximized it over cubic splines $U$ in the compactified radial variable $2\arctan\abs x$, applying Newton's method to a version smoothed with a small temperature. Table~\ref{tab:T} reports the resulting maxima of \eqref{eq:num-G}, converted to units of $\Exc/P$, using $40$ splines and matrices of size $220$; reducing to $20$ splines or matrices of size $140$ changes the values by at most $10^{-4}$, and lowering the final temperature further raises them by up to $4\cdot10^{-4}$.
 
 Up to numerical error, the entries of Table~\ref{tab:T} are lower bounds on $\Exc/P$. The state produced by the algorithm has an energy within $0.002$ of the maximum in the same units. On the region where $U$ is allowed to be nonzero, its density matches $h^{-3}\rho$ to within a relative $L^1$ error below $0.003$. Outside that region, however, it carries between $2$ and $19$ extra slow particles (depending on the matrix size), which are an artifact of the small temperature and contribute very little energy. Because of these extra particles, the state is not admissible and does not furnish a rigorous upper bound on $T$. Still, we expect (without proof) that Table~\ref{tab:T} reflects $\Exc/P$ itself to within about $0.002$.
 
 \begin{table}[ht]
 \caption{Maximum of the dual functional \eqref{eq:num-G} for $d=3$, converted to a value of $\Exc/P$ at the density $h^{-3}\rho$. The total mass $h^{-3}\int\rho$ ranges from $8.8$ to $386$.}\label{tab:T}
 \setlength{\tabcolsep}{4.2pt}
+\smallskip
 \begin{tabular}{@{}lrrrrr@{\hspace{14pt}}rrrrr@{}}
 \toprule
 $1/h$ & $3$ & $4$ & $5$ & $7$ & $10$ & $3.5$ & $4.5$ & $5.5$ & $7.5$ & $10.5$\\

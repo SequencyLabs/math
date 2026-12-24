@@ -1,25 +1,18 @@
-# Closed orbits and the gradient correction
+# Closed orbits, Slater determinants, and the fourth-order term
 
-Lean 4 formalization (pinned to Mathlib `v4.37.0`) of the next-order semiclassical asymptotics for the grand-canonical fermionic kinetic energy $T(\rho)$ at fixed density in dimensions $d \ge 2$:
+Lean 4 formalization (pinned to Mathlib `v4.37.0`, building on `../kinetic`) of three results on the semiclassical kinetic energy at fixed density $\rho_N(x) = \rho(N^{-1/d} x)$ ($h = N^{-1/d}$, $d \ge 2$):
 
-$$T(\rho_N) = B(\rho_N) + N^{1-2/d}\bigl(\beta_d P(\rho) + m_h(\rho)\bigr) + o(N^{1-2/d}), \qquad \rho_N(x) = \rho(N^{-1/d}x),\ h = N^{-1/d},$$
-
-where $B(\rho) = c_{\mathrm{TF}}\int\rho^{1+2/d}$, $P(\rho) = \int|\nabla\sqrt\rho|^2$, $\beta_d = \frac{d-2}{3d}$, and $m_h(\rho)$ is the oscillating correction from closed classical orbits on the Fermi surface.
-
-## Main results proved
-
-1. The Kirzhnits correction $\beta_d P(\rho_N)$ fails for $(1+|x|^2)^{-d}$ and for smooth, strictly positive densities with Gaussian decay.
-2. Exact next-order expansion with $-\frac{1}{24}\mathcal{A}(\rho) \le m_h(\rho) \le \frac{1}{12}\mathcal{A}(\rho)$ for smooth, bounded, strictly positive $\rho$ with $\sqrt\rho \in H^1(\mathbb{R}^d)$ and for smooth positive periodic densities.
-3. Exact limit-point interval $\bigl[\beta_d - \frac{1}{2}q_d, \beta_d + q_d\bigr]$ for $(1+|x|^2)^{-d}$ ($\bigl[\frac{7}{135}, \frac{31}{135}\bigr]$ vs. $\beta_3 = \frac{15}{135}$ in $d=3$).
-4. Rajchman criterion on the weighted closed-orbit action distribution, including radial Gaussians, generic smooth periodic densities, and a smooth converse with positive-measure closed orbits.
+1. **Next-order expansion for mixed states (`NextOrder.targets`, `NextOrder.auxiliary`):** $T(\rho_N) = B(\rho_N) + N^{1-2/d}\bigl(\beta_d P(\rho) + m_h(\rho)\bigr) + o(N^{1-2/d})$, failure of Kirzhnits $\beta_d P$ for $(1+|x|^2)^{-d}$ and Gaussian-decay densities, exact limit-point interval $[\frac{7}{135}, \frac{31}{135}]$ in $d=3$, and the Rajchman criterion with smooth converse.
+2. **Next-order equality for Slater determinants (`NextOrder.OneTheorem.oneTargets`):** $T_{\mathrm{S}}(\rho_N) = T(\rho_N) + o(N^{1-2/d})$ on $\mathbb{R}^d$ for the class $\mathcal{D}$ (including radial Gaussians, $(1+|x|^2)^{-d}$, and Gaussian-decay counterexamples), plus exact equality $T_{\mathrm{S}}(\rho) = T(\rho)$ per cell for periodic densities.
+3. **Fourth-order term (`NextOrder.Fourth.fourthTargets`, `fourthDetTargets`):** failure of any $h^4$ coefficient for radial Gaussians ($d \ge 2$, error $\ge c h^{5/2}$) and for a 3D crystal of parallel rods (error $\ge c h^{7/2}$), and validity of Hodges's $h^4 T_4$ expansion (with $O(h^5)$ remainder) for smooth positive one-variable periodic densities, for both mixed states and Slater determinants.
 
 ## Statement files
 
 To audit what is proved, only the statement files need to be read:
 
-- [`NextOrder/Plain/Definitions.lean`](NextOrder/Plain/Definitions.lean): standalone statements of the main theorems importing only Mathlib (proved in [`NextOrder/Plain/Theorems.lean`](NextOrder/Plain/Theorems.lean)).
-- [`NextOrder/Statement.lean`](NextOrder/Statement.lean): full definitions and statements (`Targets`, `Auxiliary`), proved in [`NextOrder/Results/Main.lean`](NextOrder/Results/Main.lean).
-- [`NextOrder/AtomicUnits.lean`](NextOrder/AtomicUnits.lean) and [`NextOrder/Propagators.lean`](NextOrder/Propagators.lean): atomic-unit formulation and metaplectic propagator existence/uniqueness.
+- [`NextOrder/Plain/Definitions.lean`](NextOrder/Plain/Definitions.lean) & [`NextOrder/Statement.lean`](NextOrder/Statement.lean): mixed-state next-order theorems (`NextOrder.Plain.*`, `NextOrder.targets`, `NextOrder.auxiliary`).
+- [`NextOrder/OneTheorem/Plain/Definitions.lean`](NextOrder/OneTheorem/Plain/Definitions.lean) & [`NextOrder/OneTheorem/Statement.lean`](NextOrder/OneTheorem/Statement.lean): Slater determinant next-order theorems (`NextOrder.OneTheorem.oneTargets`, `MainWhole`).
+- [`NextOrder/Fourth/Plain/Definitions.lean`](NextOrder/Fourth/Plain/Definitions.lean) & [`NextOrder/Fourth/Statement.lean`](NextOrder/Fourth/Statement.lean): fourth-order theorems for mixed states and determinants (`fourthTargets`, `fourthDetTargets`).
 
 ## Verification
 
@@ -30,19 +23,15 @@ lake exe cache get
 lake build
 ```
 
-To check that the headline theorems depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+To verify that all headline theorems depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 ```sh
 lake env lean --stdin <<'EOF'
 import NextOrder
 #print axioms NextOrder.targets
 #print axioms NextOrder.auxiliary
-#print axioms NextOrder.Plain.expectedTermFails
-#print axioms NextOrder.Plain.fishEyeLimitPoints
-#print axioms NextOrder.Plain.expansion
-#print axioms NextOrder.Plain.criterion
-#print axioms NextOrder.Plain.genericPeriodic
-#print axioms NextOrder.Plain.converseFails
-#print axioms NextOrder.AtomicUnits.atomicUnits
+#print axioms NextOrder.OneTheorem.oneTargets
+#print axioms NextOrder.Fourth.fourthTargets
+#print axioms NextOrder.Fourth.fourthDetTargets
 EOF
 ```

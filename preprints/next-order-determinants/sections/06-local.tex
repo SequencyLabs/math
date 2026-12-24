@@ -1,0 +1,153 @@
+\section{Local semiclassical estimates}\label{sec:ot-local}
+
+\subsection{Operators that agree near a point}\label{sec:ot-agree}
+On $\TT$, the operator $-h^2\Delta-W$ is semiclassical near every point, but its effective Planck constant and derivative bounds vary from point to point. After rescaling around a fixed point, we obtain an operator with a well-behaved potential on the unit ball $B_1$, while outside $B_1$ we know almost nothing about the potential except a crude upper bound. The next lemma shows that spectral functions localized on the scale of the effective Planck constant depend only on the potential inside $B_1$, up to $O(k^\infty)$ errors.
+
+\emph{Setting.} The operators $K$ and $K'$ below carry the Planck constant $k$. Accordingly, throughout Section~\ref{sec:ot-local} the quantizations $\Op$ and $\AOpL$, the spaces $\sF^m$, and the facts from Appendix~\ref{sec:facts} are all applied with $k$ in place of $h$. Let $0<k\le1$, and let $K'=-k^2\Delta-u'$ on $L^2(\R^d)$, where $u'$ belongs to a class $\cV$ as in Appendix~\ref{sec:facts}, so in particular $u'\ge v_0>0$. Let $K=-k^2\Delta-u$ on $L^2(\TT')$, where $\TT'$ is a flat torus into which the unit ball $B_1$ embeds, and $u$ is a real smooth function satisfying
+\[
+ u=u'\ \text{ on }B_1\qquad\text{and}\qquad u\le k^{-C_2}\ \text{ on }\TT'.
+\]
+\emph{Nothing else is assumed about $u$ outside $B_1$.} Functions supported in $B_1$ are viewed simultaneously on $\TT'$ and on $\R^d$, and on them $Kg=K'g$. Let $e_0=\frac14v_0$ and $t_0$ be the numbers in \eqref{eq:sc-t0}, and set $C_1=1+\sup_{\cV}\norm{u'}_\infty$. We write $O(k^\infty)$ for quantities bounded by $A_ik^i$ for every $i$, with constants depending on $\cV$, $C_2$, and the named auxiliary functions, but not on $\TT'$, $u$, or $u'$.
+
+\begin{lemma}\label{lem:ot-agree}
+There is a number $t_1\in(0,t_0]$, depending only on $v_0$ and on bounds for $\abs{u'}$ and $\abs{\nabla u'}$ in $\cV$, with the following property. Let $q$ be a Schwartz function with $\hat q\in C_c^\infty(-t_1,t_1)$. Let $\kappa_*\ge0$ be an even Schwartz function with $\int\kappa_*=1$ and $\hat\kappa_*\in C_c^\infty(-t_1,t_1)$, and set $g_*=\theta_-*\kappa_*$. Then on $B_{1/16}\times B_{1/16}$, together with all derivatives:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item the kernels of $q((K-E)/k)$ and $q((K'-E)/k)$ agree up to $O(k^\infty)$, uniformly for $-C_1\le E\le e_0$;
+\item the kernels of $g_*(K/k)$ and $g_*(K'/k)$ agree up to $O(k^\infty)$, and so do those of $Kg_*(K/k)$ and $K'g_*(K'/k)$;
+\item for every window $\lambda$, the kernel of $\lambda(K/k)\ind(\abs K\ge\frac12e_0)$ is $O(k^\infty)$.
+\end{enumerate}
+At a distance from the diagonal:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,resume]
+\item the kernel of $q(K'/k)$ is $O(k^\infty)$ with all derivatives at all $x,y\in\R^d$ with $\abs{x-y}\ge\frac1{32}$; and for every $i\ge0$, uniformly for $y\in B_{1/16}$,
+\[
+ \bignorm{\ind(\abs{x-y}\ge\tfrac1{32})\,K_x^i\,q(K/k)(x,y)}_{L^2(\TT',\dd x)}=O(k^\infty).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first pick a momentum threshold $p_1$ so that $\abs p^2-u'(x)-E\ge c\,\jb p^2$ for all $\abs p\ge p_1$ and $E\in[-C_1,e_0]$. We then choose $t_1\le t_0$ small enough that over time $t_1$, under the Hamiltonian flow of $\abs p^2-u'(x)$, trajectories starting with $\abs p\le2p_1$ move by less than $\frac18$, and trajectories starting in $\{\bigabs{\abs p^2-u'(x)}\le2e_0\}$ move by less than $\frac1{64}$.
+
+\emph{Step 0: reducing kernel estimates to operator norms.} Fix three smooth cutoffs: $\chi'\in C_c^\infty(B_{1/8})$ equal to $1$ on $B_{3/32}$; $\chi''\in C_c^\infty(B_{1/2})$ equal to $1$ on $B_{1/4}$; and $\chi\in C_c^\infty(B_1)$ equal to $1$ on $B_{1/2}$. For a pair $(X,X')$ of spectral functions of $K$ and $K'$ as in (i) or (ii), we will prove that for every $i\ge0$,
+\begin{equation}\label{eq:ot-pair}
+ \norm{(X-\chi X')\,K'^i\chi'g}\le O(k^\infty)\norm g\qquad\text{for all }g\in C_c^\infty(\R^d).
+\end{equation}
+To see why \eqref{eq:ot-pair} suffices, recall that $K$ commutes with $X$ while $K'$ commutes with $X'$, and $K=K'$ on functions supported in $B_1$. Thus
+\[
+ \chi''K^{i'}(X-\chi X')K'^i\chi'=\chi''(X-\chi X')K'^{i+i'}\chi',
+\]
+which is $O(k^\infty)$ in operator norm. On $B_1$, the operator $K$ is elliptic with bounded coefficients, and $B_{1/16}$ lies well inside the regions where $\chi'=1$ and $\chi''=1$. Interior elliptic regularity in both variables together with Sobolev's inequality therefore upgrades these operator-norm bounds to $O(k^\infty)$ bounds on the kernel of $X-\chi X'$ and all its derivatives on $B_{1/16}\times B_{1/16}$ (each derivative costs only a power of $1/k$, which is absorbed into $O(k^\infty)$). The second half of (ii) follows in the same way from the first, since $Kg_*(K/k)K'^i\chi'=g_*(K/k)K'^{i+1}\chi'$. For (iii), it suffices to note that $\norm{\lambda(K/k)K^i\ind(\abs K\ge\frac12e_0)}=O(k^\infty)$, which holds immediately because $\lambda$ is rapidly decreasing.
+
+\emph{Step 1: eliminating large momenta.} We now split the operator $K'^i\chi'$ into high and low momenta. Let $\chi_*\in C_c^\infty(\R^d)$ equal $1$ for $\abs p\le p_1$ and $0$ for $\abs p\ge2p_1$. By \eqref{eq:sc-HOp}, we can write $K'^i\chi'=\AOpL(b_i)$ for a symbol $b_i\in\AsymS^{2i}$ supported over $\supp\chi'$. Set $b=b_i(1-\chi_*)$. Because $\abs p^2-u'-E$ is elliptic on $\supp b$, Lemma~\ref{lem:shell}(i) yields, for all $m,J\in\N$,
+\begin{equation}\label{eq:ot-parametrix}
+ \AOpL(b)=(K'-E)^m\AOpL(b^{(m)})+k^{J+1}\sum_{i'<m}(K'-E)^{i'}\AOpL(b_{i'}'),
+\end{equation}
+with symbols $b^{(m)}\in\AsymS^{2i-2m}$ (where the superscript $(m)$ is an index rather than a power) and $b_{i'}'\in\AsymS^{2i-2i'-1-J}$, all supported in $\supp b$. The key point is that every operator on the right-hand side maps into functions supported in $B_{1/8}$, so \emph{in \eqref{eq:ot-parametrix} we may replace $K'$ by $K$}. Setting $q_m(s)=s^mq(s)$ and applying $q((K-E)/k)$ on the left gives
+\[
+ q\Bigl(\frac{K-E}k\Bigr)\AOpL(b)=k^mq_m\Bigl(\frac{K-E}k\Bigr)\AOpL(b^{(m)})+k^{J+1}\sum_{i'<m}k^{i'}q_{i'}\Bigl(\frac{K-E}k\Bigr)\AOpL(b_{i'}').
+\]
+Taking $m$ and $J$ arbitrarily large shows that this norm is $O(k^\infty)$, regardless of how $K$ behaves outside $B_1$. The exact same argument applies to $K'$.
+
+\emph{Step 2: bounded momenta via finite propagation speed.} Let $b=b_i\chi_*\in\AsymS_c$ and set $U(t)=\ee^{\ii tK'/k}\AOpL(b)$. By (C1) and Lemma~\ref{lem:egorov}, for $\abs t\le t_1$ the operator $U(t)$ agrees up to $O(k^\infty)$ with $\Op(b_t)\ee^{\ii tK'/k}$, where the transported symbol $b_t$ is supported over $B_{1/4}$. Since the coefficients of $[-k^2\Delta,\chi]$ vanish identically on $B_{1/2}$, we have $[-k^2\Delta,\chi]U(t)=O(k^\infty)$. On functions on $\R^d$, we also have $K\chi=\chi K'+[-k^2\Delta,\chi]$. Thus the difference $D(t)=\ee^{\ii tK/k}\AOpL(b)-\chi U(t)$ satisfies $D(0)=0$ and
+\[
+ \Bigl(\frac{\mathrm d}{\mathrm dt}-\frac{\ii K}k\Bigr)D(t)=\frac\ii k\,[-k^2\Delta,\chi]\,U(t)=O(k^\infty),\qquad\text{so}\quad\norm{D(t)}\le\abs t\,O(k^\infty).
+\]
+Multiplying by $(2\pi)^{-1}\hat q(t)\ee^{-\ii tE/k}$ and integrating over $t$ yields the bounded-momentum part of \eqref{eq:ot-pair}. Combining this with Step~1 proves \eqref{eq:ot-pair} for the pair in (i).
+
+\emph{Step 3: upgrading to $g_*$.} To handle the smoothed step function $g_*$, we write, for real $s$,
+\begin{equation}\label{eq:ot-gstar}
+ g_*(s/k)=\int_{-C_1}^0\frac1k\,\kappa_*\Bigl(\frac{s-E}k\Bigr)\dd E+g_*\Bigl(\frac{s+C_1}k\Bigr).
+\end{equation}
+The integral term is already controlled by (i). For the tail term, note that $K'+C_1\ge1$, so $g_*((K'+C_1)/k)K'^i\chi'=O(k^\infty)$. For $K$, we split its spectrum at $-C_1+\frac12$. Above this threshold, $\abs{g_*((s+C_1)/k)}\le A_ik^i(1+\abs s)^{-i}$ for every $i$, which is again $O(k^\infty)$. Below the threshold, let $\Pi_-=\ind(K\le-C_1+\frac12)$, a finite-rank projection. We claim that $\norm{K^i\Pi_-\chi'}=O(k^\infty)$ for every $i$; intuitively, eigenfunctions of $K$ with energy below $-C_1+\frac12$ live in the classically forbidden region inside $B_1$ (where $K=K'\ge-C_1+1$) and decay rapidly there.
+
+To prove the claim, let $\varphi\in C_c^\infty(B_1)$ be real and set $X_\varphi=\varphi\abs K^i\Pi_-$. Choose a normalized eigenvector $v\in\Ran\Pi_-$ of $X_\varphi^*X_\varphi$ corresponding to its top eigenvalue $\norm{X_\varphi}^2$, and set $w=\abs K^iv$, so that $\norm{\varphi w}^2=\norm{X_\varphi}^2$. Because $K=K'\ge-C_1+1$ on functions supported in $B_1$, the localization identity \eqref{eq:IMS2} yields
+\begin{align*}
+ -(C_1-1)\norm{X_\varphi}^2-k^2\int\abs{\nabla\varphi}^2\abs w^2&\le\re\ip{\varphi^2w}{Kw}=\re\ip{X_\varphi^*X_\varphi v}{Kv}\\
+ &=\norm{X_\varphi}^2\ip v{Kv}\le-(C_1-\tfrac12)\norm{X_\varphi}^2.
+\end{align*}
+Rearranging gives $\norm{X_\varphi}^2\le2k^2\int\abs{\nabla\varphi}^2\abs w^2\le A\,k^2\norm{X_{\tilde\varphi}}^2$ for any cutoff $\tilde\varphi\in C_c^\infty(B_1)$ equal to $1$ on $\supp\varphi$. Iterating this bound along a finite nested chain of cutoffs and using $\abs K^i\le k^{-C_2i}$ on $\Ran\Pi_-$ at the end proves the claim, and with it \eqref{eq:ot-pair} for the pair $(g_*(K/k),g_*(K'/k))$.
+
+\emph{Step 4: off-diagonal decay.} We start with $K'$. By Lemma~\ref{lem:shell}(ii), we may insert an energy cutoff: $q(K'/k)=q(K'/k)\Op(b_e)+O(k^\infty)$, where $b_e\in\AsymS_c$ is supported in $\{\bigabs{\abs p^2-u'(x)}<2e_0\}$. Fix $x,y\in\R^d$ with $\abs{x-y}\ge\frac1{32}=\frac4{128}$. Near $y$, we may replace $\Op(b_e)$ by $\Op(b)$ for a symbol $b$ supported in the part of $\supp b_e$ over $B(y,\frac1{128})$. By Lemma~\ref{lem:egorov}, we have $\ee^{\ii tK'/k}\Op(b)=\Op(b_t)\ee^{\ii tK'/k}+O(k^\infty)$, and by our choice of $t_1$, the symbol $b_t$ is supported over $B(y,\frac3{128})$ for $\abs t\le t_1$. Since this ball stays at a positive distance from $x$, property (N3) implies that the kernel of $q(K'/k)$ is $O(k^\infty)$ near $(x,y)$.
+
+To deduce the $L^2$ bound for $K$, set $X=q(K/k)$ and $X'=q(K'/k)$. For any $g\in L^2(\TT')$, define $v(y)=\int(X-\chi X')(x,y)g(x)\dd x$. By \eqref{eq:ot-pair}, we have $\norm{\chi'K'^iv}\le O(k^\infty)\norm g$ for every $i$. Interior elliptic regularity on $\{\chi'=1\}$ and Sobolev's inequality then bound $v(y)$ and all its derivatives for $y\in B_{1/16}$ by $O(k^\infty)\norm g$. By duality, $\norm{\partial_y^\alpha(X-\chi X')(\cdot,y)}_{L^2(\TT')}=O(k^\infty)$. Because $K$ commutes with $X$ and is symmetric with real coefficients, $K_x^iX(x,y)=K_y^iX(x,y)$, which agrees with $\chi(x)K_y'^iX'(x,y)$ up to $O(k^\infty)$ in $L^2(\TT',\dd x)$. For $\abs{x-y}\ge\frac1{32}$, this is $O(k^\infty)$ by the first part.
+\end{proof}
+
+\subsection{The local Weyl law}\label{sec:ot-weyl}
+We now apply Lemma~\ref{lem:ot-agree} at every point of $\TT$ to obtain uniform local Weyl estimates for slightly perturbed Hamiltonians. Fix $R\ge r_0+2$. For small $h$ we have $B_{R+2}\subset\Omega$, so functions supported in $B_R$ may be viewed as functions on $\TT$. From now on, $\norm\cdot$ denotes the $L^2(B_R)$ norm, and $\cB$ denotes a bounded subset of a finite-dimensional space of real functions in $C_c^\infty(B_R)$, so all functions in $\cB$ and their derivatives of each order are uniformly bounded. For $V\in\cB$, consider the perturbed operator and its set of ground-state density matrices:
+\[
+ H_V=-h^2\Delta-W-hV\quad\text{on }L^2(\TT),\qquad\cG(V)=\{\gamma:\ \ind(H_V<0)\le\gamma\le\ind(H_V\le0)\}.
+\]
+The spectrum of $H_V$ is discrete and bounded below, and every $\gamma\in\cG(V)$ commutes with $H_V$. We measure the deviation of its density from $f$ by
+\[
+ r_\gamma=h^d\diag\gamma-f\qquad(\gamma\in\cG(V)),\qquad n_0=\tfrac d2\,L_0\,W^{d/2-1},
+\]
+where $n_0$ is the linear response coefficient $\partial_W(L_0W^{d/2})$.
+
+\begin{lemma}\label{lem:ot-weyl}
+There is a constant $A$, \emph{independent of $R$ and $\cB$}, such that for all $h\le h_0(R,\cB)$, all $V\in\cB$, and every $\gamma\in\cG(V)$, the following bounds hold everywhere on $\TT$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item The density error obeys $\abs{r_\gamma-hn_0V}\le A\,f\,k$.
+\item Its derivatives obey $\abs{\nabla r_\gamma}\le A\,f/l$ and $\abs{h^2\Delta r_\gamma}\le A\,f\,W\,k$.
+\item The kinetic energy density obeys $h^d\sum_a\diag{h\partial_a\gamma(h\partial_a)^*}\le A\,f\,W$.
+\item \emph{Windows.} There is a constant $A_R$, depending only on $\rho$ and $R$, such that for every window $\lambda$, on $B_R$,
+\[
+ h^{d-1}\diag{\lambda(H_V/h)}\le A_R\norm\lambda_*\qquad\text{for }h\le h_0(R,\cB,\lambda).
+\]
+\end{enumerate}
+\end{lemma}
+
+The crucial feature of \textup{(iv)} is that $A_R$ depends neither on $\lambda$ nor on $\cB$; only the smallness threshold $h_0$ does.
+
+\begin{proof}
+Fix a base point $x_0\in\TT$, and abbreviate $W_0=W(x_0)$ along with $l_0=l(x_0)$ and $k=k(x_0)$. Changing variables by $x=x_0+l_0y$ transforms $H_V$ into $W_0K$, where
+\[
+ K=-k^2\Delta_y-u,\qquad u(y)=W_0^{-1}(W+hV)(x_0+l_0y).
+\]
+Under this dilation, densities and derivatives transform as $h^d\diag\cdot_x=W_0^{d/2}k^d\diag\cdot_y$ and $h\partial_x=W_0^{1/2}k\,\partial_y$. The operator $K$ acts on $L^2(\TT')$, where $\TT'$ is a torus of side $L/l_0$; because $c_0$ is small, the ball $B_4$ embeds cleanly into $\TT'$.
+
+\emph{Global upper bound for $u$.} Choose $h$ small enough that $h\sup\abs V\le1$ for all $V\in\cB$. Then $W+hV\le A$ on $\TT$. Since $W_0\ge h^A$ and $h^{-1}\le k^{-4}$, we have $u\le k^{-C_2}$ on $\TT'$ for a constant $C_2$ independent of $R$ and $\cB$. Notice that if $x_0$ lies far out, $hV/W_0$ may be large at points of $\TT'$ corresponding to $B_R$, but this is harmless because Lemma~\ref{lem:ot-agree} makes no other assumption on $u$ outside $B_1$.
+
+\emph{The comparison potential $u'$.} Pick a cutoff $\chi_4\in C_c^\infty(B_4)$ with $0\le\chi_4\le1$ and $\chi_4=1$ on $B_1$, and set $u'=1+\chi_4(u-1)$. When $V=0$, Lemma~\ref{lem:ot-torus}(iii) ensures that $u$ takes values in $[\frac12,2]$ on $B_4$ and has derivatives bounded uniformly in $x_0$ and $h$. Thus all unperturbed potentials $u'$ belong to a single class $\cV$ with lower bound $\frac12$. For general $V\in\cB$, if $\abs{x_0}\ge2R$, then $B(x_0,4l_0)$ does not meet $B_R$ (since $l_0\le Ac_0\abs{x_0}$ and $c_0$ is small), so $u'$ is unchanged. If instead $\abs{x_0}\le2R$, then $u'$ shifts by $h\chi_4V(x_0+l_0\,\cdot\,)/W_0$, which tends to $0$ together with all its derivatives as $h\to0$, uniformly in $\abs{x_0}\le2R$ and $V\in\cB$.
+
+\emph{Fixed auxiliary functions.} In Lemma~\ref{lem:ot-agree}, the time $t_1$ depends only on a positive lower bound for $u'$ and upper bounds for $\abs{u'}$ and $\abs{\nabla u'}$. We take the lower bound $\frac14$ (so $e_0=\frac1{16}$) and upper bounds equal to those for $V=0$ plus $\frac14$. For this $t_1$, we fix $\kappa_*$ and $g_*$ as in Lemma~\ref{lem:ot-agree}, together with a Schwartz function $q\ge0$ satisfying $q\ge1$ on $[0,1]$ and $\hat q\in C_c^\infty(-t_1,t_1)$ as in Lemma~\ref{lem:window}. None of these choices depends on $x_0,h,R,\cB$, or $V$.
+
+\emph{Two basic estimates.} At $y=0$ and for small $h$, we have
+\begin{equation}\label{eq:ot-basic1}
+ k^d\diag{g_*(K/k)}=L_0u^{d/2}+O(k^2),\qquad k^d\diag{Kg_*(K/k)}=O(1),
+\end{equation}
+where the first identity holds together with its derivatives of order up to $2$, and for all integers $m$ with $\abs m\le e_0/k$,
+\begin{equation}\label{eq:ot-basic2}
+ k^{d-1}\Bigl(\diag{q(K/k-m)}+\sum_a\diag{k\partial_a\,q(K/k-m)\,(k\partial_a)^*}\Bigr)\le A.
+\end{equation}
+With $K'$ in place of $K$, these are precisely the estimates of Proposition~\ref{prop:sc-ground}. By Lemma~\ref{lem:ot-agree}(ii) and Lemma~\ref{lem:ot-agree}(i) with $E=mk$, we may replace $K'$ by $K$. Note that \eqref{eq:ot-basic1} and \eqref{eq:ot-basic2} involve only the fixed auxiliary functions.
+
+\emph{Uniformity of the constant across $R$ and $\cB$.} At first glance, the constants in \eqref{eq:ot-basic1} and \eqref{eq:ot-basic2} depend on the class of potentials $u'$. We claim that a single constant $A$ works for all $R$ and $\cB$ once $h\le h_0(R,\cB)$. Suppose for contradiction that one of these estimates fails to hold with a uniform constant. Then for each $i\in\N$ there exist $R_i$ and $\cB_i$ for which the estimate fails with constant $i$ at arbitrarily small $h$. Pick such an $h_i\le\frac1i$ small enough that $h_i\sup\abs V\le1$ on $\cB_i$ and that the perturbation to $u'$ described above, along with all its derivatives of order at most $i$, is bounded by $\frac14$. Then the potentials $u'$ coming from all these counterexamples together form a single class $\cV$ with lower bound $\frac14$: for any multi-index $\alpha$, the derivatives of order $\alpha$ are uniformly bounded for $i\ge\abs\alpha$, leaving only finitely many $i$. Since $k\le h_i^{1/4}\to0$, the estimate holds for all of these counterexamples with a single constant, a contradiction.
+
+\emph{Extension to arbitrary windows.} Let $\lambda$ be a window that is not identically $0$. We claim that at $y=0$ and for $h\le h_0(R,\cB,\lambda)$,
+\begin{equation}\label{eq:ot-window}
+ k^{d-1}\Bigl(\diag{\lambda(K/k)}+\sum_a\diag{k\partial_a\,\lambda(K/k)\,(k\partial_a)^*}\Bigr)\le(A+1)\norm\lambda_*,
+\end{equation}
+\emph{with the same constant $A$ as in \eqref{eq:ot-basic2}}. Indeed, for small $k$ we can cover the spectral interval $[-e_0/k,e_0/k]$ by translates of $q$:
+\[
+ \lambda(K/k)\le\sum_{\abs m\le e_0/k}\Bigl(\sup_{[m,m+1]}\lambda\Bigr)\,q(K/k-m)+\lambda(K/k)\,\ind(\abs K\ge\tfrac12e_0).
+\]
+By \eqref{eq:ot-basic2}, the sum contributes at most $A\norm\lambda_*$. By Lemma~\ref{lem:ot-agree}(iii), the tail operator contributes $O(k^\infty)$ with constants depending on $R$, $\cB$, and $\lambda$, which is at most $\norm\lambda_*$ for small $h$. Thus the constant in \eqref{eq:ot-window} is completely independent of $\lambda$; the window affects only how small $h$ must be.
+
+\emph{Estimates for ground states.} Write $\gamma=g_*(K/k)+Y$, where $\gamma\in\cG(V)$ has been transported to the $y$ variable. Then $Y$ commutes with $K$ and satisfies
+\begin{equation}\label{eq:ot-lambdastar}
+ \abs Y\le\lambda_*(K/k),\qquad\abs{KY}\le k\,\lambda_1(K/k),
+\end{equation}
+for the windows $\lambda_*=\abs{\theta_--g_*}+\ind_{\{0\}}$ and $\lambda_1(s)=\abs s\,\lambda_*(s)$. Applying \eqref{eq:ot-window} to these two windows gives, at $y=0$,
+\[
+ k^d\diag{\abs Y}\le Ak,\qquad k^d\bigabs{\diag{KY}}\le Ak^2,\qquad k^d\sum_a\diag{k\partial_a\abs Y(k\partial_a)^*}\le Ak.
+\]
+By Cauchy--Schwarz, it follows that $k^d\abs{k\nabla\diag Y}\le Ak$. Recall from Lemma~\ref{lem:gradid} that the identity \eqref{eq:sc-gradid} holds for any operator with a smooth Hermitian kernel commuting with $K$, giving
+\begin{equation}\label{eq:ot-gradid}
+ \frac{k^2}2\Delta\diag Y=\sum_a\diag{k\partial_aY(k\partial_a)^*}-u\diag Y-\diag{KY}.
+\end{equation}
+Combining this with the three bounds above yields $k^d\abs{k^2\Delta\diag Y}\le Ak$.
+
+\emph{Scaling back to $x$.} Expanding the Thomas--Fermi density gives $L_0(W+hV)^{d/2}=f+hn_0V+O_\cB(h^2)$ together with all derivatives. Translating the bounds for $g_*(K/k)$ in \eqref{eq:ot-basic1} and for $Y$ back to the $x$ variable directly gives (i) and (ii). The $O_\cB(h^2)$ remainder and the derivatives of $hn_0V$ are supported in $B_R$, where $fk\ge c_Rh$, so they are absorbed for small $h$: specifically, $\abs{\nabla(hn_0V)}\le A_\cB h\le f/l$ and $\abs{h^2\Delta(hn_0V)}\le A_\cB h^3\le fWk$. Statement (iii) follows from \eqref{eq:ot-gradid} with $g_*(K/k)$ in place of $Y$, together with \eqref{eq:ot-basic1} and the bound for $Y$. Finally, (iv) is \eqref{eq:ot-window} at $x_0\in B_R$ applied to the rescaled window $s\mapsto\lambda(W_0^{1/2}s/l_0)$, since $H_V/h=(W_0^{1/2}/l_0)\,K/k$. On $B_R$, the ratio $W_0^{1/2}/l_0$ lies between two positive constants depending only on $\rho$ and $R$. Hence the right-hand side of \eqref{eq:ot-window} is at most $A_R\norm\lambda_*$, and a single threshold $h_0$ works uniformly for all $x_0\in B_R$ because these rescaled windows decay rapidly with common constants.
+\end{proof}
+
+By \eqref{eq:ot-fk}, the error $fk$ in Lemma~\ref{lem:ot-weyl}(i) is a constant times $hM^\beta j^{-d}$. Written in terms of $M$, it does not distinguish between fast and slow decay of $\rho$, which is why both regimes can be treated together. In particular, $fk\le Ah$.

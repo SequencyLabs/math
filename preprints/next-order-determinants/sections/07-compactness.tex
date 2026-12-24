@@ -1,0 +1,161 @@
+\section{Compactness at the Fermi level}\label{sec:ot-compact}
+
+In Section~\ref{sec:ot-projection}, we will encounter density errors of the form $h\cdot h^{d-1}\diag Y$, where $Y$ commutes with $H_V$ and is spectrally localized on the scale $h$ near the Fermi level. A priori, we know nothing about the profile of $h^{d-1}\diag Y$ beyond a uniform $L^\infty$ bound. The goal of this section is to show that, up to an arbitrarily small error, $h^{d-1}\diag Y$ actually lies in a fixed compact subset of $L^2(B_R)$. Its classical counterpart is \cite[Lemma~\cno{lem:compact}]{ClosedOrbits}.
+
+To get a feel for this phenomenon, consider the operator $-h^2\Delta-1$ on the round sphere $\Sph^2$, where every geodesic is closed. For $h=1/\ell$, the spherical harmonics of degree $\ell$ form an eigenspace of dimension $2\ell+1$ with eigenvalue $h^2\ell(\ell+1)-1=h$, right on the scale $h$ above the Fermi level $0$. If $g$ is the normalized zonal spherical harmonic of degree $m\ge1$, numerical experiments for $\ell=20,40,80,160$ and all $m$ show that the supremum of $\int g\,h^{d-1}\diag Y$ over all self-adjoint $Y$ on this eigenspace with $\abs Y\le1$ is at most $0.58\,m^{-1/2}$. In other words, high-frequency modes $g$ pair poorly with $h^{d-1}\diag Y$, uniformly in $h$.
+
+Throughout this section, $R$, a set $\cB$ as in Section~\ref{sec:ot-weyl}, and a window $\lambda$ are given. The radius $R$ and the window $\lambda$ remain fixed, so $A_R$ and all thresholds $h_0$ are allowed to depend on $\lambda$ as well.
+
+\begin{lemma}[Compactness]\label{lem:ot-compact}
+There exist a compact operator $\Kom$ on the real space $L^2(B_R)$ and a constant $A_R$, depending only on $\rho$, $R$, and $\lambda$ \emph{(and not on $\cB$)}, with the following property. For every $\cB$ and every $\epsilon>0$, there is $h_0(R,\cB,\epsilon)$ such that for all $h\le h_0(R,\cB,\epsilon)$, all $V\in\cB$, every self-adjoint operator $Y$ that commutes with $H_V$ and satisfies $\abs Y\le\lambda(H_V/h)$, and every real $g\in L^2(B_R)$,
+\begin{equation}\label{eq:ot-compact}
+ \Bigabs{\int g\,h^{d-1}\diag Y\dd x}^2\le A_R\,\ip g{\Kom g}+\epsilon\,\norm g^2.
+\end{equation}
+\end{lemma}
+
+In particular, if $g$ runs through a sequence converging weakly to $0$ in $L^2(B_R)$, then the integral in \eqref{eq:ot-compact} tends to $0$, uniformly in $Y$ and $V$, once $h$ is sufficiently small. The proof breaks into three steps, given by Lemmas~\ref{lem:ot-hs}, \ref{lem:ot-kernel}, and~\ref{lem:ot-limit}.
+
+\emph{The comparison operator and the time $t_1$.} Let $W'\in C^\infty(\R^d)$ have bounded derivatives, satisfy $W'\ge c_R>0$, and agree with $W$ on $B_{R+2}$. For small $h$, we have $W=(\rho/L_0)^{2/d}$ on $B_{R+2}$ and it does not depend on $h$. Set
+\[
+ H'=-h^2\Delta-W'-hV\qquad\text{on }L^2(\R^d).
+\]
+In this section, \emph{orbits} always refer to trajectories of the classical Hamiltonian $\abs p^2-W'(x)$, and $X^t(y,p)$ denotes the position at time $t$ of the orbit starting at $(y,p)$. Choose a cutoff $\chi_*\in C_c^\infty(\R^d)$ equal to $1$ on a ball large enough that Lemma~\ref{lem:shell} applies to $H'$, the symbol $1-\chi_*(p)$, and energy $E=0$. We then choose $t_1=t_1(R)\in(0,1]$ small enough that the following four properties hold:
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3em]
+\item Lemma~\ref{lem:ot-agree} applies with this $t_1$ to $K=H_V$ and $K'=H'$ with $k=h$ on every unit ball centered in $B_{R+1}$ (in place of $B_1$).
+\item For $\abs t\le2t_1$ and $p$ in a neighborhood of $\supp\chi_*$, the Hamilton--Jacobi equation
+\begin{equation}\label{eq:ot-HJ}
+ \partial_t\phi=\abs{\nabla_x\phi}^2-W'(x),\qquad\phi(0,x,p)=x\cdot p,
+\end{equation}
+admits a smooth solution $\phi(t,x,p)$ for $x\in\R^d$ by the method of characteristics.
+\item For every $y\in B_{R+1}$, the map $(t,\omega)\mapsto X^t(y,W'(y)^{1/2}\omega)$ on $(0,2t_1)\times\Sph^{d-1}$ is injective with Jacobian comparable to $t^{d-1}$, so $(t,\omega)$ serve as polar coordinates around $y$. In addition,
+\[
+ c_R\,t\le\bigabs{X^t(y,W'(y)^{1/2}\omega)-y}<\tfrac1{64}\qquad(0<t\le t_1,\ \abs\omega=1).
+\]
+\item The factor $1+O(t)$ in \eqref{eq:ot-hessian} below is at least $\frac12$ for $0<\abs t\le2t_1$.
+\end{enumerate}
+Let us check that $t_1$ does not depend on $\cB$, $V$, or $h$. In (T1), $t_1$ needs to be small depending only on a positive lower bound for $W'+hV$ and upper bounds for $W'+hV$ and its gradient; for $h\le h_0(R,\cB)$, these match the corresponding bounds for $W'$ up to a factor of $2$. Conditions (T2)--(T4) involve only $W'$ and $\chi_*$. To verify (T3), expand
+\[
+ X^t(y,W'(y)^{1/2}\omega)=y+2W'(y)^{1/2}\,t\omega+t^2\,\Theta(t,\omega,y)
+\]
+with a smooth function $\Theta$. Viewed as a function of $z=t\omega$, this map is $C^1$ and its Jacobian matrix differs from $2W'(y)^{1/2}I$ by at most $A_R\abs z$, uniformly for $y\in\overline{B_{R+1}}$. For small $t_1$, it is therefore injective on $\{\abs z<2t_1\}$ with Jacobian bounded between two positive constants, and the displacement from $y$ lies between $c_R\abs z$ and $A_R\abs z$. \emph{Thus $t_1$ depends only on $\rho$ and $R$, and not on $\cB$, $V$, or $h$.} This independence is essential because the compact operator $\Kom$ will depend on $t_1$.
+
+\emph{The kernel.} Fix an even Schwartz function $q_1\ge0$ with $\hat q_1\in C_c^\infty(-\frac12t_1,\frac12t_1)$ and $q_1^4\ge\lambda$. (To build it, take a Schwartz function $q_2\ge0$ with $q_2\ge1$ on $[0,1]$ and $\hat q_2\in C_c^\infty(-\frac12t_1,\frac12t_1)$ from Lemma~\ref{lem:window}, set $q_3=\sum_{m\in\Z}(\sup_{[m,m+1]}\lambda)^{1/4}\,q_2(\,\cdot-m)$, and put $q_1(s)=q_3(s)+q_3(-s)$.) Set $q=q_1^2$, so that $\hat q\in C_c^\infty(-t_1,t_1)$, and let $q_h(x,y)$ be the integral kernel of $q(H_V/h)$. Because $H_V$ is a real symmetric operator, $q_h$ is real and symmetric. Let $\Kom_h$ be the operator on $L^2(B_R)$ with integral kernel $h^{d-1}q_h(x,y)^2$.
+
+The first step eliminates the unknown operator $Y$ completely, reducing \eqref{eq:ot-compact} to the quadratic form of $\Kom_h$.
+
+\begin{lemma}[Reduction to a kernel]\label{lem:ot-hs}
+For $Y$ and $g$ as in Lemma~\ref{lem:ot-compact} and $h\le h_0(R,\cB)$,
+\[
+ \Bigabs{\int g\,h^{d-1}\diag Y\dd x}^2\le A_R\,\ip g{\Kom_hg}+O(h^\infty)\norm g^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $X=q_1(H_V/h)$. Since $Y$ commutes with $H_V$ and $\abs Y\le X^4$, we can factor $Y=X^2Y_0X^2$ for an operator $Y_0$ commuting with $H_V$ with $\norm{Y_0}\le1$. Extending $g$ by $0$ to $\TT$ and writing $Y_1=XY_0X$, cyclicity of the trace gives
+\[
+ \int g\diag Y\dd x=\Tr(Yg)=\Tr(Y_1\,XgX).
+\]
+
+\emph{Inserting a spatial cutoff.} To keep the large volume of $\TT$ out of the Hilbert--Schmidt norm $\norm\cdot_{\mathrm{HS}}$, we localize $Y_1$ to $B_{R+1}$. Pick $\chi\in C_c^\infty(B_{R+1})$ with $0\le\chi\le1$ and $\chi=1$ on $B_{R+1/2}$. Applying Lemma~\ref{lem:ot-agree}(iv) to $q_1$ on the unit ball around $y\in B_R$ shows that the kernel of $(1-\chi)X$ at $(\cdot,y)$ has $L^2(\TT)$ norm $O(h^\infty)$, uniformly in $y\in B_R$. Hence $\norm{(1-\chi)Xg}_{\mathrm{HS}}=O(h^\infty)\norm g$. Since $g=g\ind_{B_R}$, we obtain
+\begin{align*}
+ \bigabs{\Tr\bigl(Y_1(1-\chi)XgX\bigr)}&=\bigabs{\Tr\bigl((1-\chi)Xg\bigr)\bigl(\ind_{B_R}XY_1\bigr)}\\
+ &\le\norm{(1-\chi)Xg}_{\mathrm{HS}}\,\norm{\ind_{B_R}X}_{\mathrm{HS}}\,\norm{Y_1}=O(h^\infty)\norm g,
+\end{align*}
+because $\norm{\ind_{B_R}X}_{\mathrm{HS}}^2=\int_{B_R}\diag{X^2}\dd x\le A_Rh^{1-d}$ by Lemma~\ref{lem:ot-weyl}(iv). The same estimate shows $\Tr(Y_1\chi XgX(1-\chi))=O(h^\infty)\norm g$, without any dependence on the volume of $\TT$. Thus
+\[
+ \int g\diag Y\dd x=\Tr\bigl((\chi Y_1\chi)(XgX)\bigr)+O(h^\infty)\norm g.
+\]
+
+\emph{Cauchy--Schwarz.} We bound the two Hilbert--Schmidt factors separately. First,
+\[
+ \norm{\chi Y_1\chi}_{\mathrm{HS}}\le\norm{\chi X}_{\mathrm{HS}}\norm{Y_0}\norm X\le A_R\norm{\chi X}_{\mathrm{HS}},
+\]
+and $\norm{\chi X}_{\mathrm{HS}}^2=\int\chi^2\diag{X^2}\dd x\le A_Rh^{1-d}$ by Lemma~\ref{lem:ot-weyl}(iv) with $R+1$ in place of $R$. Second,
+\[
+ \norm{XgX}_{\mathrm{HS}}^2=\Tr(X^2gX^2g)=\iint q_h(x,y)^2\,g(x)\,g(y)\dd x\dd y=h^{1-d}\ip g{\Kom_hg}.
+\]
+Multiplying by $h^{d-1}$ and squaring yields the desired inequality.
+\end{proof}
+
+Next, we split the Fourier transform $\hat q(t)$ into a short-time piece near $t=0$ and a positive-time piece supported away from $0$. On the positive-time piece, the kernel $q_h^>(x,y)$ is governed by classical zero-energy orbits connecting $y$ to $x$, with a WKB amplitude whose modulus is independent of $V$.
+
+\begin{lemma}[The kernel at positive distance]\label{lem:ot-kernel}
+Let $0<t_2\le t_1$, and let $\varphi_0\in C_c^\infty(-1,1)$ be even with $\varphi_0=1$ near $0$. Decompose $q=q^<+q^>$ by setting $\widehat{q^<}(t)=\hat q(t)\varphi_0(t/t_2)$, and let $q_h^<$ and $q_h^>$ be the kernels of $q^<(H_V/h)$ and $q^>(H_V/h)$. Then for $x,y\in B_R$, uniformly for $V\in\cB$,
+\begin{equation}\label{eq:ot-kernel}
+ h^{(d-1)/2}q_h^>(x,y)=2\re\bigl\{b(x,y)\,\ee^{\ii I_V(x,y)}\,\ee^{\ii\act(x,y)/h}\bigr\}+O_{t_2,\cB}(h).
+\end{equation}
+Here $b$ is a smooth function supported in $\{c_Rt_2\le\abs{x-y}\le\frac1{64}\}$ that \emph{does not depend on $V$}. The phase $\act(x,y)=\int p\cdot\dd x$ is the action of the zero-energy orbit running from $y$ to $x$ in a time $t(x,y)\in(0,t_1)$, and $I_V(x,y)$ is the integral of $V$ along this orbit with respect to time. Where no such orbit exists, $b(x,y)=0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to $H'$.} First suppose $\abs{x-y}\ge\frac1{16}$, and set $v=q_h^>(\cdot,y)$. By Lemma~\ref{lem:ot-agree}(iv) on the unit ball around $y$, every function $H_V^iv$ is $O(h^\infty)$ in $L^2(B(x,\frac1{32}))$. Since $x\in B_R$, the operator $H_V$ is elliptic near $x$ with bounded coefficients, so interior regularity gives $v(x)=O(h^\infty)$ uniformly in $x$ and $y$. When $\abs{x-y}<\frac1{16}$, Lemma~\ref{lem:ot-agree}(i) on the unit ball around $y$ allows us to replace $H_V$ by $H'$. We are therefore reduced to computing the kernel of
+\[
+ q^>(H'/h)=(2\pi)^{-1}\int\widehat{q^>}(t)\,\ee^{\ii tH'/h}\dd t,
+\]
+where $\widehat{q^>}$ is supported in $\{ct_2\le\abs t<t_1\}$. By Lemma~\ref{lem:shell}(ii), we may also insert the momentum cutoff $\chi_*(hD)$.
+
+\emph{WKB parametrix.} To approximate $\ee^{\ii tH'/h}\chi_*(hD)$, set $b^{(-1)}=0$ and solve the transport equations
+\[
+ \partial_tb^{(i)}=2\nabla_x\phi\cdot\nabla_xb^{(i)}+(\Delta_x\phi)\,b^{(i)}-\ii V\,b^{(i)}-\ii\Delta_xb^{(i-1)}
+\]
+recursively for $b^{(0)},b^{(1)},\dots$, with initial data $b^{(0)}=\chi_*(p)$ and $b^{(i)}=0$ ($i\ge1$) at $t=0$. Define the operators $U_J(t)$ by their integral kernels
+\[
+ U_J(t)(x,y)=(2\pi h)^{-d}\int\ee^{\ii(\phi(t,x,p)-y\cdot p)/h}\sum_{i\le J}h^ib^{(i)}(t,x,p)\dd p.
+\]
+Then $U_J(0)=\chi_*(hD)$ and $(\frac{\mathrm d}{\mathrm dt}-\frac{\ii H'}h)U_J(t)=O(h^{J-C})$ as an operator from $\sF^{-m}$ to $\sF^m$ for each $m$, with $C=C(d,m)$. Indeed, the remainder kernel is $h^{J+1}$ times an oscillatory integral of the same form; integrating by parts in $p$ bounds it by $Ah^{-C}(1+\abs{x-y}/h)^{-d-1}$ for $\abs{x-y}\ge A$, so Schur's test applies. By Duhamel's formula and (N3), the kernel of $\ee^{\ii tH'/h}\chi_*(hD)$ equals $U_J(t)(x,y)+O(h^{J-C})$. Solving the leading transport equation for $b^{(0)}$ explicitly shows that
+\begin{equation}\label{eq:ot-amplitude}
+ b^{(0)}=b^{(0)}\big|_{V=0}\;\ee^{-\ii v_t},\qquad v_t=\text{the integral of $V$ along the characteristic from $0$ to $t$}.
+\end{equation}
+\emph{In particular, $\abs{b^{(0)}}$ does not depend on $V$.}
+
+\emph{Critical points and direction of time.} We now evaluate the integral in $(t,p)$ by the method of stationary phase \cite[Theorems~7.7.5 and~7.7.6]{Hormander} applied to the phase $\phi(t,x,p)-y\cdot p$ in the $d+1$ variables $(t,p)$, with $(x,y)$ as parameters. Stationarity requires $\abs{\nabla_x\phi}^2=W'(x)$ and $\nabla_p\phi=y$, which selects zero-energy orbits connecting $x$ and $y$. By (T3), for $x\ne y$ there is at most one critical point with $0<t<2t_1$, and the critical points with $-2t_1<t<0$ are simply their time reversals. At every critical point we have $\abs p^2=W'(y)$, so $\chi_*(p)=1$.
+
+To identify the sign of $t$, note that the characteristics of \eqref{eq:ot-HJ} obey $\dot x=-2\nabla_x\phi$. For $t>0$, they therefore trace classical orbits backwards (reflecting the fact that $\ee^{\ii tH'/h}$ is the inverse of the forward propagator $\ee^{-\ii tH'/h}$). Thus the orbit running from $y$ to $x$ in time $t(x,y)$ corresponds to the critical point at $t=-t(x,y)<0$. Along a zero-energy characteristic, $\frac{\mathrm d}{\mathrm dt}\phi=-2\abs{\nabla_x\phi}^2$, so at this critical point $\phi-y\cdot p=\int p\cdot\dd x=\act(x,y)$ and $v_t=-I_V(x,y)$.
+
+\emph{Non-degeneracy of the Hessian.} We claim that at any point with $\abs{\nabla_x\phi}^2=W'(x)$ and $t\ne0$,
+\begin{equation}\label{eq:ot-hessian}
+ \det D^2_{(t,p)}(\phi-y\cdot p)=-4\abs p^2\,(2t)^{d-1}\,(1+O(t)).
+\end{equation}
+To check this, note that at $t=0$ we have $\nabla_x\phi=p$ and $D_x^2\phi=0$. Differentiating \eqref{eq:ot-HJ} therefore gives
+\[
+ \partial_t^2\phi=-2p\cdot\nabla W'(x)+O(t),\qquad\partial_t\nabla_p\phi=2p+O(t),\qquad D_p^2\phi=2t\,(1+O(t)).
+\]
+Applying the Schur complement formula to the block Hessian yields
+\begin{align*}
+ \det(D_p^2\phi)&\,\bigl\{\partial_t^2\phi-(\partial_t\nabla_p\phi)\cdot(D_p^2\phi)^{-1}(\partial_t\nabla_p\phi)\bigr\}\\
+ &=(2t)^d(1+O(t))\,\Bigl\{O(1)-\frac{2\abs p^2}t\,(1+O(t))\Bigr\}.
+\end{align*}
+Since $\abs p^2=W'(y)$ is bounded below, (T4) ensures that the Hessian determinant is nonzero for $ct_2\le\abs t\le t_1$.
+
+\emph{Assembling the asymptotic.} Stationary phase contributes a factor $(2\pi h)^{(d+1)/2}$, which combines with $(2\pi h)^{-d}$ to give $h^{-(d-1)/2}$ up to a constant. Because $\widehat{q^>}$ is real and even and $H'$ is a real operator, the contributions from $t<0$ and $t>0$ are complex conjugates of each other. Inserting the values of the phase and $v_t$ at the $t<0$ critical point into \eqref{eq:ot-amplitude} gives \eqref{eq:ot-kernel}. Finally, $b(x,y)$ vanishes unless the orbit from $y$ to $x$ takes a time in $[ct_2,t_1]$, in which case the last inequality in (T3) gives $c_Rt_2\le\abs{x-y}<\frac1{64}$, establishing the claimed support of $b$.
+\end{proof}
+
+We now show that $\Kom_h$ converges in operator norm to a compact operator $\Kom$ independent of $V$. The short-time piece $q_h^<$ is small by Lemma~\ref{lem:ot-weyl}(iv), while the oscillatory cross term from squaring \eqref{eq:ot-kernel} vanishes in norm by a $TT^*$ argument because the stationary set in $y$ is a one-dimensional curve and has measure zero in dimension $d\ge2$.
+
+\begin{lemma}[Limit]\label{lem:ot-limit}
+There is a compact operator $\Kom$ on $L^2(B_R)$, independent of $\cB$ and $V$, such that for every $\cB$ we have $\norm{\Kom_h-\Kom}\to0$ as $h\to0$, uniformly for $V\in\cB$.
+\end{lemma}
+
+\begin{proof}
+\emph{Short times.} Integrating by parts in $t$ gives $\abs{q^<(s)}\le A_i\,t_2(1+t_2\abs s)^{-i}$ for all $s$ and $i$, so $\norm{(q^<)^2}_*\le A_Rt_2$. \emph{Because the constant in Lemma~\ref{lem:ot-weyl}\textup{(iv)} does not depend on the window}, it stays the same for all $t_2$ (only $h_0$ depends on $t_2$). Thus for $x\in B_R$ and $h\le h_0(R,t_2,\cB)$,
+\[
+ \int_\TT q_h^<(x,y)^2\dd y=\diag{q^<(H_V/h)^2}(x)\le A_Rh^{1-d}t_2,\qquad\int_\TT q_h(x,y)^2\dd y\le A_Rh^{1-d}.
+\]
+Writing $q_h^2-(q_h^>)^2=q_h^<(2q_h-q_h^<)$ and applying Schur's test together with Cauchy--Schwarz gives $\norm{\Kom_h-\Kom_h^>}\le A_Rt_2^{1/2}$, where $\Kom_h^>$ is the operator on $L^2(B_R)$ with kernel $h^{d-1}q_h^>(x,y)^2$.
+
+\emph{Positive times and cancellation of oscillations.} Squaring \eqref{eq:ot-kernel} yields
+\[
+ h^{d-1}(q_h^>)^2=2\abs b^2+2\re\bigl\{b^2\ee^{2\ii I_V}\ee^{2\ii\act/h}\bigr\}+O_{t_2,\cB}(h).
+\]
+Let $\Kom^>$ be the operator on $L^2(B_R)$ with kernel $2\abs{b(x,y)}^2$. It is compact, depends on $t_2$, and is independent of both $h$ and $V$. We claim that \emph{the oscillating part tends to $0$ in norm}. To see why, let $\Kom_h'$ be the operator with kernel $b'(x,y)\,\ee^{2\ii\act(x,y)/h}$, where $b'=b^2\ee^{2\ii I_V}$. Then $\norm{\Kom_h'}^2=\norm{\Kom_h'\Kom_h'^*}\le\norm{\Kom_h'\Kom_h'^*}_{\mathrm{HS}}$, and $\Kom_h'\Kom_h'^*$ has the bounded kernel
+\begin{equation}\label{eq:ot-oscillating}
+ \int_{B_R}b'(x,y)\,\overline{b'(x',y)}\,\ee^{2\ii(\act(x,y)-\act(x',y))/h}\dd y.
+\end{equation}
+Recall that $-\nabla_y\act(x,y)$ is the initial momentum at $y$ of the zero-energy orbit from $y$ to $x$. Fix $x\ne x'$. If the phase in \eqref{eq:ot-oscillating} is stationary at $y$, meaning $\nabla_y(\act(x,y)-\act(x',y))=0$, then the zero-energy orbits from $y$ to $x$ and from $y$ to $x'$ leave $y$ with the same momentum. Hence $x$ and $x'$ lie on a single zero-energy orbit starting at $y$ that reaches both points within time $t_1$. By (T3) centered at $x$, there is at most one zero-energy orbit from $x$ to $x'$ in time less than $t_1$, and the orbit from $x'$ to $x$ is simply its time reversal along the same curve. Thus $y$ must lie on this curve extended by time $t_1$ at both ends—a one-dimensional arc, which has measure $0$ because $d\ge2$.
+
+Given $\epsilon'>0$, choose a cutoff $\chi\in C_c^\infty(B_R)$ with $0\le\chi\le1$ that vanishes in a neighborhood of this arc and satisfies $\int_{B_R}(1-\chi)\dd y\le\epsilon'$. On the compact set $K_{x,x'}=\overline{\{y\in\supp\chi:\ b'(x,y)b'(x',y)\ne0\}}$, the orbits from $y$ to $x$ and $x'$ take times in a compact subset of $(0,t_1)$, and (T3) holds up to time $2t_1$. Thus $\act(x,\cdot)$ and $\act(x',\cdot)$ are smooth in a neighborhood of $K_{x,x'}$, and the phase gradient is bounded away from $0$ there. A single integration by parts (with no boundary term) bounds \eqref{eq:ot-oscillating} by $A\epsilon'+A_{\epsilon'}h$. Since the phase does not depend on $V$ and the amplitudes $b'$ are uniformly bounded in $C^1$, this bound is uniform for $V\in\cB$. Therefore \eqref{eq:ot-oscillating} tends to $0$ pointwise for all $x\ne x'$, and dominated convergence gives $\norm{\Kom_h'\Kom_h'^*}_{\mathrm{HS}}\to0$ uniformly for $V\in\cB$.
+
+\emph{Passing to the limit $t_2\to0$.} Combining the short- and positive-time estimates gives $\limsup_{h\to0}\norm{\Kom_h-\Kom^>}\le A_Rt_2^{1/2}$, uniformly in $V\in\cB$. Setting $V=0$ shows that the operators $\Kom^>$ corresponding to two values $t_2$ and $t_2'$ differ in norm by at most $A_R(t_2^{1/2}+t_2'^{1/2})$. Hence $\Kom^>$ converges in operator norm as $t_2\to0$ to a compact limit $\Kom$, and $\norm{\Kom_h-\Kom}\to0$ uniformly for $V\in\cB$.
+\end{proof}
+
+Combining Lemmas~\ref{lem:ot-hs} and~\ref{lem:ot-limit} immediately proves Lemma~\ref{lem:ot-compact}.

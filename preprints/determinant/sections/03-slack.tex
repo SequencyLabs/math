@@ -43,7 +43,7 @@ We adapt the proof of Theorem~M(i) in \cite{Mixed}. In that paper, the kinetic e
 \]
 so that $4\pi^2\int\cL(\bar m)\dd x=\frac2d B$.
 
-\emph{Step 1: a local inequality.} We first establish a localized linear lower bound at a single momentum scale $K>0$, keeping an averaging operator on the potential so that no gradient bound on the density $\chi^2\abs{W}^2$ is needed. Recall from \cite[Section~5]{Mixed} that there are two constants $\Lambda\ge 1$ and $b\in(0,\frac12]$, together with a real cutoff function $R\in C_c^\infty(\R^d)$ satisfying $\int R^2=1$, all depending on $d$ only. Let $k$ be the squared modulus of the inverse Fourier transform of $R$. Then $k\ge 0$ is even, $\int k=1$, and $\int\abs{z}^2 k(z)\dd z<\infty$. For $K>0$ and a bounded function $u$, define the averaging operator
+\emph{Step 1: a local inequality.} We first establish a localized linear lower bound at a single momentum scale $K>0$, keeping an averaging operator on the potential so that no gradient bound on the density $\chi^2\abs{W}^2$ is needed. Recall from \cite[Section~3]{Mixed} that there are two constants $\Lambda\ge 1$ and $b\in(0,\frac12]$, together with a real cutoff function $R\in C_c^\infty(\R^d)$ satisfying $\int R^2=1$, all depending on $d$ only. Let $k$ be the squared modulus of the inverse Fourier transform of $R$. Then $k\ge 0$ is even, $\int k=1$, and $\int\abs{z}^2 k(z)\dd z<\infty$. For $K>0$ and a bounded function $u$, define the averaging operator
 \[
  (\mathcal A_K u)(x)=\int k(z)\,u(x+z/K)\dd z .
 \]
@@ -54,12 +54,12 @@ We claim that if $\chi\in L^2(\R^d)$ satisfies $0\le\chi\le 1$, if $\abs{u}\le b
  \int K^2(\Lambda^2+\Lambda\,\mathcal A_K u)\,\chi^2\abs{W}^2\dd x\le t[\chi W]+\int\chi^2\cL\bigl(K^2(\Lambda^2+\Lambda u)\bigr)\dd x+CK^d(A_\chi+A_u).
 \end{equation}
 
-To prove \eqref{eq:local}, we may assume $K=1$ by scaling, as in \cite[Corollary~10.5]{Mixed}. For each $c\in\R^d$, write $R_c(\xi)=R(\xi-c)$ and let $f_{j,c}$ be the function with Fourier transform $R_c\hat f_j$, where $f_j=\chi W_j$. The patch inequality \cite[Lemma~10.4]{Mixed} gives
+To prove \eqref{eq:local}, we may assume $K=1$ by scaling, as in \cite[Corollary~5.8]{Mixed}. For each $c\in\R^d$, write $R_c(\xi)=R(\xi-c)$ and let $f_{j,c}$ be the function with Fourier transform $R_c\hat f_j$, where $f_j=\chi W_j$. The patch inequality \cite[Lemma~5.7]{Mixed} gives
 \begin{multline}\label{eq:patch}
  (\Lambda^2+\Lambda b)\sum_j\norm{f_{j,c}}_{L^2}^2\le\sum_j\Bigl(\int\abs{\xi}^2 R_c^2\abs{\hat f_j}^2\dd\xi+\Lambda\int(b-u)\abs{f_{j,c}}^2\dd x\Bigr)\\
  +\int\chi^2\int R_c(\xi)^2(\Lambda^2+\Lambda u-\abs{\xi}^2)_+\dd\xi\dd x+C\ind_{\{\abs{c}\le\Lambda+1\}}(A_\chi+A_u).
 \end{multline}
-Although the general setting of \cite[Section~10]{Mixed} includes a gradient constant for the localized density $F=\chi^2\abs{W}^2$, that hypothesis is not used in the proof of Lemma~10.4, so we do not assume it here.
+Although the general setting of \cite[Setting~5.4]{Mixed} includes a gradient constant for the localized density $F=\chi^2\abs{W}^2$, that hypothesis is not used in the proof of Lemma~5.7 there, so we do not assume it here.
 
 We now integrate \eqref{eq:patch} over $c\in\R^d$. Since $\int R_c(\xi)^2\dd c=1$, the factor $R_c^2$ integrates to $1$ in three of the terms. For the remaining term, Plancherel's formula in $c$ yields $\int\sum_j\abs{f_{j,c}(x)}^2\dd c=\int k(z)F(x+z)\dd z$. Applying the change of variables $(x,z)\mapsto(x+z,-z)$ moves the convolution onto $u$:
 \[
@@ -67,7 +67,7 @@ We now integrate \eqref{eq:patch} over $c\in\R^d$. Since $\int R_c(\xi)^2\dd c=1
 \]
 This integral is finite because $F\in L^1(\R^d)$. Subtracting it from both sides cancels $b$ and yields \eqref{eq:local}. In \cite{Mixed}, the averaging operator $\mathcal A_1$ was removed at this point at the cost of a gradient constant for $F$; by keeping $\mathcal A_1$ inside the potential instead, we avoid any regularity assumption on $\abs{W}^2$.
 
-\emph{Step 2: decomposing into layers.} Because $\rho$ can vary across many orders of magnitude, we slice space into overlapping amplitude layers on which $\rho$ stays within a fixed multiplicative factor, and apply Step~1 on each layer at its natural momentum scale. Set the layer ratio $\eta=(1+\frac{b}{2\Lambda})^{d/4}>1$. By \cite[Lemmas~8.1--8.3]{Mixed}, there exists a Lipschitz function $\Phi_1:[0,\infty)\to[0,1]$ supported in $(\eta^{-1},\eta)$ such that $\sum_{\ell\in\Z}\Phi_1(\eta^{-\ell}y)^2=1$ for all $y>0$, and the following two properties hold. Setting $y_\ell=(\abs{B_1}\Lambda^d)^{-1/2}\eta^{-\ell}h$, if $\Phi$ is Lipschitz and constant on $[0,\eta^{-1}]$ and on $[\eta,\infty)$, then $\Phi(y_\ell)$ has a gradient constant $A_\ell$ satisfying
+\emph{Step 2: decomposing into layers.} Because $\rho$ can vary across many orders of magnitude, we slice space into overlapping amplitude layers on which $\rho$ stays within a fixed multiplicative factor, and apply Step~1 on each layer at its natural momentum scale. Set the layer ratio $\eta=(1+\frac{b}{2\Lambda})^{d/4}>1$. By \cite[Lemmas~4.4--4.6]{Mixed}, there exists a Lipschitz function $\Phi_1:[0,\infty)\to[0,1]$ supported in $(\eta^{-1},\eta)$ such that $\sum_{\ell\in\Z}\Phi_1(\eta^{-\ell}y)^2=1$ for all $y>0$, and the following two properties hold. Setting $y_\ell=(\abs{B_1}\Lambda^d)^{-1/2}\eta^{-\ell}h$, if $\Phi$ is Lipschitz and constant on $[0,\eta^{-1}]$ and on $[\eta,\infty)$, then $\Phi(y_\ell)$ has a gradient constant $A_\ell$ satisfying
 \begin{equation}\label{eq:layererr}
  \sum_{\ell\in\Z}\eta^{2\ell}A_\ell\le CP,
 \end{equation}

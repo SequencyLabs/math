@@ -1,0 +1,360 @@
+\section{Densities of one variable}\label{sec:fe}
+
+In this section we prove Theorem~\ref{thm:fe}. By the scaling relation \eqref{eq:fg-RN}, the theorem is equivalent to the existence of constants $C$ and $h_0>0$, depending only on $\rho$, such that
+\begin{equation}\label{eq:fe-main}
+ \bigabs{T_h(\rho)-\bigl(B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)\bigr)}\le C\,h^5\qquad\text{for }0<h<h_0.
+\end{equation}
+
+\subsection{Comments on the theorem}\label{sec:fe-result}
+When $d=2$, we have $\bd=T_4=0$, so \eqref{eq:fe-main} states that $T_h(\rho)=B(\rho)+O(h^5)$. In every dimension $d\ge2$, \eqref{eq:fe-main} implies that $T_h(\rho)=B(\rho)+h^2\bd P(\rho)+c\,h^4+o(h^4)$ holds for $c=T_4(\rho)$ and for no other real number $c$.
+
+The reason densities of one variable behave so cleanly is classical. Because $W$ depends only on $x_i$, every transverse momentum $p_j$ ($j\ne i$) is conserved along the Hamiltonian flow, and $\dot x_j=2p_j$. Any closed orbit (meaning closed in $\R^{2d}$, not merely modulo the lattice) must therefore have $p_j=0$ for all $j\ne i$. On the energy shell $\Sigma$, this forces $p_i^2=W>0$, so $\dot x_i=2p_i$ never changes sign and the orbit cannot close. By contrast, densities of two variables can support closed orbits, which is why the fourth-order expansion can break down there, as in the rod crystal of Theorem~\ref{thm:fr-rods}.
+
+In dimension $d=3$, Csirik \cite[Theorem~1.1]{Csirik} established the fourth-order expansion with error $O(h^6)$ for densities of the form $\rho_0+h^\theta\sigma$, where $\rho_0>0$ is constant, $0<\theta<\frac12$, and $\sigma\in H^s$ ($s\ge12/\theta$) depends on all three variables, so that the amplitude of the density variation vanishes as $h\to0$. Here, by contrast, the density variation is fixed and $O(1)$, at the cost of assuming smoothness and dependence on a single coordinate. The remainder $O(h^5)$ in \eqref{eq:fe-main} is an artifact of the simpler interpolation used in our proof; Section~\ref{sec:fe-six} upgrades it to $O(h^6)$.
+
+\subsection{The coefficient}\label{sec:fe-coefficient}
+
+\subsubsection{The coefficient in terms of \texorpdfstring{$W$}{W}}
+For $v>0$, introduce the semiclassical density and pressure functions
+\[
+ \mathfrak n(v)=L_0v^{d/2},\qquad\mathfrak e(v)=\frac2{d+2}L_0v^{d/2+1},\qquad\text{so that}\quad\mathfrak e'=\mathfrak n\quad\text{and}\quad\rho=\mathfrak n(W).
+\]
+Here $\mathfrak e$ is the function from \eqref{eq:ff-e} and $\mathfrak n$ is its derivative. Define also the second-order density correction
+\begin{equation}\label{eq:fe-D2}
+ D_2=\tfrac16\,\mathfrak n''(W)\,\Delta W+\tfrac1{12}\,\mathfrak n'''(W)\,\abs{\nabla W}^2.
+\end{equation}
+
+Our first lemma rewrites $T_4(\rho)$ in terms of the Thomas--Fermi potential $W$. As explained in Section~\ref{sec:fe-formal}, this form separates the contribution of the $O(h^2)$ potential shift (the first term) from the fourth-order trace expansion of $-h^2\Delta-W$ (the remaining three terms).
+
+\begin{lemma}\label{lem:fe-identity}
+For every smooth positive periodic function $\rho$ on $\R^d$, not only for functions of one variable,
+\begin{equation}\label{eq:fe-identity}
+ T_4(\rho)=\int\Bigl\{\frac{D_2^2}{2\,\mathfrak n'(W)}-\frac{\mathfrak n'''(W)}{120}(\Delta W)^2-\frac{\mathfrak n''''(W)}{180}\abs{\nabla W}^2\Delta W-\frac{\mathfrak n^{(5)}(W)}{1440}\abs{\nabla W}^4\Bigr\}\dd x.
+\end{equation}
+The integrands of \eqref{eq:fe-T4}, with the constant factor, and of \eqref{eq:fe-identity} are equal at every point.
+\end{lemma}
+\begin{proof}
+Set $a=\frac d2$ and $k=\frac{a(a-1)}{360}L_0W^{a-1}$, and write $X=\Delta W/W$ and $Y=\abs{\nabla W}^2/W^2$. From $\rho=L_0W^a$ we compute
+\[
+ \frac{\Delta\rho}\rho=a\bigl(X+(a-1)Y\bigr),\qquad\frac{\abs{\nabla\rho}^2}{\rho^2}=a^2Y,\qquad L_0^{2/d}\rho^{1-2/d}=L_0W^{a-1}.
+\]
+Substituting these into \eqref{eq:fe-T4} writes its integrand as
+\begin{equation}\label{eq:fe-q1}
+ k\,(2a+1)\Bigl\{\bigl(X+(a-1)Y\bigr)^2-\frac{a(a+3)}{2a+1}\bigl(X+(a-1)Y\bigr)Y+\frac a2Y^2\Bigr\},
+\end{equation}
+while the integrand of \eqref{eq:fe-identity} becomes
+\begin{equation}\label{eq:fe-q2}
+ k\Bigl\{5(a-1)\bigl(X+\tfrac{a-2}2Y\bigr)^2-3(a-2)X^2-2(a-2)(a-3)XY-\tfrac14(a-2)(a-3)(a-4)Y^2\Bigr\}.
+\end{equation}
+Expanding both expressions shows that the coefficients of $X^2$, $XY$, and $Y^2$ inside the braces (including the factor $2a+1$ in \eqref{eq:fe-q1}) match identically:
+\[
+ 2a+1,\qquad(a-2)(3a+1),\qquad\tfrac12(a-2)(2a^2-4a-1).\qedhere
+\]
+\end{proof}
+
+\subsubsection{Where the formula comes from}\label{sec:fe-formal}
+To explain the origin of \eqref{eq:fe-T4}, we record a short formal derivation (which the proof of Theorem~\ref{thm:fe} does not rely on). For a smooth positive periodic potential $u$, the grand-canonical pressure $\mathsf p_h(u)=h^d\Tr(-h^2\Delta-u)_-$ has the formal expansion $\mathsf p_h=\int\mathfrak e(u)+h^2\mathsf p_2+h^4\mathsf p_4+\cdots$, where $\mathsf p_2(u)=-\frac1{12}\int\mathfrak n''(u)\abs{\nabla u}^2$ and
+\begin{align*}
+ \mathsf p_4(u)=\int\Bigl\{&\tfrac1{60}\mathfrak n''\Delta^2u+\mathfrak n'''\bigl[\tfrac1{30}\nabla u\cdot\nabla\Delta u+\tfrac1{72}(\Delta u)^2+\tfrac1{90}\abs{D^2u}^2\bigr]\\
+ &+\mathfrak n''''\bigl[\tfrac1{72}\abs{\nabla u}^2\Delta u+\tfrac1{60}\nabla u\cdot D^2u\,\nabla u\bigr]+\tfrac1{288}\mathfrak n^{(5)}\abs{\nabla u}^4\Bigr\}\dd x,
+\end{align*}
+with $\mathfrak n''=\mathfrak n''(u)$ and so on. By rotation invariance and scaling, the $h^4$ coefficient of the energy density must be a linear combination of the seven differential invariants displayed above, each paired with the corresponding derivative of $\mathfrak n$. The seven numerical coefficients are dimension-independent, because $u$ can be chosen independent of extra coordinates. They are uniquely fixed by the one-dimensional expansion \eqref{eq:fe-M} below together with separable sums $u(x)=u_1(x_1)+u_2(x_2)$, where the heat kernel of $-h^2\Delta-u$ factors and the seven invariants are linearly independent. (Replacing $\mathfrak n(v)$ by $\ee^v$ reproduces, up to a factor, the heat invariants of $-h^2\Delta-u$. For a non-separable potential $u$ of two variables, we checked $\mathsf p_2$ and $\mathsf p_4$ against a numerical evaluation of $\Tr\ee^{h^2\Delta+u}$ and found relative agreement better than $10^{-6}$.) Integrating by parts simplifies $\mathsf p_4(u)$ to
+\[
+ \mathsf p_4(u)=\int\Bigl\{\tfrac1{120}\mathfrak n'''(u)(\Delta u)^2+\tfrac1{180}\mathfrak n''''(u)\abs{\nabla u}^2\Delta u+\tfrac1{1440}\mathfrak n^{(5)}(u)\abs{\nabla u}^4\Bigr\}\dd x.
+\]
+By Legendre duality, $T_h(\rho)$ is the supremum of $\int u\rho-\mathsf p_h(u)$ over $u$. Since the functional derivative of $\mathsf p_2$ at $W$ is $D_2$, the maximizer satisfies $u=W-h^2D_2/\mathfrak n'(W)+O(h^4)$. Evaluating $\int u\rho-\mathsf p_h(u)$ at this potential yields $-\mathsf p_2(W)=\bd P(\rho)$ at order $h^2$ and $\frac12\int D_2^2/\mathfrak n'(W)-\mathsf p_4(W)$ at order $h^4$, which equals $T_4(\rho)$ by Lemma~\ref{lem:fe-identity}.
+
+\subsubsection{What is known about the formula}\label{sec:fe-known}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item For $d=3$, the three coefficients inside the braces of \eqref{eq:fe-T4} are $1$, $-\frac98$, and $\frac13$, and the prefactor is $\frac1{270}L_0^{2/3}=\frac1{450\,\cTF}$. This is the fourth-order gradient correction of Hodges \cite{Hodges}, as quoted in \cite[(2)]{Csirik}. Because the quadratic form $X^2-\frac98XY+\frac13Y^2$ is positive definite, we have $T_4(\rho)>0$ for every smooth, strictly positive, nonconstant periodic density in $d=3$.
+\item For $d=2$, we have $T_4=0$, consistent with the known vanishing of all formal gradient corrections in two dimensions \cite{Salasnich}.
+\item For $d\ge4$, the formula comes from the derivation in Section~\ref{sec:fe-formal}. We have not found it stated explicitly in the literature, and we do not know whether the papers \cite{HKM,HolasMarch,HolasMarch95} on gradient expansions in general dimension compute the fourth order.
+\item For densities of one variable, Theorem~\ref{thm:fe} proves that \eqref{eq:fe-T4} is the \emph{exact} fourth-order coefficient in every dimension $d\ge2$. For $d\ge4$, however, this tests the general formula only partially. Indeed, for $\rho=r(x_i)$, integration by parts gives
+\begin{equation}\label{eq:fe-parts}
+ \int r^{-2-\frac2d}\,r'^2r''\dd t=\frac{2(d+1)}{3d}\int r^{-3-\frac2d}\,r'^4\dd t.
+\end{equation}
+Thus the second and third coefficients in \eqref{eq:fe-T4} enter one-variable densities only through the single linear combination $\frac1d-\frac{2(d+1)}{3d}\cdot\frac{d+6}{2(d+1)}=-\frac{d+3}{3d}$. Any modification of those two coefficients that preserves this combination would leave Theorem~\ref{thm:fe} unchanged; for multivariable densities in $d\ge4$, \eqref{eq:fe-T4} rests on Section~\ref{sec:fe-formal} alone.
+\end{itemize}
+
+\subsubsection{The coefficient for one variable}\label{sec:fe-one}
+Substituting \eqref{eq:fe-parts} into \eqref{eq:fe-T4} for $\rho(x)=r(x_i)$ and completing the square yields
+\begin{align*}
+ T_4(\rho)&=\frac{(d-2)(d+1)}{360\,d}L_0^{2/d}\int r^{1-\frac2d}\Bigl\{\Bigl(\frac{r''}r\Bigr)^2-\frac{d+3}{3d}\Bigl(\frac{r'}r\Bigr)^4\Bigr\}\dd x\\
+ &=\frac{(d-2)(d+1)}{360\,d}L_0^{2/d}\int r^{1-\frac2d}\Bigl\{\Bigl(\frac{r''}r-\frac{2(d+1)}{3d}\,\frac{r'^2}{r^2}\Bigr)^2+\frac{d^2-d+4}{9d^2}\Bigl(\frac{r'}r\Bigr)^4\Bigr\}\dd x.
+\end{align*}
+In particular, $T_4(\rho)>0$ for every nonconstant $r$ whenever $d\ge3$, so the fourth-order term is genuinely nonzero.
+
+\subsection{Notation and plan of the proof}\label{sec:fe-plan}
+From now on we assume $\rho(x)=r(x_i)$. We write $t$ for the active coordinate $x_i$ and view $r$ and $W$ as $\Lambda$-periodic functions of $t$; primes on $r$, $W$, $U$, and $V$ denote derivatives with respect to $t$. Throughout, $A$ denotes a positive constant that may change from line to line and is independent of $h$, $x$, $t$, and $z$, and $h$ is assumed sufficiently small. We say that $f$ is $O(h^k)$ with Lipschitz constant $O(h^l)$ if $\abs f\le Ah^k$ and $\abs{f(x)-f(y)}\le Ah^l\abs{x-y}$.
+
+For $s\ge\frac12$ and $v>0$, define the one-dimensional moment function
+\[
+ N_s(v)=\frac1{2\pi}\int_\R(v-p^2)_+^s\dd p=N_s(1)\,v^{s+1/2}.
+\]
+Set $s_0=\frac{d-1}2$ and $\alpha=(2\pi)^{-(d-1)}\abs{\{\xi'\in\R^{d-1}:\abs{\xi'}<1\}}$. Integrating $\mathfrak n(v)=(2\pi)^{-d}\abs{\{\abs\xi^2<v\}}$ and $\mathfrak e(v)=(2\pi)^{-d}\int(v-\abs\xi^2)_+\dd\xi$ over the $d-1$ transverse momentum variables gives
+\begin{equation}\label{eq:fe-const}
+ \mathfrak n=\alpha N_{s_0},\qquad\mathfrak e=\frac\alpha{s_0+1}\,N_{s_0+1}.
+\end{equation}
+For any smooth functions $m$ on $(0,\infty)$ and $V>0$ on $\R$, define the fourth-order differential symbol
+\begin{multline}\label{eq:fe-M}
+ \mathcal M_h[m;V]=m(V)+h^2\Bigl\{\frac{V''}6m''(V)+\frac{V'^2}{12}m'''(V)\Bigr\}+h^4\Bigl\{\frac{V''''}{60}m'''(V)\\
+ +\Bigl(\frac{V'V'''}{30}+\frac{V''^2}{40}\Bigr)m''''(V)+\frac{11\,V'^2V''}{360}m^{(5)}(V)+\frac{V'^4}{288}m^{(6)}(V)\Bigr\}.
+\end{multline}
+
+\paragraph{Plan.}
+Because the momenta orthogonal to $e_i$ are conserved, the $d$-dimensional operator $-h^2\Delta-V(x_i)$ fibers into a family of one-dimensional operators, and both its density and its negative-energy density reduce to diagonal kernels of powers $(-K)_+^s$ of $K=-h^2\frac{\mathrm d^2}{\mathrm dt^2}-V$. The key point is that $V>0$, so energy $0$ sits strictly above the potential $-V$ and there are no classical turning points. In Section~\ref{sec:fe-dim1} we expand these one-dimensional densities through order $h^4$ with an $O(h^5)$ remainder. In Section~\ref{sec:fe-potential} we tune $V_h=W+h^2U$ so that the density of $\ind(-h^2\Delta-V_h(x_i)<0)$ matches $h^{-d}\rho$ up to $O(h^4)$, and compute its Legendre dual. Section~\ref{sec:fe-lift} lifts these estimates to $d$ dimensions, yielding the lower bound by duality and a trial projection for the upper bound. Finally, Section~\ref{sec:fe-end} removes the $O(h^4)$ density error of the trial projection by convexity.
+
+\subsection{One dimension}\label{sec:fe-dim1}
+Fix $M>0$ and $0<v_0\le v_1$, and let $\cV$ be the class of all $V\in C^\infty(\R)$ satisfying $v_0\le V\le v_1$ and $\abs{V^{(k)}}\le M$ for $1\le k\le6$ (periodicity is not required). In this section, $\cV$ always denotes this one-dimensional class. For $V\in\cV$, set $K=-h^2\frac{\mathrm d^2}{\mathrm dt^2}-V$ on $L^2(\R)$.
+
+Because $V\ge v_0>0$, a circular contour encircling $[-v_1,0]$ meets the spectrum of $K$ only at the origin, where the weight $(-z)^s$ vanishes. Along this contour, the resolvent diagonal admits a fourth-order WKB expansion with no turning points, giving both a pointwise $O(h^5)$ error and an $O(h^4)$ Lipschitz bound.
+
+\begin{proposition}\label{prop:fe-dim1}
+Let $s\ge\frac12$. There are $A$ and $h_0>0$, depending only on $s$, $M$, $v_0$, and $v_1$, such that for all $V\in\cV$ and $0<h<h_0$, the function
+\[
+ \eta_s(t)=h\,\diag{(-K)_+^s}(t)-\mathcal M_h[N_s;V](t)
+\]
+satisfies $\abs{\eta_s(t)}\le Ah^5$ and $\abs{\eta_s(t)-\eta_s(t')}\le Ah^4\abs{t-t'}$.
+\end{proposition}
+
+\begin{proof}
+Throughout this proof, $A$ and the threshold $h_0$ depend only on $s$, $M$, $v_0$, and $v_1$.
+
+\emph{Step 1: the contour.} Set $r_1=3v_1$, let $\mathcal C$ be the circle $\abs{z+r_1}=r_1$, and set $z_0=-2r_1$. On $\mathcal C$ we have $\abs z^2=-2r_1\operatorname{Re}z$, so $\abs{E-z}^2=E^2+E\abs z^2/r_1+\abs z^2$ for every real $E$, giving
+\begin{equation}\label{eq:fe-c1}
+ \abs{E-z}\ge\tfrac12\abs z\qquad\text{for }E\ge-\tfrac12r_1.
+\end{equation}
+Since the spectrum of $K$ lies in $[-v_1,\infty)$, the circle $\mathcal C$ touches it at most at $z=0$. For $v_0\le v\le v_1$ and $0\ne z\in\mathcal C$, we also have, for a constant $c>0$ depending only on $v_0$ and $v_1$,
+\begin{equation}\label{eq:fe-c2}
+ v_0\le\abs{-v-z}\le3r_1,\qquad-v-z\notin(-\infty,0],\qquad\operatorname{Re}(-v-z)^{1/2}\ge c\abs z,
+\end{equation}
+where all square roots are principal. The first two properties are immediate. For the third, put $Q=-v-z$ and use $2(\operatorname{Re}Q^{1/2})^2=\abs Q+\operatorname{Re}Q$. If $\operatorname{Re}Q\ge0$, this is at least $v_0\ge v_0\abs z^2/(4r_1^2)$. If $\operatorname{Re}Q<0$, then $\abs z^2<2r_1v\le2r_1^2$, so $(\operatorname{Im}z)^2=\abs z^2-\abs z^4/(4r_1^2)\ge\frac12\abs z^2$, and therefore
+\[
+ \abs Q+\operatorname{Re}Q=\frac{(\operatorname{Im}z)^2}{\abs Q-\operatorname{Re}Q}\ge\frac{\abs z^2}{12r_1}.
+\]
+
+Define the complex measure $\dif\mu_s(z)=-\frac1{2\pi\ii}(-z)^s\dif z$ on $\mathcal C$, traversed once counterclockwise. For every polynomial $b$ and every $E\ge-\frac12r_1$,
+\begin{equation}\label{eq:fe-cauchy}
+ \int_{\mathcal C}b\dd\mu_s=0,\qquad\int_{\mathcal C}\frac{b(z)}{E-z}\dd\mu_s(z)=(-E)_+^s\,b(E).
+\end{equation}
+Indeed, $(-z)^s$ is holomorphic inside the open disk and continuous up to $\mathcal C$, so for $E\ne0$ these identities are Cauchy's theorem and Cauchy's integral formula. For $E=0$, let $E\downarrow0$ and apply dominated convergence using \eqref{eq:fe-c1}, which bounds the integrand by $A\abs z^{s-1}$ (integrable on $\mathcal C$ since $s\ge\frac12$).
+
+\emph{Step 2: expressing the density as a contour integral.} For $0\ne z\in\mathcal C$, put $R(z)=(K-z)^{-1}$ and $R_0=R(z_0)$. By \eqref{eq:fe-c1}, $\norm{R(z)}\le2/\abs z$. These resolvents map $H^{-1}(\R)$ to $H^1(\R)$, so they have continuous symmetric integral kernels $R(z;t,t')$, and $u_t=R_0(t,\cdot)$ is a real function in $L^2(\R)$. From the resolvent expansion $R(z)=R_0+(z-z_0)R_0^2+(z-z_0)^2R_0R(z)R_0$, we obtain
+\begin{equation}\label{eq:fe-R}
+ R(z;t,t)=R_0(t,t)+(z-z_0)\norm{u_t}^2+(z-z_0)^2\ip{u_t}{R(z)u_t}.
+\end{equation}
+Since $(-K)_+^s=R_0f(K)R_0$ with $f(E)=(E-z_0)^2(-E)_+^s$, we have $\diag{(-K)_+^s}(t)=\ip{u_t}{f(K)u_t}$. Applying \eqref{eq:fe-cauchy} with $b(z)=(z-z_0)^2$ and noting that the first two terms of \eqref{eq:fe-R} are polynomials in $z$ yields
+\begin{equation}\label{eq:fe-contour}
+ \diag{(-K)_+^s}(t)=\int_{\mathcal C}(z-z_0)^2\ip{u_t}{R(z)u_t}\dd\mu_s(z)=\int_{\mathcal C}R(z;t,t)\dd\mu_s(z).
+\end{equation}
+
+\emph{Step 3: constructing an approximate diagonal.} We now build a smooth function $\chi(t)$ such that $\chi(t)/(2h)$ approximates the resolvent diagonal $R(z;t,t)$ to order $h^6$. As Step~4 will show, $\chi/(2h)$ would be exact if the defect on the right-hand side of \eqref{eq:fe-defect} vanished; we choose $\chi$ to kill the defect through order $h^4$.
+
+Let $g=(-V-z)^{-1/2}$, so that $g'=\frac12g^3V'$, and set $\chi=g+h^2\chi_2+h^4\chi_4$, where
+\begin{align*}
+ \chi_2&=\tfrac18g^5V''+\tfrac5{32}g^7V'^2,\\
+ \chi_4&=\tfrac1{32}g^7V''''+\tfrac7{32}g^9V'V'''+\tfrac{21}{128}g^9V''^2+\tfrac{231}{256}g^{11}V'^2V''+\tfrac{1155}{2048}g^{13}V'^4.
+\end{align*}
+By direct differentiation, $\chi_2$ and $\chi_4$ solve the two algebraic equations
+\[
+ \tfrac12gg''-\tfrac14g'^2=2g^{-1}\chi_2,\qquad\tfrac12(g\chi_2''+\chi_2g'')-\tfrac12g'\chi_2'=g^{-2}(\chi_2^2+2g\chi_4).
+\]
+Since $(-V-z)g^2=1$, all terms of orders $h^0$, $h^2$, and $h^4$ cancel, leaving
+\begin{equation}\label{eq:fe-defect}
+ 1+\tfrac12h^2\chi\chi''-\tfrac14h^2\chi'^2-(-V-z)\chi^2=h^6\varpi,
+\end{equation}
+where $\varpi$ is a polynomial in $g$, $-V-z$, $h^2$, and $V',\dots,V^{(6)}$. Define the modified potential $Q_\chi$ and the defect $q$ by
+\[
+ Q_\chi=\frac1{\chi^2}+\frac{h^2}2\frac{\chi''}\chi-\frac{h^2}4\Bigl(\frac{\chi'}\chi\Bigr)^2,\qquad q=Q_\chi-(-V-z)=h^6\varpi\chi^{-2}.
+\]
+We claim that uniformly over $V\in\cV$ and $0\ne z\in\mathcal C$,
+\begin{equation}\label{eq:fe-gamma}
+ A^{-1}\le\abs\chi\le A,\qquad\abs{\chi'},\abs{\chi''}\le A,\qquad\operatorname{Re}\frac1\chi\ge\frac{\abs z}A,\qquad\abs q\le Ah^6.
+\end{equation}
+The bounds on $\abs\chi$, $\abs{\chi'}$, $\abs{\chi''}$, and $\abs q$ follow immediately from \eqref{eq:fe-c2}, because all these quantities are polynomials in $g$, $-V-z$, and derivatives of $V$. For the real part of $1/\chi$, write $\chi=g(1+h^2k)$, where $k$ is a polynomial in $y=g^2=(-V-z)^{-1}$ with bounded real coefficients. Since $\abs{\operatorname{Im}y}\le\abs z/v_0^2$, we have $\abs{\operatorname{Im}k}\le A\abs z$. Writing $\kappa=1/g=(-V-z)^{1/2}$ and invoking \eqref{eq:fe-c2} gives
+\[
+ \operatorname{Re}\frac1\chi=\frac{\operatorname{Re}\kappa\,\operatorname{Re}(1+h^2k)+h^2\operatorname{Im}\kappa\,\operatorname{Im}k}{\abs{1+h^2k}^2}\ge\frac{\frac12c\abs z-Ah^2\abs z}{\abs{1+h^2k}^2},
+\]
+which is at least $\abs z/A$ for small $h$.
+
+\emph{Step 4: the exact Green function of the modified operator.} By \eqref{eq:fe-gamma}, $\operatorname{Re}\frac1\chi>0$ and hence $\operatorname{Re}\chi>0$, so the principal square root $\chi^{1/2}$ is smooth. The WKB functions $\psi_\pm=\chi^{1/2}\exp\bigl(\mp\frac1h\int_0^t\frac{\dif\tau}{\chi(\tau)}\bigr)$ solve $h^2\psi_\pm''=Q_\chi\psi_\pm$ identically; by \eqref{eq:fe-gamma}, $\psi_+$ decays exponentially at $+\infty$ and $\psi_-$ at $-\infty$. Since $\psi_+\psi_-=\chi$ and the Wronskian is $\psi_-'\psi_+-\psi_-\psi_+'=\frac2h$, the kernel
+\[
+ G_z(t,t')=\frac1{2h}\,\psi_-(\min(t,t'))\,\psi_+(\max(t,t'))
+\]
+is the exact Green function of $-h^2\frac{\mathrm d^2}{\mathrm dt^2}+Q_\chi$, with diagonal $G_z(t,t)=\chi(t)/(2h)$. Using \eqref{eq:fe-gamma}, we see that $\abs{G_z(t,t')}\le\frac Ah\ee^{-\abs z\abs{t-t'}/(Ah)}$, while its derivatives in $t$ and $t'$ are bounded by $\frac A{h^2}\ee^{-\abs z\abs{t-t'}/(Ah)}$. For $g_t=G_z(t,\cdot)$, this gives
+\begin{equation}\label{eq:fe-gt}
+ \norm{g_t}\le A(h\abs z)^{-1/2},\qquad\norm{g_t-g_{t'}}\le Ah^{-1}(h\abs z)^{-1/2}\abs{t-t'}.
+\end{equation}
+Let $\mathcal G_z$ be the integral operator with kernel $G_z$. Because $-h^2u''+Q_\chi u=(K-z+q)u$, integrating by parts yields $\mathcal G_z(K-z+q)u=u$ for all $u\in H^2(\R)$. Setting $u=R(z)f$ gives $\mathcal G_z(1+qR(z))=R(z)$, and symmetry of the kernels yields the two forms of the resolvent comparison:
+\begin{equation}\label{eq:fe-compare}
+ R(z)=\mathcal G_z+\mathcal G_z\,q\,R(z)=\mathcal G_z+R(z)\,q\,\mathcal G_z.
+\end{equation}
+
+\emph{Step 5: bounding the remainder.} Set $\omega_z(t)=R(z;t,t)-\frac{\chi(t)}{2h}$. Reading the second form of \eqref{eq:fe-compare} as $R(z;t,\cdot)=(1+R(z)q)g_t$ and substituting into the first gives
+\begin{equation}\label{eq:fe-omega}
+ \omega_z(t)=\int_\R g_t\,q\,(1+R(z)q)g_t\dd\tau.
+\end{equation}
+Combining \eqref{eq:fe-gamma}, \eqref{eq:fe-gt}, and $\norm{R(z)}\le2/\abs z$ yields
+\begin{equation}\label{eq:fe-I}
+ \abs{\omega_z(t)}\le\frac{Ah^5}{\abs z}\Bigl(1+\frac{h^6}{\abs z}\Bigr),\qquad\abs{\omega_z(t)-\omega_z(t')}\le\frac{Ah^4}{\abs z}\Bigl(1+\frac{h^6}{\abs z}\Bigr)\abs{t-t'}.
+\end{equation}
+Near $z=0$, the factor $h^6/\abs z$ becomes large, so we pair \eqref{eq:fe-I} with a direct bound from \eqref{eq:fe-R}. Evaluating the estimates above at $z=z_0$ (where $\abs{z_0}=2r_1$) gives $\norm{u_t}\le Ah^{-1/2}$ and $\abs{R_0(t,t)}\le Ah^{-1}$, with Lipschitz constants larger by at most $A/h$. By \eqref{eq:fe-R} and $\norm{R(z)}\le2/\abs z$, it follows that
+\begin{equation}\label{eq:fe-II}
+ \abs{\omega_z(t)}\le\frac A{h\abs z},\qquad\abs{\omega_z(t)-\omega_z(t')}\le\frac A{h^2\abs z}\abs{t-t'}.
+\end{equation}
+Interpolating \eqref{eq:fe-I} and \eqref{eq:fe-II} produces a single bound with an integrable singularity at $z=0$:
+\begin{equation}\label{eq:fe-III}
+ \abs{\omega_z(t)}\le Ah^4\abs z^{-17/12},\qquad\abs{\omega_z(t)-\omega_z(t')}\le Ah^3\abs z^{-17/12}\abs{t-t'}.
+\end{equation}
+Indeed, \eqref{eq:fe-III} follows directly from \eqref{eq:fe-I} when $\abs z\ge h^6$; for $\abs z<h^6$, \eqref{eq:fe-I} simplifies to $2Ah^{11}\abs z^{-2}$ (and $2Ah^{10}\abs z^{-2}\abs{t-t'}$ for differences), and taking the geometric mean of \eqref{eq:fe-I} and \eqref{eq:fe-II} with weights $\frac5{12}$ and $\frac7{12}$ yields \eqref{eq:fe-III}.
+
+Since $s\ge\frac12$, we have $s-\frac{17}{12}>-1$, so $\abs z^{s-17/12}$ is integrable on $\mathcal C$. Inserting $R(z;t,t)=\frac{\chi(t)}{2h}+\omega_z(t)$ into \eqref{eq:fe-contour} therefore gives
+\[
+ h\,\diag{(-K)_+^s}(t)=\frac12\int_{\mathcal C}\chi(t)\dd\mu_s(z)+h\int_{\mathcal C}\omega_z(t)\dd\mu_s(z),
+\]
+where the error term is $O(h^5)$ with Lipschitz constant $O(h^4)$.
+
+\emph{Step 6: evaluating the main term.} For $0<v\le v_1$ and every integer $k\ge0$, we have the contour moment identity
+\begin{equation}\label{eq:fe-moments}
+ \int_{\mathcal C}(-v-z)^{-k-\frac12}\dd\mu_s(z)=2\,a_k\,N_s^{(k)}(v),\qquad a_k=\frac{2^k}{1\cdot3\cdots(2k-1)}.
+\end{equation}
+For $k=0$, write $(-v-z)^{-1/2}=\frac1\pi\int_\R(p^2-v-z)^{-1}\dd p$, interchange the integrals (justified since $\abs{p^2-v-z}\ge\abs z(1+p^2)/A$), and apply \eqref{eq:fe-cauchy} with $b=1$ and $E=p^2-v$. All higher $k$ follow by differentiating in $v$. Inserting $\chi=g+h^2\chi_2+h^4\chi_4$ and applying \eqref{eq:fe-moments} for $k=0,2,3,4,5,6$, using $a_0=1$ and
+\[
+ a_2=\tfrac43,\quad a_3=\tfrac8{15},\quad a_4=\tfrac{16}{105},\quad a_5=\tfrac{32}{945},\quad a_6=\tfrac{64}{10395},
+\]
+yields $\frac12\int_{\mathcal C}\chi\dd\mu_s=\mathcal M_h[N_s;V]$. For example, the $h^2$ coefficients are $\frac18a_2=\frac16$ and $\frac5{32}a_3=\frac1{12}$, while the last $h^4$ coefficient is $\frac{1155}{2048}a_6=\frac1{288}$.
+\end{proof}
+
+\subsection{The potential}\label{sec:fe-potential}
+For $\rho(x)=r(x_i)$, the function \eqref{eq:fe-D2} simplifies to $D_2=\frac16\mathfrak n''(W)W''+\frac1{12}\mathfrak n'''(W)W'^2$. Guided by the formal optimization in Section~\ref{sec:fe-formal}, we define
+\[
+ U=-\frac{D_2}{\mathfrak n'(W)},\qquad V_h=W+h^2U.
+\]
+Both are smooth $\Lambda$-periodic functions of $t$, so for small $h$ all potentials $V_h$ lie in a single uniform class $\cV$ as in Section~\ref{sec:fe-dim1}.
+
+The next proposition verifies that this choice of $U$ cancels the $O(h^2)$ density defect and reproduces $B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)$ through order $h^4$ with an $O(h^6)$ remainder.
+
+\begin{proposition}\label{prop:fe-potential}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The density discrepancy $\mathcal M_h[\mathfrak n;V_h]-r$ is $O(h^4)$ with Lipschitz constant $O(h^4)$.
+\item The integrated Legendre dual satisfies
+\[
+ \Lambda^{d-1}\int_0^\Lambda\bigl\{V_h\,r-\mathcal M_h[\mathfrak e;V_h]\bigr\}\dd t=B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)+O(h^6).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both quantities are smooth functions of $(h^2,t)$ that are $\Lambda$-periodic in $t$, so Taylor's formula in $h^2$ applies with remainders uniform together with their $t$-derivatives.
+
+(a) At $h=0$ we have $\mathfrak n(W)=r$, and the $h^2$ coefficient is $\mathfrak n'(W)U+D_2=0$ by our choice of $U$.
+
+(b) Using $\mathfrak e'=\mathfrak n$, we expand the integrand as $\psi_0+h^2\psi_1+h^4\psi_2+O(h^6)$, where
+\begin{align*}
+ \psi_0&=Wr-\mathfrak e(W),\\
+ \psi_1&=Ur-\mathfrak n(W)U-\tfrac16W''\mathfrak n'(W)-\tfrac1{12}W'^2\mathfrak n''(W)=-\tfrac16W''\mathfrak n'(W)-\tfrac1{12}W'^2\mathfrak n''(W),\\
+ \psi_2&=-\tfrac12\mathfrak n'(W)U^2-\tfrac16\bigl(U''\mathfrak n'(W)+W''\mathfrak n''(W)U\bigr)-\tfrac1{12}\bigl(2W'U'\mathfrak n''(W)+W'^2\mathfrak n'''(W)U\bigr)-\pi_4,\\
+ \pi_4&=\tfrac1{60}W''''\mathfrak n''(W)+\bigl(\tfrac1{30}W'W'''+\tfrac1{40}W''^2\bigr)\mathfrak n'''(W)+\tfrac{11}{360}W'^2W''\mathfrak n''''(W)+\tfrac1{288}W'^4\mathfrak n^{(5)}(W).
+\end{align*}
+Because total derivatives integrate to $0$ over $[0,\Lambda]$, we evaluate each order in turn.
+
+\emph{Order $0$.} Since $\mathfrak e(W)=\frac2{d+2}Wr$, we have $\psi_0=\frac d{d+2}Wr$, whose integral gives $B(\rho)$.
+
+\emph{Order $h^2$.} Writing $\psi_1=\frac1{12}W'^2\mathfrak n''(W)-\frac16(W'\mathfrak n'(W))'$ drops the total derivative upon integration. With $a=\frac d2$ and $r'=\mathfrak n'(W)W'$, we have $\frac{r'^2}{4r}=\frac{a^2}4L_0W^{a-2}W'^2$ and $\mathfrak n''(W)=a(a-1)L_0W^{a-2}$. Thus $\frac1{12}W'^2\mathfrak n''(W)=\frac{a-1}{3a}\cdot\frac{r'^2}{4r}$. Since $\frac{a-1}{3a}=\bd$ and $\abs{\nabla\sqrt\rho}^2=\frac{r'^2}{4r}$, this integrates to $\bd P(\rho)$.
+
+\emph{Order $h^4$.} The terms involving $U''$ and $U'$ combine into the total derivative $-\frac16(U'\mathfrak n'(W))'$, while the remaining terms linear in $U$ equal $-UD_2$. Substituting $U=-D_2/\mathfrak n'(W)$ gives
+\[
+ \psi_2=\frac{D_2^2}{2\,\mathfrak n'(W)}-\pi_4-\tfrac16\bigl(U'\mathfrak n'(W)\bigr)'.
+\]
+Setting $\Phi=\frac1{60}\mathfrak n''(W)W'''+\frac1{60}\mathfrak n'''(W)W'W''+\frac1{360}\mathfrak n''''(W)W'^3$, we see that the $W''''$ and $W'''$ terms cancel in $\pi_4-\Phi'$, leaving
+\[
+ \pi_4-\Phi'=\tfrac1{120}\mathfrak n'''(W)W''^2+\tfrac1{180}\mathfrak n''''(W)W'^2W''+\tfrac1{1440}\mathfrak n^{(5)}(W)W'^4.
+\]
+Hence $\Lambda^{d-1}\int_0^\Lambda\psi_2\dd t$ equals the right-hand side of \eqref{eq:fe-identity}, which is $T_4(\rho)$ by Lemma~\ref{lem:fe-identity}.
+\end{proof}
+
+\subsection{From one dimension to \texorpdfstring{$d$}{d} dimensions}\label{sec:fe-lift}
+Now let $\mathbf H=-h^2\Delta-V_h(x_i)$ on $L^2(\R^d)$, let $K$ be the one-dimensional operator of Section~\ref{sec:fe-dim1} with $V=V_h$, and let $\gamma_h=\ind(\mathbf H<0)$ be the associated Fermi projection. Define the dual functional value
+\begin{equation}\label{eq:fe-F}
+ F_h=\int V_h(x_i)\rho(x)\dd x-\frac{\alpha}{s_0+1}\,h\int\diag{(-K)_+^{s_0+1}}(x_i)\dd x.
+\end{equation}
+
+Fourier transforming in the $d-1$ transverse coordinates lifts Proposition~\ref{prop:fe-dim1} directly to $\mathbf H$, giving the expansion of $F_h$, the duality lower bound on $T_h(\rho)$, and the density and energy of the trial projection $\gamma_h$.
+
+\begin{lemma}\label{lem:fe-lift}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The dual value expands as $F_h=B(\rho)+h^2\bd P(\rho)+h^4T_4(\rho)+O(h^5)$.
+\item We have the lower bound $T_h(\rho)\ge F_h$.
+\item The rescaled density satisfies $h^d\diag{\gamma_h}=\rho+\eta_h$, where $\eta_h$ is $O(h^4)$ with Lipschitz constant $O(h^4)$, and the kinetic energy of $\gamma_h$ is $h^d\Tr(-h^2\Delta)\gamma_h=F_h+\int V_h(x_i)\,\eta_h\dd x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Proposition~\ref{prop:fe-dim1} (with $s=s_0+1$) and \eqref{eq:fe-const}, the second term of \eqref{eq:fe-F} equals $-\int\mathcal M_h[\mathfrak e;V_h](x_i)\dd x+O(h^5)$. Proposition~\ref{prop:fe-potential}(b) then gives the stated expansion.
+
+For parts~(b) and~(c), write $x'\in\R^{d-1}$ for the coordinates other than $x_i$. Taking the Fourier transform in $x'$ (with dual variable $\xi'$) fibers $\mathbf H$ into the family $K+h^2\abs{\xi'}^2$, whose spectra all lie in $[-\max V_h,\infty)$. For any Borel function $f$ vanishing on $[0,\infty)$ and bounded on $[-\max V_h,0]$, we therefore have
+\[
+ \diag{f(\mathbf H)}(x)=\frac1{(2\pi)^{d-1}}\int_{\R^{d-1}}\diag{f(K+h^2\abs{\xi'}^2)}(x_i)\dd\xi'.
+\]
+For $f(E)=\ind(E<0)$ and $f(E)=(-E)_+$, performing the $\xi'$-integral on the spectrum of $K$ produces $h^{-(d-1)}\alpha(-E)_+^{s_0}$ and $h^{-(d-1)}\frac\alpha{s_0+1}(-E)_+^{s_0+1}$, respectively. This gives
+\begin{equation}\label{eq:fe-lift}
+ h^d\diag{\gamma_h}(x)=\alpha\,h\,\diag{(-K)_+^{s_0}}(x_i),\qquad h^d\diag{(-\mathbf H)_+}(x)=\frac\alpha{s_0+1}\,h\,\diag{(-K)_+^{s_0+1}}(x_i).
+\end{equation}
+
+(b) Let $0\le\gamma\le1$ be any periodic operator with finite energy and density $h^d\diag\gamma=\rho$. Then
+\[
+ h^d\Tr(-h^2\Delta)\gamma=\int V_h(x_i)\rho\dd x+h^d\Tr\mathbf H\gamma\ge\int V_h(x_i)\rho\dd x-h^d\Tr(-\mathbf H)_+=F_h.
+\]
+
+(c) Combining \eqref{eq:fe-const} and \eqref{eq:fe-lift} writes $\eta_h(x)=\alpha\,\eta_{s_0}(x_i)+\{\mathcal M_h[\mathfrak n;V_h]-r\}(x_i)$, where $\eta_{s_0}$ is the remainder from Proposition~\ref{prop:fe-dim1}. Proposition~\ref{prop:fe-dim1} and Proposition~\ref{prop:fe-potential}(a) immediately yield the $O(h^4)$ amplitude and Lipschitz bounds on $\eta_h$. Finally, since $\Tr\mathbf H\gamma_h=-\Tr(-\mathbf H)_+$, the kinetic energy of $\gamma_h$ is $\int V_h(x_i)(\rho+\eta_h)\dd x-h^d\Tr(-\mathbf H)_+=F_h+\int V_h(x_i)\,\eta_h\dd x$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{thm:fe}}\label{sec:fe-end}
+The lower bound is already given by Lemma~\ref{lem:fe-lift}(a) and~(b), so it remains to prove $T_h(\rho)\le F_h+O(h^5)$. The trial projection $\gamma_h$ has density $h^{-d}(\rho+\eta_h)$ rather than $h^{-d}\rho$, with $\eta_h=O(h^4)$. Just as in \cite[Section~\pref{sec:expansion}]{ClosedOrbits}, we absorb this small density error by taking a convex combination with weight $\lambda=h^3$: define
+\[
+ \lambda=h^3,\qquad\rho'=\rho-\frac{1-\lambda}\lambda\,\eta_h,\qquad\text{so that}\quad\rho=(1-\lambda)(\rho+\eta_h)+\lambda\rho'.
+\]
+Because $\abs{\rho'-\rho}\le h^{-3}\abs{\eta_h}\le Ah$, we have $\rho'\ge\frac12\min\rho$ for small $h$. By convexity of $T_h$ and the two-sided per-cell bound $T_h(\rho')\le B(\rho')+C_dh^2P(\rho')$ (Proposition~\ref{prop:ff-twosided}),
+\[
+ T_h(\rho)\le(1-\lambda)\,h^d\Tr(-h^2\Delta)\gamma_h+\lambda\bigl\{B(\rho')+C_dh^2P(\rho')\bigr\}.
+\]
+Since the functional derivative of $B$ at $\rho$ is $W$ and $\abs{\nabla\eta_h}\le Ah^4$, we can expand $B(\rho')$ and bound $P(\rho')$ as
+\begin{align*}
+ \lambda B(\rho')&\le\lambda B(\rho)-(1-\lambda)\int W\eta_h\dd x+A\lambda^{-1}\int\eta_h^2\dd x\le\lambda B(\rho)-(1-\lambda)\int W\eta_h\dd x+Ah^5,\\
+ \lambda h^2P(\rho')&\le A\lambda h^2\Bigl(1+\lambda^{-2}\int\abs{\nabla\eta_h}^2\dd x\Bigr)\le A\,(h^5+h^7).
+\end{align*}
+Inserting Lemma~\ref{lem:fe-lift}(c), the $O(h^4)$ linear terms $\int W\eta_h$ cancel up to the $O(h^2)$ potential shift $V_h-W=h^2U$:
+\[
+ T_h(\rho)\le F_h+\lambda\bigl(B(\rho)-F_h\bigr)+(1-\lambda)\,h^2\int U\eta_h\dd x+Ah^5.
+\]
+Since $B(\rho)-F_h=O(h^2)$, the second term is $O(h^5)$ and the third is $O(h^6)$. Combined with Lemma~\ref{lem:fe-lift}(a), this establishes \eqref{eq:fe-main} and proves Theorem~\ref{thm:fe}. \qed
+
+\subsection{The remainder \texorpdfstring{$O(h^6)$}{O(h\textasciicircum 6)}}\label{sec:fe-six}
+The following refinement of Theorem~\ref{thm:fe} is not included in the Lean formalization. Its proof sharpens each of the three steps above: splitting the contour at $\abs z=h^{12}$ instead of interpolating, adding an $O(h^4)$ correction to $V_h$, and taking $\lambda=h^5$ in the convexity step.
+
+\begin{proposition}\label{prop:fe-six}
+In \eqref{eq:fe-main}, the bound $Ch^5$ can be replaced by $Ch^6$.
+\end{proposition}
+\begin{proof}
+\emph{(i)} In Proposition~\ref{prop:fe-dim1}, we actually have $\abs{\eta_s(t)}\le Ah^6$ and $\abs{\eta_s(t)-\eta_s(t')}\le Ah^5\abs{t-t'}$. Instead of interpolating to \eqref{eq:fe-III}, apply \eqref{eq:fe-I} for $\abs z\ge h^{12}$ and \eqref{eq:fe-II} for $\abs z<h^{12}$. Since $\abs z^s\le A\abs z^{1/2}$ on $\mathcal C$, the error $h\int_{\mathcal C}\omega_z\dd\mu_s$ is bounded by
+\[
+ Ah\Bigl\{\int_{\abs z\ge h^{12}}\Bigl(\frac{h^5}{\abs z^{1/2}}+\frac{h^{11}}{\abs z^{3/2}}\Bigr)\abs{\dif z}+\int_{\abs z<h^{12}}\frac{\abs{\dif z}}{h\,\abs z^{1/2}}\Bigr\}\le Ah\bigl\{h^5+h^{11}h^{-6}+h^{-1}h^6\bigr\}\le Ah^6,
+\]
+and differences pick up an extra factor of $\abs{t-t'}/h$.
+
+\emph{(ii)} Let $\theta_4$ be the coefficient of $h^4$ in $\mathcal M_h[\mathfrak n;W+h^2U]$, and refine the potential to $V_h=W+h^2U-h^4\theta_4/\mathfrak n'(W)$. Then $\mathcal M_h[\mathfrak n;V_h]=r+O(h^6)$ with Lipschitz constant $O(h^6)$. Proposition~\ref{prop:fe-potential}(b) remains unchanged because the extra term shifts the $h^4$ coefficient by $U_2r-\mathfrak e'(W)U_2=0$, where $U_2=-\theta_4/\mathfrak n'(W)$. In Lemma~\ref{lem:fe-lift}, the error in part~(a) therefore improves to $O(h^6)$, while $\eta_h$ becomes $O(h^6)$ with Lipschitz constant $O(h^5)$.
+
+\emph{(iii)} In Section~\ref{sec:fe-end}, choose $\lambda=h^5$. Then $\abs{\rho'-\rho}\le Ah$, and the error terms satisfy
+\[
+ \lambda^{-1}\int\eta_h^2\dd x\le Ah^7,\qquad\lambda h^2\Bigl(1+\lambda^{-2}\int\abs{\nabla\eta_h}^2\dd x\Bigr)\le Ah^7,
+\]
+together with $\lambda(B(\rho)-F_h)=O(h^7)$ and $\int(V_h-W)\eta_h\dd x=O(h^8)$. Thus $F_h\le T_h(\rho)\le F_h+Ah^7$, which gives \eqref{eq:fe-main} with $Ch^6$.
+\end{proof}
+
+For $d\ge3$, the order $h^6$ appears to be sharp. As an illustration, take $W=1.3+0.55\cos t+0.25\sin2t$ with $\Lambda=2\pi$ and $d=3$, and compute $F_h$ numerically for the potential $W+h^2U$. Per unit area in the transverse directions, $T_4(\rho)=5.5264\cdot10^{-4}$, and
+\[
+ h^{-6}\bigl\{F_h-B(\rho)-h^2\bd P(\rho)-h^4T_4(\rho)\bigr\}=5.58,\ 5.33,\ 5.24,\ 5.19\ (\cdot10^{-4})\qquad\text{for }\tfrac1h=5,7,9,12.
+\]
+The $h\to0$ limit should be $5.13\cdot10^{-4}$, matching the $h^6$ coefficient obtained by pushing $\chi$ in Step~3 of Section~\ref{sec:fe-dim1} one term further to $h^6\chi_6$. Note that for this $F_h$ as well, $T_h(\rho)=F_h+O(h^7)$. To see why, recall that $F_h$ is a concave functional of the potential with derivative $\rho-h^d\diag{\gamma_h}$. Because this derivative is $O(h^4)$ at both $W+h^2U$ and the refined potential of~(ii), and the two potentials differ by $O(h^4)$, their values of $F_h$ differ by only $O(h^8)$. These double-precision numbers are an illustration and not part of a proof.
+
+For $d=2$, the error is in fact $O(h^\infty)$, smaller than every power of $h$. This is proved in the supplement \cite{Extras} for the more general class of additive densities $\rho_1(x_1)+\rho_2(x_2)$, and is not formalized in Lean.

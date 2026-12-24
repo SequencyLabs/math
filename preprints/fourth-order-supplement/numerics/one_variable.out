@@ -1,0 +1,27 @@
+exp(0.6cos) B=2862.73505923 P/9=1.29690584 T4=0.01137600
+  h=1.60 T_h=2866.1318329930 (density residual 8.5e-13, it 14)  (T_h-B-h^2P/9)/(h^4 T4) = 1.02872 for 384 theta, 1.02870 for 192 theta
+  h=1.20 T_h=2864.6265677931 (density residual 1.1e-12, it 13)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01589 for 384 theta, 1.01589 for 192 theta
+  h=1.00 T_h=2864.0434658724 (density residual 1.5e-12, it 10)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01097 for 384 theta, 1.01096 for 192 theta
+  h=0.80 T_h=2863.5697711487 (density residual 2.7e-12, it 7)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00699 for 384 theta, 1.00697 for 192 theta
+  h=0.60 T_h=2863.2034254449 (density residual 2.0e-12, it 6)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00392 for 384 theta, 1.00388 for 192 theta
+  h=0.50 T_h=2863.0599986285 (density residual 5.9e-13, it 5)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00272 for 384 theta, 1.00268 for 192 theta
+  h=0.40 T_h=2862.9428559010 (density residual 6.8e-13, it 4)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00174 for 384 theta, 1.00171 for 192 theta
+  h=0.30 T_h=2862.8518729940 (density residual 4.1e-13, it 4)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00097 for 384 theta, 1.00098 for 192 theta
+1+0.4cos x+0.2 sin2x B=2387.72505111 P/9=1.19902200 T4=0.03453484
+  h=1.60 T_h=2391.1013344885 (density residual 2.8e-08, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.35550 for 384 theta, 1.35551 for 192 theta
+  h=1.20 T_h=2389.5333123349 (density residual 1.6e-08, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.14045 for 384 theta, 1.14045 for 192 theta
+  h=1.00 T_h=2388.9616814919 (density residual 2.0e-09, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.08900 for 384 theta, 1.08899 for 192 theta
+  h=0.80 T_h=2388.5072850006 (density residual 2.9e-10, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.05050 for 384 theta, 1.05049 for 192 theta
+  h=0.60 T_h=2388.1612926920 (density residual 3.9e-11, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.02635 for 384 theta, 1.02635 for 192 theta
+  h=0.50 T_h=2388.0270036025 (density residual 4.8e-12, it 59)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01787 for 384 theta, 1.01787 for 192 theta
+  h=0.40 T_h=2387.9177886565 (density residual 2.8e-12, it 19)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01124 for 384 theta, 1.01127 for 192 theta
+  h=0.30 T_h=2387.8332445651 (density residual 1.7e-12, it 11)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00624 for 384 theta, 1.00626 for 192 theta
+exp(1.2cos) B=5154.43065024 P/9=5.90920053 T4=0.05147471
+  h=1.60 T_h=5169.9073430055 (density residual 2.8e-12, it 21)  (T_h-B-h^2P/9)/(h^4 T4) = 1.03496 for 384 theta, 1.03497 for 192 theta
+  h=1.20 T_h=5163.0486657493 (density residual 2.5e-12, it 35)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01901 for 384 theta, 1.01901 for 192 theta
+  h=1.00 T_h=5160.3919970393 (density residual 2.1e-12, it 19)  (T_h-B-h^2P/9)/(h^4 T4) = 1.01305 for 384 theta, 1.01305 for 192 theta
+  h=0.80 T_h=5158.2337970983 (density residual 2.2e-12, it 17)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00828 for 384 theta, 1.00828 for 192 theta
+  h=0.60 T_h=5156.5646643902 (density residual 2.4e-12, it 17)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00462 for 384 theta, 1.00461 for 192 theta
+  h=0.50 T_h=5155.9111778511 (density residual 3.0e-12, it 13)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00320 for 384 theta, 1.00320 for 192 theta
+  h=0.40 T_h=5155.3774427734 (density residual 1.7e-12, it 12)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00204 for 384 theta, 1.00204 for 192 theta
+  h=0.30 T_h=5154.9628957137 (density residual 1.9e-12, it 11)  (T_h-B-h^2P/9)/(h^4 T4) = 1.00115 for 384 theta, 1.00114 for 192 theta

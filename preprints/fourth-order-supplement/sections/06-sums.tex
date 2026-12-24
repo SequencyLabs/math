@@ -1,0 +1,281 @@
+\section{Sums of two functions in two dimensions}\label{sec:fx-c4}
+
+In sharp contrast to the oscillatory behavior forced by closed orbits in Sections~\ref{sec:fx-c2} and~\ref{sec:fx-c3}, there are nonconstant two-dimensional periodic densities for which the Thomas--Fermi energy is accurate to all orders in $h$. The results of this section are proved on paper rather than in Lean: we use Lemma~\ref{lem:fx-dual} together with four statements from \cite[Appendix~\pref{sec:facts}]{ClosedOrbits}---namely Lemma~\pref{lem:short}, Proposition~\pref{prop:sc-smooth}, and the facts (N2) and~(N3)---which are proved in \cite{ClosedOrbits} using the Weyl calculus results cited there as (C1)--(C3).
+
+Throughout this section, the references \pref{lem:shell}, \pref{lem:short}, \pref{prop:sc-smooth}, (\pref{eq:sc-transport}), (\pref{eq:sc-WK}), (N1)--(N3), and (C1)--(C3) always refer to \cite{ClosedOrbits}. We apply Proposition~\pref{prop:sc-smooth} in both $d=2$ and $d=1$. Although \cite{ClosedOrbits} states it for $d\ge2$, neither its proof nor the ingredients on which it rests---(C1)--(C3), (N1)--(N3), Lemma~\pref{lem:shell}, and Lemma~\pref{lem:short}---use $d\ge2$, so Proposition~\pref{prop:sc-smooth} holds for $d=1$ by the exact same argument.
+
+\begin{theorem}\label{thm:fx-c4}
+Let $d=2$, and let $\rho>0$ be smooth and $\Lambda\Z^2$-periodic, of the form $\rho(x)=\rho_1(x_1)+\rho_2(x_2)$. Then for every $M\in\N$ there is a constant $A$, which depends on $M$ and $\rho$, such that
+\[
+ \abs{T_h(\rho)-B(\rho)}\le A\,h^M\qquad(0<h\le1).
+\]
+\end{theorem}
+
+In terms of the rescaled densities $\rho_N$, Theorem~\ref{thm:fx-c4} states that $T(\rho_N)=B(\rho_N)+O(N^{-M})$ for every $M\in\N$. Recall that $\bd=0$ when $d=2$; in fact, as Salasnich observed \cite{Salasnich}, every higher gradient correction in the formal expansion of the density of $\ind(H<0)$ vanishes as well (a rigorous version for smooth functions of $H$ appears in Lemma~\ref{lem:fx-c4-two} below). A formal expansion by itself does not control the true remainder, and the content of Theorem~\ref{thm:fx-c4} is that for separable sums $\rho_1(x_1)+\rho_2(x_2)$ the remainder is indeed $O(h^\infty)$.
+
+\emph{Idea of the proof.} Because $\rho$ is a sum of one-variable functions, the operator $H$ splits as $H_1+H_2$, a sum of commuting one-dimensional Schr\"odinger operators. Whenever the total energy $E_1+E_2$ is close to~$0$, at least one of $E_1$ and $E_2$ must lie strictly above the top of its potential barrier. In that classically allowed regime, the one-dimensional problem has no turning points, so its spectral measure admits a complete smooth expansion in powers of $h^2$ up to $O(h^\infty)$. Integrating the other variable against this smooth expansion shows that the density of $\ind(H<0)$ has a full expansion in powers of $h^2$ despite the sharp spectral cutoff, and in dimension two every coefficient after the leading term vanishes.
+
+\emph{Normalization and notation.} Since $\rho_1(x_1)=\rho(x_1,0)-\rho_2(0)$, both $\rho_1$ and $\rho_2$ are smooth and $\Lambda$-periodic. Because $L_0=1/(4\pi)$ for $d=2$, we have $W=4\pi\rho=W_1(x_1)+W_2(x_2)$ with $W_i=4\pi\rho_i$. Shifting $W_1$ and $W_2$ by opposite constants, we may assume that
+\begin{equation}\label{eq:fx-c4-m}
+ \min W_1=\min W_2=m,\qquad m=\tfrac12\min W>0.
+\end{equation}
+Set $H_i=-h^2\frac{\mathrm d^2}{\mathrm dx_i^2}-W_i$ on $L^2(\R)$, so that $H=-h^2\Delta-W=H_1\otimes1+1\otimes H_2$. Throughout this section, $A$ denotes a positive constant independent of $h$ and $x$ that may change from line to line, and all asymptotic estimates hold for $0<h\le h_0$, where $h_0$ may depend on the order of the error term. We call a family of functions bounded in $C_c^\infty$ if all of its members are supported in a fixed compact set and have uniformly bounded derivatives of every order.
+
+\subsection{One dimension, above the barriers}\label{sec:fx-c4-one}
+
+In this subsection, $W$ and $H$ are one-dimensional; we later apply the result to $(W_1,H_1)$ and $(W_2,H_2)$. Let $W\in C^\infty(\R)$ be real-valued with all derivatives bounded and $\inf W>0$, and set $H=-h^2\frac{\mathrm d^2}{\mathrm dx^2}-W$ on $L^2(\R)$. Write $\mu_x$ for the spectral measure of $H$ at $x$, characterized by
+\[
+ \int f\dd\mu_x=\diag{f(H)}(x)\qquad\text{for bounded Borel functions $f$ with bounded support.}
+\]
+(By (N2) and (N3), these operators have smooth integral kernels.) For $z\in\C$ outside the spectrum of $H$, let $G(x,y;z)$ be the integral kernel of $(H-z)^{-1}$; it is continuous and satisfies $G(x,x;z)=\int(E'-z)^{-1}\dd\mu_x(E')$. Setting $C=1+\sup W$, we have $H+C\ge1-h^2\frac{\mathrm d^2}{\mathrm dx^2}$, whose inverse has kernel $\frac1{2h}\ee^{-\abs{x-y}/h}$. This gives the crude a priori bound
+\begin{equation}\label{eq:fx-c4-crude}
+ \int\frac{\dd\mu_x(E')}{E'+C}=G(x,x;-C)\le\frac1{2h}.
+\end{equation}
+
+The next lemma captures the absence of turning points above the barrier: on any energy interval where $W+E$ stays strictly positive, even a sharp spectral cutoff at $E_0$ admits a complete expansion in powers of $h^2$, obtained by building WKB solutions to arbitrary order and converting the resulting diagonal resolvent estimate into a sharp-cutoff estimate via the Poisson kernel.
+
+\begin{lemma}\label{lem:fx-c4-one}
+Let $I=[E_-,E_+]$ and $c_0>0$ be such that $W(x)+E\ge c_0$ for all $x\in\R$ and $E\in I$. There are smooth functions $s_{2j}(x,E)$ on $\R\times I$ for $j\ge0$, which do not depend on $h$ and are bounded with all their derivatives, with the following property. Let $\chi\in C_c^\infty((E_-,E_+))$ and $K\in\N$. Then, uniformly in $x\in\R$ and $E_0\in\R$,
+\begin{equation}\label{eq:fx-c4-one}
+ \int_{(-\infty,E_0)}\chi\dd\mu_x=\frac1h\int_{-\infty}^{E_0}\chi(E)\sum_{2j\le K}h^{2j}s_{2j}(x,E)\dd E+O(h^K).
+\end{equation}
+\end{lemma}
+
+Here the leading coefficient is $s_0=\frac1{2\pi}(W+E)^{-1/2}$. The key point is that the expansion holds with a sharp cutoff at $E_0$.
+
+\begin{proof}
+Fix $z=E+\ii\eta$ with $E\in I$ and $0<\eta\le1$.
+
+\emph{Step 1: almost exact solutions.} We begin by constructing WKB waves that solve the Schr\"odinger equation up to an arbitrarily high power of $h$. Given a smooth function $b(x)$ with $\operatorname{Re}b>0$, set $a=b^{1/2}$ (using the principal branch) and define $u_\pm=a^{-1/2}\exp(\pm\frac\ii h\int_0^xa)$. Because $a\,(a^{-1/2})'+(a^{1/2})'=0$, the terms of order $h$ in $h^2u_\pm''$ cancel identically, leaving
+\begin{equation}\label{eq:fx-c4-Q}
+ -h^2u_\pm''=\bigl(b-h^2Q(b)\bigr)u_\pm,\qquad Q(b)=a^{1/2}(a^{-1/2})''=-\frac{b''}{4b}+\frac{5\,b'^2}{16\,b^2}.
+\end{equation}
+We choose $b$ iteratively so that $b-h^2Q(b)$ matches $W+z$ up to $O(h^{2J+2})$. Set $\beta_0=W+z$, and let $\beta_{j+1}$ be the coefficient of $h^{2j}$ in the formal power-series expansion of $Q\bigl(\sum_{i\le j}h^{2i}\beta_i\bigr)$ in powers of $h^2$. For any $J\in\N$, define
+\[
+ b=\sum_{j\le J}h^{2j}\beta_j,\qquad r=b-h^2Q(b)-W-z.
+\]
+For $j\ge1$, each $\beta_j$ is a polynomial with real coefficients in $(W+z)^{-1}$ and derivatives of $W$; hence $\beta_j$ and all of its derivatives in $x$ and $z$ are bounded uniformly on $\R\times I\times(0,1]$. By construction, all powers of $h^2$ in $r$ up to $h^{2J}$ cancel, so $\abs r\le Ah^{2J+2}$. By \eqref{eq:fx-c4-Q}, the functions $u_\pm$ are exact solutions of
+\[
+ -h^2u''-(W+r+z)u=0.
+\] Since each $\beta_j$ is real for real $z$, we have $\abs{\operatorname{Im}\beta_j(x,E+\ii\eta)}\le A\eta$ for $j\ge1$. For sufficiently small $h$, it follows that $\operatorname{Re}b\ge\frac12c_0$ and $\operatorname{Im}b\ge\frac12\eta$. In particular, $a$ and $a^{-1}$ are uniformly bounded, and
+\begin{equation}\label{eq:fx-c4-Im}
+ \operatorname{Im}a=\frac{\operatorname{Im}b}{2\operatorname{Re}a}\ge c_1\eta\qquad\text{for some }c_1>0.
+\end{equation}
+
+\emph{Step 2: the resolvent on the diagonal.} Next, we build the exact Green function for the perturbed operator from $u_\pm$ and compare it with $G(x,y;z)$ by a resolvent identity. By \eqref{eq:fx-c4-Im}, $u_+$ and its derivatives decay exponentially as $x\to+\infty$, while $u_-$ and its derivatives decay exponentially as $x\to-\infty$. Since $u_+u_-=a^{-1}$, their Wronskian is $u_+u_-'-u_+'u_-=-\frac{2\ii}h$, and therefore
+\[
+ G_0(x,y)=\frac{\ii}{2h}\,a(x)^{-1/2}a(y)^{-1/2}\exp\Bigl(\frac\ii h\int_{\min(x,y)}^{\max(x,y)}a(t)\dd t\Bigr)
+\]
+is the Green function of $-h^2\frac{\mathrm d^2}{\mathrm dx^2}-(W+r+z)$: for any $f\in C_c(\R)$, the function $v(x)=\int G_0(x,y)f(y)\dd y$ satisfies $-h^2v''-(W+r+z)v=f$ and agrees with a multiple of $u_+$ or $u_-$ outside $\supp f$. Hence $v\in H^2(\R)$ and $(H-z)v=f+rv$. Applying $(H-z)^{-1}$ yields the integral identity
+\[
+ G(x,y;z)=G_0(x,y)-\int G(x,x';z)\,r(x')\,G_0(x',y)\dd x'.
+\]
+Specialize to the diagonal $y=x$. From \eqref{eq:fx-c4-Im} we have $\abs{G_0(x',x)}\le Ah^{-1}\ee^{-c_1\eta\abs{x'-x}/h}$, which gives $\int\abs{G_0(x',x)}^2\dd x'\le A(h\eta)^{-1}$. On the other hand, the spectral theorem gives
+\[
+ \int\abs{G(x,x';z)}^2\dd x'=\int\frac{\dd\mu_x(E')}{\abs{E'-z}^2}=\frac{\operatorname{Im}G(x,x;z)}\eta.
+\]
+Setting $q=h\abs{G(x,x;z)}$ and applying Cauchy--Schwarz to the error integral, we obtain
+\[
+ h\,\Bigabs{G(x,x;z)-\frac{\ii}{2h\,a(x)}}\le h\cdot Ah^{2J+2}\Bigl(\frac q{h\eta}\Bigr)^{1/2}\Bigl(\frac1{h\eta}\Bigr)^{1/2}=\frac{A\,h^{2J+2}}\eta\,q^{1/2}.
+\]
+Whenever $\eta\ge h^{2J+2}$, this implies $q\le A+Aq^{1/2}$ and hence $q\le A$. Substituting this back into the right-hand side establishes
+\begin{equation}\label{eq:fx-c4-G}
+ \Bigabs{G(x,x;z)-\frac{\ii}{2h\,a(x,z)}}\le A\,\frac{h^{2J+1}}\eta\qquad\text{if }h^{2J+2}\le\eta\le1.
+\end{equation}
+
+Now fix $\eta=h^{K+2}$ and $J=K+2$, so that the right-hand side of \eqref{eq:fx-c4-G} is $Ah^{K+3}$. Define the real-valued function $s(x,E)=(2\pi a(x,E))^{-1}$. Because $a^{-1}$ has a bounded $z$-derivative, replacing $a(x,E+\ii\eta)$ by $a(x,E)$ incurs an error of $O(\eta/h)=O(h^{K+1})$. Writing $P_\eta(t)=\frac1\pi\frac\eta{t^2+\eta^2}$ for the Poisson kernel, we take imaginary parts in \eqref{eq:fx-c4-G} to obtain
+\begin{equation}\label{eq:fx-c4-poisson}
+ \int P_\eta(E-E')\dd\mu_x(E')=\frac1\pi\operatorname{Im}G(x,x;E+\ii\eta)=\frac1h\,s(x,E)+O(h^{K+1})\qquad(E\in I).
+\end{equation}
+
+\emph{Step 3: from the Poisson kernel to the sharp cutoff.} With the smoothed spectral density \eqref{eq:fx-c4-poisson} in hand, we remove the Poisson smoothing at a logarithmic cost in $\eta$. Since $P_\eta\ge(2\pi\eta)^{-1}$ on $[-\eta,\eta]$, \eqref{eq:fx-c4-poisson} immediately yields the local measure bound
+\begin{equation}\label{eq:fx-c4-short}
+ \mu_x([E-\eta,E+\eta])\le A\,\frac\eta h\qquad(E\in I).
+\end{equation}
+Choose a compact interval $I_1\subset(E_-,E_+)$ containing $\supp\chi$, and set $\phi(E)=\chi(E)\ind(E<E_0)$. If $E_0$ lies to the left of $I_1$, both sides of \eqref{eq:fx-c4-one} vanish; if $E_0$ lies to the right of $I_1$, we may replace $E_0$ by the right endpoint of $I_1$. We may therefore assume $E_0\in I_1$. Let $\phi_\eta=P_\eta*\phi$. Integrating \eqref{eq:fx-c4-poisson} against $\phi$ gives
+\[
+ \int\phi_\eta\dd\mu_x=\int\phi(E)\int P_\eta(E-E')\dd\mu_x(E')\dd E=\frac1h\int\phi(E)s(x,E)\dd E+O(h^{K+1}).
+\]
+To bound $\int\abs{\phi_\eta-\phi}\dd\mu_x$, observe first that when $\dist(E',I)>1$ we have $\phi(E')=0$ and $\abs{\phi_\eta(E')}\le A\eta(1+E'^2)^{-1}$. For all other $E'$, we write
+\[
+ \abs{\phi_\eta(E')-\phi(E')}\le\int P_\eta(t)\,\abs{\phi(E'-t)-\phi(E')}\dd t.
+\]
+When $\abs t<\abs{E'-E_0}$, the points $E'$ and $E'-t$ lie on the same side of the jump $E_0$, so $\abs{\phi(E'-t)-\phi(E')}\le A\min(\abs t,1)$; integrating against $P_\eta$ contributes at most $A\eta\log\frac1\eta$. The remaining region $\abs t\ge\abs{E'-E_0}$ contributes at most $A\min(1,\eta/\abs{E'-E_0})$. By \eqref{eq:fx-c4-crude}, the $\mu_x$-measure of any fixed bounded set is at most $A/h$, and $\int(1+E'^2)^{-1}\dd\mu_x(E')\le A/h$. Combining these bounds gives
+\[
+ \int\abs{\phi_\eta-\phi}\dd\mu_x\le A\,\frac\eta h\log\frac1\eta+A\int_{\abs{E'-E_0}\le\delta}\min\Bigl(1,\frac\eta{\abs{E'-E_0}}\Bigr)\dd\mu_x(E'),
+\]
+where $\delta>0$ is fixed smaller than half the distance from $I_1$ to $E_\pm$. Covering $[E_0-\delta,E_0+\delta]$ by the intervals $[E_0+2k\eta-\eta,E_0+2k\eta+\eta]$ with $\abs{2k\eta}\le2\delta$ and applying \eqref{eq:fx-c4-short} on each one bounds the remaining integral by $\sum_k\frac A{1+\abs k}\frac\eta h\le A\frac\eta h\log\frac1\eta$. Since $\frac\eta h\log\frac1\eta=O(h^{K+1}\log\frac1h)=O(h^K)$, we conclude that
+\[
+ \int\phi\dd\mu_x=\frac1h\int\phi(E)s(x,E)\dd E+O(h^K).
+\]
+Finally, expanding $s(x,E)=\frac1{2\pi}\bigl(\sum_{j\le J}h^{2j}\beta_j(x,E)\bigr)^{-1/2}$ in powers of $h^2$ produces coefficients $s_{2j}$ for $j\le J$ that depend only on $\beta_0,\dots,\beta_j$ (and thus not on $J$). Dropping the terms with $2j>K$ changes \eqref{eq:fx-c4-one} by $O(h^K)$.
+\end{proof}
+
+\subsection{Smooth functions of \texorpdfstring{$H$}{H} in two dimensions}\label{sec:fx-c4-two}
+
+We now show that in dimension two, the semiclassical expansion of $h^2\diag{f(H)}$ for a smooth cutoff $f$ terminates after the $h^2$ term. This cancellation holds for every smooth periodic potential $W>0$ on $\R^2$, not only for separable sums; the mechanism is a simple homogeneity count in the transport recursion (\pref{eq:sc-transport}), which guarantees that every term of order $h^4$ or higher integrates to a derivative $f^{(m)}(-W)$ with $m\ge2$ and hence vanishes.
+
+\begin{lemma}\label{lem:fx-c4-two}
+Let $d=2$. Let $g\in C^\infty(\R)$ vanish on some interval $[E_*,\infty)$, and let $g=g_\infty$ be constant in a neighborhood of $(-\infty,-\min W]$. Let $f(E')=\int_{E'}^\infty g(E)\dd E$. Then, for every $M$, uniformly in $x$,
+\begin{equation}\label{eq:fx-c4-two}
+ h^2\diag{f(H)}(x)=\frac1{4\pi}\int_{-W(x)}^\infty(W(x)+E)\,g(E)\dd E+h^2\,\frac{g_\infty}{24\pi}\,\Delta W(x)+O(h^M).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because $H\ge-\max W$, both sides of \eqref{eq:fx-c4-two} depend only on the values of $f$ on $[-\max W,\infty)$, and the same is true of the functionals $F_{2j}[f]$ below since $H(x,p)\ge-\max W$. Modifying $f$ below $-\max W-1$, we may therefore assume $f\in C_c^\infty(\R)$. Proposition~\pref{prop:sc-smooth} then gives $h^2\diag{f(H)}=\sum_{j\le J}h^{2j}F_{2j}[f]+O(h^{2J+2})$ for every $J$, so it remains to evaluate $F_{2j}[f](x)$. Notice that $f'=-g$, which implies $f^{(i)}(-W(x))=0$ for all $i\ge2$.
+
+\emph{The terms $j=0$ and $j=1$.} Switching to polar coordinates and integrating by parts gives
+\[
+ F_0[f]=\frac1{(2\pi)^2}\int_{\R^2}f(\abs p^2-W)\dd p=\frac1{4\pi}\int_0^\infty f(s-W)\dd s=\frac1{4\pi}\int_0^\infty s\,g(s-W)\dd s,
+\]
+which matches the leading term of \eqref{eq:fx-c4-two}. By the same calculation, $\int f''(\abs p^2-W)\dd p=-\pi f'(-W)=\pi g_\infty$ and $\int f'''(\abs p^2-W)\dd p=-\pi f''(-W)=0$. Formula (\pref{eq:sc-WK}) therefore gives $F_2[f]=\frac{1}{(2\pi)^2}\cdot\frac16\Delta W\cdot\pi g_\infty=\frac{g_\infty}{24\pi}\Delta W$.
+
+\emph{The terms $j\ge2$.} By the proof of Proposition~\pref{prop:sc-smooth}, $F_{2j}[f](x)$ is computed from the transport recursion (\pref{eq:sc-transport}) started at $b=1$. (Although Lemma~\pref{lem:short} requires $b$ to vanish for large $\abs p$, Proposition~\pref{prop:sc-smooth} chooses $b=\chi(p)$ equal to~$1$ wherever $f^{(l)}(H(x,p))\ne0$; because (\pref{eq:sc-transport}) differentiates only in $x$ and $\sigma$, the solution for $b=\chi(p)$ is simply $\chi(p)$ times the solution for $b=1$.) Explicitly, set $w_{-1}=0$ and $w_0=1$, and for $k\ge1$ define $w_k$ by $w_k|_{\sigma=0}=0$ together with
+\begin{equation}\label{eq:fx-c4-transport}
+ \partial_\sigma w_k=2p\cdot(\nabla_x-\sigma\nabla W)w_{k-1}+(\nabla_x-\sigma\nabla W)^2w_{k-2}.
+\end{equation}
+Each $w_k$ is a polynomial in $\sigma$, in $p$, and in the derivatives of $W$ at $x$; to obtain $F_{2j}[f](x)$, one replaces each power $\sigma^l$ in $w_{2j}$ by $f^{(l)}(\abs p^2-W(x))$, integrates over $p\in\R^2$, and multiplies by $(-1)^j(2\pi)^{-2}$.
+
+We claim that $w_k$ is a constant-coefficient linear combination of monomials of the form
+\begin{equation}\label{eq:fx-c4-mono}
+ \sigma^l\,p^\alpha\prod_{i=1}^n\partial^{\alpha_i}W(x),\qquad\abs{\alpha_i}\ge1,\quad\sum_{i=1}^n\abs{\alpha_i}=k,\quad2l=\abs\alpha+2n+k.
+\end{equation}
+This holds trivially for $k=0$. To verify the induction step, assign weight $1$ to $p$, weight $2$ to $W$ and its derivatives, and weight $-2$ to $\sigma$; the last relation in \eqref{eq:fx-c4-mono} says precisely that $w_k$ is homogeneous of weight $-k$. The operator $\nabla_x-\sigma\nabla W$ preserves weight while adding one $x$-derivative. Hence both terms on the right-hand side of \eqref{eq:fx-c4-transport} carry $k$ derivatives of $W$ and have weight $1-(k-1)=-(k-2)=2-k$, and integrating in $\sigma$ lowers the weight by $2$ to $-k$, establishing the claim.
+
+Now take $k=2j\ge4$, so that $n\ge1$ in \eqref{eq:fx-c4-mono}. By parity, the $p$-integral of a monomial vanishes whenever $\abs\alpha$ is odd. When $\abs\alpha=2q$ is even, we have $l=q+n+j\ge q+3$. Passing to polar coordinates and integrating by parts $q$ times yields
+\begin{align*}
+ \int_{\R^2}p^\alpha f^{(l)}(\abs p^2-W)\dd p&=c_\alpha\int_0^\infty s^q\,f^{(l)}(s-W)\dd s\\
+ &=(-1)^qq!\,c_\alpha\int_0^\infty f^{(l-q)}(s-W)\dd s=(-1)^{q+1}q!\,c_\alpha\,f^{(l-q-1)}(-W)=0,
+\end{align*}
+for some constant $c_\alpha$, because $l-q-1\ge2$ and every boundary term in the first $q$ steps carries a factor $s^i$ with $i\ge1$. Thus $F_{2j}[f]=0$ for all $j\ge2$.
+\end{proof}
+
+\subsection{The density of the spectral projections}\label{sec:fx-c4-density}
+
+We now return to the separable potential $W=W_1+W_2$ normalized by \eqref{eq:fx-c4-m}. By combining the one-dimensional sharp-cutoff expansion (Lemma~\ref{lem:fx-c4-one}) with the two-dimensional vanishing theorem (Lemma~\ref{lem:fx-c4-two}), we can evaluate the density of the sharp spectral projection $\ind(H<E)$ to all orders in $h$.
+
+\begin{proposition}\label{prop:fx-c4-density}
+For every $M$, uniformly in $x\in\R^2$ and $\abs E\le\frac m4$,
+\[
+ h^2\diag{\ind(H<E)}(x)=\frac{W(x)+E}{4\pi}+O(h^M).
+\]
+\end{proposition}
+\begin{proof}
+The proof proceeds in two steps: we first establish that $h^2\diag{\ind(H<E)}(x)$ admits an expansion in powers of $h^2$ whose coefficients depend continuously on $E$, and we then identify those coefficients by testing against smooth functions of $E$ via Lemma~\ref{lem:fx-c4-two}.
+
+\emph{Step 1: existence of an expansion.} Write $x=(x_1,x_2)$ and let $\mu_i$ be the spectral measure of $H_i$ at $x_i$. We first note that for every bounded Borel set $S\subset\R^2$,
+\begin{equation}\label{eq:fx-c4-product}
+ \diag{\ind_S(H_1,H_2)}(x)=(\mu_1\otimes\mu_2)(S).
+\end{equation}
+To see why, enclose $S$ in a square $R$. The projection $\ind_R(H_1,H_2)$ has an integral kernel that is the product of two smooth one-dimensional kernels; letting $v_y\in L^2(\R^2)$ denote its column at $y$, we see that $\ip{v_x}{v_y}$ recovers this smooth kernel, so $y\mapsto v_y$ is continuous into $L^2(\R^2)$. Because $\ind_S=\ind_R\ind_S\ind_R$, the operator $\ind_S(H_1,H_2)$ has continuous kernel $\ip{v_x}{\ind_S(H_1,H_2)v_y}$, whose diagonal value is $\ip{v_x}{\ind_S(H_1,H_2)v_x}$. Both sides of \eqref{eq:fx-c4-product} therefore define finite Borel measures on $R$ that agree on rectangles $S_1\times S_2$, hence on all Borel subsets $S\subset R$.
+
+Set $\Gamma=1+\max_i\sup W_i$, so that $H_i\ge-\Gamma$ and $m\le\Gamma$. For $\abs E\le\frac m4$, the conditions $E_1,E_2\ge-\Gamma$ and $E_1+E_2<E$ imply $E_1,E_2\le2\Gamma$. Applying \eqref{eq:fx-c4-product} therefore gives
+\[
+ \diag{\ind(H<E)}(x)=\iint\ind(E_1+E_2<E)\dd\mu_1(E_1)\dd\mu_2(E_2),
+\]
+where only $(E_1,E_2)\in[-\Gamma,2\Gamma]^2$ contributes. Choose $\chi\in C^\infty(\R)$ satisfying $0\le\chi\le1$, with $\chi=0$ on $(-\infty,-\frac m2]$ and $\chi=1$ on $[-\frac m4,\infty)$. Whenever both $1-\chi(E_1)$ and $1-\chi(E_2)$ are nonzero, we have $E_1+E_2<-\frac m2<E$, so the indicator splits cleanly into three pieces:
+\begin{multline*}
+ \ind(E_1+E_2<E)=\chi(E_1)\ind(E_1<E-E_2)+(1-\chi(E_1))\,\chi(E_2)\ind(E_2<E-E_1)\\
+ +(1-\chi(E_1))(1-\chi(E_2)).
+\end{multline*}
+Denote by $D_1,D_2,D_3$ the integrals of these three terms against $\mu_1\otimes\mu_2$, and pick a smooth cutoff $\omega\in C_c^\infty((-4\Gamma,4\Gamma))$ equal to~$1$ on $[-2\Gamma,3\Gamma]$.
+
+\emph{The term $D_3$.} This integral factors as $\diag{(1-\chi)(H_1)}(x_1)\,\diag{(1-\chi)(H_2)}(x_2)$. On the spectrum of $H_i$, the function $1-\chi$ agrees with $(1-\chi)\omega\in C_c^\infty(\R)$. Applying Proposition~\pref{prop:sc-smooth} in dimension $d=1$ to each $W_i\ge m$ shows that each factor $h\diag{(1-\chi)(H_i)}(x_i)$ has a complete expansion in powers of $h^2$, and thus so does $h^2D_3$.
+
+\emph{The term $D_1$.} Here we integrate over $E_1$ first, where $\chi(E_1)$ keeps $E_1$ strictly above the barrier of $W_1$. Indeed, $W_1$ and the interval $I=[-\frac34m,4\Gamma]$ satisfy the hypothesis of Lemma~\ref{lem:fx-c4-one} with $c_0=\frac m4$, and $\chi\omega\in C_c^\infty((-\frac34m,4\Gamma))$. Fix $K\in\N$, let $s_{2j}^{(1)}$ be the coefficients supplied by Lemma~\ref{lem:fx-c4-one} for $W_1$, and define
+\[
+ \Psi(s)=\int_{-\infty}^s\chi(E_1)\,\omega(E_1)\sum_{2j\le K}h^{2j}s_{2j}^{(1)}(x_1,E_1)\dd E_1.
+\]
+For $E_2\ge-\Gamma$ we have $E-E_2\le2\Gamma$, so Lemma~\ref{lem:fx-c4-one} yields
+\[
+ \int\chi(E_1)\ind(E_1<E-E_2)\dd\mu_1(E_1)=\frac1h\Psi(E-E_2)+O(h^K),
+\]
+while for $E_2>2\Gamma$ both sides vanish identically. Since $\mu_2([-\Gamma,2\Gamma])\le A/h$ by \eqref{eq:fx-c4-crude}, integrating over $E_2$ gives
+\[
+ h^2D_1=h\,\diag{f_E(H_2)}(x_2)+O(h^{K+1}),\qquad f_E(E_2)=\Psi(E-E_2)\,\omega(E_2).
+\]
+Decompose $f_E=\sum_{2j\le K}h^{2j}f_{E,2j}$, where $f_{E,2j}$ retains only the term $s_{2j}^{(1)}$ in $\Psi$. Each $f_{E,2j}$ is independent of $h$ and $K$, belongs to a family bounded in $C_c^\infty$ uniformly in $x_1$ and $E$, and has derivatives depending continuously on $E$. Applying Proposition~\pref{prop:sc-smooth} to $H_2$ expands the right-hand side in powers of $h^2$ up to $O(h^{K+1})$, where the coefficient of $h^{2l}$ for $2l\le K$ is
+\begin{equation}\label{eq:fx-c4-coeff}
+ \sum_{i+j=l}F_{2i}[f_{E,2j}](x_2).
+\end{equation}
+This coefficient is independent of $h$ and $K$, and it is continuous in $E$ because each $F_{2i}[f]$ is a finite sum of integrals $\int\beta(x_2,p)f^{(k)}(p^2-W_2(x_2))\dd p$ with $\beta$ polynomial in $p$.
+
+\emph{The term $D_2$.} Exchanging the roles of the two variables---using the function $\Psi$ for $W_2$ and setting $\tilde f_E(E_1)=(1-\chi(E_1))\,\omega(E_1)\,\Psi(E-E_1)$---gives $h^2D_2=h\diag{\tilde f_E(H_1)}(x_1)+O(h^{K+1})$, which likewise expands in powers of $h^2$ with continuous coefficients of the form \eqref{eq:fx-c4-coeff}.
+
+Since the expansion of $h^2D_3$ does not depend on $E$, combining the three terms produces functions $\varrho_{2j}(x,E)$, continuous in $E$ and independent of $h$ and $K$, such that uniformly in $x$ and $\abs E\le\frac m4$,
+\begin{equation}\label{eq:fx-c4-exp}
+ h^2\diag{\ind(H<E)}(x)=\sum_{2j\le K}h^{2j}\varrho_{2j}(x,E)+O(h^{K+1}).
+\end{equation}
+
+\emph{Step 2: identification of the coefficients.} Let $g\in C_c^\infty((-\frac m4,\frac m4))$ and set $f(E')=\int_{E'}^\infty g(E)\dd E=\int g(E)\ind(E'<E)\dd E$, so that $\diag{f(H)}=\int g(E)\diag{\ind(H<E)}\dd E$. Because $-\min W=-2m<-\frac m4$, Lemma~\ref{lem:fx-c4-two} applies with $g_\infty=0$. Comparing its conclusion with \eqref{eq:fx-c4-exp} integrated against $g$ as $h\to0$ at fixed $x$ yields
+\[
+ \int g(E)\varrho_0(x,E)\dd E=\int g(E)\,\frac{W(x)+E}{4\pi}\dd E,\qquad\int g(E)\varrho_{2j}(x,E)\dd E=0\quad(j\ge1).
+\]
+Since $g$ is arbitrary and each $\varrho_{2j}$ is continuous in $E$, we conclude that $\varrho_0=\frac1{4\pi}(W+E)$ and $\varrho_{2j}=0$ for all $j\ge1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fx-c4}}\label{sec:fx-c4-proof}
+
+When we construct an upper-bound trial state from $\gamma=\ind(H<0)$, its density misses $\rho$ by an $O(h^\infty)$ perturbation $\delta$. To absorb that tiny discrepancy by convexity of $T_h$, we need only a crude a priori upper bound on $T_h(\rho')$, obtained by modulating a constant-density Fermi disk.
+
+\begin{lemma}\label{lem:fx-c4-trial}
+Let $d=2$, and let $\rho'>0$ be smooth and $\Lambda\Z^2$-periodic. Then for all $h>0$,
+\[
+ 0\le T_h(\rho')\le2\pi\,\sup\rho'\int\rho'\dd x+h^2P(\rho').
+\]
+\end{lemma}
+\begin{proof}
+The lower bound is immediate. Set $\bar\rho=\sup\rho'$ and $\Pi=\ind(-h^2\Delta<4\pi\bar\rho)$, so that $h^2\diag\Pi=(2\pi)^{-2}\int_{\abs p^2<4\pi\bar\rho}\dd p=\bar\rho$ and $(2\pi)^{-2}\int_{\abs p^2<4\pi\bar\rho}\abs p^2\dd p=2\pi\bar\rho^2$. Define $f=(\rho'/\bar\rho)^{1/2}\le1$ and $\gamma'=f\,\Pi f$. Then $\gamma'$ satisfies $0\le\gamma'\le1$, commutes with $\Lambda\Z^2$-translations, and has density $h^2\diag{\gamma'}=f^2\bar\rho=\rho'$, so $\gamma'$ is admissible for $\rho'$. Writing $\gamma'$ as the integral of $\ket{f\ee^{\ii p\cdot x/h}}\bra{f\ee^{\ii p\cdot x/h}}$ over $\abs p^2<4\pi\bar\rho$ against $(2\pi h)^{-2}\dd p$ and using $\bigabs{h\nabla(f\ee^{\ii p\cdot x/h})}^2=\abs p^2f^2+h^2\abs{\nabla f}^2$ (since $f$ is real), we obtain
+\[
+ T_h(\rho')\le h^2\Tr(-h^2\Delta)\gamma'=2\pi\bar\rho^2\int f^2\dd x+h^2\bar\rho\int\abs{\nabla f}^2\dd x=2\pi\bar\rho\int\rho'\dd x+h^2P(\rho').\qedhere
+\]
+\end{proof}
+
+Now let $\rho$ satisfy the hypotheses of Theorem~\ref{thm:fx-c4}. By Lemma~\ref{lem:fx-c4-trial}, $\abs{T_h(\rho)-B(\rho)}\le A$ for all $0<h\le1$, which is already bounded by $Ah_0^{-M}h^M$ on $[h_0,1]$. It therefore suffices to consider small $h$.
+
+\emph{Step 1: the negative-part trace.} We first evaluate $h^2\Tr(H)_-$ to all orders, proving that for every $M$,
+\begin{equation}\label{eq:fx-c4-energy}
+ h^2\Tr(H)_-=\frac12\int W\rho\dd x+O(h^M).
+\end{equation}
+Choose $\zeta\in C_c^\infty((-\frac m4,\frac m4))$ equal to~$1$ near~$0$, and define $g(E)=1-\zeta(E)$ for $E<0$ and $g(E)=0$ for $E\ge0$. Then $g$ is smooth and equals~$1$ on $(-\infty,-\frac m4]$. Putting $f(E')=\int_{E'}^\infty g(E)\dd E$, we decompose the negative part into a localized sharp-cutoff integral near~$0$ and a smooth bulk term:
+\[
+ (E')_-=\int_{-\infty}^0\ind(E'<E)\dd E=\int_{-\infty}^0\zeta(E)\,\ind(E'<E)\dd E+f(E').
+\]
+Evaluating at $H$ and taking the diagonal density, we apply Proposition~\ref{prop:fx-c4-density} to the first term and Lemma~\ref{lem:fx-c4-two} (with $g_\infty=1$) to the second. Their sum is
+\[
+ h^2\diag{(H)_-}=\frac1{4\pi}\int_{-W}^0(W+E)\dd E+\frac{h^2}{24\pi}\Delta W+O(h^M)=\frac12W\rho+\frac{h^2}{24\pi}\Delta W+O(h^M),
+\]
+since $\int_{-W}^0(W+E)\dd E=\frac12W^2$ and $W=4\pi\rho$. Integrating over a period cell annihilates $\Delta W$, proving \eqref{eq:fx-c4-energy}.
+
+\emph{Step 2: lower bound.} In dimension $d=2$ we have $B(\rho)=\frac d{d+2}\int W\rho\dd x=\frac12\int W\rho\dd x$. Multiplying Lemma~\ref{lem:fx-dual} (with $U=0$) by $h^4$, noting that $-\Delta-h^{-2}W=h^{-2}H$, and inserting \eqref{eq:fx-c4-energy} gives
+\[
+ T_h(\rho)\ge\int W\rho\dd x-h^2\Tr(H)_-=B(\rho)+O(h^M)\qquad\text{for every }M.
+\]
+
+\emph{Step 3: upper bound.} Consider the spectral projection $\gamma=\ind(H<0)$, which commutes with $\Lambda\Z^2$-translations, and write its density as $h^2\diag\gamma=\rho+\delta$. By Proposition~\ref{prop:fx-c4-density} at $E=0$, we have $\sup\abs\delta=O(h^M)$ for every $M$. To control $\nabla\delta$ as well, observe that on the spectrum of $H$ we have $\ind(E'<0)\le A_k(E'+C_*)^{-k}$ for every $k$, where $C_*=2+\sup W$ is the constant in (N2). Facts (N2) and (N3) therefore show that $(h\partial)^\alpha\delta$ is bounded uniformly in $h$ for all $\abs\alpha\le2$. By the Landau--Kolmogorov inequality $\sup\abs{u'}^2\le2\sup\abs u\,\sup\abs{u''}$ applied to $\delta$ along each coordinate axis, we obtain $\sup\abs{\nabla\delta}^2\le Ah^{-2}\sup\abs\delta$, and hence
+\begin{equation}\label{eq:fx-c4-delta}
+ \sup\abs\delta+\sup\abs{\nabla\delta}=O(h^M)\qquad\text{for every }M.
+\end{equation}
+Using \eqref{eq:fx-c4-energy} and $\sup\abs\delta=O(h^M)$, the kinetic energy of $\gamma$ satisfies
+\[
+ T_h(\rho+\delta)\le h^2\Tr(-h^2\Delta)\gamma=\int W(\rho+\delta)\dd x-h^2\Tr(H)_-=B(\rho)+O(h^M).
+\]
+Finally, we adjust the density back to $\rho$ by convexity. Fix $M\ge1$, put $\eps=h^M$, and define
+\[
+ \rho'=\rho-\frac{1-\eps}\eps\,\delta,\qquad\text{so that}\qquad\rho=(1-\eps)(\rho+\delta)+\eps\rho'.
+\]
+Applying \eqref{eq:fx-c4-delta} with $2M$ in place of $M$ shows that both $\rho'-\rho$ and $\nabla(\rho'-\rho)$ are $O(h^M)$. For small $h$, we therefore have $\rho'\ge\frac12\min\rho$, while $\sup\rho'$ and $P(\rho')$ remain uniformly bounded; Lemma~\ref{lem:fx-c4-trial} then gives $T_h(\rho')\le A$. Since $T_h$ is convex (a convex combination of admissible operators is admissible for the convex combination of their densities), we conclude that
+\[
+ T_h(\rho)\le(1-\eps)\,T_h(\rho+\delta)+\eps\,T_h(\rho')\le B(\rho)+A\,h^M.
+\]
+Together with Step~2, this proves Theorem~\ref{thm:fx-c4}. \qed
+
+\subsection{Remarks}\label{sec:fx-c4-remarks}
+
+\begin{remark}[No orbit returns]\label{rem:fx-c4-orbits}
+Let $W=W_1+W_2$ be normalized as in \eqref{eq:fx-c4-m}. Along any classical trajectory on $\Sigma$, the two partial energies $E_i=p_i^2-W_i(x_i)$ are separately conserved and sum to $E_1+E_2=0$, so at least one $E_i$ is nonnegative. For that index we have $p_i^2=E_i+W_i\ge m$ for all time; thus $p_i$ never changes sign and $\abs{x_i(t)-x_i(0)}\ge2m^{1/2}\abs t$. In short, no orbit on $\Sigma$ ever returns to its starting position, and by Lemma~\ref{lem:fx-geodesics} the metric $W\abs{\dif x}^2$ on $\R^2$ has no closed geodesics. This is consistent with Theorem~\ref{thm:fx-c1}, which rules out $T_h(\rho)=B(\rho)+o(h^3)$ in dimension $d=2$ whenever a closed orbit exists.
+\end{remark}
+
+\begin{remark}[Comments on the proof]\label{rem:fx-c4-limits}
+The constant $A$ in Theorem~\ref{thm:fx-c4} depends on $\rho$ (in particular, the proof uses $\min\rho>0$). Notice also that the convex combination constructed in Step~3 is not a projection in general; by Remark~\ref{rem:fx-functionals}, however, the theorem remains valid if only projections are admitted. Finally, the separable structure $W_1(x_1)+W_2(x_2)$ enters solely through Proposition~\ref{prop:fx-c4-density}.
+\end{remark}

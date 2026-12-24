@@ -1,0 +1,22 @@
+% Numbers of statements in the companion papers. In the text they occur only as \pref{label}, where "label" is the label in the source of the companion paper.
+% The first argument of \papernumber is the key of that paper in the bibliography. The script check-numbers.py of the paper on the fourth-order term compares this list with the .aux files of the companion papers.
+\newcommand{\papernumber}[3]{\expandafter\def\csname paper@#2\endcsname{#3}}
+\newcommand{\pref}[1]{\ifcsname paper@#1\endcsname\csname paper@#1\endcsname\else\errmessage{Unknown label of a companion paper: #1}\fi}
+% The fourth-order term of the kinetic energy at fixed density
+\papernumber{FourthOrder}{thm:fg-main}{1.1}
+\papernumber{FourthOrder}{thm:fr-rods}{1.2}
+\papernumber{FourthOrder}{thm:fe}{1.3}
+% The next-order kinetic energy of Slater determinants at fixed density
+\papernumber{Determinants}{thm:ot-main}{1.3}
+% Closed orbits and the gradient correction to the kinetic energy at fixed density
+\papernumber{ClosedOrbits}{sec:setting}{4.1}
+\papernumber{ClosedOrbits}{cor:bounds}{8.1}
+\papernumber{ClosedOrbits}{thm:criterion}{9.1}
+\papernumber{ClosedOrbits}{cor:atoms}{9.3}
+\papernumber{ClosedOrbits}{cor:generic}{9.4}
+\papernumber{ClosedOrbits}{sec:facts}{A}
+\papernumber{ClosedOrbits}{lem:shell}{A.1}
+\papernumber{ClosedOrbits}{lem:short}{A.4}
+\papernumber{ClosedOrbits}{prop:sc-smooth}{A.5}
+\papernumber{ClosedOrbits}{eq:sc-transport}{A.6}
+\papernumber{ClosedOrbits}{eq:sc-WK}{A.8}

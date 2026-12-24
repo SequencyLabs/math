@@ -1,0 +1,142 @@
+\section{A map of the torus}\label{sec:ot-moser}
+
+The projection $\Pi$ constructed in Section~\ref{sec:ot-projection} has density $h^{-d}(f+r)$ for a small error $r$. To eliminate this residual error and hit the exact density $h^{-d}f$, we now build a diffeomorphism of $\TT$ pushing $f\dd x$ forward to $(f+r)\dd y$. Because $f$ becomes very small far from the origin, we measure both $r$ and the displacement of the map in weighted norms tailored to the local scales of Section~\ref{sec:ot-density}.
+
+\subsection{Weighted norms}\label{sec:ot-norms}
+Let $r$ be a function on $\TT$ and $x\in Q_L$. Throughout this section, $\raym_r(x)$ denotes the tail mass of $\abs r$ along the ray beyond $x$ as in Section~\ref{sec:ot-density}, cut off at the boundary of $Q_L$. For functions $r$ and vector fields $Z$ and $w$ on $\TT$, we define the weighted norms
+\begin{equation}\label{eq:ot-norms}
+\begin{aligned}
+ \cN_0(r)^2&=\int_{Q_L\setminus B_{r_0}}\raym_r^2\,M^{-\upsilon}\abs x^{-d}\dd x+\int_\TT r^2\,M^{-\upsilon+2\nu}\,j^d\dd x,\\
+ \cN_1(Z)^2&=\int_\TT M^{2-\upsilon+2\nu}\,j^{-d}\,\bigl(\abs{DZ}^2+l^{-2}\abs Z^2\bigr)\dd x,\\
+ \cN_2(w)^2&=\int_\TT f\,W\,\bigl(\abs{Dw}^2+l^{-2}\abs w^2\bigr)\dd x.
+\end{aligned}
+\end{equation}
+By \eqref{eq:ot-scales} and the bound $M^{3/4-2\nu}j^{-2}\le A$, these norms satisfy the comparison estimates
+\begin{equation}\label{eq:ot-compare}
+ \cN_2(w)\le A\,\cN_1(w),\qquad\int_\TT\frac{r^2\,W}f\dd x\le A\,\cN_0(r)^2.
+\end{equation}
+
+To see where these weights come from, observe that on a shell $\abs x\sim s$, a density error of size $fk$ displaces a mass of order $hM^\beta$ over a distance $\sim s$, costing kinetic energy of order $h^2M^{1-2\nu}s^{-2}$. With the weights in \eqref{eq:ot-norms}, each dyadic shell contributes at most $A\,h^2M^{1/4-2\nu}$ to $\cN_0(fk)^2$, so the sum over shells converges. At the same time, the integral bound still yields pointwise estimates with a loss of only $M^{-1/8}$ up to tiny powers of $M$.
+
+\subsection{A weighted equation}\label{sec:ot-elliptic}
+To solve the divergence equation $\dv(fZ)=r$ with good weighted $H^1$ and pointwise control, we look for $Z$ in the gradient form $Z=f^{-1}a\nabla z$, reducing the problem to a scalar weighted elliptic equation $\dv(a\nabla z)=r$. The next lemma bounds the resulting vector field both in $\cN_1$ and pointwise.
+
+\begin{lemma}\label{lem:ot-elliptic}
+Let $r\in C^\infty(\TT)$ satisfy $\int r=0$, and set $a=f^{2-2/d}j^dM^{-1/4}$. The equation $\dv(a\nabla z)=r$ has a smooth solution $z\in C^\infty(\TT)$. Let $Z=f^{-1}a\nabla z$, so that $\dv(fZ)=r$. Then $\cN_1(Z)\le A\,\cN_0(r)$, and at every point $x\in\TT$,
+\begin{equation}\label{eq:ot-Zpoint}
+ \frac{\abs Z}l+\abs{DZ}\le A\,\Bigl\{\sup_B\frac{\abs r}f+l^{1/2}\Bigl[\frac rf\Bigr]_{1/2;B}\Bigr\}+A\,h^{-19/20}\,\cN_0(r),\qquad B=B(x,l(x)),
+\end{equation}
+where $[g]_{1/2;B}$ denotes the supremum of $\abs{g(y)-g(y')}\,\abs{y-y'}^{-1/2}$ over all $y\ne y'$ in $B$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ot-scales}, the weight simplifies to $a=M^\upsilon j^{2-d}$. It is smooth and strictly positive, and satisfies $\abs{\partial^\alpha a}\le A_\alpha l^{-\abs\alpha}a$ by Lemma~\ref{lem:ot-torus}(iii) and the derivative bounds for $j$.
+
+\emph{Existence and smoothness.} The quadratic form $\int a\abs{\nabla z}^2$ is coercive on the subspace of $H^1(\TT)$ with mean value $0$, so there is a unique weak solution $z\in H^1(\TT)$ of mean $0$. Setting $\tilde z=a^{1/2}z$, we have $a\nabla z=a^{1/2}\nabla\tilde z-\tilde z\nabla a^{1/2}$, and hence
+\begin{equation}\label{eq:ot-schroedinger}
+ \dv(a\nabla z)=a^{1/2}\Delta\tilde z-\tilde z\,\Delta a^{1/2},\qquad\text{that is,}\quad\Delta\tilde z=\tilde r:=a^{-1/2}r+(a^{-1/2}\Delta a^{1/2})\,\tilde z.
+\end{equation}
+Whenever $\tilde z\in H^i(\TT)$, the right-hand side $\tilde r$ also lies in $H^i(\TT)$, which upgrades $\tilde z$ to $H^{i+2}(\TT)$. Bootstrapping shows that $\tilde z$, and therefore $z$, is smooth.
+
+\emph{Energy bound via a Hardy inequality along rays.} Set $I=\int_\TT a\abs{\nabla z}^2=-\int_\TT r(z-z_0)$, where $z_0$ is any constant. Choose $z_0$ to be the mean value of $z$ over $B_{r_0+1}$. Since $a\ge1/A$ on $B_{r_0+1}$, Poincar\'e's inequality gives $\int_{B_{r_0+1}}(z-z_0)^2\le AI$. For any radius $r_1\in[r_0,r_0+1]$, unit vector $\omega$, and $s\ge r_1$, we write $z(s\omega)-z_0=(z(r_1\omega)-z_0)+\int_{r_1}^s\partial_{s'}z(s'\omega)\dd s'$. Integrating against $r$ and applying Fubini's theorem along rays yields
+\begin{multline*}
+ \Bigabs{\int r(z-z_0)}\le\int_{B_{r_1}}\abs r\abs{z-z_0}\dd x+\int\raym_r(r_1\omega)\,\abs{z(r_1\omega)-z_0}\dd\omega\\
+ +\int\dd\omega\int_{r_1}\abs{\partial_sz(s\omega)}\,\raym_r(s\omega)\dd s.
+\end{multline*}
+Because $a^{-1}\abs x^{2-2d}\le A\,M^{-\upsilon}\abs x^{-d}$, Cauchy--Schwarz bounds the third term by
+\[
+ I^{1/2}\Bigl(\int_{Q_L\setminus B_{r_0}}\raym_r^2\,a^{-1}\abs x^{2-2d}\dd x\Bigr)^{1/2}\le A\,I^{1/2}\cN_0(r).
+\]
+Averaging the second term over $r_1\in[r_0,r_0+1]$ and applying Cauchy--Schwarz bounds it by $A\,\cN_0(r)I^{1/2}$ as well. The first term obeys the same bound since the weight of $r^2$ in $\cN_0$ is bounded below on $B_{r_0+1}$. Dividing through gives $I\le A\,\cN_0(r)^2$.
+
+\emph{Weighted $L^2$ bound on second derivatives.} On the ball $B=B(x,l(x))$, we have $\Delta z=r/a-\nabla\log a\cdot\nabla z$ with $\abs{\nabla\log a}\le A/l$. Let $\varphi_B\in C_c^\infty(B)$ equal $1$ on $B(x,\frac12l(x))$, and let $z_B$ be the mean of $z$ over $B$. Since $\int\abs{D^2(\varphi_B(z-z_B))}^2=\int\abs{\Delta(\varphi_B(z-z_B))}^2$, Poincar\'e's inequality yields
+\[
+ \int_{B(x,l/2)}\abs{D^2z}^2\le A\Bigl\{l^{-2}\int_B\abs{\nabla z}^2+\int_B\Bigl(\frac ra\Bigr)^2\Bigr\}.
+\]
+Multiplying by $l^{-d}aM^{2\nu}j^2$—which varies by at most a bounded factor on $B$—and integrating over $x\in\TT$, we obtain
+\[
+ \int aM^{2\nu}j^2\abs{D^2z}^2\le A\,I+A\int\frac{r^2M^{2\nu}j^2}a\le A\,\cN_0(r)^2.
+\]
+By \eqref{eq:ot-scales}, $(a/f)^2M^{2-\upsilon+2\nu}j^{-d}=aM^{2\nu}j^2$, and $\abs{DZ}\le A(a/f)(\abs{D^2z}+l^{-1}\abs{\nabla z})$. Thus $\cN_1(Z)\le A\,\cN_0(r)$.
+
+\emph{Pointwise estimate.} We now prove that at every point $x\in\TT$, with $l=l(x)$ and $B=B(x,l)$,
+\begin{equation}\label{eq:ot-schauder}
+ \frac{\abs{\nabla z}}l+\abs{D^2z}\le A\,\Bigl\{l^{-1-d/2}\norm{\nabla z}_{L^2(B)}+\sup_B\Bigabs{\frac ra}+l^{1/2}\Bigl[\frac ra\Bigr]_{1/2;B}\Bigr\}.
+\end{equation}
+This is simply an interior Schauder estimate at the center of a ball; because we only need $D^2z$ at one point, a direct proof via the Newtonian potential is very short. By translating, dilating, and dividing the equation by $a(x)$, we may assume that $x=0$ with $l=1$ and $a(0)=1$. Then $a\ge1/A$ on $B_1$ and all derivatives of $a$ are bounded there. Subtracting the mean value of $z$ over $B_1$ preserves \eqref{eq:ot-schroedinger}. Set $\cS=\norm{\nabla z}_{L^2(B_1)}+\sup_{B_1}\abs r$ and $\cS'=\cS+[r]_{1/2;B_1}$, so that $\norm{\tilde z}_{L^2(B_1)}\le A\cS$ by Poincar\'e's inequality. Let $E_0$ be the fundamental solution of the Laplacian, and let $\varphi\in C_c^\infty(B_1)$ equal $1$ on a ball $B_s$. From $\Delta(\varphi\tilde z)=\varphi\tilde r+2\dv(\tilde z\nabla\varphi)-\tilde z\Delta\varphi$, we obtain on every smaller ball $B_{s'}$ with $s'<s$ the representation
+\begin{equation}\label{eq:ot-newton}
+ \tilde z=E_0*(\varphi\tilde r)+z_1,
+\end{equation}
+where $z_1$ is smooth and all its derivatives on $B_{s'}$ are bounded by $A\norm{\tilde z}_{L^2(B_1)}$. We now bootstrap in three quick steps:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Uniform bound on $\tilde z$.} We claim that $\sup\abs{\tilde z}\le A\cS$ on a smaller ball. Since $\abs{E_0}^{d/(d-1)}$ is locally integrable, Young's inequality applied to \eqref{eq:ot-newton} upgrades an $L^i$ bound on $\tilde z$ to an $L^{i'}$ bound with $\frac1{i'}=\frac1i-\frac1d$ on a smaller ball, and to a uniform bound once $i\ge d$. Starting from $i=2$, this takes at most $d$ steps.
+\item \emph{Uniform bound on $\nabla\tilde z$.} Because $\nabla E_0$ is locally integrable, differentiating \eqref{eq:ot-newton} immediately gives $\sup\abs{\nabla\tilde z}\le A\cS$ on a still smaller ball, and hence $[\tilde r]_{1/2}\le A\cS'$ there.
+\item \emph{Pointwise Hessian bound at the origin.} Choosing $\varphi$ supported in that last ball, $z_1$ contributes at most $A\cS$ to $D^2\tilde z(0)$. Writing $\varphi\tilde r=\varphi(\tilde r-\tilde r(0))+\tilde r(0)\varphi$ and integrating by parts outside a tiny ball around $0$ (whose boundary contribution vanishes as the radius shrinks, since $\varphi(\tilde r-\tilde r(0))$ is smooth and vanishes at $0$), we obtain
+\[
+ D^2\bigl(E_0*(\varphi\tilde r)\bigr)(0)=\int D^2E_0(-y)\,\varphi(y)\,\bigl(\tilde r(y)-\tilde r(0)\bigr)\dd y+\tilde r(0)\,D^2(E_0*\varphi)(0).
+\]
+Because $\abs{D^2E_0(y)}\abs y^{1/2}\le A\abs y^{1/2-d}$ is integrable near $0$, this integral converges absolutely and is bounded by $A\cS'$.
+\end{enumerate}
+Hence $\abs{\tilde z}+\abs{\nabla\tilde z}+\abs{D^2\tilde z}\le A\cS'$ at $0$, and the same holds for $z=a^{-1/2}\tilde z$, proving \eqref{eq:ot-schauder}.
+
+Finally, multiply \eqref{eq:ot-schauder} by $a/f$. The left-hand side becomes that of \eqref{eq:ot-Zpoint} up to a constant factor, while the last two terms reproduce the bracket in \eqref{eq:ot-Zpoint}. By \eqref{eq:ot-scales}, the first term is bounded by
+\[
+ A\,\frac{a^{1/2}}f\,l^{-1-d/2}\,I^{1/2}\le A\,M^{-1/d-1/8-\nu(1+d/2)}\,\cN_0(r)\le A\,h^{-19/20}\,\cN_0(r),
+\]
+where the last inequality uses $M\ge c_\delta M_0^{1+\delta}$ and \eqref{eq:ot-exponents}: the power of $M$ is at most $Ah^{-\frac{11}{12}(1+\delta)}$, and $\frac{11}{12}<\frac{19}{20}$.
+\end{proof}
+
+\subsection{The size of the errors}\label{sec:ot-size}
+We next record how the weighted norm $\cN_0(r)$ behaves on the outer tail $\TT\setminus B_R$ and on the interior balls $B_R$ and $B_1$.
+
+\begin{lemma}\label{lem:ot-size}
+Let $h\le h_0(R)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item If $\abs r\le A\,f\,k$ on $\TT$ and $r=0$ on $B_R$, then $\cN_0(r)\le A\,h\,\epsilon_2(R)$ with $\epsilon_2(R)=R^{-c}$.
+\item If $r=0$ outside $B_R$, then $\cN_0(r)\le A_R\norm r$. If $r=0$ outside $B_1$, then $\cN_0(r)\le A\norm r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Proof of \textup{(i)}.} By \eqref{eq:ot-fk}, we have $fk\abs x^d\le AhM^\beta$. Setting $s_1=\max(s,R)$, Lemma~\ref{lem:ot-torus}(iv) gives the ray-tail bound
+\[
+ \raym_r(s\omega)\le A\,h\,\bigl\{M(s_1\omega)^\beta+M_0^\beta\log\tfrac1h\bigr\}\qquad(s\ge r_0).
+\]
+We split the first integral in $\cN_0(r)^2$ into $s\ge R$ and $r_0<s<R$. For $s\ge R$, the contribution is at most
+\[
+ A\,h^2\int\dd\omega\int_R\Bigl\{M^{2\beta-\upsilon}+M_0^{2\beta}\log^2\tfrac1h\;M^{-\upsilon}\Bigr\}\frac{\dd s}s,\qquad 2\beta-\upsilon=\tfrac14-2\nu>0.
+\]
+The first term is at most $Ah^2(R^{-c}+h^c)$. In the second term, using $M\ge c_\delta M_0^{1+\delta}$ gives at most $Ah^2M_0^{1/4-2\nu-\delta}\le h^{2+c}$.
+
+For $r_0<s<R$, we have $s_1=R$. Since $M(s\omega)\ge(R/s)^{a_0}M(R\omega)$ on $[r_0,R]$, integrating gives $\int_{r_0}^RM(s\omega)^{-\upsilon}\frac{\dd s}s\le AM(R\omega)^{-\upsilon}$. Multiplying by $M(R\omega)^{2\beta}$ yields $AM(R\omega)^{1/4-2\nu}\le AR^{-c}$, while the $M_0^{2\beta}$ term vanishes as $h\to0$ for fixed $R$.
+
+For the second integral in $\cN_0(r)^2$, we have $r^2M^{-\upsilon+2\nu}j^d\le Ah^2M^{1/4}j^{-d}$, whose integral over $\TT\setminus B_R$ is again at most $A(R^{-c}+h^c)$.
+
+\emph{Proof of \textup{(ii)}.} On $B_R$, both $M$ and $j$ lie between two positive constants depending on $R$, giving $\cN_0(r)\le A_R\norm r$. If $r$ is supported in $B_1$, then $\raym_r(x)=0$ for all $\abs x>r_0\ge1$, and on $B_1$ the weights are bounded by $A$, giving $\cN_0(r)\le A\norm r$.
+\end{proof}
+
+\subsection{The map}\label{sec:ot-map}
+With the linear equation $\dv(fZ)=r$ solved and controlled in Lemma~\ref{lem:ot-elliptic}, Moser's trick turns $Z$ into the exact measure-preserving diffeomorphism we need.
+
+\begin{lemma}\label{lem:ot-map}
+Let $c_1>0$, and let $r\in C^\infty(\TT)$ satisfy $\int r=0$ together with the bounds $\abs r\le h^{c_1}f$, $\abs{\nabla r}\le A\,f/l$, and $\cN_0(r)\le h$. For $h\le h_0(c_1)$, there is a smooth vector field $w$ on $\TT$ such that $\mathrm{id}-w$ is a diffeomorphism of $\TT$ and
+\begin{equation}\label{eq:ot-map}
+\begin{gathered}
+ f(y-w(y))\,\det(1-Dw(y))=f(y)+r(y),\\
+ \frac{\abs w}l+\abs{Dw}\le h^c,\qquad\cN_1(w)+\cN_2(w)\le A\,\cN_0(r).
+\end{gathered}
+\end{equation}
+In particular, $G:=(\mathrm{id}-w)^{-1}$ pushes the measure $f\dd x$ forward to $(f+r)\dd y$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the vector field from Lemma~\ref{lem:ot-elliptic}. Since $\abs{r/f}\le h^{c_1}$ and $\abs{\nabla(r/f)}\le A/l$, interpolation gives $l^{1/2}[r/f]_{1/2;B}\le Ah^{c_1/2}$. Plugging this and $\cN_0(r)\le h$ into \eqref{eq:ot-Zpoint} yields $\abs Z/l+\abs{DZ}\le h^c$.
+
+We now apply Moser's method. For $0\le s\le1$, interpolate between $f+r$ and $f$ by setting $f_s=f+(1-s)r\ge\frac12f$ and $Z_s=fZ/f_s$, which satisfies the continuity equation $\partial_sf_s+\dv(f_sZ_s)=-r+\dv(fZ)=0$. Let $\psi_s$ be the flow generated by $Z_s$, solving $\partial_s\psi_s=Z_s(\psi_s)$ with $\psi_0=\mathrm{id}$. Then $f_s(\psi_s)\det D\psi_s$ is independent of $s$, so $f(\psi_1)\det D\psi_1=f_0=f+r$.
+
+Because $\abs{D(f/f_s)}\le A/l$, we have $\abs{Z_s}\le2\abs Z$ and $\abs{DZ_s}\le2\abs{DZ}+A\abs Z/l$. Integrating along the flow gives $\abs{\psi_s(x)-x}\le Ah^cl(x)$ and $\abs{D\psi_s-1}\le Ah^c$. Setting
+\[
+ w=\mathrm{id}-\psi_1=-\int_0^1Z_s(\psi_s)\dd s,\qquad Dw=-\int_0^1DZ_s(\psi_s)\,D\psi_s\dd s,
+\]
+each trajectory stays well inside $B(x,l(x))$, where all weights vary by at most bounded factors and $\det D\psi_s\in[\frac12,2]$. Changing variables therefore gives $\cN_1(w)\le A\,\cN_1(Z)\le A\,\cN_0(r)$, and \eqref{eq:ot-compare} supplies the matching bound for $\cN_2(w)$.
+\end{proof}

@@ -16,7 +16,7 @@ We allow a potential $W\in\cV$ to depend on $h$. Our main application is to $W+h
 \begin{equation}\label{eq:sc-dilation}
 W(x_0+\theta\,\cdot\,)\in\cV.
 \end{equation}
-Later, this scaling invariance will let us zoom in on intermediate times and turn them into unit-time problems with an even smaller effective Planck constant.
+Later, this scaling invariance will let us zoom in on intermediate times and turn them into unit-time problems with a larger but still small effective Planck constant.
 
 Let $0<h\le1$, set $H=-h^2\Delta-W$, and write $H(x,p)=\abs p^2-W(x)$ for its classical symbol. Let $\Phi^t$ be the Hamiltonian flow of $\dot x=2p$ and $\dot p=\nabla W$, and write $X^t(z)$ for the position component of $\Phi^t(z)$. Define
 \begin{equation}\label{eq:sc-t0}
@@ -74,7 +74,7 @@ Because $H=-h^2\Delta-W$ is a differential operator of order two, letting it act
 H\,\AOpL(\beta)=\AOpL\bigl(H(x,p)\beta+2\hbar\,p\cdot\nabla_x\beta+\hbar^2\Delta_x\beta\bigr).
 \end{equation}
 
-Our first lemma lets us insert momentum and energy cutoffs freely. The intuition is simple: if a pseudodifferential operator $Q$ has its symbol supported away from the energy shell $\{H=E\}$, then $H(x,p)-E$ is elliptic on $\supp b$, so we can factor out arbitrarily many powers of $H-E$ from $Q$ via a formal parametrix. When we multiply by a spectral localization $\phi((H-E)/\eta)$, each factor of $H-E$ brings down a small power of $\eta$, making the product $O(h^\infty)$.
+Our first lemma lets us insert momentum and energy cutoffs freely. The intuition is simple: if a pseudodifferential operator $Q$ has its symbol supported away from the energy shell $\{H=E\}$, then $H(x,p)-E$ is elliptic on $\supp b$, so we can factor out arbitrarily many powers of $H-E$ from $Q$ via a formal parametrix. When we multiply by a spectral localization $\phi((H-E)/\eta)$, each factor of $H-E$ brings down a factor $\eta\le h^{1/2}$, making the product $O(h^\infty)$.
 
 \begin{lemma}[Outside the energy shell]\label{lem:shell}
 Let $b\in\AsymS^\infty$ and $c_1>0$.
@@ -247,7 +247,7 @@ Replace each $\sigma^l$ by $f^{(l)}(H)$ and integrate by parts in $p$: from $\pa
 Since $\hbar^2=-h^2$, this gives \eqref{eq:sc-WK}.
 \end{proof}
 
-Next, we zoom in to an energy window of width $h$ around a level $E$ with $\abs E\le e_0$. Here Fourier inversion involves times $t$ up to $t_0=O(1)$, which is far beyond the reach of Lemma~\ref{lem:short} alone. The key point is that because $\supp\hat q\subset(-t_0,t_0)$, the non-return estimate \eqref{eq:sc-noreturn} kills all intermediate times $h^{3/4}\le\abs t\le t_0$: zooming in at scale $\theta=\abs t$ turns time $t$ into time $\pm1$ with an even smaller effective Planck constant $h'=h/\theta\le h^{1/4}$, where Lemma~\ref{lem:noreturn} applies. That leaves only the short-time window $\abs t\le2h^{3/4}$, where Lemma~\ref{lem:short} still wins as $K\to\infty$.
+Next, we zoom in to an energy window of width $h$ around a level $E$ with $\abs E\le e_0$. Here Fourier inversion involves times $t$ up to $t_0=O(1)$, which is far beyond the reach of Lemma~\ref{lem:short} alone. The key point is that because $\supp\hat q\subset(-t_0,t_0)$, the non-return estimate \eqref{eq:sc-noreturn} kills all intermediate times $h^{3/4}\le\abs t\le t_0$: zooming in at scale $\theta=\abs t$ turns time $t$ into time $\pm1$ with a larger but still small effective Planck constant $h'=h/\theta\le h^{1/4}$, where Lemma~\ref{lem:noreturn} applies. That leaves only the short-time window $\abs t\le2h^{3/4}$, where Lemma~\ref{lem:short} still wins as $K\to\infty$.
 
 \begin{proposition}\label{prop:sc-window}
 Let $q$ be a Schwartz function on $\R$ with $\hat q\in C_c^\infty((-t_0,t_0))$, and let $J\in\N$. Then in $C^\infty$, uniformly for $\abs E\le e_0$ (with constants depending also on $q$ and $J$),

@@ -1,0 +1,16 @@
+r1 = 0.565786  r0 = 0.751246   L between 0.904809 and 0.921172
+  L = 0.921156  turns per radial oscillation 0.5582
+  L = 0.919536  turns per radial oscillation 0.5627
+  L = 0.912991  turns per radial oscillation 0.5894
+  L = 0.906445  turns per radial oscillation 0.6696
+  L = 0.904972  turns per radial oscillation 0.7937
+  L = 0.904810  turns per radial oscillation 1.0489
+23 families with at most 12 radial oscillations and .5585 < j/k < 1.1; the largest:
+  turns 2  radial oscillations 3:  L = 0.90654  S = 11.5552  tau = 4.1082  A2 = 0.00544  A3 = 0.00454
+  turns 3  radial oscillations 5:  L = 0.91136  S = 17.3562  tau = 5.9558  A2 = 0.00354  A3 = 0.00245
+  turns 1  radial oscillations 1:  L = 0.90481  S = 5.7473  tau = 2.2420  A2 = 0.00239  A3 = 0.00271
+  turns 4  radial oscillations 7:  L = 0.91692  S = 23.1503  tau = 7.7942  A2 = 0.00229  A3 = 0.00139
+  turns 3  radial oscillations 4:  L = 0.90517  S = 17.3038  tau = 6.3556  A2 = 0.00102  A3 = 0.00069
+  turns 5  radial oscillations 8:  L = 0.90873  S = 28.9133  tau = 10.0674  A2 = 0.00078  A3 = 0.00042
+equal to the term of the stable circles (rods_two_circles.out: 2*0.13553 h^3, 2*0.16514 h^(7/2)) at 1/h = 2483 (d = 2), 5287 (d = 3)
+test, Gaussian well d = 2, turns 2, radial oscillations 3:  S = 27.478  A2 = 0.0912

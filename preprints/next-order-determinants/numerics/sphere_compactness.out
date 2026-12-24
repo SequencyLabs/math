@@ -1,0 +1,4 @@
+l =   20   max over even L of  value * sqrt(L) = 0.5729
+l =   40   max over even L of  value * sqrt(L) = 0.5686
+l =   80   max over even L of  value * sqrt(L) = 0.5664
+l =  160   max over even L of  value * sqrt(L) = 0.5653

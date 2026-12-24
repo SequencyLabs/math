@@ -1,0 +1,255 @@
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Kinetic energies at fixed density}\label{sec:ot-setting}
+
+Let $d\ge2$, and let $\rho\ge0$ be a function on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$ and integer mass $n=\int_{\R^d}\rho\dd x$. In density functional theory, the Kohn--Sham kinetic energy of $\rho$ is the lowest kinetic energy among all Slater determinants with density $\rho$:
+\[
+ \TS(\rho):=\inf\Bigl\{\sum_{i=1}^n\int_{\R^d}\abs{\nabla u_i}^2\dd x:\ u_1,\dots,u_n\in H^1(\R^d)\text{ orthonormal in }L^2(\R^d),\ \sum_{i=1}^n\abs{u_i}^2=\rho\Bigr\}.
+\]
+For simplicity, we work with spinless particles in units where the kinetic operator is $-\Delta$; Corollary~\ref{cor:ot-atomic} treats electrons with spin in atomic units.
+
+Recall that the one-body density matrix of a Slater determinant is the orthogonal projection $\gamma=\sum_i\ket{u_i}\bra{u_i}$ onto the span of its orbitals. Relaxing this constraint to \emph{mixed states}---that is, all self-adjoint trace-class operators $0\le\gamma\le1$---yields the grand-canonical Levy--Lieb functional
+\[
+ T(\rho):=\inf\bigl\{\Tr(-\Delta)\gamma:\ 0\le\gamma\le1\text{ on }L^2(\R^d),\ \diag\gamma=\rho\bigr\}.
+\]
+Here $\diag X(x)=X(x,x)$ denotes the density of an operator $X$ (the diagonal of its integral kernel), and $\Tr(-\Delta)\gamma=\sum_j\lambda_j\int\abs{\nabla\psi_j}^2\dd x\in[0,\infty]$ when $\gamma$ has orthonormal eigenfunctions $\psi_j$ with eigenvalues $\lambda_j$. Unlike $\TS$, the functional $T$ is defined for every mass, integer or not. Between $T$ and $\TS$ sits the pure-state functional $\Tpure(\rho)$, defined as the infimum of the kinetic energy over all normalized antisymmetric $n$-particle wave functions with density $\rho$. Every Slater determinant is such a wave function, and the one-body density matrix of every such wave function satisfies $0\le\gamma\le1$, so
+\[
+ T(\rho)\ \le\ \Tpure(\rho)\ \le\ \TS(\rho).
+\]
+In \cite{TwoSided,LLS}, the functional $T$ is denoted by $T_{\mathrm{GC}}$ and the letter $T$ stands for $\Tpure$. The functional $T$ is convex, and it is dual to the sum of the negative eigenvalues of Schr\"odinger operators. By contrast, the set of orthogonal projections is not convex, so the standard proofs of upper bounds for $T$---which rely on convex combinations and smoothed spectral projections---do not carry over to $\TS$.
+
+Fix a density $\rho$ and consider the slowly varying rescalings $\rho_N(x)=\rho(N^{-1/d}x)$ for $N>0$, which spread $N\int\rho$ particles over a volume of order $N$. Two local functionals serve as benchmarks, namely the \emph{Thomas--Fermi energy} $B$ and the \emph{von Weizs\"acker energy} $P$:
+\[
+ B(\rho):=\cTF\int_{\R^d}\rho^{1+2/d}\dd x,\quad P(\rho):=\int_{\R^d}\abs{\nabla\sqrt\rho}^2\dd x,\quad\cTF:=\frac d{d+2}\,L_0^{-2/d},\quad L_0:=\frac{\abs{B_1}}{(2\pi)^d},
+\]
+where $\abs{B_1}$ is the volume of the unit ball in $\R^d$. Under this rescaling, $B(\rho_N)=N\,B(\rho)$ and $P(\rho_N)=N^{1-2/d}P(\rho)$. In the whole space, $\TS(\rho_N)$ and $\Tpure(\rho_N)$ are defined only when $N\int\rho$ is an integer. \emph{Throughout this paper, limits $N\to\infty$ for these two functionals are always taken through such values of $N$}, without repeating the condition each time.
+
+At leading order, all three functionals agree and equal $B(\rho_N)$. For $T$ this is classical \cite[Theorem~15]{LLS}; for $\TS$ (and hence for $\Tpure$) it is proved in the companion paper \cite[Corollary~\uno{cor:leading}]{Uniform} for every $\rho$ with $\sqrt\rho\in H^1(\R^d)$. In dimensions $d\ge3$, even more is true: there is a constant $C_d$ such that $\abs{\TS(\rho)-B(\rho)}\le C_dP(\rho)$ for every $\rho$ with integer mass, where the upper bound is \cite[Theorem~\uno{thm:main}]{Uniform} and the lower bound already holds for $T$ by \cite[Theorem~\kno{thm:main}]{TwoSided}. Thus the next-order correction is at most of order $N^{1-2/d}$. The natural question is: what is this term?
+
+For mixed states $T$, Kirzhnits's formal gradient expansion \cite{Kirzhnits}, extended to general dimension in \cite{HKM,Salasnich}, predicts the correction $\bd P(\rho_N)$ with
+\[
+ \bd:=\frac{d-2}{3d},
+\]
+which equals $\frac19P(\rho_N)$ in dimension $3$. We refer to $\bd P(\rho_N)$ as the \emph{expected term}. Lewin, Lieb, and Seiringer \cite[(52)]{LLS} write that this next term is expected ``for a sufficiently regular $\rho$.'' The same question was posed publicly in \cite{Issue}, first for mixed states and then, as a further milestone, for Slater determinants with an even number of electrons. For mixed states, the companion paper \cite{ClosedOrbits} resolves the question completely: the prediction holds for some smooth densities and fails for others, and the exact next-order term is known. In the present paper, we show that Slater determinants have the exact same next-order term.
+
+To pass to semiclassical scaling, it is convenient to set $h=N^{-1/d}$ and define
+\begin{equation}\label{eq:ot-scaled}
+ T_h(\rho)=h^{d+2}\,T(h^{-d}\rho),\qquad\TSh(\rho)=h^{d+2}\,\TS(h^{-d}\rho).
+\end{equation}
+By dilation, $T(\rho_N)=N\,T_h(\rho)$ and $\TS(\rho_N)=N\,\TSh(\rho)$, so the order $N^{1-2/d}$ of the gradient correction corresponds to order $h^2$ for $T_h$ and $\TSh$.
+
+\paragraph{Periodic densities.} We call a density \emph{periodic} if it is $\Lambda\Z^d$-periodic for some $\Lambda>0$; only Corollary~\ref{cor:ot-torus} deals with general lattices. For periodic densities, all energies and integrals are taken per unit cell. Thus $T(\rho)$ is the infimum of the kinetic energy per cell over all operators $0\le\gamma\le1$ on $L^2(\R^d)$ that commute with $\Lambda\Z^d$-translations and have density $\rho$, while $\TS(\rho)$ is the infimum over the orthogonal projections in this class. Such a projection represents a Slater determinant with infinitely many orbitals, so no integrality condition on the mass per cell is needed. The rescaled density $\rho_N$ has period $N^{1/d}\Lambda$. The quantities $T(\rho_N)$, $\TS(\rho_N)$, $B(\rho_N)$, and $P(\rho_N)$ refer to a unit cell of $\rho_N$ (whose volume is $N$ times that of a cell of $\rho$), whereas $T_h(\rho)$, $\TSh(\rho)$, $P(\rho)$, and the numbers $m_h(\rho)$ and $\cA(\rho)$ introduced below refer to a unit cell of $\rho$.
+
+\subsection{The next-order term for mixed states}\label{sec:mixed-term}
+
+Let $\rho>0$ be smooth, set $W(x)=(\rho(x)/L_0)^{2/d}$, and consider the classical Hamiltonian $H(x,p)=\abs p^2-W(x)$ together with its flow on the Fermi surface $\Sigma=\{(x,p):H(x,p)=0\}$. Let $\dd\sigma=\delta(H)\dd x\dd p$ be the Liouville measure on $\Sigma$, and let $\cZ\subset\Sigma$ denote the set of all points lying on closed orbits. (For periodic $\rho$, an orbit counts as closed only if it closes in $\R^{2d}$, not merely modulo the lattice, and integrals are taken over one cell.) Each closed orbit has a least period $\per$, an angular frequency $\omega=2\pi/\per$, an action $\act=\oint p\cdot\dd x$, and a sign exponent $\mas\in\{0,1\}$ of Maslov type defined in \cite[(\cno{eq:mu})]{ClosedOrbits}. The weight
+\[
+ \cA(\rho)=(2\pi)^{-d}\int_\cZ\omega^2\dd\sigma
+\]
+of the closed orbits satisfies $\cA(\rho)\le\frac{8(d-1)}{d^2}P(\rho)$ by \cite[Lemma~\cno{lem:weight}]{ClosedOrbits}. Whenever $\rho$ is periodic, or bounded on $\R^d$ with $\sqrt\rho\in H^1(\R^d)$, \cite[Theorems~\cno{thm:main2} and~\cno{thm:expansion}]{ClosedOrbits} yield the expansion
+\begin{equation}\label{eq:ot-expansion}
+ T(\rho_N)=B(\rho_N)+N^{1-2/d}\bigl\{\bd\,P(\rho)+m_h(\rho)\bigr\}+o(N^{1-2/d})\qquad(N\to\infty,\ h=N^{-1/d}),
+\end{equation}
+where $N$ runs through all positive real numbers and, by \cite[(\cno{eq:J}) and Lemma~\cno{lem:J}]{ClosedOrbits},
+\begin{equation}\label{eq:ot-weight}
+\begin{gathered}
+ m_h(\rho)=\max_V\,\frac12\Bigl\{-\int n_0V^2\dd x+(2\pi)^{-d}\int_\cZ\omega^2\,\mathsf B_2\Bigl(-\frac{\act}{2\pi h}+\frac\mas2-\frac{\bar V}\omega\Bigr)\dd\sigma\Bigr\},\\
+ -\frac{\cA(\rho)}{24}\ \le\ m_h(\rho)\ \le\ \frac{\cA(\rho)}{12}.
+\end{gathered}
+\end{equation}
+In \eqref{eq:ot-weight}, $V$ ranges over real-valued functions in $L^2(n_0\dd x)$ (periodic if $\rho$ is periodic), $\bar V$ is the time average of $V$ along the closed orbit, $n_0=\frac d2L_0W^{d/2-1}$ is the local density of states, and $\mathsf B_2(x)=x^2-x+\frac16$ for $0\le x<1$, extended $1$-periodically to $\R$. The first integral in \eqref{eq:ot-weight} measures the energetic cost of perturbing the potential from $W$ to $W+hV$, while the second is the contribution of the closed orbits, which oscillates as $h\to0$.
+
+When the closed orbits have measure zero, $m_h(\rho)$ vanishes identically and the expected term holds for $T$; this is the case, for instance, for all radial Gaussians. For $\rho=(1+\abs x^2)^{-d}$, by contrast, almost all orbits are closed and share the same action, so the normalized difference $(T(\rho_N)-B(\rho_N))/P(\rho_N)$ oscillates across an entire interval---specifically $[\frac7{135},\frac{31}{135}]$ in dimension $3$, where $\bd=\frac{15}{135}$.
+
+What does this tell us about Slater determinants? Because $T\le\TS$, the expansion \eqref{eq:ot-expansion} immediately gives a lower bound for $\TS(\rho_N)$. In particular, the expected term fails for $\TS$ whenever the normalized quotient for $T$ has a limit point strictly larger than $\bd$. (Restricting $N$ to values where $N\int\rho$ is an integer does not change the limit points for $T$; see \cite[Remark~\cno{rem:integer}]{ClosedOrbits}.) Examples include $(1+\abs x^2)^{-d}$ and certain densities with Gaussian decay \cite[Remark~\cno{rem:determinants} and Theorem~\cno{thm:fish}]{ClosedOrbits}. However, a lower bound alone cannot show that the expected term holds for $\TS$ when it holds for $T$ (for example, at a Gaussian density), nor can it pin down the next-order term of $\TS$ at any density. For that, we need a matching upper bound for $\TS(\rho_N)$ with an error $o(N^{1-2/d})$. The uniform bounds of \cite{Uniform,TwoSided} are too coarse here: for $d\ge3$ they only give $\TS(\rho_N)-T(\rho_N)\le C_d'P(\rho_N)$, which is of the same order as the term we want to determine.
+
+\subsection{Main result}\label{sec:ot-theorem}
+
+In the whole space, we impose regularity and decay conditions on $\rho$. Set $\jb x=(1+\abs x^2)^{1/2}$.
+
+\begin{definition}\label{def:ot-class}
+Let $\cD$ be the class of all strictly positive functions $\rho\in C^\infty(\R^d)$ with the following two properties.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=3em]
+\item For every multi-index $\alpha$ and every $\delta\in(0,1]$ there is a constant $A_{\alpha,\delta}$ such that
+\[
+ \jb x^{\abs\alpha}\,\abs{\partial^\alpha\rho(x)}\le A_{\alpha,\delta}\,\rho(x)^{1-\delta}\qquad\text{for all }x\in\R^d.
+\]
+\item There are numbers $a_0\in(0,1]$ and $r_0\ge1$ such that $x\cdot\nabla\rho(x)\le-(d+a_0)\,\rho(x)$ whenever $\abs x\ge r_0$.
+\end{enumerate}
+\end{definition}
+
+In short, each derivative gains a factor of $1/\jb x$ up to an arbitrarily small power of $1/\rho$, and far from the origin $\rho$ decays along every ray at least as fast as $\abs x^{-d-a_0}$. Notice that $\cD$ requires neither symmetry nor any hypothesis on closed orbits. We examine both conditions in Section~\ref{sec:ot-class}.
+
+\begin{proposition}\label{prop:ot-class}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item The class $\cD$ contains the Gaussian densities $\ee^{-a\abs x^2}$ with $a>0$, and more generally all finite sums $\sum_ic_i\exp(-(x-b_i)\cdot A_i(x-b_i))$ with $c_i>0$, $b_i\in\R^d$, and positive definite matrices $A_i$; the functions $\exp(-\jb x^s)$ with $s>0$; the powers $(1+\abs x^2)^{-s}$ with $s>\frac d2$; for $R\ge1$, the densities
+\begin{gather*}
+ \rho_R(x)=2^dL_0\,(1+\abs x^2)^{-d}\exp\bigl(-g(\abs x^2/R^2)\bigr),\\
+ g(s)=0\ \text{ for }s\le1,\qquad g(s)=s\,\ee^{-1/(s-1)}\ \text{ for }s>1,
+\end{gather*}
+which have Gaussian decay \textup{\cite[(\cno{eq:rhoR})]{ClosedOrbits}}; and the densities constructed in \textup{\cite[Section~\cno{sec:converse}]{ClosedOrbits}}, whose closed orbits have positive measure although the expected term is correct for $T$.
+\item If $\rho,\tilde\rho\in\cD$ and $c>0$, then $\rho+\tilde\rho$, $\rho\tilde\rho$, and $c\rho$ belong to $\cD$.
+\item Every $\rho\in\cD$ is bounded, and $\sqrt\rho\in H^1(\R^d)$. In particular, \eqref{eq:ot-expansion} holds for $\rho\in\cD$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}\label{thm:ot-main}
+Let $d\ge2$, and set $h=N^{-1/d}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Periodic densities.} For every periodic density $\rho\ge0$ we have $\TS(\rho)=T(\rho)$ per unit cell. In particular, $\TS(\rho_N)=T(\rho_N)$ for all $N>0$.
+\item \emph{Whole space.} If $\rho\in\cD$, then
+\[
+ T(\rho_N)\ \le\ \TS(\rho_N)\ \le\ T(\rho_N)+o(N^{1-2/d})
+\]
+as $N\to\infty$ through the values for which $N\int_{\R^d}\rho$ is an integer.
+\item \emph{Expansion.} Let $\rho$ be smooth, strictly positive, and periodic, or let $\rho\in\cD$. Then
+\begin{equation}\label{eq:ot-both}
+ \TS(\rho_N)=B(\rho_N)+N^{1-2/d}\bigl\{\bd\,P(\rho)+m_h(\rho)\bigr\}+o(N^{1-2/d})\qquad(N\to\infty),
+\end{equation}
+with the same number $m_h(\rho)$ as for $T(\rho_N)$ in \eqref{eq:ot-expansion}. When $\rho\in\cD$, the parameter $N$ runs through the values in \textup{(b)}.
+\end{enumerate}
+\end{theorem}
+
+The heart of this paper is the direct comparison between $\TS$ and $T$ in parts~(a) and~(b), whose proof never invokes \eqref{eq:ot-expansion}. Part~(c) then combines this comparison with the mixed-state expansion \eqref{eq:ot-expansion} from the companion paper. Part~(a) holds in every dimension $d\ge1$ and for every measurable periodic density $\rho\ge0$, with both sides allowed to be infinite. In the semiclassical notation \eqref{eq:ot-scaled}, part~(b) reads
+\begin{equation}\label{eq:ot-goal}
+ T_h(\rho)\ \le\ \TSh(\rho)\ \le\ T_h(\rho)+o(h^2)\qquad(h\to0,\ h^{-d}\textstyle\int\rho\in\N).
+\end{equation}
+We do not obtain a quantitative rate in~(b): how large $N$ must be depends on $\rho$. Notice that in dimension $d=2$, the error is $o(1)$, which is smaller than the kinetic energy of a single orbital near the Fermi level. Finally, although conditions (D1) and (D2) single out the origin---so $\cD$ is not translation-invariant for $d\ge2$---the kinetic energies themselves are translation-invariant, and hence parts~(b) and~(c) extend immediately to all translates of densities in $\cD$.
+
+\subsection{Consequences}\label{sec:ot-consequences}
+
+In this subsection, we assume $\rho\in\cD$ in the whole space. In the periodic setting, $\rho$ is smooth and strictly positive, all quantities are taken per unit cell, and $\TS$ is the energy of determinants with infinitely many orbitals; for $n$ orbitals on a fixed torus we have only Corollary~\ref{cor:ot-torus}. The proofs, given in Section~\ref{sec:ot-corollaries}, combine Theorem~\ref{thm:ot-main} with the corresponding results for $T$ from \cite{ClosedOrbits}.
+
+\begin{corollary}[Pure states]\label{cor:ot-pure}
+In the whole space, \eqref{eq:ot-both} holds for $\Tpure(\rho_N)$ as well.
+\end{corollary}
+
+\begin{corollary}[Limit points]\label{cor:ot-limits}
+Let $\rho$ be nonconstant. The quotients
+\[
+ \frac{\TS(\rho_N)-B(\rho_N)}{P(\rho_N)}\qquad\text{and}\qquad\frac{T(\rho_N)-B(\rho_N)}{P(\rho_N)}
+\]
+have the same limit points as $N\to\infty$, where for $T$ all real $N$ are admitted. All limit points lie in the interval
+\[
+ \Bigl[\bd-\frac{\cA(\rho)}{24P(\rho)},\ \bd+\frac{\cA(\rho)}{12P(\rho)}\Bigr]\ \subset\ \Bigl[\frac{d^2-3d+1}{3d^2},\ \frac13-\frac2{3d^2}\Bigr],
+\]
+and they fill the first interval if $\cA(\rho)>0$ and the action and the sign exponent are constant almost everywhere on the closed orbits.
+\end{corollary}
+
+We say that \emph{the expected term holds for $\TS$} at a density $\rho$ if
+\begin{equation}\label{eq:ot-expected}
+ \TS(\rho_N)=B(\rho_N)+\bd\,P(\rho_N)+o(P(\rho_N))\qquad(N\to\infty),
+\end{equation}
+and similarly for $T$. By Corollary~\ref{cor:ot-limits}, the expected term holds for $\TS$ if and only if it holds for $T$. The next corollary translates this equivalence into a condition on the actions of the closed orbits.
+
+\begin{corollary}[Criterion]\label{cor:ot-criterion}
+Let $\rho$ be nonconstant. If the closed orbits have measure zero, that is, $\sigma(\cZ)=0$, then the expected term holds for $\TS$. Suppose that the actions of almost all closed orbits are bounded from below by a positive constant; this is automatic in the periodic case. Then the expected term holds for $\TS$ if and only if the distribution of these actions, weighted with $\omega^2$, is a Rajchman measure, that is, its Fourier transform tends to $0$ at infinity.
+\end{corollary}
+
+\begin{corollary}[Examples]\label{cor:ot-examples}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item The expected term holds for $\TS$ at the Gaussians $\ee^{-a\abs x^2}$ with $a>0$; at $(1+\abs x^2)^{-s}$ with $s>\frac d2$ and $s\ne d$; and, per unit cell, at all real analytic periodic densities and at generic smooth periodic densities, that is, at all densities in a set that contains a dense $G_\delta$ set in the $C^\infty$ topology.
+\item For $\rho(x)=(1+\abs x^2)^{-d}$, the set of limit points of $(\TS(\rho_N)-B(\rho_N))/P(\rho_N)$ is the interval $[\bd-\frac12q_d,\bd+q_d]$ with $q_d=\frac{2(d^2-1)}{3d^2(d+2)}$. This is $[\frac7{135},\frac{31}{135}]$ for $d=3$, where $\bd=\frac{15}{135}$, and $[-\frac1{16},\frac18]$ for $d=2$, where $\bd=0$. For the densities $\rho_R$ with $R>1$ of Proposition~\ref{prop:ot-class}, it is the interval in \textup{\cite[Theorem~\cno{thm:fish}(b)]{ClosedOrbits}}, which has $\bd$ in its interior.
+\item For every $d\ge2$ there is a density $\rho\in\cD$ whose closed orbits have positive measure and at which the expected term holds for $\TS$.
+\end{enumerate}
+\end{corollary}
+
+Similarly, in every dimension $d\ge2$ there exist periodic densities at which the expected term fails for $\TS$; see the example following \cite[Corollary~\cno{cor:generic}]{ClosedOrbits}.
+
+\begin{corollary}[Atomic units]\label{cor:ot-atomic}
+Consider electrons in $\R^3$ with kinetic energy operator $-\frac12\Delta$ and two spin states. Let $\rho\in\cD$, and let $N\to\infty$ through the values for which $N\int\rho$ is an integer. The lowest energy of determinants of spin orbitals whose density, summed over the spin, is $\rho_N$, is equal to
+\[
+ N\,\tfrac3{10}(3\pi^2)^{2/3}\int\rho^{5/3}\dd x+N^{1/3}\Bigl\{\frac1{72}\int\frac{\abs{\nabla\rho}^2}\rho\dd x+m_h(\rho/2)\Bigr\}+o(N^{1/3}),\qquad h=N^{-1/3}.
+\]
+\end{corollary}
+
+\begin{corollary}[Bounds for $N\ge N_0(\rho)$]\label{cor:ot-uniform}
+Let $\rho$ be nonconstant. There is a number $N_0(\rho)$ such that for all $N\ge N_0(\rho)$, with $N\int\rho$ an integer in the whole space,
+\[
+ \TS(\rho_N)\le B(\rho_N)+\tfrac13P(\rho_N),\qquad\text{and for }d\ge3\text{ also}\quad\TS(\rho_N)>B(\rho_N).
+\]
+In the whole space the same is true for $\Tpure$.
+\end{corollary}
+
+The threshold $N_0(\rho)$ is genuinely necessary: for a single particle we have $\TS=P$, and the first inequality can fail for densities of mass $1$ (see the end of Section~\ref{sec:ot-corollaries}). For $d\ge3$, the uniform bound $\TS(\rho)\le B(\rho)+C_dP(\rho)$ of \cite[Theorem~\uno{thm:main}]{Uniform} holds for all densities and all particle numbers, with a constant $C_d\ge1$.
+
+Our final corollary concerns finitely many orbitals on a fixed torus. Its proof follows that of Theorem~\ref{thm:ot-main}(b) with the whole-space-to-torus reduction omitted; Section~\ref{sec:ot-fixed} records the necessary modifications.
+
+\begin{corollary}[$n$ orbitals on a fixed torus]\label{cor:ot-torus}
+Let $d\ge2$, let $\Gamma\subset\R^d$ be a lattice, and let $\rho>0$ be smooth and $\Gamma$-periodic. For $\xi\in\R^d$ let $L^2_\xi$ be the space of all functions with $u(x+y)=\ee^{\ii\xi\cdot y}u(x)$ for $y\in\Gamma$, with the norm of $L^2$ of a cell. Let $T_h^\xi(\rho)$ be the infimum of $h^d\Tr(-h^2\Delta)\gamma$ over all operators $0\le\gamma\le1$ on $L^2_\xi$ with $h^d\diag\gamma=\rho$, and let $\TSh^\xi(\rho)$ be the infimum over the orthogonal projections among these operators, which have rank $h^{-d}\int\rho$. Then
+\[
+ T_h^\xi(\rho)\ \le\ \TSh^\xi(\rho)\ \le\ T_h^\xi(\rho)+o(h^2)
+\]
+as $h\to0$ through the values for which $h^{-d}\int\rho$ is an integer, uniformly in $\xi$.
+\end{corollary}
+
+\subsection{Limits of the result, and a numerical test}\label{sec:ot-limits}
+
+\paragraph{Densities outside $\cD$.} The mixed-state expansion \eqref{eq:ot-expansion} holds for every smooth, bounded, strictly positive density with $\sqrt\rho\in H^1(\R^d)$. Some of these densities lie outside $\cD$---for instance, densities that fail to decrease along rays far from the origin, even if they satisfy Gaussian upper and lower bounds. For such densities, the next-order term of $\TS$ remains open. Section~\ref{sec:ot-remarks} explains where condition (D2) enters the proof.
+
+\paragraph{Fixed tori.} Theorem~\ref{thm:ot-main}(a) is an exact identity for determinants with infinitely many orbitals, and says nothing about $n$ orbitals on a fixed torus. For the latter, we only have Corollary~\ref{cor:ot-torus} with an $o(h^2)$ error. In general, $T_h^\xi(\rho)$ differs from the energy per cell $T_h(\rho)$, and we do not derive its expansion here.
+
+\paragraph{No rate.} We do not quantify how large $N$ must be to make the error in Theorem~\ref{thm:ot-main}(b) smaller than, say, $\frac1{100}P(\rho_N)$, nor do we obtain a particle number uniform over $\cD$. Our method would yield at best a very slow rate: even the tail bound in the proof of Lemma~\ref{lem:ot-pullback} beats $h^2$ by only $h^{13/(8(d+1))}$ (times a $\rho$-dependent constant), which in dimension $3$ is $N^{-13/96}$. Higher-order terms beyond the next order are studied in \cite{FourthOrder}.
+
+\paragraph{A numerical test.} To illustrate the asymptotics, we computed both energies for a Gaussian density $\rho$ in dimension $3$ with $n=N\int\rho$ orbitals (this computation is not part of any proof). For $T(\rho_N)$, we obtained a lower bound from the dual problem and an upper bound exceeding it by at most $0.0003\,P(\rho_N)$; for $\TS(\rho_N)$, we computed the energy of explicit determinants having the exact density $\rho_N$ and consisting only of full angular shells. Table~\ref{tab:numerics} summarizes the results. Up to numerical precision, the last column bounds $\TS(\rho_N)-T(\rho_N)$ from above; the true gap may be smaller because restricting to full shells is stringent. The expected limit of both quotients is $\bd=\frac19\approx0.111$, and a few hundred particles are not yet enough to resolve it. The code lives in the folder \path{numerics} alongside the source of this paper.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\caption{Numerical test for a Gaussian density in dimension $3$: smallest and largest values for six consecutive particle numbers $n$. Here $E$ is the energy of the computed determinant, and $T$ stands for the lower bound for $T(\rho_N)$.}\label{tab:numerics}
+\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$n$ & $(T-B)/P$ & $(E-B)/P$ & largest $(E-T)/P$\\
+\midrule
+$200,\dots,205$ & $0.126$--$0.128$ & $0.139$--$0.203$ & $0.076$\\
+$300,\dots,305$ & $0.131$--$0.149$ & $0.149$--$0.194$ & $0.048$\\
+$400,\dots,405$ & $0.154$--$0.160$ & $0.175$--$0.201$ & $0.043$\\
+$600,\dots,605$ & $0.094$--$0.098$ & $0.094$--$0.112$ & $0.017$\\
+$1000,\dots,1005$ & $0.120$ & $0.120$--$0.138$ & $0.018$\\
+$2000,\dots,2005$ & $0.119$--$0.121$ & $0.120$--$0.130$ & $0.009$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to earlier work}\label{sec:ot-earlier}
+
+\paragraph{Determinants with a prescribed density.} Harriman \cite{Harriman} and Lieb \cite{Lieb83} proved that every nonnegative density $\rho$ with $\sqrt\rho\in H^1(\R^d)$ and integer mass is realized by a Slater determinant of finite kinetic energy. Zumbach and Maschke \cite{ZumbachMaschke} and Bokanowski and Gr\'ebert \cite{BokanowskiGrebert} deformed plane waves via a change of variables, obtaining upper bounds of the right order in the particle number but without the sharp constant $\cTF$; see \cite[Section~4.3]{LLS}. Bokanowski, Gr\'ebert, and Mauser \cite{BGM} analyzed densities on a torus close to a constant. For a fixed density, Lewin, Lieb, and Seiringer noted in 2022 that the leading-order limit $\lim_{N\to\infty}\TS(\rho_N)/N=B(\rho)$ ``does not seem to be known at present'' \cite[end of Section~4.4]{LLS}. Qian \cite{Qian} proved this leading order in dimension $3$ for smooth positive densities with Gaussian bounds (preprint posted on 23 December 2026). For all densities with $\sqrt\rho\in H^1(\R^d)$, the leading order is established in \cite[Section~\uno{sec:leading}]{Uniform}, alongside uniform bounds for $\TS$ with $\rho$-independent constants; see the end of that section for further references.
+
+\paragraph{Radial densities of Gaussian type in dimension $3$.} Damb\"ock \cite{Damboeck} studied the next-order term of $\TS$ (in a manuscript committed to GitHub on 23 December 2026 at 17:07~UTC and posted on the platform of \cite{Issue} at 20:22~UTC) for electrons in dimension $3$ with two spin states. That manuscript proves the expansion of Corollary~\ref{cor:ot-atomic} without the oscillating term $m_h$---that is, with the expected coefficient $\frac1{72}$---for all integer particle numbers and two classes of radial densities. In the first class, $k=(3\pi^2\rho)^{1/3}$ is radial, positive, and real analytic, lies between two positive multiples of $\ee^{-a\abs x^2}$ for some $a>0$, satisfies $\abs{\partial^\alpha k}\le C_\alpha(1+\abs x)^{\abs\alpha}k$ and $x\cdot\nabla\log k/\abs x^2\to-2a$ at infinity, and has the property that $\log(\abs x\,k)$ as a function of $\log\abs x$ attains a unique maximum, increases before it, decreases after it, and has a second derivative there that is negative and not equal to $-4$. All radial Gaussians belong to this class. In the second class, $\rho$ is a constant multiple of $\ee^{-\abs x^2-u}$, where $u$ is a smooth radial function supported in $\frac12<\abs x<2$ whose derivatives up to order $6$ are at most $\frac1{10}$. The manuscript also argues that almost no classical orbit is closed in either class, and obtains the same expansion for mixed states. (The first version of \cite{ClosedOrbits}, establishing \eqref{eq:ot-expansion} for $T$, appeared earlier the same day at 13:43~UTC.) An earlier note \cite{DamboeckRadial} (committed at 12:33~UTC that day) constructs determinants with the exact prescribed density and the right leading order for the second class. We have not checked the proofs in \cite{Damboeck}, which is an unrefereed preprint without a formal proof. As we verify in Section~\ref{sec:ot-class}, all of these densities lie in $\cD$, so Corollary~\ref{cor:ot-atomic} applies to them, with $m_h(\rho/2)=0$ whenever the closed orbits have measure zero. For the first class, this measure-zero property follows as in the proof of \cite[Theorem~\cno{thm:power}]{ClosedOrbits}; for the second class, we know only the computer-assisted proof in \cite{Damboeck}. The present paper, written after these preprints, extends the theory to all dimensions $d\ge2$, non-symmetric and power-law densities, densities whose closed orbits have positive measure (including those where the expected coefficient fails), periodic densities, pure states, and a formal proof in Lean~4.
+
+\paragraph{Mixed states.} Beyond \cite{ClosedOrbits}, Csirik \cite{Csirik} proved both the expected term and the next order beyond it in dimension $3$ for periodic densities $\rho_0+h^\theta\sigma$ with constant $\rho_0>0$ and $0<\theta<\frac12$. By Theorem~\ref{thm:ot-main}(a), every result for $T$ per cell, including Csirik's, transfers verbatim to $\TS$.
+
+\paragraph{Pure states.} Gottschling and Nam \cite[Section~1.2]{GN} flagged the leading-order upper bound for $\Tpure$ at a fixed density as open for all $d\ge2$, and proved it for determinants whose densities converge to the target density \cite[Theorem~4]{GN}. For the exact density itself, both the leading order and an upper bound of the form $(1+\eps)B+C_\eps P$ with $\rho$-independent constants follow from an argument of Nilsson \cite{Nilsson} (posted on 12 December 2026 and independently reviewed on the same platform). Combining Reuvers's characterization of one-body density matrix eigenvalues \cite[Proposition~18]{Reuvers} with the mixed-state bound \cite[Theorem~3]{LLS20}, Nilsson essentially bounds $\Tpure$ for $n$ particles by $T$ for $n+8$ particles. Setting $n=N\int\rho$ and $N'=N(1+\frac8n)$, a dilation turns this into $\Tpure(\rho_N)\le(N/N')^{1-2/d}\,T(\rho_{N'})$. Thanks to \eqref{eq:ot-expansion} and the uniform continuity of $m_h(\rho)$ in $1/h$, the right-hand side is at most $T(\rho_N)+O(1)+o(N^{1-2/d})$. In dimensions $d\ge3$, this also yields the next-order term of $\Tpure$ for every density covered by \eqref{eq:ot-expansion}, not only for $\rho\in\cD$. In dimension $d=2$, however, the $O(1)$ error matches the order of $P(\rho_N)$ and does not suffice. Because Reuvers's theorem has no counterpart for orthogonal projections, the argument does not apply to $\TS$.
+
+\paragraph{Periodic determinants.} A periodic density $\rho\ge0$ comes from a mixed state of finite energy per cell whenever $\sqrt\rho\in H^1$ and $\rho\in L^3$ on a cell; this follows from \cite[Theorem~2.13]{CLL}. Minimizers of certain periodic mean-field models are known to be orthogonal projections \cite[Theorem~1]{CDL}, \cite[Theorem~2]{GhimentiLewin}, interpreted as infinite Slater determinants \cite{CDL}, though we do not know a prior reference for prescribed densities. Our proof of Theorem~\ref{thm:ot-main}(a) is short and follows the spirit of Lyapunov's theorem on the range of a vector measure (compare \cite{Bownik}).
+
+\paragraph{Dimension one.} On the line, the upper bound $\TS\le B+P$ goes back to March and Young \cite{MarchYoung}, whose construction breaks down in higher dimensions (see \cite[(13)]{GN}). Proofs of this upper bound and of a sharp lower bound for $T$ appear in \cite[Lemma~4.1 and Theorem~2.1]{CCG}. Since the two bounds differ by a term of order $P$, they do not determine the next-order term for a general density.
+
+\paragraph{Tools.} Pulling back orthonormal orbitals by a change of variables to preserve orthonormality is used in \cite{ZumbachMaschke,BokanowskiGrebert}, and the construction of a density-correcting diffeomorphism goes back to Moser \cite{Moser}. Csirik \cite[Theorem~2.2]{Csirik} used such a map for mixed states on a torus with an energy error quadratic in the density error, and \cite{Qian,Damboeck} apply similar maps to a single projection. Our Lemma~\ref{lem:ot-energy} is a weighted version of this estimate. The other two pillars of our proof are constructing a spectral projection whose density is accurate up to $o(h)$ without any assumption on closed orbits (Sections~\ref{sec:ot-compact} and~\ref{sec:ot-projection}), and transporting the decaying tail of $\rho$ onto a torus (Section~\ref{sec:ot-torusmap}).
+
+\subsection{Idea of the proof}\label{sec:ot-idea}
+
+\paragraph{Periodic densities.} To see why $\TS(\rho)=T(\rho)$ per cell in the periodic case, recall that any operator commuting with $\Lambda\Z^d$-translations decomposes via Bloch theory into a measurable family of operators $(\gamma_\xi)$ on the torus $\R^d/\Lambda\Z^d$, indexed by the quasi-momentum $\xi$. The key point is that the density of $\gamma$ is simply the average of the fiber densities $\diag{\gamma_\xi}$ over $\xi$, with no explicit dependence on $\xi$; only the kinetic energy depends on $\xi$, and it varies continuously. We can therefore partition the Brillouin zone into small cubes. On each cube, we replace the fiber operators by their average $\gamma^{(i)}$, whose eigenvalues $\theta_{ij}\in[0,1]$ represent mean occupation numbers, and then occupy each eigenmode completely on a fraction $\theta_{ij}$ of the cube and not at all on the rest. This produces a projection with the exact same average on every cube---and hence the exact same density $\rho$---while altering the kinetic energy by as little as we like as the mesh shrinks.
+
+\paragraph{The whole space.} In $\R^d$, we have a finite number $n$ of orbitals and no continuous quasi-momentum parameter to average over. Only the upper bound in \eqref{eq:ot-goal} requires proof. The main obstacle is that we want a single orthogonal projection $\Pi$ of rank $n$ whose density matches $h^{-d}\rho$ \emph{exactly} and whose kinetic energy beats every mixed state up to $o(h^2)$, without knowing anything about the closed classical orbits of $\rho$. Our proof overcomes this in four steps.
+
+\emph{Step 1: send the tail to a torus.} Semiclassical analysis is valid at a point $x$ only when the local Planck constant---roughly $h$ divided by the local momentum and the length scale on which $\rho$ varies---is small. Deep in the decaying tail of $\rho$, this ratio blows up, so semiclassical estimates fail there. To eliminate the non-semiclassical tail without losing track of the exact density, we build a map $F$ from $\R^d$ to a large torus $\TT$. On the bulk region containing almost all of the mass, $F$ is the identity, while outside this region it spreads the thin tail smoothly over the rest of $\TT$. Thanks to this, the pushforward density $f$ on $\TT$ is semiclassical at \emph{every} point of the torus. Given any orthonormal orbitals $v_i$ on $\TT$ with density $h^{-d}f$, pulling them back via $(\rho/(f\circ F))^{1/2}\,v_i\circ F$ yields orthonormal orbitals on $\R^d$ with the exact density $h^{-d}\rho$: orthonormality and the density identity hold automatically because $F$ pushes $\rho\dd x$ forward to $f\dd y$, with no need for $F$ to be injective. Meanwhile, the tail contributes only $o(h^2)$ to the kinetic energy.
+
+\emph{Step 2: choose a single spectral projection of the right rank.} On the torus $\TT$, we form the Schr\"odinger operator $H_V=-h^2\Delta-W-hV$, where $W=(f/L_0)^{2/d}$ is the Thomas--Fermi potential and $V$ is a compactly supported potential at our disposal, and we take a projection $\Pi$ onto $n$ lowest eigenfunctions of $H_V$. We adjust $V$ so that the Fermi level sits precisely at $0$: at most $n$ eigenvalues of $H_V$ are negative, and at least $n$ are nonpositive. (Why adjust the particle number using a bulk potential $V$ rather than a constant shift of the energy? Because a constant shift would distort the density wherever $W$ is small.) With Fermi level $0$, the projection $\Pi$ minimizes $\Tr H_V\gamma$ over \emph{all} mixed states $0\le\gamma\le1$. In particular, its energy $\Tr H_V\Pi$ is at most $\Tr H_V\gamma$ for any mixed state $\gamma$ with density $h^{-d}f$. This variational comparison is the reason we can bound $\TSh$ by $T_h+o(h^2)$ without ever computing the semiclassical expansion of either functional.
+
+\emph{Step 3: match the density up to $o(h)$ via compactness at the Fermi level.} To make the variational comparison useful, we need a potential $V$ for which $h^d\diag\Pi=f+o(h)$. The obstacle here is that eigenfunctions near the Fermi level $0$ can produce density errors of order $h$: when closed classical orbits have positive measure, eigenvalues near $0$ cluster with high multiplicity, making the density very sensitive to which states are occupied. To resolve this without any dynamical hypothesis, we use a minimax argument to find a potential $V$ in a given finite-dimensional test space and a ground state $\gamma$ of $H_V$ whose density error $r_\gamma=h^d\diag\gamma-f$ is orthogonal to that space (up to a multiple of a fixed bump function used to tune the particle number).
+
+To see why orthogonality to a large finite-dimensional space forces $r_\gamma=o(h)$, fix a large ball $B_R$; outside $B_R$, few particles live and the error is already small. Inside $B_R$, on the scale $h$, the density error $r_\gamma/h$ splits---up to small remainders---into two pieces. The first is the linear response $n_0V$ to the perturbation $hV$, where $n_0$ is the local density of states. The second comes from eigenfunctions near the Fermi level $0$. The key point is that this Fermi-level contribution lies, up to a small error, inside a \emph{single} compact subset of $L^2$ that depends neither on $h$ nor on $V$. (Classically, the spatial densities of bounded functions on the energy surface that are invariant under the Hamiltonian flow form a compact subset of $L^2$.) Now integrate the square of the error against the weight $1/n_0$. The linear-response term $n_0V$ drops out completely because the error is orthogonal to $V$. What remains is the pairing of $r_\gamma/(hn_0)$ with an element of that compact set, which becomes arbitrarily small once the finite-dimensional test space is sufficiently large. Finally, the ground state $\gamma$ can have fractional occupation numbers only at the eigenvalue $0$. Since $\gamma$ is constrained by only finitely many linear orthogonality conditions, we can shift all but a bounded number of those fractional occupations to $0$ or $1$ without disturbing the constraints, and rounding the remaining bounded number of modes changes the density negligibly.
+
+\emph{Step 4: correct the remaining $o(h)$ error by a change of variables.} With this projection $\Pi$ in hand, its density is $h^{-d}(f+r)$ with $r=o(h)$. Using Moser's method, we construct a diffeomorphism of $\TT$ close to the identity that pulls $f+r$ back to $f$, turning the orbitals of $\Pi$ into orthonormal orbitals with the exact density $h^{-d}f$. Why does this deformation cost only $o(h^2)$ rather than $O(h)$? Because the orbitals of $\Pi$ are eigenfunctions of $H_V$, the first-order variation of the kinetic energy in $r$ cancels identically against the first-order variation of the potential energy $\int(W+hV)r$. Every surviving term is either quadratic in $r$, linear in $r$ multiplied by $h$, or smaller than $h^2$ by a power of $h$---and all of these are $o(h^2)$.
+
+In short, the proof never expands the kinetic energy and never inspects the closed orbits: all information about the next-order term is transferred automatically by comparing $\Pi$ with an arbitrary mixed state. Dimension $d=2$ requires no special treatment.
+
+\paragraph{Organization.} Section~\ref{sec:class} studies the class $\cD$ and proves Corollaries~\ref{cor:ot-pure}--\ref{cor:ot-uniform}. Section~\ref{sec:ot-periodic} proves Theorem~\ref{thm:ot-main}(a), and Sections~\ref{sec:ot-plan}--\ref{sec:ot-end} prove Theorem~\ref{thm:ot-main}(b). Section~\ref{sec:ot-fixed} establishes Corollary~\ref{cor:ot-torus}. Appendix~\ref{sec:facts} collects the semiclassical tools used in the proof, and Appendix~\ref{sec:lean} documents the formal verification.
+
+\subsection{Formal verification}\label{sec:ot-status}
+
+The results and proofs in this paper were obtained with AI assistance, and the main results have been formally verified in Lean~4 on top of Mathlib \cite{LeanProof}; the parts belonging to the present paper live in the folders \path{NextOrder/Det} and \path{NextOrder/OneTheorem}. The formalization verifies Theorem~\ref{thm:ot-main}, Corollaries~\ref{cor:ot-pure}--\ref{cor:ot-uniform}, and Proposition~\ref{prop:ot-class} except for the last item of~(i). Specifically, Theorem~\ref{thm:ot-main} is \path{NextOrder.OneTheorem.theoremOne}, and its part~(b)---the main whole-space bound---is \path{NextOrder.OneTheorem.mainUpperBound}; the mixed-state expansion \eqref{eq:ot-expansion} is verified in the same project. Table~\ref{tab:lean} in Appendix~\ref{sec:lean} lists all formalized theorem names. Readers wishing to inspect the verified statement directly should begin with \path{NextOrder/OneTheorem/Plain/Definitions.lean}, which states part~(b) using only Mathlib definitions and orbitals rather than operators.
+
+Not formalized are Corollary~\ref{cor:ot-torus} together with Section~\ref{sec:ot-fixed}, Remark~\ref{rem:ot-duality}, the last item of Proposition~\ref{prop:ot-class}(i) (for which Lean uses an alternative density with the same properties), and the numerical table. The formal proof of Theorem~\ref{thm:ot-main}(b) follows the overall plan of Section~\ref{sec:ot-steps} while proving several intermediate lemmas by different arguments; Appendix~\ref{sec:lean} records these differences.

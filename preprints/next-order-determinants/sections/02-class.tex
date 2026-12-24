@@ -1,0 +1,65 @@
+\section{The class \texorpdfstring{$\cD$}{D}, and the proofs of the corollaries}\label{sec:class}
+
+\subsection{The class \texorpdfstring{$\cD$}{D}}\label{sec:ot-class}
+
+Condition (D1) says that $\rho$ varies on the length scale $\abs x$, or on a scale shorter than $\abs x$ by less than any power of $1/\rho$. For example, $\ee^{-\abs x^2}$ varies on the scale $1/\abs x$; this is shorter than $\abs x$ by the factor $\abs x^{-2}$, which for large $\abs x$ exceeds $\rho^\delta$ for every $\delta>0$. The condition does not prescribe a uniform decay rate, and the rate may depend on the direction. Taking $\alpha=0$ and $\delta=1$ shows that $\rho$ is bounded, so the inequality in (D1) holds for all $\delta>0$. Condition (D2) is used later to correct mass errors by transporting them along rays back toward the bulk, where most of the particles live.
+
+\begin{proof}[Proof of Proposition~\ref{prop:ot-class}]
+(ii) For sums, we take the smaller $a_0$ and the larger $r_0$, and use the elementary inequality $\rho^{1-\delta}+\tilde\rho^{1-\delta}\le2(\rho+\tilde\rho)^{1-\delta}$ for $\delta\le1$. For products, (D1) follows from the Leibniz rule, while (D2) holds because far from the origin $x\cdot\nabla\log(\rho\tilde\rho)$ is at most $-(2d+a_0+\tilde a_0)\le-(d+a_0)$, where $a_0$ and $\tilde a_0$ are the constants in (D2) for $\rho$ and $\tilde\rho$. Scaling by $c>0$ affects only the constants in (D1).
+
+(i) \emph{Fast decay.} Suppose $\rho$ is a Gaussian density, $\exp(-\jb x^s)$, or $\rho_R$. Then $\abs{\partial^\alpha\rho}\le A_\alpha\jb x^{C\abs\alpha}\rho$ for some $C>0$ (for $\rho_R$, recall that every derivative of $g$ of order at least $1$ is bounded by \cite[Lemma~\cno{lem:rhoR}]{ClosedOrbits}), and $\jb x^i\le A_{i,\delta}\,\rho^{-\delta}$ for all $i$ and $\delta>0$. Combining these two bounds gives (D1). To check (D2), we compute $x\cdot\nabla\log\rho$. For $\exp(-\jb x^s)$ it equals $-s\jb x^{s-2}\abs x^2\to-\infty$. For $\rho_R$ it equals $-2d\abs x^2/\jb x^2-2tg'(t)$ with $t=\abs x^2/R^2$ and $g'\ge0$, which is at most $-2d\abs x^2/\jb x^2\to-2d$. For a finite sum of Gaussians, $x\cdot\nabla\rho\le(-c\abs x^2+A\abs x)\rho$ for some $c>0$.
+
+\emph{Powers.} For $\rho=(1+\abs x^2)^{-s}$ with $s>\frac d2$, we have $\abs{\partial^\alpha\rho}\le A_\alpha\jb x^{-\abs\alpha}\rho$ and $x\cdot\nabla\log\rho=-2s\abs x^2/\jb x^2\to-2s<-d$.
+
+\emph{Densities with closed orbits of positive measure.} In \cite[Section~\cno{sec:converse}]{ClosedOrbits}, the density has the form $\rho=L_0W^{d/2}$ with a radial function $W$ defined by \cite[(\cno{eq:ex-W})]{ClosedOrbits}. Writing $t=\log r$ and $w_0(t)=\ee^{-t}(1+\ee^{-2t})^{-3/2}$, that formula reads, for large $t$,
+\[
+ W=(1+\ee^{2t})^{-3/2}\,\ee^{-2Q(w_0(t))}\quad\text{at the points with}\quad\log\abs x=t+Q(w_0(t)),
+\]
+where $Q$ is smooth. By \cite[(\cno{eq:ex-half})]{ClosedOrbits}, the derivative of $\log\abs x$ with respect to $t$ lies in $[\frac12,\frac32]$ and tends to $1$ as $t\to\infty$. Since all derivatives of $w_0$ are bounded for $t\ge0$, all derivatives of $\log W$ of order at least $1$ with respect to $\log\abs x$ are bounded for $\abs x\ge1$, which implies $\abs{\partial^\alpha\rho}\le A_\alpha\jb x^{-\abs\alpha}\rho$. In addition, $x\cdot\nabla\log W\to-3$, so $x\cdot\nabla\log\rho\to-\frac{3d}2<-d$.
+
+(iii) By (D1), $\rho$ is bounded. Integrating (D2) along rays gives $\rho\le A\jb x^{-d-a_0}$, so $\rho$ is integrable. Likewise, $\abs{\nabla\sqrt\rho}^2=\frac{\abs{\nabla\rho}^2}{4\rho}\le A\jb x^{-2}\rho^{1-2\delta}$ is integrable once $\delta$ is chosen small enough.
+\end{proof}
+
+\emph{Comparison with other classes.} All densities from \cite{DamboeckRadial,Damboeck} described in Section~\ref{sec:ot-earlier} belong to $\cD$. In the first class, the bounds on $k$ and its derivatives yield $\abs{\partial^\alpha\rho}\le A_\alpha\jb x^{\abs\alpha}\rho$ and $\jb x^i\le A_{i,\delta}\,\rho^{-\delta}$, giving (D1), while $x\cdot\nabla\log\rho/\abs x^2\to-6a$ gives (D2). In the second class, $\rho$ is a constant multiple of $\ee^{-\abs x^2}$ for $\abs x\ge2$. By contrast, the densities considered in \cite{Qian} satisfy Gaussian upper and lower bounds but need not satisfy (D2). For instance, $\rho(x)=\ee^{-\abs x^2+2\sin\abs x^2}$ (up to normalization) satisfies $x\cdot\nabla\log\rho=2\abs x^2(2\cos\abs x^2-1)$, which is positive at arbitrarily large radii. Theorem~\ref{thm:ot-main} does not cover such densities.
+
+\subsection{Proofs of Corollaries~\ref{cor:ot-pure}--\ref{cor:ot-uniform}}\label{sec:ot-corollaries}
+
+Throughout this subsection we assume Theorem~\ref{thm:ot-main}, whose proof occupies Sections~\ref{sec:ot-periodic}--\ref{sec:ot-end}. Alongside the expansion \eqref{eq:ot-expansion}, we use the fact from \cite[Remark~\cno{rem:integer}]{ClosedOrbits} that $m_h(\rho)$ is a uniformly continuous function of $1/h$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-pure}]
+Since $T\le\Tpure\le\TS$, and the expansions \eqref{eq:ot-both} and \eqref{eq:ot-expansion} for $\TS$ and $T$ agree, the same expansion holds for $\Tpure(\rho_N)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-limits}]
+By \eqref{eq:ot-expansion} and \eqref{eq:ot-both}, both quotients equal $\bd+m_h(\rho)/P(\rho)+o(1)$ with $h=N^{-1/d}$. Because $m_h(\rho)$ is uniformly continuous in $1/h$ and the gaps between successive values of $1/h=N^{1/d}$ with $N\int\rho\in\N$ tend to $0$ (as $d\ge2$), the set of limit points is unchanged whether all real $N$ or only those with integer mass are allowed. The remaining assertions follow from \cite[Corollaries~\cno{cor:bounds} and~\cno{cor:onephase}]{ClosedOrbits}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-criterion}]
+By Corollary~\ref{cor:ot-limits}, the expected term holds for $\TS$ if and only if it holds for $T$, and for $T$ the claims are \cite[Theorem~\cno{thm:criterion} and Corollary~\cno{cor:bounds}]{ClosedOrbits}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-examples}]
+Every whole-space density in (i)--(iii) lies in $\cD$ by Proposition~\ref{prop:ot-class}. By Corollary~\ref{cor:ot-limits}, it is enough to know the corresponding statements for $T$. These are proved in \cite[Theorem~\cno{thm:power}, Corollaries~\cno{cor:atoms} and~\cno{cor:generic}]{ClosedOrbits} for (i), \cite[Theorem~\cno{thm:fish}]{ClosedOrbits} for (ii), and \cite[Theorem~\cno{thm:converse}]{ClosedOrbits} for (iii). (Multiplying $\rho$ by a positive constant merely rescales $N$, since the quotients in Corollary~\ref{cor:ot-limits} are dilation-invariant.)
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-atomic}]
+Set $\rho'=\rho/2\in\cD$ and $n=N\int\rho$.
+
+\emph{Upper bound for even $n$.} Take a spinless determinant with density $\rho'_N$ and occupy each of its orbitals with both spin states. The infimum of the resulting energies is $\frac12\cdot2\,\TS(\rho'_N)$.
+
+\emph{Upper bound for odd $n$.} Put $s=\pm\frac1n$. The two densities $(1+s)\rho'_N$ have integer masses $\frac12(n\pm1)$ and sum to $\rho_N$. Choosing one determinant for each spin state gives the energy $\frac12\sum_s\TS((1+s)\rho'_N)$. Writing $N_s=(1+s)N$ and $h_s=N_s^{-1/3}$, a dilation yields $\TS((1+s)\rho'_N)=(1+s)^{2/3}\TS(\rho'_{N_s})$, which by \eqref{eq:ot-both} equals
+\[
+ N(1+s)^{5/3}B(\rho')+N^{1/3}(1+s)\bigl\{\tfrac19P(\rho')+m_{h_s}(\rho')\bigr\}+o(N^{1/3}).
+\]
+When we sum over the two signs, the terms linear in $s$ cancel and the remaining correction to the first term is $O(1/N)$. Because $\frac1{h_s}-\frac1h=O(N^{-2/3})$ and $m_h(\rho')$ is uniformly continuous in $\frac1h$, we have $m_{h_s}(\rho')=m_h(\rho')+o(1)$. Thus we obtain the same upper bound as for even $n$.
+
+\emph{Lower bound.} Averaging any one-body density matrix over spin rotations produces an operator of the form $\tilde\gamma\otimes1$ with $0\le\tilde\gamma\le1$ and $\diag{\tilde\gamma}=\rho'_N$, so the energy is at least $\frac12\cdot2\,T(\rho'_N)$.
+
+Applying \eqref{eq:ot-both} and \eqref{eq:ot-expansion} to $\rho'$ now yields the formula of \cite[Remark~\cno{rem:atomic}]{ClosedOrbits} for mixed states. For the explicit constants, note that $B(\rho')=\frac35(6\pi^2)^{2/3}\int(\rho/2)^{5/3}=\frac3{10}(3\pi^2)^{2/3}\int\rho^{5/3}$ and $\frac19P(\rho')=\frac19\cdot\frac18\int\abs{\nabla\rho}^2/\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ot-uniform}]
+By \eqref{eq:ot-both}, the quotients in Corollary~\ref{cor:ot-limits} are bounded and all their limit points lie in $\bigl[\frac{d^2-3d+1}{3d^2},\,\frac13-\frac2{3d^2}\bigr]$. The right endpoint is strictly less than $\frac13$, and for $d\ge3$ the left endpoint is strictly positive. The claim for $\Tpure$ follows from $T\le\Tpure\le\TS$.
+\end{proof}
+
+\emph{Why $N_0(\rho)$ is needed in Corollary~\ref{cor:ot-uniform}.} For a single particle, $\TS(\rho)=P(\rho)$. Taking $s>\frac d2$ close to $\frac d2$ and setting $\rho=c\,(1+\abs x^2)^{-s}$ with $\int\rho=1$, the normalizing constant $c$ is arbitrarily small, so $B(\rho)\le Ac^{2/d}P(\rho)<\frac23P(\rho)$. It follows that $\TS(\rho)=P(\rho)>B(\rho)+\frac13P(\rho)$.
