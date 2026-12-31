@@ -1,0 +1,100 @@
+\section{Formal verification in Lean~4}\label{app:lean}
+
+Theorem~\ref{thm:main}, all four parts of Corollary~\ref{cor:consequences}, and the mean-energy counterexample in
+Proposition~\ref{prop:mean-energy-counterexample} have been formally verified in Lean~4 \cite{Lean} on top of Mathlib
+\cite{Mathlib}. The formalization is available at
+\url{https://github.com/SequencyLabs/math/tree/main/lean/results}. This appendix summarizes the verified statement
+files, the scope of the machine check, and the mapping from the main steps of this paper to the corresponding Lean
+declarations.
+
+\subsection{Verified statements}
+
+The definitions and target statements are separated from the proofs into standalone specification files:
+\begin{enumerate}[label=(\arabic*)]
+\item \path{Results/Wall/Definitions.lean} defines the molecular class \path{InClass}, the clamped-nuclei Coulomb
+Hamiltonian \path{hamiltonian} (characterizing it uniquely via the underlying $H^1$/$H^2$ operator construction in
+\path{D69N/Statement.lean} and \path{D69N/Spectrum/PaperOperator.lean}), the power-growth spectral band
+\path{lowEnergySpace} and its closure \path{lowBand}, the Slater determinant \path{slater}, the excitation space
+\path{excitedSpace}, the closed span \path{listSpace}, and the main proposition \path{Target} corresponding to
+Theorem~\ref{thm:main}.
+\item \path{Results/Wall/HartreeFock.lean} defines the generalized Hartree--Fock energy \path{hfEnergy}, along with the
+four propositions \path{CorrelationEnergy}, \path{SpanOfDeterminants}, \path{GroundStateOverlap}, and \path{CiFixed}
+corresponding to Corollary~\ref{cor:consequences}(a)--(d).
+\item \path{Results/Wall/Challenge.lean} and \path{Results/Wall/ChallengeConsequences.lean} state the target
+theorems without proofs for independent comparison. The proofs live in \path{Results/Wall/Main.lean},
+\path{Results/Wall/Consequences.lean}, and \path{Results/Wall/Final.lean}.
+\end{enumerate}
+Every verified theorem depends only on the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}) and passes Lean's kernel as well as \texttt{lake comparator --paranoid} against the challenge
+files.
+
+\subsection{Scope of verification}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Fidelity of the formal definitions.} Lean verifies logical derivations from formal definitions, not whether
+those definitions match the intended physical and analytical objects. Auditing the formalization requires reading the
+definition files \path{Results/Wall/Definitions.lean}, \path{Results/Wall/HartreeFock.lean},
+\path{D69N/Statement.lean}, and \path{D69N/Spectrum/PaperOperator.lean}. Basic sanity checks---such as the
+nonemptiness of the class via the unit-spaced neutral hydrogen chain (\path{inClass_chain}), unit normalization of
+orthonormal Slater determinants (\path{norm_slater}), and the equivalence of \eqref{eq:main} with the inner-product
+form (\path{norm_starProjection_comp_le_iff})---are proved in \path{Results/Wall/Statement.lean}.
+\item \emph{Alignment with the prose.} Lean does not check the prose of this paper. The formal proof follows the same
+overall architecture as Sections~\ref{sec:prelim}--\ref{sec:barrier} (using an ultrafilter limit in place of sequential
+subsequence extraction for the contradiction limit). In the event of any discrepancy between a formula in this paper
+and the formal development, the Lean declarations listed below are authoritative.
+\end{enumerate}
+
+\subsection{Proof-to-Lean mapping}
+
+The table below maps the main theorems, propositions, and lemmas of this paper to their verified counterparts in the
+\texttt{Results.Wall.} namespace (omitted from the second column for brevity).
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+In this paper & In Lean (\texttt{Results.Wall.*})\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Definition~\ref{def:class} (molecular class) & \texttt{InClass} (\texttt{Definitions.lean})\\
+Theorem~\ref{thm:main} (exponential barrier) & \texttt{target : Target} (\texttt{Main.lean})\\
+Corollary~\ref{cor:consequences}(a) (Hartree--Fock gap) & \texttt{correlationEnergy} (\texttt{Final.lean}, \texttt{Consequences.lean})\\
+Corollary~\ref{cor:consequences}(b) (exponential span) & \texttt{spanOfDeterminants} (\texttt{Final.lean}, \texttt{Consequences.lean})\\
+Corollary~\ref{cor:consequences}(c) (ground-state overlap) & \texttt{groundStateOverlap} (\texttt{Final.lean}, \texttt{Consequences.lean})\\
+Corollary~\ref{cor:consequences}(d) (configuration interaction) & \texttt{ciFixed} (\texttt{Final.lean}, \texttt{Consequences.lean})\\
+Proposition~\ref{prop:mean-energy-counterexample} (mean-energy failure) & \texttt{Consequences.claim3\_literal\_false} (\texttt{Consequences.lean})\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:prelim} (stability, confinement, and rotations)}}\\*
+Smearing kernel and Newton split & \texttt{exists\_smear}, \texttt{Smear.g\_newton} (\texttt{Smear.lean})\\
+Lemma~\ref{lem:stability} (stability and grid squares) & \texttt{stability} (\texttt{Stability.lean}), \texttt{energy\_upper} (\texttt{UpperEnergy.lean}), \texttt{sum\_same\_le} (\texttt{Counts.lean})\\
+Lemma~\ref{lem:confinement} (confinement near $\Gamma$) & \texttt{near} (\texttt{Near.lean})\\
+Lemma~\ref{lem:many-cells} (cells with two electrons) & \texttt{exists\_cellData} (\texttt{Cells.lean})\\
+Lemma~\ref{lem:rotation} (local rotation bound) & \texttt{two\_sided} (\texttt{TwoSided.lean}), \texttt{two\_kin}, \texttt{two\_pair}, \texttt{two\_charge}\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:filters} (pair filters and minimax reduction)}}\\*
+Definition~\ref{def:filter} and dense test family & \texttt{Test.S}, \texttt{Test.T} (\texttt{Filters.lean}), \texttt{exists\_dense} (\texttt{Dense.lean})\\
+Theorem~\ref{thm:pair} and Corollary~\ref{cor:pair-op} & \texttt{pair\_operator} (\texttt{PairTheorem.lean}), \texttt{minimax} (\texttt{Minimax.lean})\\
+Reduction to almost-ground state and good site & \texttt{extract} (\texttt{Extract.lean}), \texttt{no\_seq} (\texttt{Contradiction.lean})\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:local} (insertion, local bounds, and analytic motions)}}\\*
+Lemma~\ref{lem:insertion} and Corollary~\ref{cor:two-insertion} & \texttt{exists\_hole} (\texttt{Hole.lean}), \texttt{insert\_one}, \texttt{insert\_two} (\texttt{Insertion.lean})\\
+Lemma~\ref{lem:local-bounds} and coercivity of $B(x)$ & \texttt{local\_bounds} (\texttt{LocalBounds.lean}), \texttt{pair\_positive} (\texttt{PairPositive.lean})\\
+Harnack facts \eqref{eq:harnack-poly}--\eqref{eq:harnack-even} & \texttt{harnack\_grad}, \texttt{harnack\_even}, \texttt{harnack\_line} (\texttt{Harnack.lean})\\
+Lemma~\ref{lem:motions} (analytic motions) & \texttt{motions} (\texttt{Motions.lean}), \texttt{holo\_ode} (\texttt{HoloODE.lean}), \texttt{moved\_pot}, \texttt{moved\_kin}\\
+Lemma~\ref{lem:deriv-B} (derivatives of $B(x)$) & \texttt{pair\_dx}, \texttt{pair\_even}, \texttt{pair\_dell} (\texttt{PairDeriv.lean})\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:carleman} (isolated pairs and Carleman estimate)}}\\*
+Lemma~\ref{lem:isolated} (two isolated electrons) & \texttt{exists\_isolated} (\texttt{Isolated.lean})\\
+Lemma~\ref{lem:carleman} (Carleman inequality) & \texttt{carleman} (\texttt{Carleman.lean}), \texttt{weight\_bounds} (\texttt{Weights.lean})\\
+Proposition~\ref{prop:pair-lower} (small-separation lower bound) & \texttt{pair\_lower} (\texttt{PairLower.lean}), \texttt{caccioppoli} (\texttt{Caccioppoli.lean})\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:contradiction} (smoothness and rapid vanishing)}}\\*
+Limiting pair amplitude and no-filter bound & \texttt{make\_pair} (\texttt{MakePair.lean}), \texttt{ultraproduct} (\texttt{UltraProd.lean})\\
+Lemma~\ref{lem:orth-poly} (high-moment decay) & \texttt{slow\_variation} (\texttt{AmpSlow.lean}), \texttt{amp\_cross} (\texttt{AmpCross.lean}), \texttt{amp\_small} (\texttt{AmpSmall.lean})\\
+Lemma~\ref{lem:poly-approx} (polynomial approximation) & \texttt{poly\_approx\_seq} (\texttt{PolyApproxSeq.lean})\\
+Dual test functions and resolvent bounds & \texttt{exists\_dual\_testFns} (\texttt{TestFns.lean}), \texttt{exists\_resolvent} (\texttt{Resolvent.lean})\\
+Lemma~\ref{lem:smooth-step} and iteration & \texttt{smooth\_step} (\texttt{SmoothStep.lean}), \texttt{smooth\_iter} (\texttt{SmoothIter.lean})\\\addlinespace[4pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:barrier} (exponential bounds on both sides)}}\\*
+Lemma~\ref{lem:low-band} (low band has large $M$) & \texttt{low\_band} (\texttt{LowBand.lean})\\
+Lemma~\ref{lem:list-bound} (multi-determinant moment bound) & \texttt{list\_rank} (\texttt{ListRank.lean}), \texttt{list\_bound} (\texttt{ListBound.lean}), \texttt{rank\_minor\_le} (\texttt{TraceRank.lean})\\
+Lemma~\ref{lem:list-average} (averaging non-commuting tests) & \texttt{list\_average} (\texttt{ListAverage.lean})\\
+\end{longtable}
+\endgroup

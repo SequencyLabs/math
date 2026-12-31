@@ -1,0 +1,441 @@
+\section{From spin to space, spectrum, and flux}\label{sec:spin-spectrum}
+
+In this section we reduce Theorem~\ref{thm:main} to a single surface-flux integral of the positive ground state $\phi$
+of a penalized spinless operator $H_1$. Throughout the rest of the paper, $n\in\{2,3\}$ and $C_1,\dots,C_n\in\R^3$
+are fixed nuclei at mutual distance $\abs{C_i-C_j}=a$ for $i\ne j$. We write $H$ for the spinless operator
+\eqref{eq:H-spinless} and $q_H(f):=\ip{f}{Hf}$ for its quadratic form on $H^1(\R^{3n};\C)$. Note that whenever a
+statement involves the symbol $C$ or $c$ as a generic positive constant, those constants may depend on $n$ but never
+on $a$ or $K$ or $\delta$, and the notation $o(1)$ means convergence to $0$ as $a\to\infty$ uniformly in $x$.
+
+\subsection{Reduction from spin sectors to spatial symmetry types}\label{sec:spin}
+
+Recall that the symmetric group $S_n$ acts unitarily on $L^2(\R^{3n};\C)$ by $(P_\pi f)(x):=f(x\circ\pi^{-1})$. We
+define three closed subspaces of $L^2(\R^{3n};\C)$: the trivial (symmetric) subspace
+\[
+ \mathcal{H}_{\mathrm{triv}} := \{f : f(x\circ\pi)=f(x)\text{ for all }\pi\in S_n\},
+\]
+the sign (antisymmetric) subspace
+\[
+ \mathcal{H}_{\mathrm{sgn}} := \{f : f(x\circ\pi)=\sgn(\pi)f(x)\text{ for all }\pi\in S_n\},
+\]
+and, for $n=3$, the standard isotypic subspace
+\[
+ \mathcal{H}_{\mathrm{std}} := \Bigl\{f : \sum_{\pi\in S_3}f(x\circ\pi)=0
+ \text{ and }\sum_{\pi\in S_3}\sgn(\pi)f(x\circ\pi)=0\Bigr\}.
+\]
+Let $\Etriv$ and $\Esgn$ and $\Estd$ denote the infima of the quadratic form $q_H(f)$ over normalized functions
+$f\in H^1(\R^{3n};\C)$ belonging to $\mathcal{H}_{\mathrm{triv}}$ and $\mathcal{H}_{\mathrm{sgn}}$ and
+$\mathcal{H}_{\mathrm{std}}$, respectively.
+
+The next proposition identifies the spin-sector energies in \eqref{eq:spin-energy} with these purely spatial infima.
+
+\begin{proposition}[Spin-to-space reduction]\label{prop:spin-to-space}
+For every $a>0$, the energy splittings in \eqref{eq:J2-def} and \eqref{eq:J3-def} satisfy
+\[
+ J_2(a) = \Esgn - \Etriv \quad (n=2)
+ \qquad\text{and}\qquad
+ J_3(a) = \Esgn - \Estd \quad (n=3).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\Phi(s,x)$ be an antisymmetric $H^1$ wave function. Since $H$ is independent of spin, both the norm squared
+$\norm{\Phi}^2=\sum_s\norm{\Phi(s,\cdot)}^2$ and the quadratic form $\ip{\Phi}{H\Phi}=\sum_s q_H(\Phi(s,\cdot))$
+decompose as sums over the spin components $\Phi(s,\cdot)$. By Dirac's identity \eqref{eq:spin-sq}, the operator
+$S^2$ acts on spin variables as $\frac{n(4-n)}{4}+\sum_{1\le j<k\le n}P_{jk}$.
+
+For $n=2$, the condition $S^2\Phi=S(S+1)\Phi$ becomes $P_{12}\Phi=-\Phi$ when $S=0$ and $P_{12}\Phi=+\Phi$ when
+$S=1$. Combining this with the antisymmetry $\Phi(s\circ\tau_{12},x\circ\tau_{12})=-\Phi(s,x)$ shows that every
+component $\Phi(s,\cdot)$ is symmetric in $x$ for $S=0$ and antisymmetric in $x$ for $S=1$. Hence
+$E(0,2;C^{(2)})\ge\Etriv$ and $E(1,2;C^{(2)})\ge\Esgn$. Conversely, given a normalized $f\in\mathcal{H}_{\mathrm{triv}}$
+we set $\Phi((0,1),x)=\frac{1}{\sqrt{2}}f(x)$ along with $\Phi((1,0),x)=-\frac{1}{\sqrt{2}}f(x)$ and
+$\Phi((0,0),x)=\Phi((1,1),x)=0$ to obtain a normalized singlet of energy $q_H(f)$; given a normalized $f\in\mathcal{H}_{\mathrm{sgn}}$
+we set $\Phi((0,0),x)=f(x)$ and all other components to $0$ to obtain a normalized triplet of energy $q_H(f)$.
+
+For $n=3$ and $S=3/2$, the condition $S^2\Phi=\frac{15}{4}\Phi$ says that $\sum_{j<k}P_{jk}\Phi=3\Phi$. Because each
+$P_{jk}$ is a unitary involution of norm $1$, equality holds if and only if $P_{jk}\Phi=\Phi$ for all pairs $j<k$.
+By antisymmetry, every component $\Phi(s,\cdot)$ lies in $\mathcal{H}_{\mathrm{sgn}}$, giving
+$E(3/2,3;C^{(3)})\ge\Esgn$. Conversely, taking a normalized $f\in\mathcal{H}_{\mathrm{sgn}}$ with all three spins
+equal to $0$ yields a normalized quartet of energy $q_H(f)$.
+
+For $n=3$ and $S=1/2$, the condition $S^2\Phi=\frac{3}{4}\Phi$ reduces to $\sum_{j<k}P_{jk}\Phi=0$. Let
+$\mathrm{Sym}:=\sum_{\pi\in S_3}\pi$ denote the symmetrizer on the spin variables. Since
+$\mathrm{Sym}\circ\sum_{j<k}P_{jk}=3\,\mathrm{Sym}$, it follows that $\sum_{\pi\in S_3}\Phi(s\circ\pi,x)=0$. Using
+antisymmetry \eqref{eq:pauli}, this reads $\sum_{\pi\in S_3}\sgn(\pi)\Phi(s,x\circ\pi)=0$, so the spatial sign
+projection of every component vanishes. At the same time, for any $s\in\{0,1\}^3$, at least two spin entries coincide,
+say $s_j=s_k$ with $j\ne k$; then $\Phi(s,x\circ\tau_{jk})=-\Phi(s,x)$, so the spatial symmetric projection
+$\sum_{\pi\in S_3}\Phi(s,x\circ\pi)$ vanishes as well. Hence every component lies in $\mathcal{H}_{\mathrm{std}}$,
+proving $E(1/2,3;C^{(3)})\ge\Estd$.
+
+For the reverse inequality, let $f\in H^1(\R^9;\C)\cap\mathcal{H}_{\mathrm{std}}$ be normalized. Decompose
+$f=f_++f_-$ with $f_\pm:=\frac{1}{2}(f\pm f\circ\tau_{12})$, both of which remain in $\mathcal{H}_{\mathrm{std}}$
+and satisfy $\ip{f_+}{f_-}=0$ and $q_H(f)=q_H(f_+)+q_H(f_-)$ (because $H$ commutes with $P_{\tau_{12}}$). Thus
+at least one of $f_+$ and $f_-$ is nonzero and has Rayleigh quotient at most $q_H(f)$. Assume first that
+$f_+\ne 0$, and normalize $f_2:=f_+/\norm{f_+}_{L^2}$; then $P_{\tau_{12}}f_2=f_2$ and $q_H(f_2)\le q_H(f)$. Set
+$f_1:=-\frac{1}{\sqrt{3}}(P_{\tau_{13}}-P_{\tau_{23}})f_2$. Because $f_2\in\mathcal{H}_{\mathrm{std}}$, the sum
+$P_{\tau_{12}}+P_{\tau_{13}}+P_{\tau_{23}}$ annihilates $f_2$, so $(P_{\tau_{13}}+P_{\tau_{23}})f_2=-f_2$.
+Squaring yields $(P_{\tau_{13}}P_{\tau_{23}}+P_{\tau_{23}}P_{\tau_{13}})f_2=-f_2$, and hence
+\[
+ \norm{f_1}_{L^2}^2 = \frac{1}{3}\ip{f_2}{(2 - P_{\tau_{13}}P_{\tau_{23}} - P_{\tau_{23}}P_{\tau_{13}})f_2}
+ = \norm{f_2}_{L^2}^2 = 1.
+\]
+The same identities show that $P_{\tau_{12}}f_1=-f_1$ with $\ip{f_1}{f_2}=0$ and $q_H(f_1)=q_H(f_2)$, as well as
+$P_{\tau_{13}}f_1=\frac{1}{2}f_1-\frac{\sqrt{3}}{2}f_2$ and
+$P_{\tau_{13}}f_2=-\frac{\sqrt{3}}{2}f_1-\frac{1}{2}f_2$. On the three spin strings $s_2=(1,0,0)$ and $s_1=(0,1,0)$
+and $s_0=(0,0,1)$, define the orthonormal spin functions $e_1$ and $e_2$ by
+$(e_1(s_2),e_1(s_1),e_1(s_0))=2^{-1/2}(1,-1,0)$ and $(e_2(s_2),e_2(s_1),e_2(s_0))=6^{-1/2}(1,1,-2)$, extended by $0$
+to all other spin strings. One checks directly that $(e_1,e_2)$ transforms under $P_{12}$ and $P_{13}$ by the exact
+same $2\times2$ orthogonal matrices (of determinant $-1$) as $(f_1,f_2)$ under $P_{\tau_{12}}$ and $P_{\tau_{13}}$,
+and that $(P_{12}+P_{13}+P_{23})e_m=0$ for $m=1,2$. Setting
+\[
+ \Phi(s,x) := \frac{1}{\sqrt{2}}\bigl(e_1(s)f_2(x) - e_2(s)f_1(x)\bigr),
+\]
+gives a normalized $H^1$ wave function satisfying $S^2\Phi=\frac{3}{4}\Phi$ together with $P_{\tau_{12}}\Phi=-\Phi$ and
+$P_{\tau_{13}}\Phi=-\Phi$ (since both matrices have determinant $-1$, and $\tau_{12}$ and $\tau_{13}$ generate
+$S_3$), and $\ip{\Phi}{H\Phi}=\frac{1}{2}(q_H(f_2)+q_H(f_1))=q_H(f_2)\le q_H(f)$. If instead $f_-\ne0$ is chosen, set
+$f_1:=f_-/\norm{f_-}_{L^2}$ and $f_2:=\frac{1}{\sqrt{3}}(P_{\tau_{13}}-P_{\tau_{23}})f_1$ and apply the same
+construction. Taking the infimum over normalized $f\in\mathcal{H}_{\mathrm{std}}$ yields
+$E(1/2,3;C^{(3)})\le\Estd$.
+\end{proof}
+
+\subsection{The penalized operator, ground state, and comparison principle}\label{sec:spectral}
+
+To isolate a single well in configuration space, we define for each permutation $q\in S_n$ the pocket
+\[
+ N_q := \bigl\{x\in\R^{3n} : \abs{x_i-C_{q(i)}} < a/8 \text{ for all } i=1,\dots,n\bigr\}.
+\]
+Because the nuclei have mutual distance $a$, the pockets $N_q$ are pairwise disjoint. We introduce the penalized
+operator and its quadratic form
+\begin{equation}\label{eq:H1-def}
+ H_1 := H + \frac{1}{4}\one{\bigcup_{q\ne 1}N_q},
+ \qquad
+ q_1(f) := q_H(f) + \frac{1}{4}\int_{\bigcup_{q\ne 1}N_q}\abs{f(x)}^2\dd x,
+\end{equation}
+and set $E:=\inf\{q_1(f):f\in H^1(\R^{3n};\C),\,\norm{f}_{L^2}=1\}$ and $\delta:=E+n/2$. We also define the small
+core region around the identity configuration by
+\[
+ \Ks := \bigl\{x\in\R^{3n} : r_i \le 2\Rs \text{ for all } i=1,\dots,n\bigr\},
+ \qquad \Rs := \frac{1}{60}\log a.
+\]
+
+The first lemma establishes the energy scale $\delta=O(a^{-4/3})$ and a uniform spectral gap above $E$ orthogonal to
+$U$ (for $H_1$) or orthogonal to the orbit $\{P_qU\}_{q\in S_n}$ (for $H$).
+
+\begin{lemma}[Localization and spectral gap]\label{lem:gap}
+There exists a constant $C>0$ (depending only on $n$) such that $\abs{\delta}\le C a^{-4/3}$ for all sufficiently large
+$a$. In addition, for a fixed gap $g>0$ (for instance $g=1/8$), all sufficiently large $a$, and every
+$f\in H^1(\R^{3n};\C)$,
+\begin{equation}\label{eq:gap-H1}
+ q_1(f) \ge (E+g)\norm{f}_{L^2}^2 - C\abs{\ip{U}{f}}^2 - o(1)\norm{f}_{L^2}^2,
+\end{equation}
+and for the unpenalized form,
+\begin{equation}\label{eq:gap-H}
+ q_H(f) \ge (E+g)\norm{f}_{L^2}^2 - C\sum_{q\in S_n}\abs{\ip{P_qU}{f}}^2 - o(1)\norm{f}_{L^2}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+To obtain the upper bound $E\le -n/2+C a^{-4/3}$, choose a smooth radial cutoff $\chi_L(y)$ supported in
+$\{\abs{y}\le 2L\}$ with $\chi_L=1$ on $\{\abs{y}\le L\}$ and $\abs{\nabla\chi_L}\le C/L$, where $L:=a^{2/3}$, and
+take the normalized trial function proportional to $\prod_{i=1}^n \chi_L(y_i)u(y_i)$. Its support lies inside $N_1$
+(so the penalty vanishes), the localization kinetic cost is $O(L^{-2})=O(a^{-4/3})$, and the cross-nucleus and
+electron--electron Coulomb interactions form a sum over pairs of neutral-atom dipole differences of size
+$O(L^2/a^3)=O(a^{-5/3})$.
+
+For the lower bound, apply an IMS localization to each electron using a smooth quadratic partition of unity
+$\{\eta_0,\eta_1,\dots,\eta_n\}$ satisfying $\sum_{j=0}^n\eta_j^2=1$, where $\eta_j$ ($j\ge1$) is supported in the
+ball of radius $2L$ about $C_j$ and equals $1$ on the ball of radius $L$, while $\eta_0$ is supported in the exterior
+of all balls of radius $L$, with $\sum_j\abs{\nabla\eta_j}^2\le C L^{-2}$. Expanding
+$q_1(f)=\sum_\sigma q_1(\eta_\sigma f)-\sum_\sigma\int\abs{\nabla\eta_\sigma}^2\abs{f}^2$ incurs a localization cost
+of at most $C L^{-2}=C a^{-4/3}$.
+
+On a branch $\sigma=(\sigma_1,\dots,\sigma_n)\in\{0,1,\dots,n\}^n$, let $k_j:=\#\{i:\sigma_i=j\}$ be the number of
+electrons assigned to nucleus $C_j$ ($j\ge1$), and let $k_0$ be the number of exterior electrons. Ignoring the
+positive repulsion between electrons in different balls and bounding cross-attractions by $-C/a$ (and exterior
+attractions by $-C/L=-C a^{-2/3}$), the energy of branch $\sigma$ is bounded below by
+$\sum_{j=1}^n e(k_j)-C a^{-2/3}$, where $e(k)$ is the ground-state energy of $k$ spinless electrons in the field of
+a single proton. We claim that $e(0)=0$ and $e(1)=-1/2$ and $e(k)\ge -k/3$ for all $k\ge2$. For a pair of
+electrons around one proton with hydrogen Hamiltonians $h_1$ and $h_2$, let $P:=\ket{u\otimes u}\bra{u\otimes u}$.
+By the hydrogen spectral gap ($-1/2$ is a simple eigenvalue and the next level is $-1/8$), we have
+$h_1+h_2 \ge -P - \frac{5}{8}(1-P)$ on $L^2(\R^6)$. Meanwhile, for any $\psi\in L^2(\R^6)$, the Cauchy--Schwarz
+inequality yields
+\[
+ \abs{\ip{u\otimes u}{\psi}}^2
+ = \abs{\ip{r_{12}^{1/2}(u\otimes u)}{r_{12}^{-1/2}\psi}}^2
+ \le \ip{u\otimes u}{r_{12}(u\otimes u)}\,\ip{\psi}{r_{12}^{-1}\psi}.
+\]
+Evaluating the elementary integral $\ip{u\otimes u}{r_{12}(u\otimes u)}=35/16<3$, we obtain
+$r_{12}^{-1}\ge \frac{1}{3}P$ in the quadratic-form sense. Therefore
+\[
+ h_1+h_2+r_{12}^{-1} \ge -\frac{2}{3}P - \frac{5}{8}(1-P) \ge -\frac{2}{3}.
+\]
+For $k\ge2$ electrons, writing the $k$-electron atomic Hamiltonian as $(k-1)^{-1}$ times the sum of the
+$\binom{k}{2}$ pair Hamiltonians yields $e(k)\ge (k-1)^{-1}\binom{k}{2}(-2/3)=-k/3$.
+
+Notice that if $\sigma$ is not a bijection from $\{1,\dots,n\}$ to $\{1,\dots,n\}$, then either $k_0\ge1$ (losing at
+least $1/2$ from the missing hydrogen atom) or some $k_j\ge2$ (losing at least $k_j(1/2-1/3)\ge 1/3$). In either
+case, the branch energy is at least $-n/2+1/3-o(1)$. If $\sigma$ is a bijection $q\in S_n$, then the cross
+potentials cancel up to $O(L^2/a^3)=O(a^{-5/3})$. For $H_1$ and $q\ne 1$, the penalty adds $+1/4$ on the support of
+$\eta_q$ (since $2L<a/8$ for large $a$). For the identity branch $q=1$ (and similarly each bijection $q$ for $H$),
+the hydrogen gap $3/8$ gives $\sum_{i=1}^n h_i \ge -n/2 + \frac{3}{8}(1-\ket{U}\bra{U})$ on $L^2(\R^{3n})$. Summing
+over all branches yields $\delta\ge -C a^{-4/3}$ as well as \eqref{eq:gap-H1} and \eqref{eq:gap-H} (for any fixed
+$g\in(0,1/4)$).
+\end{proof}
+
+We now deduce the existence and $L^2$ proximity of the positive ground state $\phi$ of $H_1$, together with the
+coercivity outside $\Ks$ and the weak comparison principle that underpins our entire proof.
+
+\begin{lemma}[Ground state of $H_1$]\label{lem:ground}
+For all sufficiently large $a$, the infimum $E$ of $q_1$ is attained by a unique (up to sign) normalized function
+$\phi\in H^1(\R^{3n};\R)$ satisfying $\phi\ge0$ everywhere, $\norm{\phi-U}_{L^2}\le C a^{-2/3}$, and $(H_1-E)\phi=0$
+weakly.
+\end{lemma}
+
+\begin{proof}
+Let $(f_k)$ be a minimizing sequence for $q_1$ with $\norm{f_k}_{L^2}=1$ and $\ip{U}{f_k}\ge0$. Applying the
+parallelogram identity to $q_1$ gives
+\[
+ q_1(f_k-f_m) - E\norm{f_k-f_m}_{L^2}^2 = 2\bigl(q_1(f_k)-E\bigr) + 2\bigl(q_1(f_m)-E\bigr)
+ - \bigl(q_1(f_k+f_m)-E\norm{f_k+f_m}_{L^2}^2\bigr) \to 0,
+\]
+as $k,m\to\infty$. Notice also that the normalized cutoff state $\tilde U$ from Lemma~\ref{lem:gap} satisfies
+$q_1(\tilde U)-E\le C a^{-4/3}$ and $\norm{\tilde U-U}_{L^2}\le C\ee^{-L/2}$. Passing to a subsequence along which
+the bounded nonnegative sequence $\ip{U}{f_k}$ converges, we have $\ip{U}{f_k-f_m}\to0$. Substituting $f_k-f_m$ into
+\eqref{eq:gap-H1} then shows that $\norm{f_k-f_m}_{L^2}\to0$ for large $a$ (since $g-o(1)>0$), and hence
+$q_1(f_k-f_m)\to0$. Thus $(f_k)$ is Cauchy in $H^1(\R^{3n};\C)$ and converges to a normalized minimizer
+$\phi\in H^1(\R^{3n};\C)$ satisfying $(H_1-E)\phi=0$ weakly. Since $q_1(\abs{\phi})\le q_1(\phi)=E$ and
+$\norm{\abs{\phi}}_{L^2}=1$, we may replace $\phi$ by $\abs{\phi}\ge0$. Uniqueness up to sign follows because any
+two linearly independent minimizers would admit a nonzero linear combination orthogonal to $U$, violating
+\eqref{eq:gap-H1} for large $a$. Finally, applying \eqref{eq:gap-H1} to $\tilde U-\ip{\phi}{\tilde U}\phi$ and using
+$q_1(\tilde U)-E\le C a^{-4/3}$ gives $\norm{\phi-\tilde U}_{L^2}\le C a^{-2/3}$, and hence
+$\norm{\phi-U}_{L^2}\le C a^{-2/3}$.
+\end{proof}
+
+\begin{lemma}[Form positivity outside $\Ks$]\label{lem:positivity}
+For $g=1/8$ and all sufficiently large $a$, every $f\in H^1(\R^{3n};\C)$ vanishing almost everywhere on $\Ks$
+satisfies
+\begin{equation}\label{eq:pos-outside}
+ q_1(f) \ge \Bigl(E+\frac{g}{2}\Bigr)\norm{f}_{L^2}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $f=0$ almost everywhere on $\Ks$, the Cauchy--Schwarz inequality gives
+\[
+ \abs{\ip{U}{f}}^2 \le \norm{f}_{L^2}^2\int_{\R^{3n}\setminus\Ks} U(x)^2\dd x
+ \le n\norm{f}_{L^2}^2\int_{\abs{y}>2\Rs}u(y)^2\dd y
+ \le C\Rs^2\ee^{-4\Rs}\norm{f}_{L^2}^2.
+\]
+Because $\Rs=\frac{1}{60}\log a$, the coefficient $C\Rs^2\ee^{-4\Rs}=C(\log a)^2 a^{-1/15}$ tends to $0$ as
+$a\to\infty$. Substituting this estimate into \eqref{eq:gap-H1} yields \eqref{eq:pos-outside}.
+\end{proof}
+
+We say that a real function $S\in H^1(\R^{3n})$ satisfies $(H_1-E)S\ge0$ \emph{weakly outside $\Ks$} if
+\[
+ \frac{1}{2}\int_{\R^{3n}}\nabla S\cdot\nabla w\dd x + \int_{\R^{3n}}(V_1-E)Sw\dd x \ge 0,
+\]
+for every nonnegative $w\in H^1(\R^{3n})$ vanishing almost everywhere on $\Ks$, where $V_1$ denotes the potential of
+$H_1$. The reverse inequality defines $(H_1-E)Z\le0$ weakly outside $\Ks$.
+
+\begin{lemma}[Weak comparison principle]\label{lem:comparison}
+Let $a$ be sufficiently large that Lemma~\ref{lem:positivity} holds.
+\begin{enumerate}[label=(\alph*)]
+\item If $S\in H^1(\R^{3n})$ is nonnegative, satisfies $(H_1-E)S\ge0$ weakly outside $\Ks$, and satisfies $\phi\le S$
+almost everywhere on $\Ks$, then $\phi\le S$ almost everywhere on $\R^{3n}$.
+\item If $Z\in H^1(\R^{3n})$ is nonnegative, satisfies $(H_1-E)Z\le0$ weakly outside $\Ks$, and satisfies $Z\le\phi$
+almost everywhere on $\Ks$, then $Z\le\phi$ almost everywhere on $\R^{3n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part (a), set $w:=(\phi-S)_+\in H^1(\R^{3n})$. Then $w\ge0$ and $w=0$ almost everywhere on $\Ks$. Testing the
+weak equation $(H_1-E)\phi=0$ and the weak inequality $(H_1-E)S\ge0$ with $w$ and subtracting yields
+\[
+ q_1(w) - E\norm{w}_{L^2}^2
+ = \frac{1}{2}\int_{\R^{3n}}\nabla(\phi-S)\cdot\nabla w\dd x + \int_{\R^{3n}}(V_1-E)(\phi-S)w\dd x \le 0,
+\]
+since $\nabla w=\one{\phi>S}\nabla(\phi-S)$ almost everywhere. By Lemma~\ref{lem:positivity}, $\norm{w}_{L^2}=0$, so
+$\phi\le S$ almost everywhere. Part (b) follows identically by testing with $w:=(Z-\phi)_+$.
+\end{proof}
+
+To verify the boundary comparison $\phi\le S$ and $Z\le\phi$ on $\Ks$, we need a pointwise supremum bound valid
+across the Coulomb singularities.
+
+\begin{lemma}[Local supremum bound with Coulomb poles]\label{lem:supbound}
+Let $D\ge1$ with $K_0\ge0$ and $b_1,\dots,b_m\ge0$. There exists a constant $C>0$ (depending only on $D$ and $K_0$ and
+$b_1,\dots,b_m$) such that whenever a real function $w\in H^1(\R^D)$ satisfies $-\frac{1}{2}\Delta w + Vw = f$ weakly
+in the unit ball $B(x,1)\subset\R^D$, with $f\in L^\infty(B(x,1))$ and
+\[
+ \abs{V(z)} \le K_0 + \sum_{\ell=1}^m \frac{b_\ell}{\abs{\zeta_\ell(z)}},
+\]
+where each $\zeta_\ell:\R^D\to\R^3$ is a coordinate difference $z_i-C_j$ or $z_i-z_j$ ($i\ne j$), then at every
+Lebesgue point $x$ of $w^2$ (hence almost everywhere),
+\[
+ w(x)^2 \le C\Bigl(\int_{B(x,1)}w(z)^2\dd z + \norm{f}_{L^\infty(B(x,1))}^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $x\in\R^D$ and write $\rho:=\abs{z-x}$. For $r\in(0,1]$, define the smooth compactly supported weight
+$\beta_r(z):=(r^2-\rho^2)_+^4$ and the averaged quantity
+\[
+ A(r) := r^{-(D+6)}\int_{B(x,r)} w(z)^2(r^2-\rho^2)^3\dd z.
+\]
+Direct differentiation on $B(x,r)$ shows that
+\[
+ \Delta\beta_r(z) = 8\bigl[6r^2(r^2-\rho^2)^2 - (D+6)(r^2-\rho^2)^3\bigr],
+\]
+and therefore $A'(r)=\frac{1}{8}r^{-(D+7)}\int_{B(x,r)} w^2\Delta\beta_r\dd z$ (note that the boundary terms vanish
+because $\beta_r$ and its first three radial derivatives vanish at $\rho=r$). On the other hand, testing the weak
+equation $-\frac{1}{2}\Delta w+Vw=f$ against the nonnegative function $\beta_r w\in H^1_0(B(x,1))$ and integrating by
+parts in $\nabla w\cdot\nabla(\beta_r w)=\beta_r\abs{\nabla w}^2+\frac{1}{2}\nabla\beta_r\cdot\nabla(w^2)$ yields
+\begin{equation}\label{eq:sup-ibp}
+ \int w^2\Delta\beta_r\dd z
+ = 2\int\beta_r\abs{\nabla w}^2\dd z + 4\int V\beta_r w^2\dd z - 4\int f\beta_r w\dd z.
+\end{equation}
+For each Coulomb pole $\zeta_\ell\in\R^3$, observe that $\divg(\zeta_\ell/\abs{\zeta_\ell})=2/\abs{\zeta_\ell}$ in
+$\R^3$ (up to a scale factor $\sqrt{2}$ for relative coordinates $z_i-z_j$, where $\abs{\nabla_z\zeta_\ell}=\sqrt{2}$).
+Integrating by parts and using $\abs{\nabla_z\abs{\zeta_\ell}}\le\sqrt{2}$ gives
+\[
+ \int\frac{\beta_r w^2}{\abs{\zeta_\ell}}\dd z
+ \le C\int\abs{\nabla\beta_r}w^2\dd z + C\int\beta_r\abs{w}\abs{\nabla w}\dd z.
+\]
+By Young's inequality, the term $C b_\ell\int\beta_r\abs{w}\abs{\nabla w}\dd z$ is absorbed into the good kinetic
+term $2\int\beta_r\abs{\nabla w}^2\dd z$ at the cost of $C'\int\beta_r w^2\dd z$. Similarly,
+$4\abs{\int f\beta_r w\dd z}\le 2\int\beta_r w^2\dd z + 2\int\beta_r f^2\dd z$. Substituting these bounds into
+\eqref{eq:sup-ibp} yields
+\[
+ \int w^2\Delta\beta_r\dd z \ge -C\int(\abs{\nabla\beta_r}+\beta_r)w^2\dd z - 2\int\beta_r f^2\dd z.
+\]
+Since $\beta_r\le r^2(r^2-\rho^2)_+^3$ and $\abs{\nabla\beta_r}=8\rho(r^2-\rho^2)_+^3\le 8r(r^2-\rho^2)_+^3$, and
+$\int_{B(x,r)}\beta_r\dd z\le C r^{D+8}$, we obtain the differential inequality
+\[
+ A'(r) \ge -C A(r) - C\norm{f}_{L^\infty(B(x,1))}^2,
+\]
+for all $r\in(0,1]$ (in fact, multiplying by $\ee^{Cr}$ and integrating from $r$ to $1$ gives
+$A(r)\le \ee^{C(1-r)}A(1)+C'\norm{f}_{L^\infty(B(x,1))}^2$). Letting $r\to 0^+$ at any Lebesgue point $x$ of $w^2$
+yields $A(0^+)=c_D w(x)^2$ with $c_D=\int_{B(0,1)}(1-\abs{u}^2)^3\dd u>0$, completing the proof.
+\end{proof}
+
+\begin{corollary}[Pointwise bounds on $\phi$ near $\Ks$]\label{cor:phi-Ks}
+For all sufficiently large $a$, we have $\phi(x)\le C$ almost everywhere on $\R^{3n}$, and
+\begin{equation}\label{eq:phi-on-Ks}
+ \Bigabs{\frac{\phi(x)}{U(x)} - 1} \le a^{-1/2}
+ \qquad\text{for almost every }x\in\Ks.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $(H_1-E)\phi=0$ and $\norm{\phi}_{L^2}=1$, Lemma~\ref{lem:supbound} with $f=0$ gives $\phi\le C$ almost
+everywhere on $\R^{3n}$. For \eqref{eq:phi-on-Ks}, set $w:=\phi-U$. On $\Ks$ plus a unit neighborhood, all
+cross-nucleus distances exceed $a/2$ and all electron--electron distances exceed $a/2$, so the penalty vanishes and
+the residual potential $W:=\frac{n(n-1)}{2a}-\sum_{i\ne j}R_{ij}^{-1}+\sum_{i<j}\abs{x_i-x_j}^{-1}$ satisfies
+$\abs{W}\le C(\log a)^2/a^3$ (it is a sum of double differences of $\abs{\cdot}^{-1}$). Because
+$(-\frac{1}{2}\Delta-\sum_i r_i^{-1}+\frac{n}{2})U=0$, we have $(H-E)w=-(W-\delta)U$ weakly on that neighborhood.
+Since $\norm{w}_{L^2}\le C a^{-2/3}$ (Lemma~\ref{lem:ground}) and $\abs{W-\delta}\le C a^{-4/3}$ (Lemma~\ref{lem:gap}),
+Lemma~\ref{lem:supbound} gives $\abs{w(x)}\le C a^{-2/3}$ almost everywhere on $\Ks$. On the other hand, on $\Ks$ we
+have $U(x)\ge \pi^{-n/2}\ee^{-2n\Rs}=\pi^{-n/2}a^{-n/30}\ge c a^{-1/10}$ since $n\le3$. Because $2/3-1/10>1/2$, we
+obtain $\abs{w/U}\le C a^{-17/30}\le a^{-1/2}$ for all sufficiently large $a$.
+\end{proof}
+
+\subsection{The low-energy cluster and the exact flux identity}\label{sec:cluster-flux}
+
+For each permutation $q\in S_n$ with $q\ne 1$, set $\phi_q:=P_q\phi$, and define the exchange integral
+\begin{equation}\label{eq:tq-def}
+ t_q := \frac{1}{4}\int_{N_1}\phi(x)\phi_q(x)\dd x.
+\end{equation}
+In Section~\ref{sec:comparison}, we will prove the crude global upper bound
+\begin{equation}\label{eq:crude-C}
+ \phi(x) \le a^C\prod_{i=1}^n \ee^{-r_i}\Bigl(1+\frac{r_i}{a}\Bigr)^C \ee^{C r_i/a}
+ \qquad\text{on }\R^{3n},
+\end{equation}
+whose proof uses only Sections~\ref{sec:spin-spectrum}, \ref{sec:one-var}, and \ref{sec:channels} (so there is no
+circularity). In particular, $\phi\le a^C U$ wherever all $r_i\le 4a$. Using \eqref{eq:crude-C}, the next lemma
+reduces both $J_2$ and $J_3$ to $\tex$.
+
+\begin{lemma}[Low-energy cluster reduction]\label{lem:cluster}
+Assume \eqref{eq:crude-C}. Then, as $a\to\infty$,
+\[
+ \Esgn - \Etriv = 2\tex + O(\ee^{-5a/2}) \quad (n=2),
+ \qquad
+ \Esgn - \Estd = 3\tex + O(\ee^{-5a/2}) \quad (n=3).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\phi_q=P_q\phi$ satisfies $(H-E)\phi_q=-\frac{1}{4}\sum_{p\ne q}\one{N_p}\phi_q$, and on each pocket $N_p$
+with $p\ne q$ at least two electrons lie at distance at least $7a/8$ from the nuclei assigned to them by $q$, the
+bound \eqref{eq:crude-C} implies that $\norm{(H-E)\phi_q}_{L^2}\le a^C\ee^{-7a/4}$ for large $a$. Similarly, for any
+$q\ne 1$, at least two electrons are moved by $q$, and for each moved electron we have
+$r_i+\abs{x_i-C_{q(i)}}\ge a$ by the triangle inequality; hence $\ip{\phi}{\phi_q}\le a^C\ee^{-2a}$ and, more
+generally, $\ip{\phi_{q'}}{\phi_q}\le a^C\ee^{-2a}$ for all $q'\ne q$. For any $q$ that is a $3$-cycle (when $n=3$),
+all three electrons are moved, so $t_q\le a^C\ee^{-3a}$.
+
+Now consider the matrix entries $M(q',q):=\ip{\phi_{q'}}{(H-E)\phi_q}=-\frac{1}{4}\sum_{p\ne q}\int_{N_p}\phi_q\phi_{q'}$.
+For $q'\ne q$, the term $p=q'$ equals $-t_{(q')^{-1}q}$ (after relabeling by $P_{(q')^{-1}}$). Every other term
+($p\ne q$ and $p\ne q'$), as well as every diagonal entry $q'=q$, integrates over a pocket where at least two pairs
+of assignments disagree, giving at most $a^C\ee^{-7a/2}$.
+
+Fix one of the symmetry types $\tau\in\{\mathrm{triv},\mathrm{sgn}\}$ (or $\mathrm{std}$ for $n=3$), and let $F$ be
+the intersection of $\operatorname{span}\{\phi_q:q\in S_n\}$ with the $\tau$-isotypic subspace. Let $\lambda$ be the
+smallest eigenvalue of the quadratic form of $H-E$ on $F$ (with respect to the $L^2$ inner product), and let
+$\eta:=a^C\ee^{-7a/4}$ bound $\norm{(H-E)v}_{L^2}$ for unit vectors $v\in F$. Writing any $\tau$-symmetric unit
+vector $f\in H^1$ as $f=v+w$ with $v\in F$ and $w\perp F$, notice that $w$ is orthogonal to all $\phi_q$ (since the
+$\tau$-projection preserves $\operatorname{span}\{\phi_q\}$). Because $\norm{\phi_q-P_qU}_{L^2}\le C a^{-2/3}$, the
+unpenalized gap \eqref{eq:gap-H} implies $q_H(w)\ge (E+g/2)\norm{w}_{L^2}^2$. For $\abs{\lambda}\le g/8$, we obtain
+\[
+ \ip{f}{(H-E-\lambda)f}
+ \ge 2\re\ip{(H-E)v}{w} + \frac{g}{4}\norm{w}_{L^2}^2
+ \ge -\frac{4}{g}\eta^2\norm{v}_{L^2}^2
+ = O(a^C\ee^{-7a/2}).
+\]
+The upper bound on the sector energy follows directly by testing with a unit eigenvector of $H-E$ in $F$.
+
+Thus the lowest energy in sector $\tau$ is $E+\lambda+O(a^C\ee^{-7a/2})$. Since the Gram matrix of $\{\phi_q\}$ is
+$I+O(a^C\ee^{-2a})$, the eigenvalue $\lambda$ agrees, up to $O(a^C(\ee^{-7a/2}+\ee^{-3a}+\ee^{-4a}))$, with the
+smallest eigenvalue on the $\tau$-isotypic subspace of the operator $-\sum_{\sigma\text{ transp.}}t_\sigma P_\sigma$
+(where we used that the three transpositions share the same value $\tex$ by the symmetry of the equilateral triangle).
+For $n=2$, the operator $-\tex P_{(12)}$ has eigenvalue $-\tex$ on $\mathrm{triv}$ and $+\tex$ on $\mathrm{sgn}$.
+For $n=3$, the central element $T:=P_{(12)}+P_{(13)}+P_{(23)}$ acts as $+3$ on $\mathrm{triv}$ and $-3$ on
+$\mathrm{sgn}$ and $0$ on $\mathrm{std}$ (since $T$ is a scalar on the irreducible standard representation and its
+trace over the regular representation is $0$, while $\dim\mathrm{triv}=\dim\mathrm{sgn}=1$ and $3+(-3)=0$). Subtracting the eigenvalues
+gives $\Esgn-\Etriv=2\tex+O(\ee^{-5a/2})$ for $n=2$ and $\Esgn-\Estd=3\tex+O(\ee^{-5a/2})$ for $n=3$.
+\end{proof}
+
+Finally, we rewrite $\tex$ as an exact flux integral across a thin slab separating the two pockets $N_1$ and
+$N_{(12)}$.
+
+\begin{lemma}[Exact flux identity]\label{lem:flux}
+Let $a>8$, let $q:=(12)$ be the transposition exchanging electrons $1$ and $2$, let $e:=(C_2-C_1)/a$, and set
+\[
+ s(x) := (x_2-x_1)\cdot e, \qquad D := e\cdot(\nabla_2-\nabla_1).
+\]
+Let $\zeta\in C^\infty(\R)$ satisfy $\zeta(s)=0$ for $s\le -1$ and $\zeta(s)=1$ for $s\ge 1$. Then
+\begin{equation}\label{eq:flux-id}
+ \tex = \int_{\R^{3n}}\bigl(\zeta''(s)\phi + \zeta'(s)D\phi\bigr)\phi_q\dd x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Observe that $\zeta(s)\phi\in H^1(\R^{3n})$ and $\zeta(s)\phi_q\in H^1(\R^{3n})$. Testing the weak equation
+$(H-E)\phi_q=-\frac{1}{4}\sum_{p\ne q}\one{N_p}\phi_q$ against $\zeta\phi$ and the weak equation
+$(H-E)\phi=-\frac{1}{4}\sum_{p\ne 1}\one{N_p}\phi$ against $\zeta\phi_q$, and subtracting the second from the first,
+gives
+\[
+ \ip{\zeta\phi}{(H-E)\phi_q} - \ip{(H-E)\phi}{\zeta\phi_q}
+ = -\frac{1}{4}\sum_{p\ne q}\int_{N_p}\zeta\phi\phi_q\dd x
+   +\frac{1}{4}\sum_{p\ne 1}\int_{N_p}\zeta\phi\phi_q\dd x.
+\]
+All terms with $p\notin\{1,q\}$ cancel identically. On $N_1$, we have $\abs{x_1-C_1}<a/8$ and $\abs{x_2-C_2}<a/8$, so
+$s>a-a/4=3a/4>1$ and hence $\zeta(s)=1$. On $N_q$, we similarly have $s<-3a/4<-1$ and hence $\zeta(s)=0$. Therefore
+the right-hand side equals $-\frac{1}{4}\int_{N_1}\phi\phi_q\dd x=-\tex$.
+
+On the left-hand side, the potential terms cancel pointwise, leaving
+\[
+ \frac{1}{2}\int_{\R^{3n}}\bigl(\phi\nabla\zeta\cdot\nabla\phi_q - \phi_q\nabla\zeta\cdot\nabla\phi\bigr)\dd x.
+\]
+Since $\nabla\zeta(s)$ is compactly supported in the slab $\abs{s}\le 1$, we may integrate the first term by parts to
+obtain $-\int_{\R^{3n}}\phi_q(\nabla\zeta\cdot\nabla\phi + \frac{1}{2}(\Delta\zeta)\phi)\dd x$. Because
+$\nabla_1\zeta=-\zeta'(s)e$ and $\nabla_2\zeta=\zeta'(s)e$, we have $\nabla\zeta\cdot\nabla=\zeta'(s)D$ and
+$\Delta\zeta=2\zeta''(s)$. Substituting these identities and negating both sides gives \eqref{eq:flux-id}.
+\end{proof}

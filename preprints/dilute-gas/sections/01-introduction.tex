@@ -1,0 +1,136 @@
+\section{Introduction and main results}\label{sec:intro}
+
+Jellium is one of the simplest models of a metal: $N$ electrons move in a three-dimensional container filled with a rigid, uniform positive background charge that exactly neutralizes their total charge, and the electrons repel each other by Coulomb's law. When the density $\rho$ is very small, the Coulomb repulsion scales as $\rho^{1/3}$ per particle while the kinetic energy of localization scales as $\rho^{2/3}$ per particle. In the dilute limit $\rho\downarrow0$, the electrons therefore behave to leading order like classical point charges at rest, and the first quantum correction is expected to come from small harmonic oscillations about near-minimal classical configurations. Physicists have computed this correction since the work of Wigner \cite{Wigner34,Wigner38}, Coldwell-Horsfall and Maradudin \cite{CHM}, and Carr \cite{Carr} by assuming that the electrons form a body-centered cubic crystal. Proving rigorously that the coefficient exists in three dimensions, without assuming crystallization, has remained open.
+
+We define the model precisely. Fix integers $N\ge1$ (the number of electrons) and $q\ge1$ (the number of spin states; physical electrons correspond to $q=2$), together with a density $\rho>0$. Let
+\begin{equation}\label{eq:radius}
+ R_{N,\rho} := \Bigl(\frac{3N}{4\pi\rho}\Bigr)^{1/3}, \qquad \Omega_{N,\rho} := B(0, R_{N,\rho}) \subset \Rthree
+\end{equation}
+be the open ball centered at the origin of volume $\abs{\Omega_{N,\rho}} = N/\rho$, so that a constant background charge density $\rho$ on $\Omega_{N,\rho}$ has total charge $\rho\abs{\Omega_{N,\rho}} = N$. For a configuration $x = (x_1,\dots,x_N) \in (\Rthree)^N$, the jellium potential energy (including the electron-background interaction and the background self-energy) is
+\begin{equation}\label{eq:potential}
+ U_{N,\rho}(x) := \sum_{1\le i<j\le N}\frac{1}{\abs{x_i-x_j}}
+ - \rho\sum_{i=1}^N \int_{\Omega_{N,\rho}}\frac{\dd y}{\abs{x_i-y}}
+ + \frac{\rho^2}{2}\iint_{\Omega_{N,\rho}\times\Omega_{N,\rho}}\frac{\dd y\dd z}{\abs{y-z}},
+\end{equation}
+where we set $U_{N,\rho}(x) = +\infty$ whenever two coordinates coincide (in quantum integrals, the coincidence set has Lebesgue measure zero). Here $\abs{\cdot}$ denotes the Euclidean norm on $\Rthree$.
+
+An admissible quantum state for $N$ fermions with $q$ spin states in $\Omega_{N,\rho}$ with Dirichlet boundary conditions is a function $\Psi\colon \{1,\dots,q\}^N \times (\Rthree)^N \to \C$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for each spin tuple $s=(s_1,\dots,s_N)\in\{1,\dots,q\}^N$, the spatial component $\Psi(s,\cdot)$ lies in $C_c^\infty(\Omega_{N,\rho}^N)$, the space of smooth compactly supported complex-valued functions on the open product $\Omega_{N,\rho}^N$;
+\item the function $\Psi$ is antisymmetric under joint exchange of positions and spins, meaning that for every permutation $\pi$ of $\{1,\dots,N\}$,
+\[
+ \Psi(s\circ\pi, x\circ\pi) = \sgn(\pi)\,\Psi(s,x);
+\]
+\item the function $\Psi$ is normalized in $L^2$, namely $\sum_s \int_{(\Rthree)^N} \abs{\Psi(s,x)}^2\dd x = 1$.
+\end{enumerate}
+The energy of $\Psi$ in units where the kinetic operator is $-\Delta = -\sum_{j=1}^N \Delta_{x_j}$ (without the factor $1/2$) and the Coulomb repulsion is $\abs{x}^{-1}$ is the quadratic form
+\begin{equation}\label{eq:trial-energy}
+ \cE_{N,\rho}(\Psi) := \sum_{s\in\{1,\dots,q\}^N} \Biggl(\sum_{j=1}^N \int_{(\Rthree)^N}\abs{\nabla_j\Psi(s,x)}^2\dd x
+ + \int_{(\Rthree)^N} U_{N,\rho}(x)\abs{\Psi(s,x)}^2\dd x\Biggr),
+\end{equation}
+where $\nabla_j$ denotes the gradient with respect to $x_j\in\Rthree$. Because $\Psi(s,\cdot)$ is smooth and compactly supported, the Coulomb integral converges absolutely (by Hardy's inequality in $\Rthree$, each pair term $\abs{x_i-x_j}^{-1}\abs{\Psi(s,x)}^2$ is integrable). The ground-state energy of neutral jellium is the infimum
+\begin{equation}\label{eq:ground-energy}
+ E_N^q(\rho) := \inf_{\Psi} \cE_{N,\rho}(\Psi)
+\end{equation}
+over all admissible trial functions $\Psi$. Since $C_c^\infty(\Omega_{N,\rho}^N)$ is the standard form core of the Dirichlet Laplacian on $\Omega_{N,\rho}^N$, the number $E_N^q(\rho)$ equals the bottom of the spectrum of the Friedrichs extension of $-\Delta + U_{N,\rho}$ on the antisymmetric subspace of $L^2(\Omega_{N,\rho}^N;\C^{q^N})$. (In our Lean~4 formalization, we work directly with the infimum \eqref{eq:ground-energy} over the smooth core.)
+
+To describe the classical energy and its harmonic vibrations, fix unit density $\rho=1$ and write $R_N := R_{N,1}$ along with $\Omega_N := \Omega_{N,1}$ and $\Lambda_N := \overline{\Omega_N}$ for the closed ball of volume $N$. Let $\cC_N$ denote the set of configurations $x=(x_1,\dots,x_N)\in\Lambda_N^N$ of $N$ distinct points, and let
+\begin{equation}\label{eq:classical-energy}
+ u_N := \inf_{x\in\cC_N} U_{N,1}(x)
+\end{equation}
+be the minimal classical energy of $N$ point charges in $\Lambda_N$. By Newton's theorem for a uniformly charged ball (Lemma~\ref{lem:ball-potential} below), the background potential inside $\Lambda_N$ equals $2\pi R_N^2 - \frac{2\pi}{3}\abs{x}^2$. Thus, on $\Lambda_N^N$, the jellium potential $U_{N,1}$ agrees up to an additive constant with the smooth-away-from-collisions confining potential
+\begin{equation}\label{eq:confined}
+ W_N(x) := \sum_{1\le i<j\le N}\frac{1}{\abs{x_i-x_j}} + \frac{2\pi}{3}\sum_{i=1}^N \abs{x_i}^2.
+\end{equation}
+Using $W_N$ rather than $U_{N,1}$ ensures that the Hessian $D^2 W_N(x)$ (a real symmetric $3N\times 3N$ matrix) is well-defined at every configuration $x$ of distinct points, including points lying on the boundary sphere $\partial\Lambda_N$. If $\lambda_1,\dots,\lambda_{3N}$ are the eigenvalues of $D^2 W_N(x)$, we define the harmonic zero-point energy functional by
+\begin{equation}\label{eq:zero-point}
+ Z_N(x) := \Tr\sqrt{(D^2 W_N(x))_+/2} = \sum_{k=1}^{3N} \sqrt{\frac{(\lambda_k)_+}{2}},
+\end{equation}
+where $t_+ := \max(t,0)$. Recall that a one-dimensional harmonic oscillator $-\partial_t^2 + \frac{1}{2}\lambda t^2$ with $\lambda>0$ has ground-state energy $\sqrt{\lambda/2}$ (and under the scaling $\rho=h^6$ below, $-h^2\partial_t^2 + \frac{1}{2}\lambda t^2$ has ground-state energy $h\sqrt{\lambda/2}$). Dropping the nonpositive eigenvalues $\lambda_k\le 0$ ignores unstable directions. As a sanity check, for $N=1$ we have $W_1(x)=\frac{2\pi}{3}\abs{x}^2$ and $D^2 W_1(x)=\frac{4\pi}{3}I_3$, so $Z_1(x)=3\sqrt{2\pi/3}=\sqrt{6\pi}$, matching the ground-state energy of $-\Delta+\frac{2\pi}{3}\abs{x}^2$ on $\Rthree$.
+
+For a separation threshold $a>0$, let
+\[
+ \cC_N(a) := \bigl\{x\in\cC_N : \abs{x_i-x_j}\ge a \text{ for all } i\neq j\bigr\}
+\]
+be the set of $a$-separated classical configurations in $\Lambda_N$, and define the harmonic envelope
+\begin{equation}\label{eq:envelope}
+ F_N^{(a)}(h) := \inf_{x\in\cC_N(a)} \bigl(U_{N,1}(x) + h Z_N(x)\bigr) \qquad (h>0).
+\end{equation}
+Say that a sequence of pairs $(n_k, x^{(k)})_{k\ge 1}$ is \emph{$a$-near-minimizing} if $n_k\to\infty$, each $x^{(k)}$ lies in $\cC_{n_k}(a)$, and
+\[
+ \lim_{k\to\infty} \frac{U_{n_k,1}(x^{(k)}) - u_{n_k}}{n_k} = 0.
+\]
+Let $\cL(a)\subset\R$ denote the set of all real numbers $s$ for which there exists an $a$-near-minimizing sequence $(n_k, x^{(k)})$ satisfying $Z_{n_k}(x^{(k)})/n_k \to s$. (Arbitrary subsequences of particle numbers $n_k$ are allowed.)
+
+Our main theorem proves that the thermodynamic limit of jellium exists at every density, establishes its two-term low-density expansion in three dimensions, identifies the second coefficient via $\cL(a)$, proves its independence of spin, and shows that it is bounded below by $\sqrt{2\pi}$.
+
+\begin{theorem}[Thermodynamic limit and low-density expansion]\label{thm:main}
+There exist real numbers $A$ and $B$ with $B\ge\sqrt{2\pi}$, a threshold $a_0>0$, and functions $e_q\colon(0,\infty)\to\R$ for each integer $q\ge1$ such that the following hold:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The classical energy per particle at density one converges:
+\[
+ \lim_{N\to\infty} \frac{u_N}{N} = A.
+\]
+\item For every separation threshold $a\in(0,a_0]$, the constant $B$ is the least element of $\cL(a)$. In particular, $B$ is independent of both $a\in(0,a_0]$ and $q$.
+\item For every integer $q\ge1$ and every density $\rho>0$, the thermodynamic limit of the ground-state energy per unit volume exists and is finite:
+\[
+ \lim_{N\to\infty} \frac{E_N^q(\rho)}{N/\rho} = e_q(\rho).
+\]
+\item As $\rho\downarrow 0$, we have the asymptotic expansion
+\begin{equation}\label{eq:expansion}
+ e_q(\rho) = A\,\rho^{4/3} + B\,\rho^{3/2} + o(\rho^{3/2}),
+\end{equation}
+uniformly in $q\ge1$: for every $\eps>0$, there exists $\rho_0>0$ (independent of $q$) such that for all $q\ge1$ and all $\rho\in(0,\rho_0]$,
+\[
+ \bigabs{e_q(\rho) - \bigl(A\,\rho^{4/3} + B\,\rho^{3/2}\bigr)} \le \eps\,\rho^{3/2}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The expansion \eqref{eq:expansion} rests on a quantitative comparison theorem valid at every finite particle number $N\ge1$ and every spin multiplicity $q\ge1$. Setting $\rho = h^6$ with $h>0$, the unitary dilation $\Psi(s,x)\mapsto h^{3N}\Psi(s,h^2 x)$ maps $\Omega_{N,1}$ onto $\Omega_{N,h^6}$ and identifies $h^{-2}E_N^q(h^6)$ with $E_{N,q}(h)$, the ground-state energy at density one with kinetic operator $-h^2\Delta$ (Lemma~\ref{lem:scaling}). In these units, the harmonic zero-point contribution $h Z_N(x)$ is of order $Nh$ (corresponding to $N\rho^{1/6}$ in density-one units, or $\rho^{3/2}$ per unit volume).
+
+\begin{theorem}[Uniform finite-$N$ comparison]\label{thm:finite}
+Let $a_0 = 1/25$. For every $a\in(0,a_0]$, there exist constants $C=C(a)>0$ and $h_0>0$ (independent of $q, N, h$) such that for all integers $q\ge1$ and $N\ge1$ and all $h\in(0,h_0]$,
+\begin{equation}\label{eq:finite}
+ \bigabs{h^{-2} E_N^q(h^6) - F_N^{(a)}(h)} \le C\bigl(N h^{6/5} + N^{2/3} h\bigr).
+\end{equation}
+Dividing by $N$ and setting $\rho=h^6$, the energy per electron differs from $N^{-1}F_N^{(a)}(\rho^{1/6})$ by at most $C(\rho^{1/5}+N^{-1/3}\rho^{1/6})$, or equivalently in original energy units by at most $C(\rho^{8/15}+N^{-1/3}\rho^{1/2})$, while the harmonic term itself is of order $\rho^{1/2}$ per electron.
+\end{theorem}
+
+\begin{remark}[Units and scaling]
+In Theorem~\ref{thm:main}, the kinetic operator is $-\Delta$ and the Coulomb potential is $\abs{x}^{-1}$. If instead one takes the kinetic operator $-\frac{1}{2}\Delta$ (Hartree atomic units), rescaling space by a factor of $2$ multiplies the coefficient of $\rho^{3/2}$ by $2^{-1/2}$ while leaving $A$ unchanged. In our units, $B$ also satisfies the upper bound $B\le\sqrt{6\pi}$ (Remark~\ref{rem:fixed-N}), and Theorem~\ref{thm:main} holds with the one-sided rate $e_q(\rho)\le A\rho^{4/3}+B\rho^{3/2}+C\rho^{23/15}$ for sufficiently small $\rho$ (Remark~\ref{rem:range-h}), uniformly in $q\ge1$.
+\end{remark}
+
+\begin{remark}[Comparison with prior work]\label{rem:literature}
+In three dimensions, the harmonic correction to the Wigner crystal was calculated heuristically by Wigner \cite{Wigner34,Wigner38}, Coldwell-Horsfall and Maradudin \cite{CHM}, and Carr \cite{Carr} under the assumption of a crystalline ground state (see also Woods, Barnett, and Perdew \cite{WBP} for recent numerical and heuristic work on the assumed bcc crystal, and Chen, Ma, and Zhao \cite{CMZ} for the opposite high-density regime). For the thermodynamic limit of jellium itself, existence of the energy per volume was proved by Lieb and Narnhofer \cite{LN}; our proof of Theorem~\ref{thm:main}(c) is self-contained and does not invoke \cite{LN}. For the leading term $\rho^{4/3}$ in three dimensions, Lewin, Lieb, and Seiringer \cite{LLS18} proved the expansion for the grand-canonical electron gas of prescribed constant density (stated for one spin state; see also their survey \cite{LLS23} and the related liquid-drop analysis of Frank, Lewin, and Seiringer \cite{FLS}). Csirik \cite{Csirik26} claims in a recent preprint (October 2026) that the energy of that prescribed-density gas agrees with jellium for every number of spin states (see also Csirik and Laestadius \cite{CL26} for a periodic-background variant).
+
+On the quantum correction itself, four recent preprints and notes deserve explicit mention. First, in three dimensions, Bo Chen \cite{Chen26} (December 2026) claims upper and lower bounds of exact order $\rho^{3/2}$ for the correction in the prescribed-density gas with $q=2$ spin states, without proving that a limiting coefficient exists or identifying it with a zero-point energy. Second, in two dimensions, Xulei Sun \cite{Sun2D} (27 December 2026) claims the full corresponding expansion for the planar $1/\abs{x}$ gas with an explicit triangular-lattice phonon coefficient, equal for bosons and for one or two spin states, together with local crystalline order; Sun's proof relies on a sharp classical Gaussian comparison for the triangular lattice in two dimensions, whereas no analogous result is known in three dimensions. (In another preprint of the same date, Sun \cite{Sun3D} also treats three-dimensional crystals with specially constructed short-range potentials, which require a different length scale than Coulomb jellium.) Third, in the planar gas on triangular tori, Yue Ma \cite{Ma26} (29 December 2026) claims that spin cannot affect the energy at the entire harmonic zero-point scale, even without assuming a limit exists. Fourth, for fixed finite particle number $N$ and a prescribed density $\rho$ in the strong-coupling limit of the Coulomb Levy--Lieb functional, Colombo, Di Marino, and Stra \cite{CDS} proved in 2025 that under a smoothness assumption the correction is bounded below by the infimum of the harmonic zero-point energy over optimal classical transport plans (with a matching upper bound for $N=2$ in one dimension). Xiuzhi Yang \cite{Yang26} (December 2026) proposes a proof that equality holds to leading order for every fixed $N\ge2$ in three dimensions, without claiming uniformity in $N$ or a thermodynamic limit.
+
+We have not verified any of the proofs in the cited recent preprints \cite{Chen26,CL26,Csirik26,Ma26,Sun2D,Sun3D,WBP,Yang26}; for the older calculations \cite{Carr,CHM,LN,Wigner34,Wigner38} we consulted only abstracts or bibliographic records. Within the scope of our literature review, what appears to be new in three dimensions is the existence of the coefficient $B$ after the thermodynamic limit without assuming a crystal, its characterization as the least zero-point energy limit along $a$-near-minimizing sequences, its independence of the spin multiplicity $q$, and the uniform finite-$N$ comparison \eqref{eq:finite}.
+\end{remark}
+
+\begin{remark}[Limitations and open problems]
+Our theorems leave several natural questions open. First, we do not prove crystallization, nor do we prove that $B$ equals the value computed for a bcc lattice. Beyond the bounds $\sqrt{2\pi}\le B\le\sqrt{6\pi}$, we obtain no numerical value for $B$. Second, we treat only neutral jellium in Euclidean balls with Dirichlet boundary conditions; other domain shapes, periodic boxes, the grand-canonical gas of prescribed constant density without a rigid background, and positive temperature are not covered here. Third, we do not prove whether the least limit $B$ remains unchanged if the fixed separation condition $\abs{x_i-x_j}\ge a$ is dropped from the definition of $\cL(a)$ (requiring only distinct points). Fourth, the limit $N\to\infty$ is always taken before $\rho\downarrow 0$; whether joint limits $N\to\infty$ and $\rho\to0$ always yield the same coefficient $B$ is open, and our proof gives no quantitative rate for the $o(\rho^{3/2})$ remainder beyond the one-sided bound in Remark~\ref{rem:range-h}.
+\end{remark}
+
+\begin{remark}[Formal verification in Lean~4]\label{rem:formal}
+Theorems~\ref{thm:main} and \ref{thm:finite} have been formally verified in Lean~4 \cite{Lean} on top of Mathlib \cite{Mathlib}, using only Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The formal statements and proofs are available at \url{https://github.com/SequencyLabs/math/tree/main/lean/results}, and Appendix~\ref{app:lean} records the exact correspondence between the sections below and the Lean declarations. No human expert has reviewed the statements or the proofs. In particular, the fidelity of the formal definitions in \texttt{Results/DiluteGas/Definitions.lean} against the informal model above cannot be checked by Lean itself and relies on reader inspection.
+\end{remark}
+
+\subsection{Proof outline}\label{sec:overview}
+
+After rescaling density $\rho=h^6$ to density one with kinetic operator $-h^2\Delta$ (Lemma~\ref{lem:scaling}), the entire proof revolves around comparing the quantum energy $E_{N,q}(h)$ with the harmonic envelope $F_N^{(a)}(h)=\inf_{x\in\cC_N(a)}(U_{N,1}(x)+hZ_N(x))$ with constants independent of $N$ and $q$. Why can we do this without knowing the classical minimizer or assuming a crystal? The key observation is that a classical electron sitting too close to another electron can be moved to the global minimum of its one-body Coulomb potential at a strict energy gain of order $1$, which easily pays for localizing that electron into a smooth wave packet of kinetic energy $O(h)$. Once all close pairs are eliminated, every remaining electron moves in a small neighborhood well separated from all other electrons, where the Coulomb potential is well-approximated by its second-order Taylor polynomial.
+
+\paragraph{One-body Coulomb potential and packet replacement.}
+In Section~\ref{sec:preliminaries} we prove the elementary properties of a one-body potential $V=\sum_{j\in J'} G*\mu_j - \Phi_S$, where $G(x)=\abs{x}^{-1}$ and $S\subset\Rthree$ is any bounded measurable set of volume $M\ge1$ (possibly with holes) with $\abs{J'}\le M-1$ (Lemma~\ref{lem:onebody}). Averaging $V$ over balls shows that $V$ attains a negative global minimum $y^*\in\overline{S}$, that every compactly supported measure $\mu_j$ of diameter at most $b$ lies at distance at least $0.36-b$ from $y^*$, and that any electron trapped within distance $0.06$ of another charge pays an energy penalty of at least $13$ above $V(y^*)$. In Section~\ref{sec:packets} we use this to replace point charges in a partial product state one by one with smooth normalized wave packets of radius $s$, placed in the interior of any ``roomy'' region $S$ at mutual distances at least $1/25$, paying $C_2(s^2+h^2/s^2)$ per particle and gaining $13$ whenever the replaced particle was within $0.06$ of another charge (Lemma~\ref{lem:replace}). We also record a smooth cubic partition of unity with gradient cost $C_{\mathrm{loc}} N h^2/b^2$, a Fubini slicing argument, and a disjoint-support antisymmetrization step that works identically for every spin multiplicity $q\ge1$.
+
+\paragraph{Finite-volume lower and upper bounds.}
+Section~\ref{sec:finite-bounds} proves Theorem~\ref{thm:finite}. For the lower bound (Proposition~\ref{prop:lower}), we drop antisymmetry by selecting a single spin component, localize into cubes of diameter $b=h^{2/5}$ (cost $C_{\mathrm{loc}}Nh^{6/5}$), choose a maximal $1/20$-separated subset $J$, slice the remaining coordinates, and replace all indices outside $J$ by packets of radius $s=h^{1/2}$ inside $\Omega_N$. Each replacement changes the energy by at most $2C_2 h - 13 < 0$. On the resulting product $\cK$ of compact convex sets at mutual distances at least $1/25$, we expand the extended potential $P_N(x)=\sum_{i<j}\abs{x_i-x_j}^{-1}+\frac{2\pi}{3}\sum_i\abs{x_i}^2 - 2\pi R_N^2 N + D_{\Lambda_N}$ around its minimizer $X\in\cK$. The cubic Taylor remainder is $O(Nb^3)=O(Nh^{6/5})$. Freezing the nonpositive eigenmodes of $D^2 P_N(X)$ and applying the exact harmonic-oscillator lower bound to each positive eigenmode yields $E_{N,q}(h)\ge F_N^{(a)}(h)-C_L N h^{6/5}$ with no spectral gap needed.
+
+For the upper bound (Proposition~\ref{prop:upper}), we first place $N$ packets near a classical minimizer to bound $F_N^{(a)}(h)\le u_N + C_4 N h$, which forces any near-minimizer $X$ of $F_N^{(a)}(h)$ to satisfy $Z_N(X)\le C_Z N$. We then take a centered Gaussian trial state at $X$ on all of $(\Rthree)^N$ with regularized mode frequencies $\omega_k=\max(h^{1/5}, \sqrt{(\lambda_k)_+/2})$. The cutoff costs at most $\frac{3}{2}Nh^{6/5}$, the near-diagonal pair remainders are $O(Nh^{6/5})$, and the far tails where two particles approach each other are estimated pair by pair using Hardy's inequality in $\Rthree$ and the $12$-th Gaussian moment, never raising a probability to the power $N$. Cutting off to compact support, localizing into cubes of diameter $b=10^{-3}$, slicing, and using the quadratic wall penalty $P_N-U_{N,1}\ge \frac{2\pi}{3}\sum_i(\abs{x_i}-R_N)_+^2$ to pull all exterior particles back into $\Omega_N$ as packets incurs a boundary cost of at most $O(N^{2/3}h)$ by a sphere-packing count. Antisymmetrizing the resulting disjointly supported state gives the upper bound for every $q\ge1$.
+
+\paragraph{Thermodynamic limit.}
+Section~\ref{sec:thermodynamic} proves Theorem~\ref{thm:main}(c) at every fixed $h>0$ and $q\ge1$. First we prove classical stability $U_{\Lambda_N}(x)\ge -4N$ using the ball-intersection identity for $\abs{x-y}^{-1}$ (Lemma~\ref{lem:stability}). Next we construct a filler state on any roomy region $S$ of integer volume $M\ge1$ with energy at most $C_f(1+h^2)M$ (Lemma~\ref{lem:filler}). Third, Newton's theorem and Haar averaging over rotations allow us to glue a ball state onto an arbitrary disjoint region without increasing the total energy (Lemma~\ref{lem:addball}). Finally, a multiscale packing fills $\Lambda_N$ by disjoint balls whose volumes lie along a subsequence where $E_n(h)/n$ approaches $\liminf_n E_n(h)/n$, leaving a roomy uncovered set of arbitrarily small fractional volume $\eps$ (Lemma~\ref{lem:packing}). Filling that remainder and gluing the balls yields $\limsup_N E_N(h)/N \le \liminf_N E_N(h)/N$.
+
+\paragraph{Existence, characterization, and positivity of $B$.}
+Section~\ref{sec:expansion} combines Theorems~\ref{thm:finite} and \ref{thm:main}(c). Letting $N\to\infty$ in the comparison bounds gives $u_N/N\to A$, and concavity of $h\mapsto F_N^{(a)}(h)$ (with $F_N^{(a)}(0)=u_N$) implies that the slope $k(h)=(f(h)-A)/h$, where $f(h)=\liminf_N F_N^{(a)}(h)/N$, increases as $h\downarrow0$ and stays bounded. Hence $B:=\lim_{h\downarrow0}k(h)$ exists, yields \eqref{eq:expansion} uniformly in $q\ge1$, and is independent of both $q$ and $a\in(0,1/25]$. A short diagonal-sequence argument identifies $B$ as the least element of $\cL(a)$. To prove $B\ge\sqrt{2\pi}$ (Proposition~\ref{prop:positivity}), we rescale the Hessian to $Y=(4\pi)^{-1}D^2 W_N(X)$, whose $3\times3$ blocks are symmetric and satisfy $\Tr(Y_{ij})=\delta_{ij}$. Applying the three skew-symmetric rotation generators $R_1,R_2,R_3$ of $\Rthree$ gives the exact algebraic identity $\sum_{k=1}^3 R_k^T Y R_k = I_{3N} - Y$, which implies $\sum_m \sqrt{(\mu_m)_+}\ge N - \sum_m (-\mu_m)_+$ for the eigenvalues $\mu_m$ of $Y$. Applying our Gaussian expectation estimate with $h=0$ shows that along any $a$-near-minimizing sequence the negative eigenvalues contribute only $o(n_k)$, yielding $B\ge\sqrt{2\pi}$.

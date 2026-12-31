@@ -1,0 +1,25 @@
+\begin{abstract}
+We prove an exponential lower bound on the number of Slater determinants required to approximate low-energy states of
+large molecules in three-dimensional continuous space. Fix integers $\zmax \ge 1$ and $Q \ge 0$ together with positive
+numbers $\delta_0$ and $L$, and consider nonrelativistic clamped-nuclei $N$-electron Coulomb Hamiltonians $H_N$ whose
+nuclei carry integer charges between $1$ and $\zmax$, lie at mutual distances at least $\delta_0$, satisfy the net
+charge bound $\abs{\sum_k Z_k - N} \le Q$, and are joined by a connected graph of total edge length at most $LN$. We
+show that there exist positive constants $b, c, d > 0$ and a threshold $N_0$, depending only on $(\zmax, Q, \delta_0, L)$,
+such that for every $N \ge N_0$ and every molecule in this class, whenever $Z$ is the orthogonal projection onto the
+closed span of at most $K \le \ee^{cN}$ subspaces of states having at most $r_i \le cN$ electrons outside arbitrary
+$N$-dimensional orbital subspaces $\cP_i \subset L^2(\R^3;\C^2)$, the spectral projection onto the low-energy band
+$[0, bN]$ above the ground-state energy $E_N = \inf\spec(H_N)$ satisfies
+\[
+ \bignorm{\one{[0,bN]}(H_N - E_N)\,Z} \le \ee^{-dN}.
+\]
+No condition is imposed on the overlaps between the orbital subspaces, on the coefficients of linear combinations, on
+finite basis sets, or on spectral gaps. Four consequences follow uniformly across the class: the generalized
+Hartree--Fock energy exceeds $E_N$ by at least $\kappa N$; every normalized linear combination of at most $\ee^{cN}$
+Slater determinants with arbitrary orbitals exceeds $E_N$ by at least $cN$; any exact ground state has overlap at most
+$\ee^{-dN}$ with every Slater determinant; and multireference configuration interaction with any fixed excitation rank
+over at most $\ee^{\kappa N}$ references misses $E_N$ by at least $\kappa N$. While results of this general type are
+known for random fermion models such as the SYK Hamiltonian (due to Hastings, with $n^{1/4}$ in the exponent and a
+condition on orthogonality or coefficient norms), we are not aware of an earlier proof of the theorem or its
+consequences for molecules in continuous space. The main theorem and all four consequences have been formally verified
+in Lean~4.
+\end{abstract}

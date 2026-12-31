@@ -1,0 +1,530 @@
+\section{Electron insertion, uniform local bounds, and analytic motions}\label{sec:local}
+
+Our goal in this section is to establish three foundational estimates for the perturbed Hamiltonian $H' = H_N + \gamma M$
+and its almost-ground state $\psi$ from Section~\ref{sec:contradiction-setup}:
+\begin{enumerate}[label=(\arabic*)]
+\item a uniform lower bound for removing one or two electrons (Lemma~\ref{lem:insertion} and
+Corollary~\ref{cor:two-insertion}), which does not depend on arbitrarily distant charges;
+\item uniform local bounds on particle number, local kinetic energy, and short-range pairs, yielding coercivity for
+both $X'$ and the spectator operator $B(x)$ (Lemma~\ref{lem:local-bounds});
+\item an analyticity theorem for diffeomorphic motions of the electrons inside $K$ (Lemma~\ref{lem:motions}), together
+with harmonicity bounds on the derivatives of $B(x)$ (Lemma~\ref{lem:deriv-B}).
+\end{enumerate}
+
+Fix a ball $D \subset \R^3$ centered at the origin of radius $R_D$ (a class constant) containing the neighborhood
+$\{y \in \R^3 : \dist(y, K) \le 2\}$, let $2D$ be the concentric ball of radius $2R_D$, and define the short-range
+indicator $k_0(x) := \one{\{\abs{x} \le \eta/2\}}$.
+
+\subsection{Admissible Hamiltonians and electron insertion}
+
+To compare $H'$ against Hamiltonians with slightly weakened kinetic energy and short-range repulsion inside $D$, we
+introduce a general class of \emph{admissible Hamiltonians}. On $n$-electron antisymmetric functions ($n \ge 0$), an
+admissible Hamiltonian has the form
+\begin{equation}\label{eq:admissible}
+ \widehat{H}_n := -\frac12 \sum_{i=1}^n \nabla_{x_i} \cdot \bigl(\alpha(x_i)\nabla_{x_i}\bigr)
+ - \sum_{i=1}^n (G * \nu)(x_i)
+ + \sum_{1 \le i < l \le n} \widehat{G}(x_i, x_l)
+ + \sum_{1 \le k < l \le M} \frac{Z_k Z_l}{\abs{\bR_k - \bR_l}}
+ + \gamma \widetilde{M},
+\end{equation}
+where $\alpha \in C^\infty(\R^3)$ satisfies $\tfrac12 \le \alpha \le 1$, the symmetric interaction $\widehat{G}(x, y)$
+satisfies $g(x - y) \le \widehat{G}(x, y) \le G(x - y)$, the coupling satisfies $0 \le \gamma \le 1$, and
+$\widetilde{M} = \sum_j \widetilde{M}_j$ is any sum of self-adjoint operators $\widetilde{M}_j$ acting on $\Fock(J_j)$
+with $\norm{\widetilde{M}_j} \le 1$ that preserve the number of electrons in $J_j$, with each site $j$ appearing at most
+once. We also allow an extra smeared point charge $\mu$, which is either $\mu = 0$ or $\mu = s(\cdot - x_*)$ for some
+point $x_* \in \R^3$. Let $\widehat{H}_n^\mu$ denote $\widehat{H}_n$ with $-(G * \nu)$ replaced by
+$-G * (\nu - \mu)$ (leaving the nuclear repulsion constant unchanged), and write
+$\widehat{E}_n^\mu := \inf\spec(\widehat{H}_n^\mu)$. At fixed $n$, each $\widehat{H}_n^\mu$ is bounded below on
+$H^1_{\mathrm{a}}$ by Hardy's inequality.
+
+The following lemma shows that removing one electron from $\widehat{H}_n^\mu$ and replacing it by a smeared test
+charge at an arbitrary point $z \in \R^3$ can lower the ground-state energy by at most a class constant $C$.
+
+\begin{lemma}[One-electron insertion bound]\label{lem:insertion}
+There exists a class constant $C$ such that for every admissible Hamiltonian $\widehat{H}$, every $\mu \in \{0, s(\cdot - x_*)\}$,
+every integer $n \ge 1$, and every point $z \in \R^3$, the $(n - 1)$-electron quadratic form
+\[
+ A_z := \widehat{H}_{n-1}^\mu + \sum_{i=1}^{n-1} g(z - y_i) - \bigl(g * (\nu - \mu)\bigr)(z)
+\]
+satisfies
+\begin{equation}\label{eq:insertion}
+ A_z \ge \widehat{E}_n^\mu - C.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\cJ := \inf_{z \in \R^3} \inf\spec(A_z)$. At fixed $n$, the infimum $\cJ$ is finite because $\widehat{H}_{n-1}^\mu$ is bounded
+below and $0 \le g * \nu \le C_n$. Fix $0 < \eps \le 1$, choose a point $z_0 \in \R^3$ with
+$\inf\spec(A_{z_0}) \le \cJ + \eps/2$, and pick a unit vector $w \in \Ran\one{[0,\eps]}(A_{z_0} - \cJ)$. For any
+normalized $(n - 1)$-electron vector $w' \in H^1_{\mathrm{a}}$, define the nonnegative potential function
+\[
+ Q_{w'}(z) := \expval{A_z}{w'} - \cJ \ge 0.
+\]
+Using the distributional identity $-\Delta g = 4\pi s$, we compute the Laplacian of $Q_{w'}$:
+\begin{equation}\label{eq:lap-Q}
+ \Delta Q_{w'}(z) = 4\pi \bigl(s * (\nu - \mu)\bigr)(z) - 4\pi (s * \rho_{w'})(z)
+ \le C - 4\pi (s * \rho_{w'})(z),
+\end{equation}
+where we used the local packing bound for nuclei and $\mu \ge 0$.
+
+\emph{Step 1: Few electrons near $z_0$.} By Green's representation formula on the ball $B(z_0, 4)$, the spherical
+average of $Q_w$ over $\partial B(z_0, 4)$ is nonnegative and equals
+\[
+ \frac{1}{\abs{\partial B(z_0, 4)}} \int_{\partial B(z_0, 4)} Q_w \dd S
+ = Q_w(z_0) + \int_{B(z_0, 4)} \frac{1}{4\pi}\biggl(\frac{1}{\abs{z - z_0}} - \frac{1}{4}\biggr)\Delta Q_w(z)\dd z.
+\]
+Because $Q_w(z_0) \le \eps \le 1$ and the Green kernel is strictly bounded below by a positive constant $c$ on
+$B(z_0, 3)$, substituting \eqref{eq:lap-Q} gives $\int_{B(z_0, 3)} (s * \rho_w)(z)\dd z \le C$. Since $s$ is supported in
+$B(0, \eta)$ with $\eta < 1$, it follows that $\int_{B(z_0, 2)} \rho_w(y)\dd y \le C$.
+
+\emph{Step 2: Cutting out a hole.} Because $B(z_0, 1)$ holds at most $C$ electrons in expectation, we can pack more than
+$2C$ pairwise disjoint balls of radius $2r$ (for a class constant $r \in (0, 1/4)$) inside $B(z_0, 1)$, so at least one
+ball $B(y_0, 2r) \subset B(z_0, 1)$ satisfies $\expval{n_{B(y_0, 2r)}}{w} \le 1/2$. Let $d_{\min}(\by)$ be the distance
+from $y_0$ to the nearest electron $y_i$ ($1 \le i \le n - 1$), and define the symmetric Lipschitz cutoff
+\[
+ f(\by) := \min\bigl(1, (d_{\min}(\by)/r - 1)_+\bigr).
+\]
+Then $f = 1$ whenever no electron lies in $B(y_0, 2r)$ and $f = 0$ whenever any electron lies in $B(y_0, r)$, while the full
+configuration-space gradient satisfies $\sum_{i=1}^{n-1} \abs{\nabla_{y_i} f}^2 \le r^{-2}$ almost everywhere (since
+the minimum over $i$ depends locally on the single closest electron). By Markov's inequality,
+$\norm{fw}^2 \ge \mathbb{P}_w(n_{B(y_0, 2r)} = 0) \ge 1 - \expval{n_{B(y_0, 2r)}}{w} \ge 1/2$.
+
+Apply the double-commutator identity \eqref{eq:double-comm} to the operator $A_{z_0} - \cJ$:
+\[
+ \ip{fw}{(A_{z_0} - \cJ)fw}
+ = \re\ip{f^2 w}{(A_{z_0} - \cJ) w}
+ + \frac12 \Bigip{w}{\sum_{i=1}^{n-1} \alpha(y_i)\abs{\nabla_{y_i} f}^2 w}
+ - \frac{\gamma}{2} \ip{w}{[f, [f, \widetilde{M}]] w}.
+\]
+The first term is bounded by $\norm{(A_{z_0} - \cJ)w} \le \eps \le 1$. The second term is at most $(2r^2)^{-1}$. For the
+third term, notice that $f$ acts only on $\Fock(B(y_0, 2r))$ and is even, so it commutes with $\widetilde{M}_j$ unless
+the window $J_j$ intersects $B(y_0, 2r)$. Since windows of radius $4\rho$ have mutual distances at least $12\rho$, at
+most a class constant $C$ of windows meet $B(y_0, 2r)$, and each contributes at most
+$\norm{[f, [f, \widetilde{M}_j]]} \le 4$. Thus $\ip{fw}{(A_{z_0} - \cJ)fw} \le C$.
+
+Set $w' := fw / \norm{fw}$. Then $Q_{w'}(z_0) \le 2C$, the state $w'$ has zero electrons in $B(y_0, r)$, and its density
+satisfies $\rho_{w'} \le 2\rho_w$. By \eqref{eq:lap-Q}, we have $\Delta Q_{w'} \le C$ everywhere. Applying Green's
+identity on concentric balls $B(z_0, r')$ ($0 < r' \le 2$) shows that the spherical average of $Q_{w'}$ on
+$\partial B(z_0, r')$ is at most $Q_{w'}(z_0) + C \le C$, and integrating over $r' \in (0, 2)$ yields
+$\int_{B(z_0, 2)} Q_{w'}(z)\dd z \le C$.
+
+\emph{Step 3: Inserting a localized electron.} Choose a fixed smooth real function $b_1 \in C_c^\infty(B(y_0, r))$ with
+$\norm{b_1}_{L^2} = 1$, assign it spin up, and form the $n$-electron trial vector $\Psi := a^*(b_1) w'$. Because $w'$
+vanishes whenever any electron enters $B(y_0, r)$, the supports of $b_1$ and $w'$ are disjoint; therefore
+$\norm{\Psi} = 1$ and all exchange terms between $b_1$ and $w'$ vanish. Every remote term
+$\widetilde{M}_j$ whose window $J_j$ is disjoint from $B(y_0, r)$ commutes with $a^*(b_1)$ (and $a^*(b_1)$ moves at most
+$C$ windows intersecting $B(y_0, r)$, costing at most $C\gamma$ in energy). Using $\widehat{G} \le G$ and
+$\alpha \le 1$, we obtain
+\[
+ \widehat{E}_n^\mu \le \expval{\widehat{H}_n^\mu}{\Psi}
+ \le \expval{\widehat{H}_{n-1}^\mu}{w'} + \frac12 \int \abs{\nabla b_1}^2 \dd z
+ + \int b_1(z)^2 \bigl[-G * (\nu - \mu)(z) + (G * \rho_{w'})(z)\bigr]\dd z + C\gamma.
+\]
+Now replace $G$ by $g$ inside the last integral. Since $G - g = \Gshort \ge 0$ and $\nu \ge 0$, the error from replacing
+$-G * \nu$ by $-g * \nu$ is $-\int b_1^2 (\Gshort * \nu) \le 0$. Meanwhile, the error from replacing $G * (\mu + \rho_{w'})$
+by $g * (\mu + \rho_{w'})$ is at most
+\[
+ \norm{b_1}_{L^\infty}^2 \norm{\Gshort}_{L^1} \biggl(\int_{B(z_0, 2)} \mu + \int_{B(z_0, 2)} \rho_{w'}\biggr) \le C,
+\]
+because $\supp b_1 \subset B(y_0, r) \subset B(z_0, 1)$ and $\supp \Gshort \subset B(0, \eta)$, while $\int \mu \le 1$ and
+$\int_{B(z_0, 2)} \rho_{w'} \le 2\int_{B(z_0, 2)} \rho_w \le C$. What remains after replacing $G$ by $g$ is precisely
+\[
+ \int b_1(z)^2 \expval{A_z}{w'} \dd z = \cJ + \int b_1(z)^2 Q_{w'}(z)\dd z
+ \le \cJ + \norm{b_1}_{L^\infty}^2 \int_{B(z_0, 2)} Q_{w'}(z)\dd z \le \cJ + C.
+\]
+Thus $\widehat{E}_n^\mu \le \cJ + C$, which proves \eqref{eq:insertion}.
+\end{proof}
+
+Applying Lemma~\ref{lem:insertion} twice---once with $\mu = 0$ and once with $\mu = s(\cdot - x_2)$---immediately gives a
+uniform two-electron insertion lower bound.
+
+\begin{corollary}[Two-electron insertion bound]\label{cor:two-insertion}
+There exists a class constant $C$ such that for every admissible Hamiltonian $\widehat{H}$, every $N \ge 2$, and all
+$x_1, x_2 \in \R^3$, as quadratic forms on $(N - 2)$-electron wave functions in $\by = (y_1,\dots,y_{N-2})$,
+\begin{equation}\label{eq:two-insertion}
+ \widehat{H}_{N-2} + \sum_{i=1}^{N-2} \bigl(g(x_1 - y_i) + g(x_2 - y_i)\bigr)
+ - (g * \nu)(x_1) - (g * \nu)(x_2) \ge \widehat{E}_N - C.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Set $\mu := s(\cdot - x_2)$. Because $(G * \mu)(y) = g(x_2 - y)$, we have
+$\widehat{H}_n^\mu = \widehat{H}_n + \sum_{i=1}^n g(x_2 - y_i)$. Applying Lemma~\ref{lem:insertion} with this $\mu$,
+$n = N - 1$, and $z = x_1$ gives
+\[
+ \widehat{H}_{N-2}^\mu + \sum_{i=1}^{N-2} g(x_1 - y_i) - (g * \nu)(x_1) + (g * s)(x_1 - x_2)
+ \ge \widehat{E}_{N-1}^\mu - C.
+\]
+Applying Lemma~\ref{lem:insertion} a second time with $\mu = 0$ at electron number $n = N$ and position $z = x_2$ gives
+$\widehat{E}_{N-1}^\mu \ge \widehat{E}_N + (g * \nu)(x_2) - C$. Since $(g * s)(x_1 - x_2) \le g(0) \le C$, adding the
+two inequalities yields \eqref{eq:two-insertion}.
+\end{proof}
+
+\subsection{Uniform local bounds and the spectator operator}
+
+We now combine Lemma~\ref{lem:insertion} with an exponential spatial weight to bound the local electron count, kinetic
+energy, and short-range pair count of any almost-minimizer of an admissible Hamiltonian. This yields uniform coercivity
+both for $X'$ and for the spectator operator $B(x)$ acting on the remaining $N - 2$ electrons and center of mass $c$.
+
+\begin{lemma}[Uniform local bounds]\label{lem:local-bounds}
+The following two estimates hold with a class constant $C$:
+\begin{enumerate}[label=(\roman*)]
+\item Let $\widehat{H}$ be an admissible Hamiltonian such that $\widehat{G}(x, y) \ge g(x - y) + \kappa k_0(x - y)$ for
+all $x, y \in D$, and let $\varphi \in \cH_N$ be a unit vector satisfying $\norm{(\widehat{H}_N - \widehat{E}_N)\varphi} \le 1/N$.
+Then for every ball $\sB \subset \R^3$ of radius at most $2R_D$,
+\[
+ \expval{n_{\sB} + \sT_{\sB}}{\varphi} \le C
+ \qquad \text{and} \qquad
+ \Bigexpval{\sum_{\substack{1 \le i < l \le N \\ x_i, x_l \in D}} k_0(x_i - x_l)}{\varphi} \le C.
+\]
+\item Let $\widehat{H}$ be the admissible Hamiltonian with the same filter sum $M$ as $H'$, with $\alpha = 1/2$ on $D$
+and $\alpha = 1$ outside $2D$, and with $\widehat{G}(x, y) = G(x - y) - \kappa \one{D}(x)\one{D}(y) k_0(x - y)$. Then
+$\widehat{E}_N \le E' \le \widehat{E}_N + C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+To prove~(i), set $u(x) := a(x)\varphi \in \cH_{N-1}$ and choose the smooth exponential localization weight
+$\chi(x) := \exp(-\sqrt{1 + \abs{x - z}^2})$ centered at an arbitrary point $z \in \R^3$, so that
+$\abs{\nabla \chi} \le \chi \le 1$. Commuting $a(x)$ through $\widehat{H}_N$ yields the identity
+\[
+ a(x)\widehat{H}_N\varphi = \Biggl(-\frac12 \nabla_x \cdot (\alpha(x)\nabla_x) - (G * \nu)(x)
+ + \sum_{i=1}^{N-1} \widehat{G}(x, y_i) + \widehat{H}_{N-1}\Biggr) u(x) + \gamma [a(x), \widetilde{M}]\varphi.
+\]
+Subtract $\widehat{E}_N u(x)$ from both sides, take the inner product with $\chi(x)^2 u(x)$ in $\cH_{N-1}$, and integrate
+over $x$. On the left-hand side, we have
+\[
+ \int \chi(x)^2 \ip{u(x)}{a(x)(\widehat{H}_N - \widehat{E}_N)\varphi}\dd x
+ = \ip{\dd\Gamma(\chi^2)\varphi}{(\widehat{H}_N - \widehat{E}_N)\varphi}
+ \le N \cdot N^{-1} = 1.
+\]
+On the right-hand side, integrate the kinetic term by parts, apply Lemma~\ref{lem:insertion} (with $n = N$ and $\mu = 0$
+at $z = x$) to bound $\widehat{H}_{N-1} + \sum_i g(x - y_i) - (g * \nu)(x) - \widehat{E}_N \ge -C$, split
+$G * \nu = g * \nu + \Gshort * \nu$, and use the lower bound on $\widehat{G} - g$ on $D \times D$ (together with
+$\widehat{G} - g \ge 0$ everywhere):
+\begin{align*}
+ 1 &\ge \frac12 \int \alpha \chi^2 \norm{\nabla u}^2 \dd x
+ + \re \int \alpha \chi \ip{\nabla \chi\, u}{\nabla u}\dd x
+ - C \int \chi^2 \rho_\varphi \dd x
+ - \int \chi^2 (\Gshort * \nu)\norm{u}^2 \dd x \\
+ &\qquad + \kappa \int_D \chi(x)^2 \Bigip{u(x)}{\sum_{y_i \in D} k_0(x - y_i) u(x)}\dd x
+ + \gamma \re \int \chi(x)^2 \ip{u(x)}{[a(x), \widetilde{M}]\varphi}\dd x.
+\end{align*}
+Let us estimate the three error terms on the right:
+\begin{itemize}
+\item Since $\alpha \le 1$ and $\abs{\nabla \chi} \le \chi$, Cauchy--Schwarz bounds the second term from below by
+$-\tfrac18 \int \chi^2 \norm{\nabla u}^2 - 2\int \chi^2 \rho_\varphi$.
+\item Since $\Gshort * \nu$ is supported in pairwise disjoint balls $B(\bR_k, \eta)$ where it is bounded by
+$\zmax \abs{x - \bR_k}^{-1}$, Hardy's inequality with smooth cutoffs (as in Lemma~\ref{lem:stability}) bounds the fourth
+term from below by $-\tfrac{1}{16}\int \chi^2 \norm{\nabla u}^2 - C \int \chi^2 \rho_\varphi$.
+\item For the commutator term, $a(x)$ commutes with $\widetilde{M}_j$ whenever $x \notin J_j$. Because
+$\widetilde{M}_j$ commutes with $n_{J_j}$ and $\norm{\widetilde{M}_j} \le 1$, we have
+\[
+ \int_{J_j} \norm{[a(x), \widetilde{M}_j]\varphi}^2 \dd x
+ \le 2\expval{n_{J_j}}{\widetilde{M}_j\varphi} + 2\expval{n_{J_j}}{\varphi}
+ \le 4\expval{n_{J_j}}{\varphi}.
+\]
+Because $\chi$ varies by at most a bounded multiplicative factor on each window $J_j$, Cauchy--Schwarz bounds the last
+term from below by $-C\gamma \int \chi^2 \rho_\varphi$.
+\end{itemize}
+Recalling that $\alpha \ge 1/2$, we absorb the gradient error terms into $\tfrac14 \int \chi^2 \norm{\nabla u}^2$ and
+obtain, for every center $z \in \R^3$,
+\begin{equation}\label{eq:chi-local}
+ \int \chi^2 \norm{\nabla u}^2 \dd x
+ + \kappa \int_D \chi(x)^2 \Bigip{u(x)}{\sum_{y_i \in D} k_0(x - y_i) u(x)}\dd x
+ \le C \int \chi^2 \rho_\varphi \dd x + C.
+\end{equation}
+
+Now let $m_* := \sup_q \expval{n_q}{\varphi}$ be the supremum of the mean electron count over all unit cubes $q$ in a
+cubic grid; note that $m_* \le N < \infty$. Since $\chi$ decays exponentially, we have
+$\int \chi^2 \rho_\varphi \le C m_*$ uniformly in $z$, so the right-hand side of \eqref{eq:chi-local} is at most
+$C(m_* + 1)$. On the other hand, on any unit cube $q$, the one-body reduced density matrix of $\varphi$ restricted to
+$L^2(q; \C^2)$ satisfies $0 \le \gamma_q \le 1$, and by Weyl's law at most $C(1 + e^{3/2})$ Neumann eigenvalues of
+$-\Delta_q$ (with two spin states) lie below $e > 0$. Taking $e = c \expval{n_q}{\varphi}^{2/3}$ for a small universal
+constant $c$ forces at least half of the trace $\expval{n_q}{\varphi}$ to sit above eigenvalue $e$, which gives
+\[
+ \int_q \norm{\nabla u}^2 \dd x \ge c \expval{n_q}{\varphi}^{5/3} - C \expval{n_q}{\varphi} - C.
+\]
+Choosing a cube $q$ with $\expval{n_q}{\varphi} \ge m_*/2$ and placing the center $z$ at the center of $q$, we obtain
+$c m_*^{5/3} \le C(m_* + 1)$, which forces $m_* \le C$. Feeding $m_* \le C$ back into \eqref{eq:chi-local} and summing
+over finitely many centers $z$ covering $\sB$ (or $D$) establishes~(i).
+
+To prove~(ii), note that $H' - \widehat{H}_N = \tfrac12 \sum_i \int (1 - \alpha)\abs{\nabla_i \cdot}^2
++ \kappa \sum_{i < l} \one{D}(x_i)\one{D}(x_l) k_0(x_i - x_l) \ge 0$, so $\widehat{E}_N \le E'$. By
+\eqref{eq:smear-props}, $\widehat{G} \ge g + \kappa k_0$ on $D \times D$, so part~(i) applies to a normalized vector
+$\varphi$ with $\norm{(\widehat{H}_N - \widehat{E}_N)\varphi} \le 1/N$. Testing $H' - \widehat{H}_N$ against $\varphi$
+yields
+\[
+ E' - \widehat{E}_N \le \expval{H' - \widehat{H}_N}{\varphi} + \frac{1}{N}
+ \le \frac14 \expval{\sT_{2D}}{\varphi} + \kappa \Bigexpval{\sum_{x_i, x_l \in D} k_0(x_i - x_l)}{\varphi} + 1 \le C,
+\]
+completing the proof.
+\end{proof}
+
+Lemma~\ref{lem:local-bounds}(ii) immediately yields local coercivity for $X' = H' - E'$. Covering the ball $D$ by a
+fixed finite number of small cells of diameter at most $\eta/2$ (within each of which $k_0(x_i - x_l) = 1$), we have
+for every $n \ge 0$ and the special Hamiltonian $\widehat{H}$ of Lemma~\ref{lem:local-bounds}(ii) that
+\[
+ H'_n - \widehat{H}_n \ge \frac14 \sT_D + \kappa \sum_{\substack{1 \le i < l \le n \\ x_i, x_l \in D}} k_0(x_i - x_l)
+ \ge \frac14 \sT_D + c n_D^2 - C.
+\]
+For $n = N$, since $\widehat{H}_N \ge \widehat{E}_N \ge E' - C$, we obtain the local coercivity bound
+\begin{equation}\label{eq:Xprime-coercive}
+ X' \ge c(\sT_D + n_D^2) - C.
+\end{equation}
+
+We now define the reduced operator $B(x)$ that will appear in Sections~\ref{sec:carleman} and~\ref{sec:contradiction}
+when we expose two electrons $x_1 = c + x/2$ and $x_2 = c - x/2$ inside the central window $J = B(0, 4\rho)$ and keep
+the remaining $N - 2$ spectator electrons $\by = (y_1,\dots,y_{N-2})$ together with the center of mass $c$. For
+$\abs{x} \le 2\rho$, define the interaction potential of the exposed pair with the spectators and nuclei by
+\begin{equation}\label{eq:W-def}
+ W(x; c, \by) := \sum_{e = \pm 1} \Biggl(\sum_{i=1}^{N-2} G\bigl(c + e\tfrac{x}{2} - y_i\bigr)
+ - (G * \nu)\bigl(c + e\tfrac{x}{2}\bigr)\Biggr),
+\end{equation}
+and define the operator
+\begin{equation}\label{eq:B-def}
+ B(x) := -\frac14 \Delta_c + H^\flat_{N-2} + W(x; c, \by) - E' + C_1,
+ \qquad H^\flat := H + \gamma \sum_{j \neq j_0} M_j,
+\end{equation}
+acting on functions $v(c, \by)$ that are antisymmetric in $\by$ and supported in $\{\abs{c} \le 3\rho\}$. Let
+$Q_x(v) := \ip{v}{B(x) v}$ denote its quadratic form, and set $\mathsf{n}(\by) := 1 + \#\{i : y_i \in D\}$. On the
+support $\{\abs{c} \le 3\rho\}$ with $\abs{x} \le 2\rho$, the two exposed positions $x_{1,2} = c \pm x/2$ lie in
+$B(0, 4\rho) = J$, at distance at least $6\rho > \eta$ from every nucleus, so $(G * \nu)(x_{1,2}) = (g * \nu)(x_{1,2})$.
+Using $H^\flat_{N-2} \ge H'_{N-2} - \gamma \ge \widehat{H}_{N-2} + \tfrac14 \sT_D + c n_D^2 - C$, together with
+$G \ge g$, Corollary~\ref{cor:two-insertion}, and Lemma~\ref{lem:local-bounds}(ii), we can choose a class constant
+$C_1$ so large that
+\begin{equation}\label{eq:Qx-coercive}
+ Q_x(v) \ge c\bigl(\norm{\nabla_c v}^2 + \sT_D[v] + \norm{\mathsf{n} v}^2 + \norm{v}^2\bigr)
+\end{equation}
+for all $\abs{x} \le 2\rho$ and all $v$ in the form domain supported in $\{\abs{c} \le 3\rho\}$. Notice again that the
+remote filters enter only through the local packing bound ``at most $C$ windows meet a unit ball'', so $C_1$ and $c$
+are pure class constants independent of $N$ and $k$ as well as the list of tests.
+
+\subsection{The harmonicity trick and analytic motions}
+
+We now introduce the analytic mechanism that replaces explicit long-range voltage estimates throughout the proof. First
+recall two elementary facts from Harnack's inequality and the Poisson kernel for nonnegative harmonic functions in a
+ball in $\R^3$. If $h \ge 0$ is harmonic on $\{\abs{\tau} < r_0\} \subset \R^3$ and $h(\tau) = \sum_{l=0}^\infty h_l(\tau)$
+is its expansion into homogeneous harmonic polynomials of degree $l$, then the Poisson integral formula on
+$\partial B(0, r')$ ($r' \uparrow r_0$) gives the sharp bound
+\begin{equation}\label{eq:harnack-poly}
+ \abs{h_l(\tau)} \le (2l + 1)\biggl(\frac{\abs{\tau}}{r_0}\biggr)^l h(0)
+ \qquad (\abs{\tau} < r_0).
+\end{equation}
+In particular, $\abs{\nabla h(0)} \le 3 h(0)/r_0$; and if $h$ is even ($h(-\tau) = h(\tau)$, so $h_1 = 0$), then
+summing \eqref{eq:harnack-poly} over even $l \ge 2$ gives
+\begin{equation}\label{eq:harnack-even}
+ \abs{h(\tau) - h(0)} \le C \biggl(\frac{\abs{\tau}}{r_0}\biggr)^2 h(0)
+ \qquad \text{for } \abs{\tau} \le \frac{r_0}{2}.
+\end{equation}
+
+Now consider a smooth scalar cutoff $w \in C_c^\infty(K; \R)$ with $\norm{w}_{C^2} \le 1$ that vanishes at all nuclei
+of the molecule, and fix a unit vector $e \in \R^3$. For $\abs{t} \le 1/2$, the map $m_t(y) := y + t w(y) e$ is a
+diffeomorphism of $K$ onto itself that equals the identity near $\partial K$. Let $T_t$ be the unitary pullback of
+$m_t$ acting simultaneously on all $N$ electrons:
+\[
+ (T_t v)(y_1,\dots,y_N) := v\bigl(m_t(y_1),\dots,m_t(y_N)\bigr) \prod_{i=1}^N \bigl(\det D m_t(y_i)\bigr)^{1/2}.
+\]
+The next lemma shows that the moved almost-ground state $T_t \psi$ is approximated up to $O(\gamma + \xi)$ by a
+holomorphic vector-valued function $\varphi_t$ on a uniform disk $\abs{t} < r_1$.
+
+\begin{lemma}[Analytic motions]\label{lem:motions}
+There exist class constants $r_1 \in (0, 1/4)$ and $C > 0$ such that for any $w \in C_c^\infty(K; \R)$ with
+$\norm{w}_{C^2} \le 1$ vanishing at all nuclei and any unit vector $e \in \R^3$, there is an $\cH_N$-valued function
+$t \mapsto \varphi_t$, holomorphic on the complex disk $\{\abs{t} < r_1\}$, satisfying $\norm{\varphi_t} \le C$ on
+$\{\abs{t} < r_1\}$ and
+\begin{equation}\label{eq:motions}
+ \norm{T_t \psi - \varphi_t} \le C(\gamma + \xi) \qquad \text{for all real } t \text{ with } \abs{t} < r_1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Xprime-coercive}, we may pick a class constant $C_2$ so that
+\[
+ \sH := X' + C_2 \ge 1 + c(\sT_D + n_D^2).
+\]
+Let $\cV$ be the form domain of $\sH$ equipped with the Hilbert norm $\norm{v}_{\cV} := \norm{\sH^{1/2} v}$, and let
+$\cV'$ be its dual space with respect to the $L^2$ pairing, so that $\cV \subset \cH_N \subset \cV'$ with inclusions
+of norm at most $1$.
+
+\emph{Step 1: Analyticity of the moved potential and kinetic energy.} Let $V$ denote the total Coulomb potential of $H_N$
+(including electron--electron, electron--nucleus, and nuclear repulsion terms). For $\tau \in \R^3$ with
+$\abs{\tau} < 1/2$, define the diffeomorphism $m_{(\tau)}(y) := y + w(y)\tau$, its unitary pullback $T_{(\tau)}$, and
+the moved potential
+\[
+ \sU(\tau) := T_{(\tau)} V T_{(\tau)}^* = V\bigl(y_1 + w(y_1)\tau,\dots,y_N + w(y_N)\tau\bigr).
+\]
+Inspect a single electron--electron term $\abs{(y_i - y_l) + (w(y_i) - w(y_l))\tau}^{-1}$. Since $\norm{w}_{C^2} \le 1$,
+we have $\abs{w(y_i) - w(y_l)} \le \abs{y_i - y_l}$, so the denominator never vanishes for $\abs{\tau} < 1$, is bounded
+by $2 G(y_i - y_l)$ for $\abs{\tau} \le 1/2$, and is harmonic as a function of $\tau \in \R^3$ (being the Coulomb
+kernel $G$ evaluated at a real scalar multiple of $\tau$ plus a constant vector). The exact same statement holds for
+each electron--nucleus term because $w(\bR_k) = 0$. By Hardy's inequality at fixed $N$, for every fixed $v \in \cV$ the
+function $\tau \mapsto \ip{v}{\sU(\tau) v}$ is harmonic on the open ball $\{\abs{\tau} < 1/2\}$.
+
+Now use the variational principle! Because $m_{(\tau)}$ equals the identity outside $K$, the unitary $T_{(\tau)}$
+commutes with every remote filter $M_j$ ($j \neq j_0$). Meanwhile, the central filter $M_0$ satisfies
+$\norm{M_0} \le 1$, so moving it costs at most $2\gamma \norm{v}^2$. For each electron, changing variables in the
+kinetic energy yields the transformed kinetic form
+\begin{equation}\label{eq:moved-kin}
+ \frac12 \int \bigabs{(D m_{(\tau)})^{-\top}\bigl(\nabla v - \tfrac12 v \nabla \log\det D m_{(\tau)}\bigr)}^2 \dd y.
+\end{equation}
+Since $D m_{(\tau)} = I + \tau \otimes \nabla w$ equals $I$ outside $K \subset D$ and $\norm{w}_{C^2} \le 1$, the sum
+of \eqref{eq:moved-kin} over all $N$ electrons differs from $\sT[v]$ by at most $C(\sT_D + n_D)[v] \le C \sH[v]$ for
+$\abs{\tau} < 1/2$. Substituting these bounds into the nonnegativity condition
+$\ip{T_{(\tau)}^* v}{X' T_{(\tau)}^* v} \ge 0$ and subtracting $X'[v]$ yields
+\[
+ h(\tau) := \ip{v}{(\sU(\tau) - \sU(0)) v} + C \sH[v] \ge 0 \qquad \text{for all } \abs{\tau} < \frac12.
+\]
+Thus $h$ is nonnegative and harmonic on $\{\abs{\tau} < 1/2\}$ with $h(0) = C \sH[v]$. Expanding $\sU(\tau)$ into its
+homogeneous polynomial parts $\sU_l(\tau)$ ($l \ge 1$) and applying \eqref{eq:harnack-poly} with $r_0 = 1/2$ gives
+\[
+ \abs{\ip{v}{\sU_l(e) v}} \le C(2l + 1) 2^l \sH[v] \qquad (l \ge 1).
+\]
+Because a Hermitian form bounded by $C' \sH[v]$ on the diagonal defines a bounded operator $\cV \to \cV'$ of norm at
+most $C'$, the series $\sU(te) = \sU(0) + \sum_{l=1}^\infty t^l \sU_l(e)$ converges in operator norm from $\cV$ to
+$\cV'$ on the disk $\{\abs{t} < 1/2\}$. The coefficients of the transformed kinetic form \eqref{eq:moved-kin} with
+$\tau = te$ are bounded smooth functions supported in $K$ depending holomorphically on $t$ for $\abs{t} < 1/2$, so the
+transformed kinetic operator extends holomorphically from $\cV$ to $\cV'$ on the same disk.
+
+\emph{Step 2: Holomorphic resolvent and generator.} Define the moved operator without the central filter by
+$\sH_t := T_t(\sH - \gamma M_0) T_t^*$. Because $T_t$ commutes with all remote filters $M_j$ ($j \neq j_0$), Step~1
+shows that $t \mapsto \sH_t$ extends holomorphically as a bounded operator $\cV \to \cV'$ on $\{\abs{t} < 1/2\}$ with
+\[
+ \norm{\sH_t - \sH}_{\cV \to \cV'} \le \gamma + C\abs{t}.
+\]
+Since $\gamma \le 1/4$, choosing a small class constant $r_1 \in (0, 1/4)$ ensures $\norm{\sH_t - \sH}_{\cV \to \cV'} \le 1/2$
+on $\{\abs{t} < r_1\}$. Because $\sH : \cV \to \cV'$ is an isometry, the Neumann series produces a holomorphic inverse
+$\sR_t := \sH_t^{-1} : \cV' \to \cV$ with $\norm{\sR_t}_{\cV' \to \cV} \le 2$ on $\{\abs{t} < r_1\}$.
+
+Next, differentiating $T_t$ for real $t$ gives $\partial_t T_t v = \sG_t T_t v$, where
+\[
+ \sG_t := \sum_{i=1}^N \Bigl(b_t(y_i) \cdot \nabla_{y_i} + \frac12 (\dv b_t)(y_i)\Bigr),
+ \qquad b_t(y) := w(y)\,(D m_t(y))^{-1} e.
+\]
+The vector field $b_t$ is supported in $K \subset D$ and holomorphic in $t$ on $\{\abs{t} < r_1\}$ with bounded $C^1$
+norm. For any $v, v' \in \cV$, Cauchy--Schwarz yields
+\[
+ \abs{\ip{v'}{\sG_t v}} \le C \norm{n_D^{1/2} v'}\bigl(\sT_D[v]^{1/2} + \norm{n_D^{1/2} v}\bigr)
+ \le C \norm{v'}_{\cV} \norm{v}_{\cV},
+\]
+so $t \mapsto \sG_t$ is a holomorphic family of bounded operators $\cV \to \cV'$ on $\{\abs{t} < r_1\}$.
+
+\emph{Step 3: Holomorphic ODE and Gronwall estimate.} For real $t$ with $\abs{t} < r_1$, set $\psi_t := T_t \psi$.
+Since $\psi \in H^2_{\mathrm{a}} \subset H^1_{\mathrm{a}}$, we have
+\[
+ \sH_t \psi_t = T_t(X' + C_2 - \gamma M_0)\psi = C_2 \psi_t + e_t,
+ \qquad e_t := T_t(X'\psi - \gamma M_0\psi),
+\]
+where $\norm{e_t}_{\cV'} \le \norm{e_t} \le \xi + \gamma$ by \eqref{eq:psi-band}. Inverting $\sH_t$ gives
+$\psi_t = \sR_t(C_2 \psi_t + e_t)$, so in $\cV'$ the vector $\psi_t$ satisfies the differential equation
+\[
+ \psi_t' = \sG_t \psi_t = \sG_t \sR_t (C_2 \psi_t + e_t).
+\]
+Notice that $t \mapsto C_2 \sG_t \sR_t$ is a bounded holomorphic operator family on the Banach space $\cV'$ for
+$\abs{t} < r_1$. Let $\tilde{\psi}_t$ be the unique holomorphic solution on $\{\abs{t} < r_1\}$ to the linear Cauchy
+problem
+\[
+ \tilde{\psi}_t' = C_2 \sG_t \sR_t \tilde{\psi}_t, \qquad \tilde{\psi}_0 = \psi.
+\]
+Then $\norm{\tilde{\psi}_t}_{\cV'} \le C$ on $\{\abs{t} < r_1\}$, and Gronwall's inequality on real $t \in (-r_1, r_1)$
+gives $\norm{\psi_t - \tilde{\psi}_t}_{\cV'} \le C(\xi + \gamma)$. Finally, define $\varphi_t := C_2 \sR_t \tilde{\psi}_t$.
+Then $\varphi_t$ is holomorphic on $\{\abs{t} < r_1\}$ with values in $\cV \subset \cH_N$, satisfies
+$\norm{\varphi_t} \le \norm{\varphi_t}_{\cV} \le C$, and on real $t \in (-r_1, r_1)$ obeys
+\[
+ \norm{\psi_t - \varphi_t} \le \norm{\psi_t - \varphi_t}_{\cV}
+ = \norm{\sR_t(C_2(\psi_t - \tilde{\psi}_t) + e_t)}_{\cV}
+ \le C(\gamma + \xi),
+\]
+completing the proof.
+\end{proof}
+
+Observe that Lemma~\ref{lem:motions} uses no spectral gap, no eigenfunction assumption, and no regularity of the
+filters $M_j$; the central filter $M_0$ is never moved analytically, but simply absorbed into the error term $O(\gamma)$.
+Taking limits as $k \to \infty$ gives the following immediate corollary.
+
+\begin{corollary}[Holomorphic limits]\label{cor:motions}
+Under the hypotheses of Lemma~\ref{lem:motions}, for any bounded operator $O$ on $\cH_N$,
+\[
+ \ip{\psi}{T_t^* O T_t \psi} = \ip{\varphi_{\conj{t}}}{O \varphi_t} + O(\gamma + \xi)\norm{O}
+ \qquad (\text{real } t,\ \abs{t} < r_1),
+\]
+where $t \mapsto \ip{\varphi_{\conj{t}}}{O \varphi_t}$ is holomorphic on $\{\abs{t} < r_1\}$ and bounded in modulus by
+$C \norm{O}$. Similarly, for any bounded linear map $\sC$ from $\cH_N$ into a Hilbert space,
+$\sC T_t \psi = \sC \varphi_t + O(\gamma + \xi)\norm{\sC}$ with $\sC \varphi_t$ holomorphic and bounded by
+$C \norm{\sC}$ on $\{\abs{t} < r_1\}$. Along any subsequence as $k \to \infty$ (so $\gamma, \xi \to 0$), limits of such
+functions on $(-r_1, r_1)$ extend holomorphically to $\{\abs{t} < r_1\}$ with the same bounds by Montel's theorem.
+(When $w$ is fixed for a whole subsequence, it suffices that $w$ vanish in a neighborhood of the limiting nuclei, since
+then it vanishes at all nuclei for large $k$.)
+\end{corollary}
+
+\subsection{Harmonicity bounds for derivatives of \texorpdfstring{$B(x)$}{B(x)}}
+
+The exact same harmonicity-plus-Harnack principle controls the derivatives and second-order differences of the
+spectator operator $B(x)$ defined in \eqref{eq:B-def}, which we will need both for the Carleman commutator in
+Section~\ref{sec:carleman} and for the resolvent iteration in Section~\ref{sec:contradiction}.
+
+In part~(ii) below, we refer to the smooth cutoff weight $\ell(c, \by) := 1 - \chi_0(c) - \sum_{a=1}^{N-2} \chi(y_a)$
+that will be used in Section~\ref{sec:carleman}, where $\chi_0 \in C^\infty(\R^3; [0, 1])$ equals $0$ for
+$\abs{c} \le \rho$ and $1$ for $\abs{c} \ge 2\rho$, and $\chi \in C^\infty(\R^3; [0, 1])$ equals $1$ on $B(0, 5\rho)$
+and $0$ outside $B(0, 6\rho)$.
+
+\begin{lemma}[Derivatives of $B(x)$]\label{lem:deriv-B}
+Let $\abs{x} \le \rho$ and let $v(c, \by)$ belong to the form domain of $B(x)$.
+\begin{enumerate}[label=(\roman*)]
+\item If $v$ is supported in $\{\abs{c} \le 2.6\rho,\ \text{no } y_i \in J\}$, then
+\[
+ \abs{\ip{v}{\nabla_x W(x) v}} \le C Q_x(v).
+\]
+\item Let $\cV(x; c, \by)$ denote the entire potential part of $B(x)$ (including $W(x; c, \by)$, the spectator Coulomb
+potential, and $-E'$, but excluding the constant $C_1$ and the remote filters). If $v$ is supported in $\{\ell > 0\}$,
+then
+\[
+ \Bigabs{\Bigip{v}{\biggl(\frac14 \nabla_c \ell \cdot \nabla_c \cV
+ + \frac12 \sum_{i=1}^{N-2} \nabla_{y_i} \ell \cdot \nabla_{y_i} \cV\biggr) v}}
+ \le C Q_x(v).
+\]
+\item If $v$ and $v'$ are both supported in $\{\abs{c} \le 2.6\rho,\ \text{no } y_i \in J\}$, then
+\[
+ \abs{\ip{v}{(W(x) - W(0)) v'}} \le C \abs{x}^2\, Q_0(v)^{1/2}\, Q_0(v')^{1/2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), fix $v$ supported in $\{\abs{c} \le 2.6\rho,\ \text{no } y_i \in J\}$. For $\tau \in \R^3$ with
+$\abs{\tau} \le \rho/2$, we have $\abs{x + \tau} \le 1.5\rho \le 2\rho$, and the shifted exposed positions
+$c \pm (x + \tau)/2$ lie inside $B(0, 3.35\rho)$, at distance at least $0.65\rho$ from every spectator $y_i \notin J$
+and from every nucleus. Hence $h(\tau) := Q_{x + \tau}(v)$ is harmonic on $\{\abs{\tau} < \rho/2\}$ and nonnegative by
+\eqref{eq:Qx-coercive}. Applying the gradient bound $\abs{\nabla h(0)} \le 3 h(0)/(\rho/2) = 6 h(0)/\rho$ yields~(i).
+
+For~(iii), consider $h(\tau) := Q_\tau(v)$ for $\abs{\tau} < 2\rho$. For every such $\tau$, the points $c \pm \tau/2$
+lie in $B(0, 3.6\rho)$, at distance at least $0.4\rho$ from all $y_i \notin J$ and all nuclei. Thus $h$ is harmonic on
+$\{\abs{\tau} < 2\rho\}$, nonnegative by \eqref{eq:Qx-coercive}, and even in $\tau$ because \eqref{eq:W-def} sums
+symmetrically over $e = \pm 1$. Applying \eqref{eq:harnack-even} with $r_0 = 2\rho$ gives
+$\abs{\ip{v}{(W(x) - W(0)) v}} \le C \abs{x}^2 Q_0(v)$ for all $\abs{x} \le \rho$. Because this holds on the entire
+linear subspace of functions supported in $\{\abs{c} \le 2.6\rho,\ \text{no } y_i \in J\}$, polarization yields~(iii).
+
+For~(ii), fix a coordinate index $a \in \{1, 2, 3\}$ with unit vector $e_a$, and consider the joint diffeomorphism
+\[
+ c \longmapsto c + w_0(c)\tau, \qquad y_i \longmapsto y_i + w(y_i)\tau \qquad (1 \le i \le N - 2),
+\]
+where $w_0 := -\tfrac14 \partial_a \chi_0$ and $w := -\tfrac12 \partial_a \chi$ while $\tau \in \R^3$. Summing the
+directional derivative of the moved potential $\cV$ at $\tau = 0$ in direction $e_a$ over $a = 1, 2, 3$ reproduces
+precisely the expression inside the inner product in~(ii). Notice that $\norm{w_0}_{C^2} + \norm{w}_{C^2} \le C$. On
+the support of $v$ (where $\ell > 0$), we have $\abs{c} < 2\rho$ and no spectator $y_i$ lies in $B(0, 5\rho)$, so the
+exposed positions $x_{1,2} = c \pm x/2$ lie in $B(0, 2.5\rho)$, while $w$ is supported in the annulus
+$5\rho \le \abs{y} \le 6\rho$, well away from the nuclei (which lie outside $B(0, 10\rho)$) and at distance at least
+$2.5\rho$ from $x_1$ and $x_2$. Just as in Lemma~\ref{lem:motions}, every Coulomb term in the moved potential is $G$
+evaluated at a real scalar multiple of $\tau$ plus a constant vector, with no poles for $\abs{\tau} \le r_3$ (a small
+class constant): for spectator pairs $(y_i, y_l)$ this follows from the Lipschitz bound on $w$, and for pairs involving
+$x_{1,2}$ or nuclei this follows from the positive separation $\ge 2.5\rho$. Thus the moved potential is harmonic in
+$\tau$ on $\{\abs{\tau} < r_3\}$. Because the motion preserves the condition $\abs{c} \le 3\rho$ for small $\tau$ and
+fixes all points outside $B(0, 6\rho)$ (hence commutes with all remote filters $M_j$ for $j \neq j_0$), the moved vector
+satisfies \eqref{eq:Qx-coercive}, and its kinetic energy changes by at most
+$C(\norm{\nabla_c v}^2 + \sT_D[v] + \norm{\mathsf{n} v}^2) \le C Q_x(v)$. Therefore the function
+\[
+ \tau \longmapsto \ip{v}{(\cV(\text{moved by } \tau) - \cV) v} + C Q_x(v)
+\]
+is harmonic and nonnegative on $\{\abs{\tau} < r_3\}$, with value $C Q_x(v)$ at $\tau = 0$. Applying the Harnack
+gradient bound at $\tau = 0$ and summing over $a = 1, 2, 3$ yields~(ii).
+\end{proof}

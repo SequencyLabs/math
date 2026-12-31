@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Results.Wall.ChallengeConsequences",
+  "solution_module": "Results.Wall.Final",
+  "theorem_names": [
+    "Results.Wall.correlationEnergy",
+    "Results.Wall.spanOfDeterminants",
+    "Results.Wall.groundStateOverlap",
+    "Results.Wall.ciFixed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

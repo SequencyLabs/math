@@ -1,0 +1,155 @@
+\section{Global upper and lower comparison bounds}\label{sec:comparison}
+
+With the strict differential inequalities for $\Phi\ee^{\pm\cK}$ (Proposition~\ref{prop:main-res}) and the global
+supersolutions $Y$ (Proposition~\ref{prop:channels}) in hand, we now assemble global upper and lower barriers for
+$\phi$ and apply the weak comparison principle (Lemma~\ref{lem:comparison}).
+
+\subsection{The crude global bound and the upper barrier}\label{sec:upper}
+
+First, we establish the crude global bound \eqref{eq:crude-C} needed for the cluster reduction
+(Lemma~\ref{lem:cluster}). Let $Y$ be the plain version of \eqref{eq:Y-def}. On the core $\Ks$, we have
+$Y\ge Y_1\ge\ee^{-C}\ee^{-2n\Rs}\ge c a^{-1/10}$ while $\phi\le C$ by Corollary~\ref{cor:phi-Ks}. Therefore
+$\phi\le aY$ on $\Ks$ for large $a$. Since $(H_1-E)(aY)\ge0$ weakly outside $\Ks$ by Proposition~\ref{prop:channels},
+Lemma~\ref{lem:comparison}(a) yields $\phi\le aY$ almost everywhere on $\R^{3n}$. Because $a+R_{ij}\ge r_i$ by the
+triangle inequality and $P\le a^2$, the factor bounds \eqref{eq:factor-upper} immediately imply \eqref{eq:crude-C}.
+Note that this argument uses only Sections~\ref{sec:spin-spectrum}, \ref{sec:one-var}, and \ref{sec:channels}, so
+there is no circularity.
+
+Next, we build the sharp upper barrier $S$. Let $Y$ be the plain version, let $\Yfr$ be the front version applied to
+electrons $1$ and $2$ (plain on electron $3$ when $n=3$), and let $\Ylat_i$ ($i\in\{1,2\}$) be the lateral version
+applied to electron $i$ alone with partner nucleus $C_{3-i}$ (plain on the other electrons). When $n=3$, also let
+$Y^{(3)}$ be the front version applied to electron $3$ alone (plain on electrons $1$ and $2$). Define the barrier
+terms
+\[
+ \Send := C_4\Bigl(\frac{m}{a}\Bigr)^{1/2} Y,\qquad
+ \Sfr := a^{-\czero K}\ee^{-\czero a}\Yfr,\qquad
+ S_{\mathrm{lat},i} := \ee^{-\czero\Lam/4}\Ylat_i\quad (i=1,2),
+\]
+and set $S_3:=a^{-\czero K}Y^{(3)}$ when $n=3$ (and $S_3:=0$ when $n=2$). Let $\eta$ be a product of $C^2$ cutoffs
+built from $\sigma$ such that $\eta=1$ where $R_i\ge m$ and $E_i\le\Lam/2$ ($i=1,2$) and $\tau_1+\tau_2\le a+4K\log a$,
+and $\eta=0$ outside $R_i\ge m/2$ and $E_i\le\Lam$ and $\tau_1+\tau_2\le a+8K\log a$. When $n=3$, we multiply $\eta$
+by a $C^2$ cutoff $b_3$ equal to $1$ for $\tau_3\le 4K\log a$ and $0$ for $\tau_3\ge 8K\log a$ (with derivatives
+bounded by $C$). For $K\ge C$, the support of $\eta$ lies inside $\Df\cup\Ks$. Set
+\begin{equation}\label{eq:S-def}
+ S := U\ee^{h+\cK}\eta + \Send + \Sfr + S_{\mathrm{lat},1} + S_{\mathrm{lat},2} + S_3.
+\end{equation}
+
+\begin{proposition}[Global upper bound]\label{prop:upper}
+For sufficiently large $C_4$ (depending only on $C_3$ and $n$), all sufficiently large $K$, and all $a\ge a_0(K)$,
+we have $(H_1-E)S\ge0$ weakly outside $\Ks$, and hence
+\begin{equation}\label{eq:phi-le-S}
+ \phi \le (1+2a^{-1/2})S
+ \qquad\text{almost everywhere on }\R^{3n}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $G_0:=U\exp(-\sum_{i=1}^2\log((1+\xi_i^*)/(1+2a)))$. On $\Df$, we have $U\ee^{h+\cK}\le C(f(\xi^*)/f(2a))G_0\le C G_0$
+(since $F\le0$ and $\sup_{\Df}\abs{\cK}=o(1)$). Comparing with the identity channel $\alpha=1$ gives $Y_1\ge c G_0$,
+$\Yfr_1\ge c\ee^{\czero(\tau_1+\tau_2)}G_0$ as well as $\Ylat_{i,1}\ge c\ee^{\czero E_i}G_0$ wherever $r_i\ge 2\Rzero$ and
+$Y^{(3)}_1\ge c\ee^{\czero\tau_3}G_0$ (when $n=3$; note that the extra attraction logarithms toward the third
+nucleus are nonnegative since $\xi_{i3}\le 2a$). In addition, the identity channel $\alpha=1$ is good on $\Df$: for
+$i\in\{1,2\}$, we have $R_i\ge m/2$ and $\xi_i=2R_i-E_i\ge m-\Lam>1000$ (and when $n=3$, we also have
+$r_3\le 10K\log a$ and $R_{i3}\ge a/4>m$).
+
+Outside $\Ks$, all channel terms $\Send,\Sfr,S_{\mathrm{lat},i},S_3$ satisfy $(H_1-E)(\cdot)\ge\frac{\Azero}{4}(\cdot)$ by
+Proposition~\ref{prop:channels}, and on $\{\eta=1\}$ the main term satisfies
+$(H_1-E)(U\ee^{h+\cK})\ge\frac{\Azero}{4}U\ee^{h+\cK}$ by Proposition~\ref{prop:main-res} (the penalty is
+nonnegative and only helps).
+
+It remains to dominate the commutator error produced by $\nabla\eta$ and $\Delta\eta$ on the transition layers where
+$0<\eta<1$. Since the logarithmic gradient of $U\ee^{h+\cK}$ is uniformly bounded by $C$, the cutoff derivatives cost
+at most $(C/m)U\ee^{h+\cK}$ in the layers $R_i\in[m/2,m]$ and at most $C U\ee^{h+\cK}$ in the remaining layers:
+\begin{itemize}
+\item On $R_i\in[m/2,m]$ (say $i=1$): we have $r_2\le a+10K\log a-(a-m)\le 2m$, so $\abs{x_2-x_1}\le 4m$ and
+$\xi^*\le Cm$. By Lemma~\ref{lem:repulsion}(a), $f(\xi^*)/f(2a)\le C(m/a)^{1/2}$, so the cutoff error is at most
+$(C/m)(m/a)^{1/2}G_0\le (C'/m)(m/a)^{1/2}Y_1$. By Proposition~\ref{prop:channels},
+$(H_1-E)\Send\ge C_4(m/a)^{1/2}\frac{3}{4}\frac{C_3}{20m}Y_1$, which dominates the error once $C_4$ is chosen large
+enough relative to $C_3$.
+\item On $E_i\in[\Lam/2,\Lam]$: we have $r_i\ge\Lam/4$ (since $E_i\le 2r_i$), so
+$(H_1-E)S_{\mathrm{lat},i}\ge\frac{\Azero}{4}c\ee^{\czero\Lam/4}G_0$, which dominates $C G_0$ for large $a$.
+\item On $\tau_1+\tau_2\in[a+4K\log a,a+8K\log a]$: we have
+$(H_1-E)\Sfr\ge\frac{\Azero}{4}c a^{3\czero K}G_0$, which dominates $C G_0$ for large $a$ provided $3\czero K\ge2$.
+\item When $n=3$, on $\tau_3\in[4K\log a,8K\log a]$: we similarly have
+$(H_1-E)S_3\ge\frac{\Azero}{4}c a^{3\czero K}G_0\ge C G_0$.
+\end{itemize}
+Thus $(H_1-E)S\ge0$ weakly outside $\Ks$. On $\Ks$, we have $\eta=1$ with $\cK\ge0$ and $\abs{h}\le C a^{-3}$, so
+$S\ge U\ee^{h+\cK}\ge U(1-Ca^{-3})$. Combining this with Corollary~\ref{cor:phi-Ks} gives
+$\phi\le(1+a^{-1/2})U\le(1+2a^{-1/2})S$ on $\Ks$ for large $a$. Lemma~\ref{lem:comparison}(a) yields
+\eqref{eq:phi-le-S}.
+\end{proof}
+
+\subsection{The lower barrier}\label{sec:lower}
+
+For the lower bound, we define the slightly smaller domain
+\begin{align*}
+ \Om := \bigl\{x\in\R^{3n} :\ &R_1\ge m,\; R_2\ge m,\; E_1\le\Lam,\; E_2\le\Lam,\\
+ &\tau_1+\tau_2\le a+8K\log a,\text{ and }\tau_3\le 8K\log a\text{ if }n=3\bigr\},
+\end{align*}
+which satisfies $\Om\subset\Df\cup\Ks$. On $\Om$, we define
+\[
+ z := U\ee^{h-\cK} - \Sfr - S_{\mathrm{lat},1} - S_{\mathrm{lat},2} - S_3 - S_1 - S_2,
+ \qquad
+ S_i := U\exp\Bigl(-\frac{R_i-2m}{50}\Bigr)\quad (i=1,2),
+\]
+and set $Z:=z_+$ on $\Om$ and $Z:=0$ on $\R^{3n}\setminus\Om$.
+
+\begin{proposition}[Global lower bound]\label{prop:lower}
+For sufficiently large $K$ and all $a\ge a_0(K)$, we have $Z\in H^1(\R^{3n})$ and $(H_1-E)Z\le0$ weakly outside $\Ks$,
+and hence
+\begin{equation}\label{eq:phi-ge-Z}
+ \phi \ge (1-2a^{-1/2})Z
+ \qquad\text{almost everywhere on }\R^{3n}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We verify five properties in order.
+
+\emph{Step 1: No penalty on $\Om$.}
+On the pocket $N_{(12)}$, we have $s\le -3a/4$, whereas $s\ge -10K\log a$ on $\Om$. For $n=3$, every permutation
+$q\notin\{1,(12)\}$ moves electron $3$, so $r_3\ge 7a/8$ on $N_q$, which is excluded by $\tau_3\le 8K\log a$. Hence
+$H_1=H$ identically on $\Om$ (this is essential, because the nonnegative penalty has the wrong sign for a
+subsolution).
+
+\emph{Step 2: $z<0$ near $\partial\Om$.}
+On $\Om$, we have $U\ee^{h-\cK}\le C G_0\le C a^2 U$. On each face of $\partial\Om$, one subtracted barrier strictly
+dominates:
+\begin{itemize}
+\item if $R_i=m$, then $S_i=\ee^{m/50}U\gg C a^2 U$;
+\item if $E_i=\Lam$, then $r_i\ge\Lam/2$ and $S_{\mathrm{lat},i}\ge c\ee^{3\czero\Lam/4}G_0\gg C G_0$;
+\item if $\tau_1+\tau_2=a+8K\log a$, then $\Sfr\ge c a^{7\czero K}G_0\gg C G_0$;
+\item if $n=3$ and $\tau_3=8K\log a$, then $S_3\ge c a^{7\czero K}G_0\gg C G_0$.
+\end{itemize}
+By continuity, $z<0$ on an open neighborhood of $\partial\Om$, so $Z$ vanishes there and lies in $H^1(\R^{3n})$.
+
+\emph{Step 3: $(H-E)z\le0$ on $\Om\setminus\Ks$.}
+The main term satisfies $(H-E)(U\ee^{h-\cK})\le-\frac{\Azero}{4}U\ee^{h-\cK}$ by Proposition~\ref{prop:main-res}.
+Since $H=H_1$ on $\Om$, the barriers $\Sfr$ and $S_{\mathrm{lat},i}$ and $S_3$ are all supersolutions of $H-E$ by
+Proposition~\ref{prop:channels}. For $S_i$, write $c:=1/50$. Using \eqref{eq:conj-H}, $n_i\cdot\nabla R_i=\cos\gamma_i$,
+and $\Delta R_i=2/R_i$, we find
+\[
+ \frac{(H-E)S_i}{S_i} = W - \delta + c - c(1+\cos\gamma_i) + \frac{c}{R_i} - \frac{c^2}{2}.
+\]
+On $\Om$, we have $W\ge -3/m$. If $R_i\le a/2$, then $r_i\ge a/2$ and
+$1+\cos\gamma_i=\frac{E_i(2a+E_i)}{2r_iR_i}\le\frac{3\Lam}{m}=o(1)$, so $(H-E)S_i/S_i\ge c/2>0$. If $R_i\ge a/2$, then
+$(H-E)S_i/S_i\ge -1/20$, while $S_i\le\ee^{-a/200}U$ (since $2m/50+a/200\le a/100$). On the other hand, on $\Om$ we
+have $f(\xi^*)/f(2a)\ge c a^{-1/2}$, the attraction logarithms are nonnegative, and
+$F\ge-\frac{\tau_1+\tau_2}{2a}+\frac{1}{2}\log(1-\abs{q}/a)\ge -1+\frac{1}{2}\log(m/(3a))$, so
+$U\ee^{h-\cK}\ge c a^{-1}U$. Thus $\frac{1}{20}(S_1+S_2)\le\frac{\Azero}{8}U\ee^{h-\cK}$ for large $a$, and hence
+$(H-E)z\le-\frac{\Azero}{8}U\ee^{h-\cK}\le0$ on $\Om\setminus\Ks$.
+
+\emph{Step 4: Weak subsolution property and boundary comparison.}
+For any nonnegative bounded compactly supported $w\in H^1(\R^{3n})$ vanishing on $\Ks$ and any $\eps'>0$, testing
+$(H-E)z\le0$ against $w\min(z_+/\eps',1)$ (which vanishes near $\partial\Om$ and is supported in $\Om\setminus\Ks$)
+gives
+\[
+ \frac{1}{2}\int_{\Om}\nabla z\cdot\nabla w\,\min\Bigl(\frac{z_+}{\eps'},1\Bigr)\dd x
+ + \frac{1}{2\eps'}\int_{\{0<z<\eps'\}}w\abs{\nabla z}^2\dd x
+ + \int_{\Om}(V_1-E)zw\min\Bigl(\frac{z_+}{\eps'},1\Bigr)\dd x \le 0.
+\]
+Dropping the nonnegative middle term and letting $\eps'\to 0^+$ (then extending to all nonnegative $w\in H^1$
+vanishing on $\Ks$ by density) yields $(H_1-E)Z\le0$ weakly outside $\Ks$. Finally, on $\Ks$ we have $\cK\ge0$ and
+$\abs{h}\le C a^{-3}$, so $Z\le U\ee^{h-\cK}\le U(1+Ca^{-3})\le(1+2a^{-1/2})\phi$ by Corollary~\ref{cor:phi-Ks}.
+Lemma~\ref{lem:comparison}(b) gives \eqref{eq:phi-ge-Z}.
+\end{proof}

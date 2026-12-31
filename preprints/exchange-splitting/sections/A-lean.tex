@@ -1,0 +1,92 @@
+\section{Formal verification in Lean~4}\label{app:lean}
+
+Theorem~\ref{thm:main} and its proof have been formally verified in Lean~4 \cite{Lean} on top of Mathlib
+\cite{Mathlib}. The formal development is available at
+\url{https://github.com/SequencyLabs/math/tree/main/lean/results}, under the namespace \texttt{Results.Exchange}.
+This appendix records the verified specification files, the scope of the formal check, and a step-by-step map from
+this paper to the Lean codebase.
+
+\subsection{Verified statements and sanity checks}
+
+The formal statement lives in \texttt{Results/Exchange/Definitions.lean}, which depends on the shared many-electron
+Coulomb framework in \texttt{D69N/Statement.lean} and on Mathlib. It defines:
+\begin{enumerate}[label=(\arabic*)]
+\item the squared total spin operator \texttt{spinSq} in Dirac form \eqref{eq:spin-sq} and the predicate
+\texttt{HasSpin} for states satisfying $S^2\Phi=S(S+1)\Phi$ pointwise;
+\item the variational sector energy \texttt{spinEnergy} as the infimum of \texttt{spinEnergySet} over normalized
+$H^1$ antisymmetric states of total spin $S$ in atomic units (\texttt{energy (1 / 2) 1});
+\item the fixed proton configurations \texttt{protonPair} and \texttt{protonTriangle}, the energy splittings
+\texttt{splittingPair} ($J_2$) and \texttt{splittingTriangle} ($J_3$), the constant \texttt{exchangeConst}
+($\gamma$), and the scale \texttt{exchangeScale} ($a^{5/2}\ee^{-2a}$);
+\item the two limits \texttt{TargetPair} and \texttt{TargetTriangle}, and their conjunction \texttt{Target}.
+\end{enumerate}
+
+The file \texttt{Results/Exchange/Statement.lean} proves consistency checks ensuring that the formal definitions
+have no hidden trivialities: \texttt{sum\_spinComp\_sq} verifies Dirac's identity $S^2=S_x^2+S_y^2+S_z^2$ for every
+$N$; \texttt{bddBelow\_spinEnergySet} proves that each sector is bounded below; \texttt{singlet\_nonempty},
+\texttt{triplet\_nonempty}, \texttt{doublet\_nonempty}, and \texttt{quartet\_nonempty} construct explicit normalized
+Slater determinants in all four spin sectors (ruling out Lean's convention $\inf\emptyset=0$);
+\texttt{norm\_protonPair} and \texttt{norm\_protonTriangle} verify the mutual distance $a$;
+\texttt{continuous\_exchange\_integrand} and \texttt{exchangeConst\_pos} prove $\gamma>0$; and
+\texttt{exchangeScale\_pos} proves $a^{5/2}\ee^{-2a}>0$ for $a>0$.
+
+The challenge file \texttt{Results/Exchange/Challenge.lean} states \texttt{Results.Exchange.target : Target}
+without proof. The proof is completed in \texttt{Results/Exchange/Main.lean} using only Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), and has been checked on a clean copy by
+Lean's comparison tool (\texttt{lake comparator --paranoid}) and independent proof checkers.
+
+\subsection{Scope of verification}
+
+Readers auditing the formal result should note three boundaries:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Fidelity of the definitions.} Lean checks logical deductions, not whether the definitions in
+\texttt{Definitions.lean} and \texttt{D69N/Statement.lean} capture the intended physical model. For instance, the
+theorem fixes the exact placements \texttt{protonPair} and \texttt{protonTriangle} rather than quantifying over all
+rigid motions, does not formally identify \texttt{spinEnergy} with the bottom of the operator spectrum inside a spin
+sector, and does not prove the floating-point decimal approximation $\gamma\approx 1.6365720628$.
+\item \emph{Human review.} No human expert has audited either the formal statement or the Lean proof.
+\item \emph{Alignment with the prose.} This paper is written for human readability and smooths a few notational
+choices (for example, using $p(s)$ in \eqref{eq:ks1-def} where Lean uses the smooth profile involving
+\texttt{spl}). Where any minor discrepancy occurs, the Lean development is authoritative.
+\end{enumerate}
+
+\subsection{Proof-to-Lean mapping}
+
+The table below maps the main results of this paper to their counterparts inside the \texttt{Results.Exchange}
+namespace.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+In this paper & In Lean (\texttt{Results/Exchange/})\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:main} & \texttt{Main.lean}: \texttt{targetPair}, \texttt{targetTriangle}, \texttt{target}\\
+Proposition~\ref{prop:spin-to-space} (spin to space) & \texttt{Spin.lean}: \texttt{spinEnergy\_singlet}, \texttt{spinEnergy\_triplet}, \texttt{spinEnergy\_quartet}, \texttt{spinEnergy\_doublet}\\
+Lemma~\ref{lem:gap} (localization and gap) & \texttt{Localise.lean}: \texttt{form\_gap}, \texttt{trial\_energy}\\
+Lemma~\ref{lem:ground} (ground state $\phi$) & \texttt{GroundState.lean}: \texttt{exists\_ground}, \texttt{ground\_close}\\
+Lemma~\ref{lem:positivity} (positivity outside $\Ks$) & \texttt{GroundState.lean}: \texttt{form\_pos}\\
+Lemma~\ref{lem:comparison} (weak comparison) & \texttt{Comparison.lean}: \texttt{le\_of\_super}, \texttt{ge\_of\_sub}\\
+Lemma~\ref{lem:supbound} (local sup bound) & \texttt{SupBound.lean}: \texttt{sup\_bound}\\
+Corollary~\ref{cor:phi-Ks} ($\phi$ on $\Ks$) & \texttt{GroundState.lean}: \texttt{ground\_sup}\\
+Lemma~\ref{lem:cluster} (low cluster) & \texttt{Cluster.lean}: \texttt{two\_of\_good}, \texttt{cluster\_two}, \texttt{cluster\_three}\\
+Lemma~\ref{lem:flux} (exact flux identity) & \texttt{Flux.lean}: \texttt{flux}\\
+Lemma~\ref{lem:gain} (residence and gain) & \texttt{Residence.lean}: \texttt{tau\_size}, \texttt{gain}, \texttt{L3\_tau}\\
+Lemma~\ref{lem:repulsion} (repulsion function $f$) & \texttt{Repulsion.lean}: \texttt{frep\_ode}, \texttt{frep\_bounds}, \texttt{frep\_size}, \texttt{tendsto\_frep}, \texttt{frep\_E3}\\
+Section~\ref{sec:attraction} (attraction coordinates) & \texttt{Attraction.lean}: \texttt{gradient\_xij}, \texttt{laplacian\_xij}, \texttt{sq\_grad\_xij}\\
+Proposition~\ref{prop:main-res-h} (residual of $h$) & \texttt{MainResidual.lean}: \texttt{main\_residual\_h}\\
+Proposition~\ref{prop:main-res} (residual of $h\pm\cK$) & \texttt{Corrector.lean}: \texttt{main\_residual}\\
+Lemmas~\ref{lem:own-sit}--\ref{lem:wrong} (one-electron bounds) & \texttt{OneElectron.lean}: \texttt{own\_bad}, \texttt{wrong}, and good-case lemmas\\
+Lemmas~\ref{lem:good-channels}--\ref{lem:dominance} and Proposition~\ref{prop:channels} & \texttt{Channels.lean}: \texttt{channels}; \texttt{ChannelSize.lean}: \texttt{factor\_le\_sharp}, \texttt{factorQ\_le\_sharp}\\
+Crude bound \eqref{eq:crude-C} and Proposition~\ref{prop:upper} & \texttt{Upper.lean}: \texttt{crude\_bound}, \texttt{upper\_bound}\\
+Proposition~\ref{prop:lower} (global lower bound) & \texttt{Lower.lean}: \texttt{lower\_bound}\\
+Proposition~\ref{prop:slab-tail} (slab bounds) & \texttt{SlabSize.lean} and \texttt{Uniform.lean}: \texttt{Unif.Nsl\_le}, \texttt{ground\_slab}\\
+Proposition~\ref{prop:uniform} (uniform on $\Mdel$) & \texttt{Uniform.lean}: \texttt{close\_on\_M}\\
+Lemma~\ref{lem:caccioppoli} (weighted Caccioppoli) & \texttt{Flux.lean}: \texttt{caccioppoli}\\
+Section~\ref{sec:limit} (limit of $\tex$) & \texttt{Limit.lean}: \texttt{limit\_tex}\\
+\end{longtable}
+\endgroup

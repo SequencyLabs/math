@@ -1,0 +1,403 @@
+\section{Filterlessness implies smoothness and rapid vanishing}\label{sec:contradiction}
+
+We now complete the proof of Theorem~\ref{thm:pair} by deriving a contradiction to Proposition~\ref{prop:pair-lower}.
+Because every pair filter $\sM_{j_0,\alpha}$ ($\alpha \le k$) has vanishingly small expectation in $\psi_k$ by
+\eqref{eq:good-site}, the limiting pair amplitude $\widehat{u}$ on $J \times J$ cannot exhibit nontrivial high-degree
+oscillations at small scales (Lemmas~\ref{lem:orth-poly} and~\ref{lem:poly-approx}). Yet the Coulomb singularity
+$\abs{x}^{-1}$ in \eqref{eq:pair-pde} is incompatible with local polynomial smoothness unless the pair amplitude
+vanishes faster than every power of $\abs{x}$ (Lemma~\ref{lem:smooth-step}).
+
+\subsection{The limiting pair amplitude and analytic translations}
+
+Let $u_0$ denote the restriction of the pair amplitude $u(x_1 - x_2, (x_1 + x_2)/2, \by)$ to pairs $(x_1, x_2) \in J^2$
+and spectators $\by$ having no electron in $J$. Viewing $u_0$ as a vector-valued function in $L^2(J^2; \cK_k)$, where
+$\cK_k$ is the Hilbert space of spectators outside $J$ together with the auxiliary memory space, notice that the
+positive trace-class operator $u_0 u_0^*$ on $L^2(J^2; \C^4)$ is precisely twice the two-electron block of the reduced
+state $\omega_k$ restricted to $\Fock(J)$. Because $\omega_k \to \omega$ in trace norm along the subsequence from
+Lemma~\ref{lem:isolated}, the operators $u_0 u_0^*$ converge in trace norm as $k \to \infty$. By the Powers--St\o rmer
+inequality $\norm{\sqrt{A_1} - \sqrt{A_2}}_{\mathrm{HS}}^2 \le \norm{A_1 - A_2}_1$, their square roots converge in
+Hilbert--Schmidt norm. Applying polar decomposition and enlarging a fixed target Hilbert space $\cK$ by an
+infinite-dimensional orthogonal summand (so that partial isometries extend to isometries), we obtain isometries
+$\cK_k \to \cK$ under which
+\begin{equation}\label{eq:uhat-conv}
+ u_0 \longrightarrow \widehat{u} \qquad \text{in } L^2(J^2; \cK) \text{ as } k \to \infty.
+\end{equation}
+
+For any two spinors $f, g \in L^2(J; \C^2)$, define the contracted vector
+\[
+ u_0(f, g) := \iint_{J^2} \conj{f(x_1)}\,\conj{g(x_2)}\,u_0(x_1, x_2)\dd x_1\dd x_2 \in \cK_k,
+\]
+and define $\widehat{u}(f, g) \in \cK$ analogously. By antisymmetry, $u_0(f, g) = -u_0(g, f)$ and
+$\widehat{u}(f, g) = -\widehat{u}(g, f)$; in particular, $\widehat{u}(f, f) = 0$. When $f$ and $g$ are orthonormal,
+$u_0(f, g)$ is (up to sign) the amplitude of the two-electron state $f \wedge g$ in the sector of exactly two
+electrons in $J$ (the normalized two-electron component is $u_0/\sqrt{2}$, and the normalized wedge supplies a factor
+of $\sqrt{2}$).
+
+Let us record the exact consequence of \eqref{eq:good-site} for $\widehat{u}$.
+
+\begin{lemma}[No filter succeeds in the limit]\label{lem:no-filter}
+For any $16$ orthonormal spinors $f_1,\dots,f_8$ and $g_1,\dots,g_8$ in $L^2(J; \C^2)$,
+\begin{equation}\label{eq:no-filter}
+ (\log 2)\cdot \frac18 \Bigl\lVert \sum_{i=1}^8 \widehat{u}(f_i, g_i)\Bigr\rVert^2
+ \le \biggl(\log \frac32\biggr) \sum_{i, l = 1}^8 \norm{\widehat{u}(f_i, g_l)}^2.
+\end{equation}
+In particular, there does not exist a nonzero vector $\mathsf{v} \in \cK$ such that
+$\norm{\widehat{u}(f_i, g_l) - \delta_{il}\mathsf{v}} \le \norm{\mathsf{v}}/100$ for all $1 \le i, l \le 8$.
+\end{lemma}
+
+\begin{proof}
+Let $S$ and $T$ be the projections on $\Fock(J)$ associated with $(f_i, g_i)_{i=1}^8$ and the full complement guard
+``no other electron in $J$''. If $(\log 2)\expval{T}{\omega} - (\log \tfrac32)\expval{S}{\omega} > 0$, then by the
+strong-density property of our countable family $(\sM_\alpha)$ from Section~\ref{sec:filters}, some fixed test index
+$\alpha$ would satisfy $\expval{\sM_\alpha}{\omega} > 0$. However, for all $k \ge \alpha$, equation \eqref{eq:good-site}
+gives $\expval{\sM_{j_0,\alpha}}{\psi_k} \le 3/(c_1 k) \to 0$, and trace-norm convergence $\omega_k \to \omega$ forces
+$\expval{\sM_\alpha}{\omega} \le 0$. Thus $(\log 2)\expval{T}{\omega} \le (\log \tfrac32)\expval{S}{\omega}$. Writing
+$\expval{S}{\omega} = \sum_{i, l=1}^8 \norm{\widehat{u}(f_i, g_l)}^2$ and
+$\expval{T}{\omega} = \tfrac18 \norm{\sum_{i=1}^8 \widehat{u}(f_i, g_i)}^2$ yields \eqref{eq:no-filter}.
+
+If $\norm{\widehat{u}(f_i, g_l) - \delta_{il}\mathsf{v}} \le \norm{\mathsf{v}}/100$ for all $i, l$ with
+$\mathsf{v} \neq 0$, then $\expval{T}{\omega} \ge 8(0.99)^2 \norm{\mathsf{v}}^2 \ge 7.8\norm{\mathsf{v}}^2$ while
+$\expval{S}{\omega} \le (8(1.01)^2 + 56 \cdot 10^{-4})\norm{\mathsf{v}}^2 \le 8.2\norm{\mathsf{v}}^2$. Since
+$7.8 \log 2 > 5.4 > 3.4 > 8.2 \log(3/2)$, this contradicts \eqref{eq:no-filter}.
+\end{proof}
+
+Next, we translate Corollary~\ref{cor:motions} into two holomorphic translation bounds for $\widehat{u}$. Write
+$f_y(x) := f(x - y)$ for spatial translation of a spinor.
+
+\begin{lemma}[Analytic translations of $\widehat{u}$]\label{lem:analytic-trans}
+There exist class constants $r_2 \in (0, \rho/8]$ and $c_3 > 0$ together with $C > 0$ such that for all $f$ and $g$ in the unit ball
+of $L^2(J; \C^2)$, every unit vector $e \in \R^3$, and every center $z \in \R^3$ with $\abs{z} \le 3\rho$:
+\begin{enumerate}[label=(\alph*)]
+\item If $\supp f, \supp g \subset B(z, \rho/4)$, then $t \mapsto \widehat{u}(f_{te}, g_{te})$ extends holomorphically
+to $\{\abs{t} < r_2\}$ with norm at most $C$.
+\item If $0 < \sigma \le \rho$ with $\supp f \subset B(z, \sigma/4)$ and $\supp g \subset J \setminus B(z, \sigma)$, then
+$t \mapsto \widehat{u}(f_{te}, g)$ extends holomorphically to $\{\abs{t} < c_3 \sigma^2\}$ with norm at most $C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In case~(a), choose a smooth scalar function $w = c_4 \tilde{w}$, where $\tilde{w} = 1$ on $B(z, \rho/2)$ and
+$\supp \tilde{w} \subset B(z, 3\rho/4) \subset J$. In case~(b), set $w(x) := c_4 \sigma^2 \mathsf{b}((x - z)/\sigma)$,
+where $\mathsf{b} \in C_c^\infty(B(0, 1))$ is a fixed bump equal to $1$ on $B(0, 1/2)$. Taking the class constant
+$c_4 > 0$ small ensures $\norm{w}_{C^2} \le 1$ in both cases. Because $\supp w \subset J$ contains no nuclei, the
+diffeomorphism $m_t(x) = x + t w(x) e$ maps $J$ onto $J$ and fixes all points outside $J$. On $\supp f$ (and on
+$\supp g$ in case~(a)), it is a rigid translation by $t' e$ (with $t' = c_4 t$ in case~(a) and $t' = c_4 \sigma^2 t$
+in case~(b)) with Jacobian determinant~$1$, while in case~(b) it is the identity on $\supp g$. Consider the bounded
+linear map $\sC : \cH_N \to \cK_k$ defined by $\sC(\psi) := u_0(f, g)$, which has $\norm{\sC} \le 1$ because it sees
+only the two-electron sector in $J$. For real $t$, we have $\sC T_t \psi = u_0(f_{t'e}, g_{t'e})$ in case~(a) and
+$\sC T_t \psi = u_0(f_{t'e}, g)$ in case~(b). Applying Corollary~\ref{cor:motions} and passing to the limit
+$k \to \infty$ via \eqref{eq:uhat-conv} yields both assertions with $r_2 := c_4 r_1$ (shrinking $c_4$ if needed so
+$r_2 \le \rho/8$) and $c_3 := c_4 r_1$.
+\end{proof}
+
+\subsection{Local polynomial approximation of the limit amplitude}
+
+We now show that Lemma~\ref{lem:no-filter} and Lemma~\ref{lem:analytic-trans} force $\widehat{u}$ to be locally well
+approximated by polynomials of arbitrarily high degree $m$. First we bound single product contractions $\widehat{u}(f, g)$
+when $f$ is orthogonal to polynomials of degree $< m$ on a tiny cube $\sQ$ of side $h$.
+
+\begin{lemma}[Decay of high-moment contractions]\label{lem:orth-poly}
+For every integer $m \ge 2$, there exist constants $C_m > 0$ and $h_m > 0$ (depending on the class and $m$) such that
+for all $0 < h \le h_m$, every cube $\sQ \subset B(0, 2.7\rho)$ of side $h$, and all unit spinors
+$f, g \in L^2(\sQ; \C^2)$ with $f$ orthogonal to all polynomials of degree strictly less than $m$ (in each spin
+component),
+\begin{equation}\label{eq:orth-poly}
+ \norm{\widehat{u}(f, g)} \le C_m h^{m-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume without loss of generality that $g \perp f$: writing $g = \alpha f + \beta g'$ with $g' \perp f$ a unit
+spinor and $\abs{\beta} \le 1$, antisymmetry gives $\widehat{u}(f, f) = 0$ and hence
+$\norm{\widehat{u}(f, g)} = \abs{\beta}\norm{\widehat{u}(f, g')} \le \norm{\widehat{u}(f, g')}$.
+
+Fix a unit vector $e \in \R^3$, define $\mathsf{v}(t) := \widehat{u}(f_{te}, g_{te})$, and set
+$v_* := \max_{\abs{t} \le r_2/4} \norm{\mathsf{v}(t)}$ over real $t$. We prove that $v_* < h^{m-1}$ for all
+sufficiently small $h \le h_m$; then $\norm{\widehat{u}(f, g)} = \norm{\mathsf{v}(0)} \le v_* < h^{m-1}$, which gives
+\eqref{eq:orth-poly}.
+
+Suppose for contradiction that $v_* \ge h^{m-1}$.
+
+\emph{Step 1: Slow variation along a rigid shift.} For $h \le h_m$ small, $\sQ$ lies inside $B(z, \rho/4)$ where $z$ is
+the center of $\sQ$. By Lemma~\ref{lem:analytic-trans}(a), $\mathsf{v}(t)$ is holomorphic on $\{\abs{t} < r_2\}$ with
+norm bounded by $C$. Expanding $\mathsf{v}$ in its Taylor series around $t = 0$, the Taylor polynomial $P_d$ of degree
+$d := \lceil C'_m \log(1/h) \rceil$ (for a suitable $C'_m$) approximates both $\mathsf{v}$ and $\mathsf{v}'$ uniformly
+on $[-r_2/4, r_2/4]$ to within error $h^m$. Applying Markov's inequality for polynomials on an interval of half-length
+$r_2/4$ (via linear functionals in $\cK$) yields
+\[
+ \norm{\mathsf{v}'(t)} \le \frac{4 d^2}{r_2}(v_* + h^m) + h^m \le C_m \bigl(\log(1/h)\bigr)^2 v_*
+ \qquad (\abs{t} \le r_2/4).
+\]
+Pick $t_1 \in [-r_2/4, r_2/4]$ where $\norm{\mathsf{v}(t_1)} = v_*$, set $\sigma := \eps_0 (\log(1/h))^{-2}$ for a
+small constant $\eps_0 = \eps_0(m) > 0$, and define $t_i := t_1 \pm (i - 1)\sigma$ for $i = 1,\dots,8$, choosing the
+sign pointing toward the farther endpoint of $[-r_2/4, r_2/4]$. For $\eps_0$ small and $h \le h_m$, all eight points
+$t_i$ lie in $[-r_2/4, r_2/4]$ and satisfy
+\[
+ \norm{\mathsf{v}(t_i) - \mathsf{v}(t_1)} \le 7\sigma \cdot C_m\bigl(\log(1/h)\bigr)^2 v_* \le \frac{v_*}{100}.
+\]
+Define $f_i := f_{t_i e}$ and $g_i := g_{t_i e}$ for $1 \le i \le 8$. The shifted cubes $\sQ + t_i e$ have centers
+$z_i := z + t_i e$ at mutual distances at least $\sigma$. For $h \le h_m$ small enough that $h\sqrt{3} < \sigma/2$,
+these eight shifted cubes are pairwise disjoint and contained in $J$, so the $16$ spinors $f_1,\dots,f_8, g_1,\dots,g_8$
+are orthonormal in $L^2(J; \C^2)$.
+
+\emph{Step 2: Small cross terms.} Fix $i \neq l$. Since $\abs{z_i - z_l} \ge \sigma$ and the cube diameter is
+$h\sqrt{3} \le \sigma/2$, the $l$-th cube lies outside $B(z_i, \sigma/2)$. Let $\bk \in \cK$ be an arbitrary unit vector
+and define the scalar spinor-valued function $F(x) := \ip{\bk}{\int \conj{g_l(y)}\widehat{u}(x, y)\dd y}$ on
+$B(z_i, \sigma/8)$. Applying Lemma~\ref{lem:analytic-trans}(b) (with $\sigma/2$ in place of $\sigma$) to any smooth
+test spinor $f' \in C_c^\infty(B(z_i, \sigma/8); \C^2)$ and using Cauchy's integral formula on a circle of radius
+$\tfrac12 c_3 (\sigma/2)^2$ yields
+\[
+ \abs{\ip{(e' \cdot \nabla)^j f'}{F}} \le C_j \sigma^{-2j} \norm{f'}_{L^2}
+\]
+for every unit vector $e' \in \R^3$ and every integer $j \ge 0$. By polarization, every distributional partial
+derivative of $F$ of order $j$ lies in $L^2(B(z_i, \sigma/8); \C^2)$ with norm at most $C_j \sigma^{-2j}$. Applying
+the Sobolev embedding theorem on $B(z_i, \sigma/8)$ bounds all $m$-th order derivatives of $F$ uniformly on
+$B(z_i, \sigma/16)$ by $C_m \sigma^{-C_m}$. For $h \le h_m$, the $i$-th cube $\sQ + t_i e$ lies inside $B(z_i, \sigma/16)$.
+Expanding $F$ in its Taylor polynomial of degree $m - 1$ about $z_i$ and using the orthogonality of $f_i$ to all
+polynomials of degree $< m$, we obtain
+\[
+ \abs{\ip{\bk}{\widehat{u}(f_i, g_l)}} = \abs{\ip{f_i}{F}}
+ \le C_m h^m \sigma^{-C_m} \norm{f_i}_{L^1}
+ \le C_m h^{m + 3/2} \bigl(\log(1/h)\bigr)^{C_m},
+\]
+where we used $\norm{f_i}_{L^1} \le h^{3/2}\norm{f_i}_{L^2} = h^{3/2}$. Because this bound is uniform in the unit
+vector $\bk \in \cK$, we deduce $\norm{\widehat{u}(f_i, g_l)} \le h^{m-1}/100 \le v_*/100$ for all $i \neq l$ once
+$h \le h_m$.
+
+Together with Step~1, the vector $\mathsf{v} := \mathsf{v}(t_1)$ (which has norm $v_* > 0$) satisfies
+$\norm{\widehat{u}(f_i, g_l) - \delta_{il}\mathsf{v}} \le \norm{\mathsf{v}}/100$ for all $1 \le i, l \le 8$,
+contradicting Lemma~\ref{lem:no-filter}.
+\end{proof}
+
+A single product bound like \eqref{eq:orth-poly} does not by itself control a Hilbert--Schmidt norm on $\sQ^2$. To
+upgrade Lemma~\ref{lem:orth-poly} to an $L^2(\sQ^2; \cK)$ polynomial approximation, we combine it with the local $H^1$
+energy bound \eqref{eq:u-H1} by truncating to a finite-rank subspace of Neumann eigenfunctions on $\sQ$.
+
+\begin{lemma}[Polynomial approximation on small cubes]\label{lem:poly-approx}
+For every integer $m \ge 2$, let $\Pi_m$ denote the orthogonal projection of $L^2(\sQ; \C^2)$ onto polynomials of
+degree strictly less than $m$ (in each spin component). Then for every $0 < h \le h_m$ and every cube
+$\sQ \subset B(0, 2.7\rho)$ of side $h$,
+\begin{equation}\label{eq:poly-approx}
+ \norm{\widehat{u} - (\Pi_m \otimes \Pi_m)\widehat{u}}_{L^2(\sQ^2; \cK)} \le C_m h^{(m-1)/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using $\nabla_{x_1} = \nabla_x + \tfrac12 \nabla_c$ and $\nabla_{x_2} = -\nabla_x + \tfrac12 \nabla_c$, together with
+the fact that $\abs{c} \le 2.7\rho$ and $\abs{x} \le \rho$ on $\sQ^2$, the local energy bound \eqref{eq:u-H1},
+coercivity \eqref{eq:Qx-coercive}, and weak lower semicontinuity of the gradient norm yield
+\[
+ \int_{\sQ^2} \bigl(\norm{\nabla_{x_1} \widehat{u}}^2 + \norm{\nabla_{x_2} \widehat{u}}^2\bigr)\dd x_1\dd x_2 \le C.
+\]
+Set $\Lambda := h^{-(m-1)/4}$ and let $\sN$ be the orthogonal projection on $L^2(\sQ; \C^2)$ onto the Neumann
+eigenfunctions of $-\Delta_{\sQ}^{\mathrm{N}}$ with eigenvalue at most $(\Lambda/h)^2$. By scaling from the unit cube,
+$\rank(\sN) \le C \Lambda^3$, and using subscripts $1$ and $2$ to indicate the variable on which an operator acts, we
+have
+\[
+ \norm{(1 - \sN)_1 \widehat{u}}_{L^2(\sQ^2; \cK)} \le \frac{C h}{\Lambda}, \qquad
+ \norm{(1 - \sN)_2 \widehat{u}}_{L^2(\sQ^2; \cK)} \le \frac{C h}{\Lambda}.
+\]
+Let $\sF$ be the orthogonal projection onto $\Ran\bigl((1 - \Pi_m)\sN\bigr)$. Then $\rank(\sF) \le \rank(\sN) \le C\Lambda^3$,
+$\sF \le 1 - \Pi_m$, and $(1 - \Pi_m)\sN = \sF\sN$. Therefore
+\[
+ (1 - \Pi_m)_1 \sN_1 \sN_2 \widehat{u} = \sF_1 \sN_2 \widehat{u} - \sF_1 (1 - \sN)_1 \sN_2 \widehat{u}.
+\]
+Expanding $\norm{\sF_1 \sN_2 \widehat{u}}^2$ in orthonormal bases of $\Ran\sF$ and $\Ran\sN$ writes it as a sum of at
+most $C \Lambda^6$ terms of the form $\norm{\widehat{u}(f, g)}^2$ with unit vectors $f \in \Ran\sF \subset \Ran(1 - \Pi_m)$
+and $g \in \Ran\sN$. By Lemma~\ref{lem:orth-poly}, each term is at most $C_m^2 h^{2(m-1)}$, so
+$\norm{\sF_1 \sN_2 \widehat{u}} \le C_m \Lambda^3 h^{m-1} = C_m h^{(m-1)/4}$. Using the triangle inequality to restore
+$(1 - \sN)_1$ and $(1 - \sN)_2$, we obtain
+\[
+ \norm{(1 - \Pi_m)_1 \widehat{u}}_{L^2(\sQ^2; \cK)} \le \frac{C h}{\Lambda} + C_m \Lambda^3 h^{m-1}
+ \le C_m h^{(m-1)/4}.
+\]
+The exact same bound holds for $(1 - \Pi_m)_2 \widehat{u}$. Writing
+$1 - \Pi_m \otimes \Pi_m = (1 - \Pi_m)_1 + (\Pi_m)_1 (1 - \Pi_m)_2$ completes the proof.
+\end{proof}
+
+\subsection{Resolvent iteration and the pair-cusp contradiction}
+
+We now show that the high-order polynomial approximation of Lemma~\ref{lem:poly-approx}, combined with the Coulomb
+singularity $\abs{x}^{-1}$ in the pair PDE \eqref{eq:pair-pde}, forces the pair amplitude $u$ to vanish faster than any
+power of $h$ as $h \to 0$.
+
+\emph{Polynomial projection in $x$.} Let $\cZ := \{(c, \by) : \abs{c} < 2.6\rho,\ \text{no } y_a \in J\}$ and
+$b_h := \{x \in \R^3 : \abs{x} < h\}$. Fix an integer $m \ge 2$, let $\{e_\beta^0\}$ be an orthonormal basis of the
+finite-dimensional space of polynomials of degree strictly less than $2m$ on the unit ball $b_1$, and define the
+rescaled orthonormal basis $e_\beta(x) := h^{-3/2} e_\beta^0(x/h)$ on $b_h$. For $(c, \by) \in \cZ$, define the
+polynomial coefficients and projection
+\[
+ k_\beta(c, \by) := \int_{b_h} \conj{e_\beta(x)}\,u(x, c, \by)\dd x, \qquad
+ \mathsf{p}(x, c, \by) := \sum_\beta e_\beta(x)\, k_\beta(c, \by).
+\]
+Cover $\{\abs{c} < 2.6\rho\}$ by at most $C h^{-3}$ cubes of side $h$. Whenever $c$ lies in one of these cubes and
+$\abs{x} < h$, both $x_1 = c + x/2$ and $x_2 = c - x/2$ lie in the concentric cube of side $3h$, which is contained in
+$B(0, 2.7\rho)$ for small $h$. On each such cube, Lemma~\ref{lem:poly-approx} approximates $\widehat{u}(x_1, x_2)$ in
+$L^2$ up to $C_m h^{(m-1)/4}$ by a polynomial of total degree at most $2m - 2$ in $(x_1, x_2)$, hence of degree strictly
+less than $2m$ in $x$ for each fixed $c$. Because $\mathsf{p}$ is the orthogonal projection onto polynomials of degree
+$< 2m$ in $x$ on $b_h$ and $u_0 \to \widehat{u}$ in $L^2(J^2; \cK)$ by \eqref{eq:uhat-conv}, summing the squared errors
+over the at most $C h^{-3}$ cubes gives, for each fixed $h \le h'_m$,
+\begin{equation}\label{eq:u-minus-p}
+ \limsup_{k \to \infty} \norm{u - \mathsf{p}}_{L^2(b_h \times \cZ)} \le C_m h^{q_m},
+ \qquad q_m := \frac{m - 1}{4} - \frac32.
+\end{equation}
+
+\emph{Dual test functions.} We observe that on the unit ball $b_1$, the functions $\abs{x}^{-1} e_\beta^0(x)$ together
+with all polynomials of degree $< 2m$ are linearly independent. To verify this, suppose $\abs{x}^{-1} P(x) = R(x)$ on
+$b_1$ for polynomials $P$ and $R$. Restricting to any line $x = t e$ ($\abs{e} = 1$) through the origin gives
+$P(t e) = \abs{t} R(t e)$, which implies both $P(t e) = t R(t e)$ (from $t > 0$) and $P(t e) = -t R(t e)$ (from
+$t < 0$) as polynomial identities in $t$; thus $P = R = 0$. Because $C_c^\infty(b_1 \setminus \{0\})$ is dense in
+$L^2(b_1)$, we can select smooth functions $\theta_\beta^0 \in C_c^\infty(b_1 \setminus \{0\})$ satisfying the
+biorthogonality and orthogonality conditions
+\[
+ \int_{b_1} \conj{\theta_\beta^0(x)}\,\frac{e_{\beta'}^0(x)}{\abs{x}}\dd x = \delta_{\beta\beta'},
+ \qquad \theta_\beta^0 \perp \{\text{polynomials of degree } < 2m\}.
+\]
+Rescaling by $\theta_\beta(x) := h^{-3/2} \theta_\beta^0(x/h) \in C_c^\infty(b_h \setminus \{0\})$, we obtain
+\[
+ \int_{b_h} \conj{\theta_\beta(x)}\,\frac{e_{\beta'}(x)}{\abs{x}}\dd x = h^{-1}\delta_{\beta\beta'},
+\]
+both $\theta_\beta$ and $\Delta \theta_\beta$ are orthogonal to all polynomials of degree $< 2m$ on $b_h$ (integrating
+by parts twice without boundary terms), and the $L^2$ norms scale as
+$\norm{\theta_\beta}_2 + h\norm{\abs{x}^{-1}\theta_\beta}_2 + h^2\norm{\Delta\theta_\beta}_2 \le C_m$.
+
+\emph{Nested spectator cutoffs.} Choose smooth functions $\chi_0'(c)$ equal to $0$ for $\abs{c} \le 2.2\rho$ and $1$
+for $\abs{c} \ge 2.5\rho$, and $\chi'(y)$ equal to $1$ on $J = B(0, 4\rho)$ and $0$ outside $B(0, 5\rho)$, both with
+values in $[0, 1]$, and define $\lambda_2(c, \by) := \chi_0'(c) + \sum_{a=1}^{N-2} \chi'(y_a)$. Whenever $\lambda_2 < 1$,
+we have $\abs{c} < 2.5\rho$ and no $y_a \in J$, so $(c, \by) \in \cZ$. On the region $\{\ell > 0\}$ of
+Section~\ref{sec:carleman}, we have $\abs{c} < 2\rho$ and no $y_a \in B(0, 5\rho)$, so $\lambda_2 = 0$. Fix an integer
+$I \ge 1$ and set $\zeta_i := \Theta_i(\lambda_2)$ ($0 \le i \le I$), where $\Theta_i : \R \to [0, 1]$ is smooth,
+equals $1$ near $0$, has support in $(-\infty, (i + 1)/(I + 2)]$, and satisfies $\Theta_{i+1} = 1$ on $\supp \Theta_i$.
+Just as in \eqref{eq:ell-derivs}, we have $\abs{\nabla \zeta_i} \le C_I$ and $\abs{\Delta \zeta_i} \le C_I \mathsf{n}$.
+
+\emph{Base operator and resolvent.} Let $B_0 := B(0) \ge c$ be the self-adjoint operator on functions of
+$c \in B(0, 3\rho)$ (with Dirichlet boundary condition) and $\by$ defined by the closed coercive quadratic form $Q_0$
+of \eqref{eq:Qx-coercive}, with form domain $\cV_0$. Set $\lambda := h^3$ and define the resolvent
+\[
+ \sR := (1 + \lambda B_0)^{-1},
+\]
+which extends continuously from $\cV_0'$ to $\cV_0$. By the spectral theorem,
+\begin{equation}\label{eq:resolvent-bounds}
+ \norm{\sR B_0} \le \lambda^{-1}, \qquad
+ Q_0(\sR v) \le \lambda^{-1}\norm{v}^2, \qquad
+ \norm{(1 - \sR) v} \le \lambda^{1/2} Q_0(v)^{1/2}.
+\end{equation}
+We also need a local energy bound on $b_h$. Setting $\zeta = \zeta_i$ and $\zeta' = \zeta_{i+1}$ with $h \le h(I)$ small,
+pair \eqref{eq:pair-pde} with $\eta_2(x)^2 \zeta^2 u$, where $\eta_2 \in C_c^\infty(b_{2h})$ equals $1$ on $b_h$. By
+Lemma~\ref{lem:deriv-B}(iii), $\abs{Q_x - Q_0} \le C h^2 Q_0 \le \tfrac12 Q_0$ on $\zeta u(x, \cdot)$ for small $h$,
+and since $\zeta' = 1$ on $\supp\zeta$ we obtain
+\begin{equation}\label{eq:local-Q0}
+ \int_{b_h} Q_0(\zeta u)\dd x \le C_I h^{-2} \norm{\zeta' u}_{L^2(b_{2h})}^2 + C \eps_k^2.
+\end{equation}
+
+The next lemma is the heart of the smoothness contradiction: each step uses the dual test functions $\theta_\beta$,
+the resolvent $\sR$, and the quadratic smallness $W(x) - W(0) = O(\abs{x}^2)$ to gain a factor of $h^{1/2}$.
+
+\begin{lemma}[Iterative decay step]\label{lem:smooth-step}
+For every $0 \le i < I$ and every $0 < h \le h(I, m)$, with a constant $C$ depending on $m$ and $I$ as well as the molecular
+class,
+\begin{equation}\label{eq:smooth-step}
+ \limsup_{k \to \infty} \norm{\zeta_i u}_{L^2(b_h)}
+ \le C h^{1/2} \limsup_{k \to \infty} \norm{\zeta_{i+1} u}_{L^2(b_{2h})} + C h^{q_m - 3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $o(1)$ for quantities tending to $0$ as $k \to \infty$ at fixed $h$ (this includes $\eps_k$). Set $\zeta := \zeta_i$
+and $\zeta' := \zeta_{i+1}$. Fix an index $\beta$, write $\theta := \theta_\beta$, and define
+$\sU := \int_{b_h} \conj{\theta(x)}\,\zeta u\dd x$ and $\sU' := \int_{b_h} \conj{\theta(x)}\,\zeta' u\dd x$. Because
+every remote filter acts outside $B(0, 5\rho)$ and $\zeta$ depends on $\by$ only inside $B(0, 5\rho)$, the only term of
+$B_0$ that does not commute with $\zeta$ is its kinetic part $-\Delta$. Testing \eqref{eq:pair-pde} against
+$\conj{\theta(x)}\zeta$ yields, as an identity in the dual space $\cV_0'$,
+\begin{align*}
+ B_0 \sU &= \int_{b_h} (\Delta \conj{\theta})\,\zeta u\dd x
+ - \int_{b_h} \conj{\theta}\,\frac{1}{\abs{x}}\,\zeta u\dd x
+ + \int_{b_h} \conj{\theta}\,\zeta f\dd x \\
+ &\qquad + C_1 \sU
+ - \int_{b_h} \conj{\theta}\,(W(x) - W(0))\,\zeta u\dd x
+ + [-\Delta, \zeta]\sU',
+\end{align*}
+where we used $\zeta' = 1$ on $\supp\zeta$ to write $[-\Delta, \zeta]\sU = [-\Delta, \zeta]\sU'$. Apply the resolvent
+$\sR : \cV_0' \to \cV_0$ to both sides and isolate the singular $\abs{x}^{-1}$ term. We bound every other term:
+\begin{itemize}
+\item Because $\theta$ and $\Delta\theta$ are orthogonal to all polynomials of degree $< 2m$, we have
+$\sU = \int_{b_h} \conj{\theta}\,\zeta(u - \mathsf{p})\dd x$, and the same holds for $\sU'$ and
+$\int (\Delta\conj{\theta})\,\zeta u$. Using \eqref{eq:u-minus-p} and the norm bounds on $\theta$ and $\Delta\theta$,
+we get $\norm{\sU} + \norm{\sU'} \le C h^{q_m} + o(1)$ and $\norm{\int (\Delta\conj{\theta})\,\zeta u} \le C h^{q_m - 2} + o(1)$.
+By \eqref{eq:resolvent-bounds} with $\lambda = h^3$, it follows that
+$\norm{\sR B_0 \sU} \le \lambda^{-1}\norm{\sU} \le C h^{q_m - 3} + o(1)$.
+\item For the commutator term, let $\Xi := \sR v$ with $\norm{v} \le 1$, so that $Q_0(\Xi) \le \lambda^{-1}$ by
+\eqref{eq:resolvent-bounds}. Integrating by parts and using \eqref{eq:Qx-coercive} together with
+$\abs{\nabla\zeta} \le C_I$ and $\abs{\Delta\zeta} \le C_I \mathsf{n}$ gives
+\begin{align*}
+ \abs{\ip{\Xi}{[-\Delta, \zeta]\sU'}}
+ &= \Bigabs{2\int \nabla\conj{\Xi}\cdot(\nabla\zeta)\sU' + \int \conj{\Xi}(\Delta\zeta)\sU'} \\
+ &\le C Q_0(\Xi)^{1/2}\norm{\sU'}
+ \le C \lambda^{-1/2}\norm{\sU'}
+ \le C h^{q_m - 3/2} + o(1).
+\end{align*}
+\item For the potential difference term, since $\zeta' = 1$ on $\supp\zeta$, we may replace $\Xi = \sR v$ by
+$\zeta' \Xi$. Applying the IMS formula \eqref{eq:ims} with $h_1 = \zeta'/2$ and its smooth partner
+$h_2 = (1 - \zeta'^2/4)^{1/2}$ shows that $Q_0(\zeta'\Xi) \le C Q_0(\Xi) \le C\lambda^{-1}$. Applying
+Lemma~\ref{lem:deriv-B}(iii) to $\zeta'\Xi$ and $\zeta u(x, \cdot)$ (both supported in $\cZ$), followed by
+Cauchy--Schwarz in $x$ and \eqref{eq:local-Q0}, yields
+\begin{align*}
+ \Bigabs{\Bigip{\Xi}{\int_{b_h} \conj{\theta}\,(W(x) - W(0))\,\zeta u\dd x}}
+ &\le C h^2 Q_0(\Xi)^{1/2} \int_{b_h} \abs{\theta(x)}\,Q_0(\zeta u(x, \cdot))^{1/2}\dd x \\
+ &\le C h^2 \lambda^{-1/2} \bigl(h^{-1}\norm{\zeta' u}_{L^2(b_{2h})} + o(1)\bigr) \\
+ &= C h^{-1/2}\norm{\zeta' u}_{L^2(b_{2h})} + o(1).
+\end{align*}
+\item Finally, by biorthogonality of $\theta = \theta_\beta$ and $\abs{x}^{-1} e_{\beta'}$, we have
+\[
+ \int_{b_h} \conj{\theta(x)}\,\frac{1}{\abs{x}}\,\zeta u\dd x
+ = h^{-1}\zeta k_\beta + \int_{b_h} \conj{\theta(x)}\,\frac{1}{\abs{x}}\,\zeta(u - \mathsf{p})\dd x,
+\]
+where the remainder has $L^2$ norm at most $\norm{\abs{x}^{-1}\theta}_2 \norm{u - \mathsf{p}}_{L^2(b_h \times \cZ)}
+\le C h^{q_m - 1} + o(1)$.
+\end{itemize}
+Combining these bounds and multiplying by $h$ yields
+\[
+ \norm{\sR(\zeta k_\beta)} \le C h^{1/2}\norm{\zeta' u}_{L^2(b_{2h})} + C h^{q_m - 2} + o(1).
+\]
+Notice how essential the evenness of $W(x)$ was here: without the factor $h^2$ from Lemma~\ref{lem:deriv-B}(iii), the
+$W$-term would have been of order $h^{-1/2}$ after multiplying by $h$, and the iteration would fail!
+
+To bound the remaining piece $(1 - \sR)(\zeta k_\beta)$, write $\zeta k_\beta = \int_{b_h} \conj{e_\beta(x)}\,\zeta u\dd x$,
+apply \eqref{eq:resolvent-bounds}, Minkowski's inequality for the Hilbert norm $Q_0^{1/2}$, Cauchy--Schwarz in $x$, and
+\eqref{eq:local-Q0}:
+\[
+ \norm{(1 - \sR)(\zeta k_\beta)}
+ \le \lambda^{1/2} Q_0(\zeta k_\beta)^{1/2}
+ \le h^{3/2} \biggl(\int_{b_h} Q_0(\zeta u)\dd x\biggr)^{1/2}
+ \le C h^{1/2}\norm{\zeta' u}_{L^2(b_{2h})} + o(1).
+\]
+Adding the bounds for $\sR(\zeta k_\beta)$ and $(1 - \sR)(\zeta k_\beta)$ gives
+$\norm{\zeta k_\beta} \le C h^{1/2}\norm{\zeta' u}_{L^2(b_{2h})} + C h^{q_m - 2} + o(1)$. Summing over the finitely
+many basis indices $\beta$, adding $\norm{\zeta(u - \mathsf{p})}_{L^2(b_h)} \le C h^{q_m} + o(1)$, and taking
+$\limsup_{k \to \infty}$ proves \eqref{eq:smooth-step}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Pick an integer $I > A_0$, where $A_0$ is the exponent from Proposition~\ref{prop:pair-lower}, and then choose an
+integer $m \ge 2$ large enough that $q_m - 3 \ge I/2$. Applying Lemma~\ref{lem:smooth-step} inductively $I$ times,
+starting at $(\zeta_0, h)$ and ending at $(\zeta_I, 2^I h)$, where $\norm{\zeta_I u}_{L^2(b_{2^I h})} \le C$ by
+\eqref{eq:uf-L2}, we obtain
+\[
+ \limsup_{k \to \infty} \norm{\zeta_0 u}_{L^2(b_h)} \le C_I h^{I/2}
+ \qquad \text{for all } 0 < h \le h(I).
+\]
+Because $\zeta_0 = 1$ on $\{\ell > 0\}$, squaring gives
+\begin{equation}\label{eq:rapid-vanish}
+ \limsup_{k \to \infty} \int_{\{\ell > 0,\; \abs{x} \le h\}} \abs{u}^2 \dd x\dd c\dd\by \le C_I h^I
+ \qquad \text{for all } 0 < h \le h(I).
+\end{equation}
+On the other hand, applying Proposition~\ref{prop:pair-lower} with $h = 4s$ and letting $k \to \infty$ (so
+$\eps_k \to 0$) at fixed small $s$ gives
+\[
+ \liminf_{k \to \infty} \int_{\{\ell > 0,\; \abs{x} \le 4s\}} \abs{u}^2 \dd x\dd c\dd\by \ge c_* s^{A_0}
+ \qquad \text{for all } 0 < s \le s_*,
+\]
+where $c_*$ and $A_0$ do not depend on $I$. Comparing this with \eqref{eq:rapid-vanish} at $h = 4s$ and letting
+$s \to 0$ yields $c_* s^{A_0} \le C_I (4s)^I$, which is impossible since $I > A_0$. This contradiction completes the
+proof of Theorem~\ref{thm:pair}.
+\end{proof}

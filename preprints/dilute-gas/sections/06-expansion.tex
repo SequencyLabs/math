@@ -1,0 +1,241 @@
+\section{The low-density expansion and positivity of \texorpdfstring{$B$}{B}}\label{sec:expansion}
+
+We now combine the finite-volume comparison (Theorem~\ref{thm:finite}) with the thermodynamic limit (Theorem~\ref{thm:main}(c)) to prove the remaining parts of Theorem~\ref{thm:main}: existence of $A$ and $B$, uniformity in the spin multiplicity $q$, the variational characterization of $B$ as the least element of $\cL(a)$, and the explicit lower bound $B\ge\sqrt{2\pi}$.
+
+\subsection{Existence and characterization of \texorpdfstring{$A$}{A} and \texorpdfstring{$B$}{B}}
+
+For each $q\ge1$ and $h>0$, let $\widetilde{e}_q(h) := \lim_{N\to\infty} E_{N,q}(h)/N$ be the density-one limit whose existence was proved in Section~\ref{sec:thermodynamic}. By Lemma~\ref{lem:scaling}, setting $\rho=h^6$ gives
+\begin{equation}\label{eq:e-tilde-relation}
+ e_q(\rho) = \lim_{N\to\infty} \frac{E_N^q(\rho)}{N/\rho} = \rho^{4/3}\widetilde{e}_q(\rho^{1/6}),
+ \qquad\text{or equivalently}\qquad
+ e_q(h^6) = h^8 \widetilde{e}_q(h).
+\end{equation}
+Thus proving \eqref{eq:expansion} uniformly in $q\ge1$ is equivalent to proving $\widetilde{e}_q(h) = A + B h + o(h)$ as $h\downarrow 0$, uniformly in $q\ge1$.
+
+\begin{proposition}[Existence of $A$ and $B$ and characterization of $B$]\label{prop:expansion}
+Set $a_0 := 1/25$. There exist real numbers $A\in[-4,0]$ and $B\in[0,C_4]$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the classical energy per particle converges: $\lim_{N\to\infty} u_N/N = A$.
+\item For every $a\in(0,a_0]$, the constant $B$ is the least element of $\cL(a)$.
+\item For every $h\in(0,h_0]$ and every integer $q\ge1$,
+\begin{equation}\label{eq:one-sided-rate}
+ \widetilde{e}_q(h) \le A + B h + C_{\mathrm{fin}}(a_0)\,h^{6/5},
+\end{equation}
+and $\widetilde{e}_q(h) = A + B h + o(h)$ as $h\downarrow 0$, uniformly in $q\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix any $a\in(0,a_0]$. For every $h\in(0,h_0]$ and every $N\ge1$, Proposition~\ref{prop:lower} (using $U_{\Lambda_N}+h Z_N\ge U_{\Lambda_N}\ge u_N$ on $\cC_N(a)$) and Lemma~\ref{lem:freq-bound} yield
+\[
+ u_N - C_L N h^{6/5} \le E_{N,1}(h) \le u_N + 2C_2 N h.
+\]
+Dividing by $N$, letting $N\to\infty$, and using $h^{6/5}\le h$ gives
+\[
+ \limsup_{N\to\infty}\frac{u_N}{N} - \liminf_{N\to\infty}\frac{u_N}{N} \le (C_L + 2C_2)h = C_4 h
+\]
+for every $h\in(0,h_0]$. (By Lemmas~\ref{lem:stability} and \ref{lem:filler}, $-4\le u_N/N\le 0$, so both limits are finite.) Letting $h\downarrow 0$ proves that $A := \lim_{N\to\infty} u_N/N$ exists and lies in $[-4,0]$.
+
+Next, for each $h\in(0,h_0]$, define
+\[
+ f_a(h) := \liminf_{N\to\infty}\frac{F_N^{(a)}(h)}{N}, \qquad k_a(h) := \frac{f_a(h)-A}{h}.
+\]
+Because $u_N \le F_N^{(a)}(h) \le u_N + C_4 N h$ by Lemma~\ref{lem:freq-bound}, dividing by $N$ and taking $\liminf$ shows that $0\le k_a(h)\le C_4$. Also, dividing the finite-volume bound \eqref{eq:finite} by $N$ and letting $N\to\infty$ (at fixed $h$, so the surface term $N^{-1/3}h$ vanishes) gives
+\begin{equation}\label{eq:e-vs-fa}
+ \bigabs{\widetilde{e}_q(h) - f_a(h)} \le C_{\mathrm{fin}}(a)\,h^{6/5}
+ \qquad \text{for all } q\ge1 \text{ and } h\in(0,h_0].
+\end{equation}
+
+The key observation is that $k_a(h)$ is nonincreasing in $h$. To see this, for any $0<h'\le h\le h_0$ and any configuration $x\in\cC_N(a)$, we can write
+\[
+ U_{\Lambda_N}(x) + h' Z_N(x)
+ = \Bigl(1 - \frac{h'}{h}\Bigr)U_{\Lambda_N}(x) + \frac{h'}{h}\bigl(U_{\Lambda_N}(x) + h Z_N(x)\bigr)
+ \ge \Bigl(1 - \frac{h'}{h}\Bigr)u_N + \frac{h'}{h}F_N^{(a)}(h).
+\]
+Taking the infimum over $x\in\cC_N(a)$, dividing by $N$, and taking $\liminf_{N\to\infty}$ (using $u_N/N\to A$) yields
+\[
+ f_a(h') \ge \Bigl(1 - \frac{h'}{h}\Bigr)A + \frac{h'}{h}f_a(h),
+\]
+which rearranges to $k_a(h')\ge k_a(h)$.
+
+Because $k_a$ is nonincreasing and bounded in $[0,C_4]$ on $(0,h_0]$, the limit
+\[
+ B_a := \lim_{h\downarrow 0} k_a(h) = \sup_{0<h\le h_0} k_a(h) \in [0, C_4]
+\]
+exists. For all $h\in(0,h_0]$ and $q\ge1$, we have $f_a(h) = A + k_a(h)h \le A + B_a h$. Combining this with \eqref{eq:e-vs-fa} gives both
+\[
+ \widetilde{e}_q(h) \le A + B_a h + C_{\mathrm{fin}}(a)\,h^{6/5}
+\]
+and
+\[
+ \bigabs{\widetilde{e}_q(h) - (A + B_a h)} \le C_{\mathrm{fin}}(a)\,h^{6/5} + (B_a - k_a(h))h.
+\]
+Since the right-hand side is $o(h)$ as $h\downarrow 0$ and does not depend on $q$, we obtain $\widetilde{e}_q(h) = A + B_a h + o(h)$ uniformly in $q\ge1$. Notice that this immediately forces $B_a = \lim_{h\downarrow 0}(\widetilde{e}_1(h)-A)/h$, so $B := B_a$ is independent of $a\in(0,a_0]$. Setting $a=a_0$ gives \eqref{eq:one-sided-rate} and (c).
+
+It remains to prove (b): that $B$ is the least element of $\cL(a)$ for every $a\in(0,a_0]$.
+
+First we show that $B$ is a lower bound for $\cL(a)$. Let $(n_k, x^{(k)})$ be any $a$-near-minimizing sequence such that $Z_{n_k}(x^{(k)})/n_k \to s$. For every $h\in(0,h_0]$ and every $k$, we have $F_{n_k}^{(a)}(h) \le U_{n_k,1}(x^{(k)}) + h Z_{n_k}(x^{(k)})$. Dividing by $n_k$ and taking $\liminf_{k\to\infty}$ yields
+\[
+ f_a(h) \le \liminf_{k\to\infty}\frac{F_{n_k}^{(a)}(h)}{n_k} \le A + h s.
+\]
+Hence $k_a(h)\le s$ for all $h\in(0,h_0]$, and letting $h\downarrow 0$ gives $B\le s$.
+
+Second we show that $B\in\cL(a)$. For each integer $j\ge1$, set $h_j := h_0/j \in (0,h_0]$. By definition of $f_a(h_j)$ and $A$, infinitely many integers $N$ satisfy $F_N^{(a)}(h_j)/N \le f_a(h_j) + h_j^2$, and all sufficiently large $N$ satisfy $u_N/N \ge A - h_j^2$. We may therefore choose a strictly increasing sequence $n_1 < n_2 < \dots$ such that both inequalities hold at $N=n_j$. For each $j$, pick a configuration $x^{(j)}\in\cC_{n_j}(a)$ satisfying
+\[
+ U_{n_j,1}(x^{(j)}) + h_j Z_{n_j}(x^{(j)}) \le F_{n_j}^{(a)}(h_j) + n_j h_j^2.
+\]
+Dividing by $n_j$ and using $f_a(h_j) \le A + B h_j$ together with $u_{n_j}/n_j \ge A - h_j^2$, we obtain
+\[
+ \frac{U_{n_j,1}(x^{(j)}) - u_{n_j}}{n_j} + h_j\frac{Z_{n_j}(x^{(j)})}{n_j}
+ \le f_a(h_j) - A + 3h_j^2 \le B h_j + 3h_j^2.
+\]
+Because both terms on the left-hand side are nonnegative, this yields
+\[
+ 0 \le \frac{U_{n_j,1}(x^{(j)}) - u_{n_j}}{n_j} \le B h_j + 3h_j^2 \longrightarrow 0
+ \qquad\text{and}\qquad
+ \frac{Z_{n_j}(x^{(j)})}{n_j} \le B + 3h_j.
+\]
+Thus $(n_j, x^{(j)})$ is $a$-near-minimizing, and $\limsup_{j\to\infty} Z_{n_j}(x^{(j)})/n_j \le B$. Because the sequence $Z_{n_j}(x^{(j)})/n_j$ is bounded (in $[0, B+3h_0]$), every convergent subsequence has limit $s\in\cL(a)$, which satisfies $s\ge B$ by the first part. It follows that $\liminf_{j\to\infty} Z_{n_j}(x^{(j)})/n_j \ge B$ as well, so $Z_{n_j}(x^{(j)})/n_j \to B$. This proves $B\in\cL(a)$ and completes the proof.
+\end{proof}
+
+\subsection{The lower bound \texorpdfstring{$B\ge\sqrt{2\pi}$}{B >= sqrt(2 pi)}}
+
+We now prove that $B\ge\sqrt{2\pi}$. The proof rests on a clean matrix inequality derived from the block structure of the Coulomb Hessian together with our general Gaussian bound (Lemma~\ref{lem:gaussian-general}) applied at $h=0$.
+
+\begin{lemma}[A trace-square-root inequality for the Hessian]\label{lem:matrix-ineq}
+Let $N\ge1$ and let $x\in(\Rthree)^N$ be any configuration of distinct points. Let $\lambda_1,\dots,\lambda_{3N}$ be the eigenvalues of the Hessian $H = D^2 W_N(x)$. Then
+\begin{equation}\label{eq:matrix-ineq}
+ Z_N(x) \ge \sqrt{2\pi}\Bigl(N - \frac{1}{4\pi}\sum_{m=1}^{3N} (-\lambda_m)_+\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We examine the $3\times 3$ block structure of $H$, indexing rows and columns by pairs $(i,\alpha)\in\{1,\dots,N\}\times\{1,2,3\}$. For each pair term $G(x_k-x_l)$, the second derivative tensor is
+\[
+ T_{\alpha\beta}(v) := \frac{3v_\alpha v_\beta}{\abs{v}^5} - \frac{\delta_{\alpha\beta}}{\abs{v}^3},
+\]
+which is symmetric ($T_{\alpha\beta}(v)=T_{\beta\alpha}(v)$) and traceless ($\sum_{\alpha=1}^3 T_{\alpha\alpha}(v)=0$). The harmonic confining term $\kappa\sum_{k=1}^N\abs{x_k}^2$ adds $2\kappa\delta_{ij}\delta_{\alpha\beta} = \frac{4\pi}{3}\delta_{ij}\delta_{\alpha\beta}$. As a result, every $3\times 3$ block of $H$ is symmetric,
+\[
+ H_{(i,\alpha),(j,\beta)} = H_{(i,\beta),(j,\alpha)},
+\]
+and satisfies the block trace identity
+\[
+ \sum_{\alpha=1}^3 H_{(i,\alpha),(j,\alpha)} = 4\pi\,\delta_{ij}.
+\]
+In particular, $\Tr H = 4\pi N$.
+
+Set $Y := (4\pi)^{-1}H$, with eigenvalues $\mu_m := \lambda_m/(4\pi)$ and an orthonormal eigenbasis $\phi_1,\dots,\phi_{3N}$ of $\R^{3N}$. Then $Y$ is real symmetric, satisfies $Y_{(i,\alpha),(j,\beta)} = Y_{(i,\beta),(j,\alpha)}$, satisfies $\sum_{\alpha=1}^3 Y_{(i,\alpha),(j,\alpha)} = \delta_{ij}$, and has $\Tr Y = N$.
+
+Let $g_1, g_2, g_3$ be the three standard skew-symmetric $3\times 3$ generators of infinitesimal rotations in $\Rthree$, defined by $g_k v = e_k\times v$ (where $e_1,e_2,e_3$ is the standard basis of $\Rthree$). Explicitly,
+\[
+ g_1 = \begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\qquad
+ g_2 = \begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\qquad
+ g_3 = \begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}.
+\]
+A direct check on diagonal and off-diagonal basis matrices shows that every symmetric $3\times 3$ matrix $S$ satisfies the identity
+\[
+ \sum_{k=1}^3 g_k^T S g_k = (\Tr S)I_3 - S,
+\]
+and we also have $\sum_{k=1}^3 g_k g_k^T = 2I_3$. Let $R_k$ ($k=1,2,3$) be the block-diagonal $3N\times 3N$ matrix applying $g_k$ to each particle's three coordinates. Because each $3\times 3$ block $Y_{ij}$ is symmetric with $\Tr Y_{ij}=\delta_{ij}$, we obtain the exact identities
+\[
+ \sum_{k=1}^3 R_k^T Y R_k = I_{3N} - Y, \qquad \sum_{k=1}^3 R_k R_k^T = 2I_{3N}.
+\]
+
+For each eigenvector $\phi_m$ of $Y$, evaluating the first identity as a quadratic form yields
+\begin{align*}
+ \mu_m - 1
+ &= -\phi_m^T(I_{3N}-Y)\phi_m
+  = -\sum_{k=1}^3 (R_k\phi_m)^T Y(R_k\phi_m)\\
+ &= -\sum_{k=1}^3\sum_{n=1}^{3N}\mu_n\ip{\phi_n}{R_k\phi_m}^2
+  \le \sum_{k=1}^3\sum_{n=1}^{3N}(-\mu_n)_+\ip{\phi_n}{R_k\phi_m}^2.
+\end{align*}
+Since the right-hand side is nonnegative, the same upper bound holds for $(\mu_m-1)_+$. Summing over $m=1,\dots,3N$ and applying Parseval's identity in the orthonormal basis $(\phi_m)$ gives
+\begin{align*}
+ \sum_{m=1}^{3N}(\mu_m-1)_+
+ &\le \sum_{n=1}^{3N}(-\mu_n)_+\sum_{k=1}^3\sum_{m=1}^{3N}\ip{R_k^T\phi_n}{\phi_m}^2\\
+ &= \sum_{n=1}^{3N}(-\mu_n)_+\sum_{k=1}^3 \abs{R_k^T\phi_n}^2
+ = 2\sum_{n=1}^{3N}(-\mu_n)_+.
+\end{align*}
+Now apply the elementary scalar inequality $t_+ - (t-1)_+ \le \sqrt{t_+}$, valid for all $t\in\R$ (for $t\le 1$, the left side is $t_+\in[0,1]$ so $t_+\le\sqrt{t_+}$; for $t>1$, the left side is $1<\sqrt{t}$). Summing over $m=1,\dots,3N$ and using $\sum_m(\mu_m)_+ = \sum_m\mu_m + \sum_m(-\mu_m)_+ = N + \sum_m(-\mu_m)_+$ yields
+\begin{align*}
+ \sum_{m=1}^{3N}\sqrt{(\mu_m)_+}
+ &\ge \sum_{m=1}^{3N}(\mu_m)_+ - \sum_{m=1}^{3N}(\mu_m-1)_+\\
+ &\ge N + \sum_{m=1}^{3N}(-\mu_m)_+ - 2\sum_{m=1}^{3N}(-\mu_m)_+
+ = N - \sum_{m=1}^{3N}(-\mu_m)_+.
+\end{align*}
+Finally, since $\lambda_m = 4\pi\mu_m$, we have $Z_N(x) = \sum_{m=1}^{3N}\sqrt{(\lambda_m)_+/2} = \sqrt{2\pi}\sum_{m=1}^{3N}\sqrt{(\mu_m)_+}$, so multiplying by $\sqrt{2\pi}$ yields \eqref{eq:matrix-ineq}.
+\end{proof}
+
+To show that the sum of negative eigenvalues in \eqref{eq:matrix-ineq} is $o(n_k)$ along any $a$-near-minimizing sequence, we need two short observations: first, $P_N(x)\ge u_N$ everywhere on $(\Rthree)^N$ (not just on $\Lambda_N^N$); second, applying Lemma~\ref{lem:gaussian-general} at $h=0$ controls $\sum_m(-\lambda_m)_+$.
+
+\begin{lemma}[Global lower bound for $P_N$]\label{lem:ext-ge-u}
+For every $N\ge1$ and every configuration $x\in(\Rthree)^N$ of distinct points, we have $P_N(x)\ge u_N$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ball-potential}, $P_N(x)\ge U_{\Lambda_N}(x)$ for all $x\in(\Rthree)^N$, so it suffices to prove that $U_{\Lambda_N}(x)\ge u_N$. We move the points $x_1,\dots,x_N$ into $\Lambda_N$ one by one without raising $U_{\Lambda_N}$. At step $i$, consider the one-body potential $V_i(y) := \sum_{j\neq i} G(y-x_j) - \Phi_{\Lambda_N}(y)$. By Lemma~\ref{lem:onebody}(b) (with $S=\Lambda_N$ and $M=N$, taking $\mu_j=\delta_{x_j}$ for $j\neq i$), $V_i$ attains its global minimum over $\Rthree$ at some point $y^*\in\Lambda_N$. Because $V_i(x_j)=+\infty$ for all $j\neq i$ while $V_i(y^*)<0$, the point $y^*$ is distinct from all $x_j$ ($j\neq i$). Replacing $x_i$ by $y^*$ leaves all coordinates distinct and changes $U_{\Lambda_N}$ by $V_i(y^*)-V_i(x_i)\le 0$. After all $N$ steps, we obtain a configuration $z\in\cC_N$ with $U_{\Lambda_N}(z)\le U_{\Lambda_N}(x)$. Thus $u_N\le U_{\Lambda_N}(z)\le U_{\Lambda_N}(x)\le P_N(x)$.
+\end{proof}
+
+\begin{proposition}[Positivity of $B$]\label{prop:positivity}
+For every $a>0$ and every $s\in\cL(a)$, we have $s\ge\sqrt{2\pi}$. In particular, $B\ge\sqrt{2\pi}$.
+\end{proposition}
+
+\begin{proof}
+Fix $a>0$. Set $C_0 := \max(384 S_4(a), 2\cdot 10^5 S_6(a))$ and $C := 2\pi + 72 C_0$. We first claim that for every $N\ge1$, every $X\in\cC_N(a)$, and every $\eps\in(0,1]$, the eigenvalues $\lambda_1,\dots,\lambda_{3N}$ of $H = D^2 W_N(X)$ satisfy
+\begin{equation}\label{eq:neg-modes}
+ \frac{\eps^2}{2}\sum_{m=1}^{3N}(-\lambda_m)_+ \le U_{\Lambda_N}(X) - u_N + C\eps^3 N.
+\end{equation}
+To prove \eqref{eq:neg-modes}, define mode variances
+\[
+ v_m := \begin{cases}
+  \eps^2 + \eps^3 & \text{if } \lambda_m < 0,\\
+  \eps^3 & \text{if } \lambda_m \ge 0,
+ \end{cases}
+\]
+and set $\tau := 4\eps^2$. Since $\eps\in(0,1]$, we have $\eps^3\le v_m$ and $2v_m\le 2(\eps^2+\eps^3)\le 4\eps^2 = \tau$ for every $m$. Notice that $\lambda_m v_m = \eps^3\lambda_m - \eps^2(-\lambda_m)_+$ in both cases. Summing over all $m$ and using $\Tr H = 4\pi N$ (from Lemma~\ref{lem:matrix-ineq}) gives
+\[
+ \sum_{m=1}^{3N}\frac{\lambda_m v_m}{2} = 2\pi\eps^3 N - \frac{\eps^2}{2}\sum_{m=1}^{3N}(-\lambda_m)_+.
+\]
+For the remainder terms in Lemma~\ref{lem:gaussian-general}, we have $\tau^{3/2} = 8\eps^3$ and
+\[
+ \sum_{m=1}^{3N}\frac{1}{4v_m} \le \frac{3N}{4\eps^3} \le \frac{N}{\eps^6}
+\]
+(since $\eps^6\le\eps^3$), so $\tau^3\sqrt{N\sum_m(4v_m)^{-1}} \le 64\eps^6\cdot(N/\eps^3) = 64\eps^3 N$. Applying Lemma~\ref{lem:gaussian-general} with $h=0$ and noting that $P_N(X)=U_{\Lambda_N}(X)$ while $P_N(X+u)\ge u_N$ almost everywhere by Lemma~\ref{lem:ext-ge-u} (since coincidences have measure zero), we obtain
+\[
+ u_N \le \int_{(\Rthree)^N} P_N(X+u)\phi(u)^2\dd u
+ \le U_{\Lambda_N}(X) + 2\pi\eps^3 N - \frac{\eps^2}{2}\sum_{m=1}^{3N}(-\lambda_m)_+ + (8 + 64)C_0\eps^3 N.
+\]
+Rearranging gives \eqref{eq:neg-modes} with $C = 2\pi + 72 C_0$.
+
+Now let $s\in\cL(a)$, and take an $a$-near-minimizing sequence $(n_k, x^{(k)})$ with $Z_{n_k}(x^{(k)})/n_k \to s$. Write $\mathrm{exc}_k := (U_{n_k,1}(x^{(k)}) - u_{n_k})/n_k \to 0$. For any fixed $\eps\in(0,1]$ and every $k$, combining Lemma~\ref{lem:matrix-ineq} with \eqref{eq:neg-modes} yields
+\[
+ \frac{Z_{n_k}(x^{(k)})}{n_k}
+ \ge \sqrt{2\pi}\Bigl(1 - \frac{2\eps^{-2}\mathrm{exc}_k + 2C\eps}{4\pi}\Bigr).
+\]
+Letting $k\to\infty$ gives $s \ge \sqrt{2\pi}(1 - C\eps/(2\pi))$. Since $\eps\in(0,1]$ is arbitrary, letting $\eps\downarrow 0$ gives $s\ge\sqrt{2\pi}$. Applying this to $B\in\cL(a_0)$ (Proposition~\ref{prop:expansion}) yields $B\ge\sqrt{2\pi}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Parts (a), (b), and (d) follow from Proposition~\ref{prop:expansion} and the rescaling identity \eqref{eq:e-tilde-relation}: for every $\eps>0$, choose $h_1\in(0,h_0]$ such that $\abs{\widetilde{e}_q(h) - (A+Bh)}\le\eps h$ for all $q\ge1$ and $h\in(0,h_1]$, and set $\rho_0 := h_1^6$. Then for any $\rho\in(0,\rho_0]$, writing $h=\rho^{1/6}\in(0,h_1]$ gives
+\[
+ \bigabs{e_q(\rho) - \bigl(A\rho^{4/3} + B\rho^{3/2}\bigr)}
+ = h^8\bigabs{\widetilde{e}_q(h) - (A + Bh)} \le \eps h^9 = \eps\rho^{3/2}.
+\]
+Part (c) was proved in Section~\ref{sec:thermodynamic}, and the lower bound $B\ge\sqrt{2\pi}$ is Proposition~\ref{prop:positivity}.
+\end{proof}
+
+\subsection{Concluding remarks}
+
+We close with two brief remarks clarifying the scope of the one-sided rate \eqref{eq:one-sided-rate} and the behavior at fixed finite $N$.
+
+\begin{remark}[Range of $h$ in the one-sided rate]\label{rem:range-h}
+The one-sided inequality \eqref{eq:one-sided-rate}, $\widetilde{e}_q(h)\le A+Bh+C_{\mathrm{fin}}(a_0)h^{6/5}$, holds on $(0,h_0]$ but cannot hold for arbitrarily large $h$ with a constant independent of $h$. To see this, partition $\Rthree$ into cubes of side length $\ell = (2q)^{1/3}$; on each cube the Neumann Laplacian has lowest eigenvalue $0$ (simple) and next eigenvalue $\pi^2/\ell^2$, so an antisymmetric state with $n$ particles and $q$ spins in one cube has kinetic energy at least $(n-q)\pi^2/\ell^2$ there. Summing over the roughly $N/(2q)$ cubes meeting $\Lambda_N$ and combining with stability (Lemma~\ref{lem:stability}) shows that $\widetilde{e}_q(h) \ge \frac{\pi^2}{2(2q)^{2/3}}h^2 - 4$, which grows quadratically as $h\to\infty$. By contrast, combining \eqref{eq:one-sided-rate} on $(0,h_0]$ with the filler bound $\widetilde{e}_q(h)\le C_f(1+h^2)$ on $[h_0,\infty)$ (Lemma~\ref{lem:filler}) yields $\widetilde{e}_q(h)\le A+Bh+C(h^{6/5}+h^2)$ for all $h>0$ and all $q\ge1$, with $C = \max(C_{\mathrm{fin}}(a_0), C_f + (C_f+4)/h_0^2)$.
+\end{remark}
+
+\begin{remark}[Classical minimizers at fixed $N$ and the upper bound $B\le\sqrt{6\pi}$]\label{rem:fixed-N}
+If $X\in\cC_N$ is an exact global minimizer of $U_{\Lambda_N}$ for fixed $N\ge1$, then each coordinate $X_i$ minimizes its one-body potential $V_i(y)=\sum_{j\neq i}G(y-X_j)-\Phi_{\Lambda_N}(y)$ globally over $\Rthree$. By the proof of Lemma~\ref{lem:onebody}(c) (with $y^*=X_i$ and $b=0$), all pairwise distances satisfy $\abs{X_i-X_j}\ge 0.36$. In addition, $X_i$ must lie strictly inside the open ball $\Omega_N$: if $\abs{X_i}=R_N$, then on the connected exterior domain $\{\abs{x}>R_N\}$ the function $V_i$ would be harmonic, satisfy $V_i\ge V_i(X_i)$, and tend to $0$ at infinity while $V_i(X_i)<0$, so the strong minimum principle and Hopf's boundary lemma would force a nonzero outward normal derivative at $X_i$, contradicting $\nabla V_i(X_i)=0$. (This argument is not needed for Theorems~\ref{thm:main} and \ref{thm:finite}.) In particular, at every exact minimizer $X$, the Hessian $H=D^2 W_N(X)$ is positive semidefinite, so Cauchy--Schwarz gives
+\[
+ Z_N(X) = \sum_{m=1}^{3N}\sqrt{\frac{\lambda_m}{2}} \le \sqrt{3N\cdot\frac{\Tr H}{2}} = \sqrt{3N\cdot 2\pi N} = \sqrt{6\pi}\,N.
+\]
+Taking a convergent subsequence of $Z_N(X_N)/N$ along exact minimizers $X_N\in\cC_N(0.36)\subset\cC_N(a_0)$ produces an element of $\cL(a_0)$ bounded above by $\sqrt{6\pi}$, whence $B\le\sqrt{6\pi}$.
+\end{remark}

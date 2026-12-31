@@ -23,15 +23,14 @@ lake exe cache get
 lake build
 ```
 
-To verify that all headline theorems depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+To verify that all headline theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`, run `#print axioms` on `NextOrder.{targets,auxiliary}`, `NextOrder.OneTheorem.oneTargets`, and `NextOrder.Fourth.{fourthTargets,fourthDetTargets}`.
+
+## Comparison with the challenge file
+
+[`NextOrder/Challenge.lean`](NextOrder/Challenge.lean) states the main theorems without proofs (`comparator.json` configures `lake comparator`). On Linux with `bubblewrap` as a non-root user, clone outside `/home`, `/root`, `/tmp`, `/run`, and `/var` (e.g., `/srv`) so the sandbox can see `../kinetic`:
 
 ```sh
-lake env lean --stdin <<'EOF'
-import NextOrder
-#print axioms NextOrder.targets
-#print axioms NextOrder.auxiliary
-#print axioms NextOrder.OneTheorem.oneTargets
-#print axioms NextOrder.Fourth.fourthTargets
-#print axioms NextOrder.Fourth.fourthDetTargets
-EOF
+lake exe cache get && lake build Kinetic && rm -rf .lake/build && lake comparator --paranoid
 ```
+
+Downloaded Mathlib files and `../kinetic` (which has its own challenge file) are trusted here.

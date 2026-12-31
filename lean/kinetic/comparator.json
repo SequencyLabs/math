@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Kinetic.Challenge",
+  "solution_module": "Kinetic",
+  "theorem_names": [
+    "Kinetic.lowerHeadline",
+    "Kinetic.upperHeadline",
+    "Kinetic.twoSidedHeadline",
+    "Kinetic.Textbook.mainTheorem"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

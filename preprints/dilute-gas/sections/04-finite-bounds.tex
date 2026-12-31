@@ -1,0 +1,277 @@
+\section{Uniform finite-volume bounds}\label{sec:finite-bounds}
+
+This section proves Theorem~\ref{thm:finite} by establishing matching lower and upper bounds between the density-one ground-state energy $E_{N,q}(h)$ and the harmonic envelope $F_N^{(a)}(h)$ for all $a\in(0,1/25]$, all integers $q\ge1$ and $N\ge1$, and all $h\in(0,h_0]$.
+
+\subsection{The lower bound}
+
+We first isolate the harmonic-oscillator lower bound on a product of small, well-separated compact convex sets. Notice that no spectral gap is required, and the classical minimizer $X$ is allowed to lie on the boundary $\partial\Lambda_N$ (where $\nabla P_N(X)$ need not vanish).
+
+\begin{lemma}[Harmonic lower bound on separated convex cells]\label{lem:convex-lower}
+Let $N\ge1$ with $0<b\le 10^{-3}$ and $h>0$. Let $K_1,\dots,K_N\subset\Lambda_N$ be compact convex sets of diameter at most $b$ with mutual distances at least $1/25$, and write $\cK := \prod_{i=1}^N K_i$. If $\psi\in C_c^\infty(\Omega_N^N)$ is normalized and vanishes outside $\cK$, and $X\in\cK$ is a minimizer of $P_N$ on $\cK$, then
+\begin{equation}\label{eq:convex-lower}
+ h^2 T(\psi) + \int_{(\Rthree)^N} P_N(x)\abs{\psi(x)}^2\dd x
+ \ge P_N(X) + h Z_N(X) - 512 S_4(1/25)\,N b^3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because the sets $K_i$ are compact and mutually separated by at least $1/25$, the potential $P_N$ is continuous on the compact set $\cK$, so a minimizer $X\in\cK$ exists. Let $H := D^2 P_N(X) = D^2 W_N(X)$ and let
+\[
+ Q(x) := P_N(X) + \nabla P_N(X)\cdot(x-X) + \frac{1}{2}(x-X)\cdot H(x-X)
+\]
+be the second-order Taylor polynomial of $P_N$ at $X$. Notice that the quadratic term $\kappa\sum_i\abs{x_i}^2$ and the constant terms in $P_N$ agree identically with their second-order Taylor polynomials, so $P_N(x)-Q(x)$ is purely a sum of pair remainders:
+\[
+ P_N(x) - Q(x) = \sum_{1\le i<j\le N} \bigl(G(v_{ij}+z_{ij}) - t_{v_{ij}}(z_{ij})\bigr),
+\]
+where $v_{ij} := X_i - X_j$ and $z_{ij} := (x_i - X_i) - (x_j - X_j)$. For every $x\in\cK$ and every pair $i<j$, we have $\abs{v_{ij}}\ge 1/25$ and $\abs{z_{ij}}\le \abs{x_i-X_i}+\abs{x_j-X_j}\le 2b\le 2\cdot 10^{-3} < \frac{1}{2}\cdot\frac{1}{25}\le\abs{v_{ij}}/2$. Applying Lemma~\ref{lem:taylor}(a) and Lemma~\ref{lem:packing-elem}(a) (noting that summing over $i<j$ counts half of the ordered pairs $i\neq j$) gives
+\[
+ \abs{P_N(x)-Q(x)} \le 64(2b)^3\sum_{1\le i<j\le N}\abs{X_i-X_j}^{-4}
+ \le 512 b^3 \cdot \frac{N}{2}S_4(1/25) =: \eps
+\]
+for all $x\in\cK$. Since $P_N(x)\ge P_N(X)$ on $\cK$, it follows that $Q(x)\ge P_N(x)-\eps\ge P_N(X)-\eps$ on $\cK$.
+
+Next, choose an orthonormal eigenbasis of the real symmetric $3N\times 3N$ matrix $H$ with eigenvalues $\lambda_1,\dots,\lambda_{3N}$. In these orthonormal coordinates, split $x=(p,n)$, where $p$ collects all coordinates with $\lambda_k>0$ and $n$ collects all coordinates with $\lambda_k\le 0$. (If no eigenvalue is positive, then $Z_N(X)=0$ and \eqref{eq:convex-lower} follows immediately from $P_N\ge P_N(X)$ on $\cK$ and $T(\psi)\ge 0$.) Fix any $n$ for which the slice $\cK_n := \{p : (p,n)\in\cK\}$ is nonempty. Since $\cK$ is compact and convex, so is $\cK_n$, and therefore the continuous function $p\mapsto Q(p,n)$ attains its minimum on $\cK_n$ at some point $p^0\in\cK_n$. Because $H$ is diagonal in the $(p,n)$ basis, there are no cross terms between $p$ and $n$, so for every $p\in\cK_n$,
+\[
+ Q(p,n) = Q(p^0,n) + \nabla_p Q(p^0,n)\cdot(p-p^0) + \frac{1}{2}\sum_{\lambda_k>0}\lambda_k(p_k-p_k^0)^2.
+\]
+By convexity of $\cK_n$ and optimality of $p^0$, the linear term $\nabla_p Q(p^0,n)\cdot(p-p^0)$ is nonnegative for every $p\in\cK_n$. Together with $Q(p^0,n)\ge P_N(X)-\eps$ and $P_N\ge Q-\eps$ on $\cK$, this yields
+\begin{equation}\label{eq:slice-quad}
+ P_N(p,n) \ge P_N(X) - 2\eps + \frac{1}{2}\sum_{\lambda_k>0}\lambda_k(p_k-p_k^0)^2 \qquad \text{for all } p\in\cK_n.
+\end{equation}
+
+Now consider the function $f(p) := \psi(p,n)$, which is smooth, compactly supported on the entire $p$-space, and vanishes outside $\cK_n$. For each index $k$ with $\lambda_k>0$, set $\omega_k := \sqrt{\lambda_k/2}$ (so $\omega_k^2 = \lambda_k/2$). Expanding the nonnegative integral $\int \abs{h\partial_{p_k} f + \omega_k(p_k-p_k^0)f}^2\dd p$ and integrating the cross term $2h\omega_k\re\int (p_k-p_k^0)f\conj{\partial_{p_k} f}\dd p = h\omega_k\int (p_k-p_k^0)\partial_{p_k}(\abs{f}^2)\dd p$ by parts yields
+\[
+ 0 \le \int \Bigl(h^2\abs{\partial_{p_k} f}^2 + \frac{1}{2}\lambda_k(p_k-p_k^0)^2\abs{f}^2\Bigr)\dd p - h\omega_k\int\abs{f}^2\dd p.
+\]
+Summing over all $k$ with $\lambda_k>0$ and combining with \eqref{eq:slice-quad} gives
+\[
+ h^2\int\abs{\nabla_p f(p)}^2\dd p + \int P_N(p,n)\abs{f(p)}^2\dd p
+ \ge \bigl(P_N(X) - 2\eps + h Z_N(X)\bigr)\int\abs{f(p)}^2\dd p.
+\]
+Notice that the minimizer $p^0$ (which depended on $n$) no longer appears anywhere in this inequality, so no measurability argument for $n\mapsto p^0(n)$ is needed. By orthogonal invariance of the gradient norm, $T(\psi) = \iint (\abs{\nabla_p\psi}^2 + \abs{\nabla_n\psi}^2)\dd p\dd n \ge \iint \abs{\nabla_p\psi}^2\dd p\dd n$. Integrating the previous inequality over $n$ and noting that $2\eps = 512 S_4(1/25) N b^3$ establishes \eqref{eq:convex-lower}.
+\end{proof}
+
+We now assemble the finite-volume lower bound.
+
+\begin{proposition}[Finite-volume lower bound]\label{prop:lower}
+For all integers $q\ge1$ and $N\ge1$, every $a\in(0,1/25]$, and every $h\in(0,h_0]$, we have
+\begin{equation}\label{eq:lower-bound}
+ E_{N,q}(h) \ge F_N^{(a)}(h) - C_L\,N h^{6/5}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\Psi$ be any admissible trial state for $E_{N,q}(h)$. Since $\sum_s \norm{\Psi(s,\cdot)}_{L^2}^2 = 1$, there exists a spin tuple $s$ such that the component $\varphi := \Psi(s,\cdot)\in C_c^\infty(\Omega_N^N)$ is nonzero and has Rayleigh quotient (with respect to $U_{\Lambda_N}$) at most $\cE_{N,q,h}(\Psi)$. We normalize $\varphi$ and discard symmetry from here on.
+
+Set $b := h^{2/5}$. By \eqref{eq:small-h}, we have $0<b\le 10^{-3}$ and $s := h^{1/2}\le b/2$. Applying Lemma~\ref{lem:localize} to $\varphi$ with $W=U_{\Lambda_N}$ produces closed cubes $Q_1,\dots,Q_N$ of diameter $b$ centered at $c_1,\dots,c_N$ and a normalized function $\widetilde{\varphi}\in C_c^\infty(\Omega_N^N)$ vanishing outside $\prod_{i=1}^N Q_i$ with energy at most
+\[
+ \cE_{N,q,h}(\Psi) + \frac{C_{\mathrm{loc}} N h^2}{b^2} = \cE_{N,q,h}(\Psi) + C_{\mathrm{loc}} N h^{6/5}.
+\]
+Let $J\subset\{1,\dots,N\}$ be a maximal subset of indices such that $\abs{c_i-c_j}\ge 1/20$ for all distinct $i$ and $j$ in $J$. Notice that $J$ is nonempty (since $N\ge1$). For each $j\in J$, set $K_j := Q_j\cap\Lambda_N$; each $K_j$ is compact, convex, has diameter at most $b$, and satisfies $\abs{x-y}\ge 1/20 - b \ge 0.049 > 1/25$ for $x\in K_i$ and $y\in K_j$ with $i\neq j$.
+
+Apply Lemma~\ref{lem:slicing} with $K=J$ and $W=U_{\Lambda_N}$ to obtain pairwise distinct points $x_i\in Q_i$ ($i\notin J$) and a normalized slice $\chi\in C_c^\infty(\Omega_N^J)$ vanishing outside $\prod_{j\in J} K_j$, whose partial product state energy \eqref{eq:partial-energy} is at most the energy of $\widetilde{\varphi}$. We now apply Lemma~\ref{lem:replace} with $S=\Lambda_N$ (which is roomy by Lemma~\ref{lem:roomy-examples}(a)) and packet radius $s=h^{1/2}$ to replace all indices $i\notin J$ by packets inside $\Omega_N$. For each $i\notin J$, maximality of $J$ yields some $j\in J$ with $\abs{c_i-c_j}<1/20$. Because $j$ is kept in $J$, its law is supported on $K_j\subset Q_j$. For any $z\in Q_j$, the triangle inequality gives
+\[
+ \abs{z-x_i} \le \abs{z-c_j} + \abs{c_j-c_i} + \abs{c_i-x_i} \le \frac{b}{2} + \frac{1}{20} + \frac{b}{2} = \frac{1}{20} + b \le 0.051 < 0.06,
+\]
+so $\mu_j(\clball(x_i,0.06))=1$ and thus $\gamma_i = 13$ for every $i\notin J$. Since $s^2 + h^2/s^2 = 2h$ and $2C_2 h \le 12 < 13$ by \eqref{eq:small-h}, each replacement strictly lowers the energy.
+
+The resulting normalized function $\psi\in C_c^\infty(\Omega_N^N)$ vanishes outside a product $\cK = \prod_{i=1}^N K_i'$ of compact convex subsets of $\Lambda_N$ of diameter at most $b$ at mutual distances at least $1/25$, and satisfies
+\[
+ h^2 T(\psi) + \int U_{\Lambda_N}\abs{\psi}^2 \le \cE_{N,q,h}(\Psi) + C_{\mathrm{loc}} N h^{6/5}.
+\]
+By Lemma~\ref{lem:ball-potential}, $U_{\Lambda_N} = P_N$ on $\Lambda_N^N$ (and in particular on $\cK$). Let $X\in\cK$ be a minimizer of $P_N$ on $\cK$. Applying Lemma~\ref{lem:convex-lower} and noting that $b^3 = h^{6/5}$ together with $P_N(X)=U_{\Lambda_N}(X)$ and $X\in\cC_N(1/25)\subset\cC_N(a)$, we obtain
+\begin{align*}
+ \cE_{N,q,h}(\Psi) + C_{\mathrm{loc}} N h^{6/5}
+ &\ge U_{\Lambda_N}(X) + h Z_N(X) - 512 S_4(1/25)\,N h^{6/5}\\
+ &\ge F_N^{(a)}(h) - 512 S_4(1/25)\,N h^{6/5}.
+\end{align*}
+Rearranging and taking the infimum over all admissible $\Psi$ yields \eqref{eq:lower-bound}.
+\end{proof}
+
+\subsection{A priori bound on the harmonic zero-point energy}
+
+Before constructing the Gaussian trial state for the upper bound, we show that $F_N^{(a)}(h)$ lies at most $C_4 N h$ above the classical ground-state energy $u_N$, which forces any near-minimizer of $F_N^{(a)}(h)$ to have $Z_N(X)=O(N)$.
+
+\begin{lemma}[Envelope and frequency bound]\label{lem:freq-bound}
+For every $N\ge1$ and $a\in(0,1/25]$, the set $\cC_N(a)$ is nonempty. In addition, for all integers $q\ge1$ and $N\ge1$, every $a\in(0,1/25]$, and every $h\in(0,h_0]$,
+\begin{equation}\label{eq:env-upper-rough}
+ E_{N,q}(h) \le u_N + 2C_2 N h, \qquad F_N^{(a)}(h) \le u_N + C_4 N h.
+\end{equation}
+In particular, any configuration $X\in\cC_N(a)$ satisfying $U_{\Lambda_N}(X) + h Z_N(X) \le F_N^{(a)}(h) + N h^2$ obeys
+\begin{equation}\label{eq:Z-bound}
+ Z_N(X) \le C_Z\,N,
+\end{equation}
+where $C_Z = C_4 + 1$ is independent of the parameters $a, N, q, h$.
+\end{lemma}
+
+\begin{proof}
+Fix $h\in(0,h_0]$ and let $\delta>0$. Choose a configuration $x\in\cC_N$ with $U_{\Lambda_N}(x)\le u_N+\delta$. We view $x$ as a partial product state on $S=\Lambda_N$ with $K=\emptyset$ (no kept indices) and apply Lemma~\ref{lem:replace} with $s=h^{1/2}$ and $b=2s\le 2s_0 = 10^{-3}$. This places $N$ packets inside $\Omega_N$ whose closed support balls $\clball_1,\dots,\clball_N\subset\Omega_N$ are at mutual distances at least $1/25$ (their centers therefore belong to $\cC_N(1/25)\subset\cC_N(a)$, proving nonemptiness of $\cC_N(a)$). Since $s^2+h^2/s^2=2h$, the energy of the product function is at most $u_N+\delta+2C_2 N h$. Applying Lemma~\ref{lem:antisymm} gives $E_{N,q}(h)\le u_N+\delta+2C_2 N h$ for every $q\ge1$. Letting $\delta\downarrow 0$ yields the first inequality in \eqref{eq:env-upper-rough}.
+
+Combining this with Proposition~\ref{prop:lower} and using $h^{6/5}\le h$ (since $h\le h_0<1$) yields
+\[
+ F_N^{(a)}(h) \le E_{N,q}(h) + C_L N h^{6/5} \le u_N + (2C_2 + C_L)N h = u_N + C_4 N h.
+\]
+Finally, if $X\in\cC_N(a)$ satisfies $U_{\Lambda_N}(X)+h Z_N(X)\le F_N^{(a)}(h)+N h^2$, then $U_{\Lambda_N}(X)\ge u_N$ implies
+\[
+ h Z_N(X) \le F_N^{(a)}(h) - u_N + N h^2 \le C_4 N h + N h^2 \le (C_4+1)N h = C_Z N h.
+\]
+Dividing by $h>0$ gives \eqref{eq:Z-bound}.
+\end{proof}
+
+\subsection{The Gaussian trial state and the upper bound}
+
+To match the harmonic zero-point energy from above, we first build a Gaussian wavefunction centered at a near-minimizer $X\in\cC_N(a)$ on all of $(\Rthree)^N$, keeping careful control over the pair-collision tails. Because we will reuse the same Gaussian expectation estimate in Section~\ref{sec:expansion} (with $h=0$) to prove $B\ge\sqrt{2\pi}$, we state the core estimate for arbitrary positive mode variances $v_1,\dots,v_{3N}$.
+
+\begin{lemma}[General Gaussian expectation bound]\label{lem:gaussian-general}
+Let $a>0$. For any $N\ge1$ and any $X\in\cC_N(a)$, let $\lambda_1,\dots,\lambda_{3N}$ be the eigenvalues of $H = D^2 W_N(X)$ with corresponding orthonormal eigenbasis $e_1,\dots,e_{3N}$ of $(\Rthree)^N$. Given any positive numbers $v_1,\dots,v_{3N}$ and $\tau>0$ satisfying $2v_k\le\tau$ for all $k$, define the normalized centered Gaussian
+\[
+ \phi(u) := c\exp\Bigl(-\sum_{k=1}^{3N}\frac{(e_k\cdot u)^2}{4v_k}\Bigr) \qquad (u\in(\Rthree)^N),
+\]
+where $c = \prod_{k=1}^{3N}(2\pi v_k)^{-1/4}$. Then for every $h\ge0$, the potential $P_N(X+u)\phi(u)^2$ is integrable and
+\begin{align}\label{eq:gaussian-general}
+ h^2 T(\phi) + \int_{(\Rthree)^N} P_N(X+u)\phi(u)^2\dd u
+ &\le P_N(X) + \sum_{k=1}^{3N}\Bigl(\frac{h^2}{4v_k} + \frac{\lambda_k v_k}{2}\Bigr) \notag\\
+ &\quad + 384 S_4(a)\,N\tau^{3/2} + 2\cdot 10^5 S_6(a)\,\tau^3\sqrt{N\sum_{k=1}^{3N}\frac{1}{4v_k}}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $\bE[\,\cdot\,]$ for expectation with respect to the probability density $\phi(u)^2\dd u$. Under this measure, the coordinates $y_k := e_k\cdot u$ are independent centered normal random variables with variances $\bE[y_k^2]=v_k$. Because $\partial_{y_k}\phi = -(y_k/(2v_k))\phi$, orthogonal invariance of the gradient gives
+\[
+ h^2 T(\phi) = h^2\sum_{k=1}^{3N}\bE\Bigl[\frac{y_k^2}{4v_k^2}\Bigr] = \sum_{k=1}^{3N}\frac{h^2}{4v_k}.
+\]
+Similarly, the quadratic form of $H$ has expectation $\frac{1}{2}\bE[u\cdot Hu] = \frac{1}{2}\sum_k \lambda_k\bE[y_k^2] = \frac{1}{2}\sum_k \lambda_k v_k$, while the linear term $\nabla P_N(X)\cdot u$ has expectation $0$. Expanding $P_N(X+u)$ around $X$ (and noting again that the harmonic background term $\kappa\sum_i\abs{X_i+u_i}^2$ equals its second-order Taylor polynomial identically) gives
+\begin{equation}\label{eq:gauss-split}
+ h^2 T(\phi) + \bE[P_N(X+u)]
+ = P_N(X) + \sum_{k=1}^{3N}\Bigl(\frac{h^2}{4v_k} + \frac{\lambda_k v_k}{2}\Bigr)
+ + \sum_{1\le i<j\le N}\bE\bigl[G(v_{ij}+z_{ij}) - t_{v_{ij}}(z_{ij})\bigr],
+\end{equation}
+where $v_{ij} := X_i - X_j$ and $d_{ij} := \abs{v_{ij}}\ge a$, while $z_{ij} := u_i - u_j$. (Integrability of each pair term follows from the upper bounds proved next.)
+
+Fix a single pair $i<j$ and drop the subscripts, writing $v=v_{ij}$ with $d=\abs{v}\ge a$ and $z=u_i-u_j$. For any unit vector $e\in\Rthree$, we can write $e\cdot z = w\cdot u$ for a vector $w\in(\Rthree)^N$ with $\abs{w}^2 = 2$. Hence $e\cdot z$ is centered Gaussian with variance
+\[
+ \operatorname{Var}(e\cdot z) = \sum_{k=1}^{3N}(w\cdot e_k)^2 v_k \le \abs{w}^2\max_k v_k \le 2\max_k v_k \le \tau.
+\]
+In particular, each coordinate $z_\alpha$ (for $\alpha=1,2,3$) satisfies $\bE[z_\alpha^4] = 3(\operatorname{Var} z_\alpha)^2 \le 3\tau^2$ and $\bE[z_\alpha^{12}] = 11!!\,(\operatorname{Var} z_\alpha)^6 \le 10395\,\tau^6$. By the Cauchy--Schwarz inequality in $\Rthree$, we have $\abs{z}^4 = (\sum_{\alpha=1}^3 z_\alpha^2)^2 \le 3\sum_{\alpha=1}^3 z_\alpha^4$ and $\abs{z}^{12} \le 3^5\sum_{\alpha=1}^3 z_\alpha^{12}$. Taking expectations and applying Jensen's inequality gives
+\[
+ \bE[\abs{z}^4] \le 27\tau^2, \qquad \bE[\abs{z}^3] \le \bigl(\bE[\abs{z}^4]\bigr)^{3/4} \le 27^{3/4}\tau^{3/2} \le 12\tau^{3/2},
+\]
+and $\bE[\abs{z}^{12}] \le 3^6\cdot 10395\,\tau^6$.
+
+We split the pair remainder $G(v+z)-t_v(z)$ according to whether $\abs{z}\le d/2$ or $\abs{z}>d/2$. By Lemma~\ref{lem:taylor}(a) on $\{\abs{z}\le d/2\}$ and Lemma~\ref{lem:taylor}(b) on $\{\abs{z}>d/2\}$,
+\[
+ \abs{G(v+z)-t_v(z)} \le \frac{64\abs{z}^3}{d^4} + G(v+z)\one{\{\abs{z}>d/2\}}.
+\]
+The expectation of the first term is at most $64\cdot 12\,\tau^{3/2}/d^4 = 768\,\tau^{3/2}/d^4$. Summing over all pairs $1\le i<j\le N$ and applying Lemma~\ref{lem:packing-elem}(a) yields
+\[
+ \sum_{1\le i<j\le N}\frac{768\,\tau^{3/2}}{\abs{X_i-X_j}^4} \le 384 S_4(a)\,N\tau^{3/2}.
+\]
+
+For the singular tail term, Cauchy--Schwarz gives
+\[
+ \bE\bigl[G(v+z)\one{\{\abs{z}>d/2\}}\bigr]
+ \le \bigl(\bE[\abs{v+z}^{-2}]\bigr)^{1/2}\,\bP(\abs{z}>d/2)^{1/2}.
+\]
+To bound the first factor, freeze all coordinates $u_\ell$ with $\ell\neq i$. As a function of $u_i\in\Rthree$, the Gaussian $\phi(u)$ is smooth and rapidly decaying, hence lies in $H^1(\Rthree)$. Applying Hardy's inequality in $\Rthree$—namely $\int_{\Rthree}\abs{f(y)}^2\abs{y-y_0}^{-2}\dd y \le 4\int_{\Rthree}\abs{\nabla f(y)}^2\dd y$ for all $f\in H^1(\Rthree)$ and $y_0\in\Rthree$—with $y_0 = u_j - v$ and integrating over all remaining coordinates yields
+\[
+ \bE[\abs{v+z}^{-2}] \le 4\int_{(\Rthree)^N}\abs{\nabla_{u_i}\phi(u)}^2\dd u =: 4 T_i,
+\]
+where $\sum_{i=1}^N T_i = T(\phi) = \sum_{k=1}^{3N}(4v_k)^{-1}$. To bound the second factor, Markov's inequality yields
+\[
+ \bP(\abs{z}>d/2) \le \Bigl(\frac{2}{d}\Bigr)^{12}\bE[\abs{z}^{12}]
+ \le \frac{3^6\cdot 10395\cdot 2^{12}\,\tau^6}{d^{12}}.
+\]
+Since $\sqrt{3^6\cdot 10395\cdot 2^{12}} < 1.77\cdot 10^5$, symmetrizing over $i$ and $j$ yields
+\[
+ \bE\bigl[G(v_{ij}+z_{ij})\one{\{\abs{z_{ij}}>d_{ij}/2\}}\bigr]
+ \le \frac{1}{2}\bigl(\sqrt{4T_i}+\sqrt{4T_j}\bigr)\cdot \frac{1.77\cdot 10^5\,\tau^3}{d_{ij}^6}
+ = \bigl(\sqrt{T_i}+\sqrt{T_j}\bigr)\cdot \frac{1.77\cdot 10^5\,\tau^3}{d_{ij}^6}.
+\]
+Summing over all unordered pairs $1\le i<j\le N$ turns $\sum_{i<j}(\sqrt{T_i}+\sqrt{T_j})d_{ij}^{-6}$ into $\sum_{i=1}^N \sqrt{T_i}\sum_{j\neq i} d_{ij}^{-6}$. Applying Lemma~\ref{lem:packing-elem}(a) and Cauchy--Schwarz over $i=1,\dots,N$ gives
+\[
+ \sum_{1\le i<j\le N}\bE\bigl[G(v_{ij}+z_{ij})\one{\{\abs{z_{ij}}>d_{ij}/2\}}\bigr]
+ \le 2\cdot 10^5 S_6(a)\,\tau^3 \sum_{i=1}^N \sqrt{T_i}
+ \le 2\cdot 10^5 S_6(a)\,\tau^3 \sqrt{N\sum_{i=1}^N T_i}.
+\]
+Since $\sum_{i=1}^N T_i = \sum_{k=1}^{3N}(4v_k)^{-1}$, substituting both estimates into \eqref{eq:gauss-split} yields \eqref{eq:gaussian-general}.
+\end{proof}
+
+We now specialize Lemma~\ref{lem:gaussian-general} to regularized harmonic frequencies, cut off to compact support, and pull exterior particles back into $\Omega_N$.
+
+\begin{proposition}[Finite-volume upper bound]\label{prop:upper}
+For all integers $q\ge1$ and $N\ge1$, every $a\in(0,1/25]$, and every $h\in(0,h_0]$, we have
+\begin{equation}\label{eq:upper-bound}
+ E_{N,q}(h) \le F_N^{(a)}(h) + \bigl(C_5(a) + 2 + 10^6 C_{\mathrm{loc}}\bigr)N h^{6/5} + 2C_2 C_{\mathrm{sh}}\,N^{2/3}h.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $h\in(0,h_0]$ and $a\in(0,1/25]$. Because $\cC_N(a)$ is nonempty (Lemma~\ref{lem:freq-bound}) and $F_N^{(a)}(h)$ is finite, we may pick a configuration $X\in\cC_N(a)$ such that
+\[
+ U_{\Lambda_N}(X) + h Z_N(X) \le F_N^{(a)}(h) + N h^2.
+\]
+By Lemma~\ref{lem:freq-bound}, we have $Z_N(X)\le C_Z N$. Let $\lambda_1,\dots,\lambda_{3N}$ be the eigenvalues of $H = D^2 W_N(X)$, and write $t_k := \sqrt{(\lambda_k)_+/2}$ so that $Z_N(X) = \sum_{k=1}^{3N} t_k$.
+
+\emph{Step 1: A Gaussian state on all of $(\Rthree)^N$.}
+Set $\eta := h^{1/5}\le 1$ and $\omega_k := \max(\eta, t_k)$, together with $v_k := h/(2\omega_k)$ and $\tau := h/\eta = h^{4/5}$. Then $2v_k = h/\omega_k \le h/\eta = \tau$. For every mode $k$, we claim that
+\[
+ \frac{h^2}{4v_k} + \frac{\lambda_k v_k}{2} = h\Bigl(\frac{\omega_k}{2} + \frac{\lambda_k}{4\omega_k}\Bigr) \le h\Bigl(t_k + \frac{\eta}{2}\Bigr).
+\]
+To see this, check the three cases: if $\lambda_k\le 0$, then the middle expression is at most $h\eta/2 = h(t_k+\eta/2)$; if $0<t_k<\eta$, then $\lambda_k=2t_k^2$ and $\omega_k=\eta$, so $\frac{\eta}{2}+\frac{t_k^2}{2\eta}\le \frac{\eta}{2}+\frac{t_k}{2}\le t_k+\frac{\eta}{2}$; and if $t_k\ge\eta$, then $\omega_k=t_k$ and $\frac{t_k}{2}+\frac{2t_k^2}{4t_k}=t_k\le t_k+\frac{\eta}{2}$. Summing over all $3N$ modes and noting $h\eta = h^{6/5}$ gives
+\[
+ \sum_{k=1}^{3N}\Bigl(\frac{h^2}{4v_k} + \frac{\lambda_k v_k}{2}\Bigr) \le h Z_N(X) + \frac{3}{2}N h^{6/5}.
+\]
+In addition, since $\omega_k\le t_k+\eta$ and $Z_N(X)\le C_Z N$, we have
+\[
+ \sum_{k=1}^{3N}\frac{1}{4v_k} = \frac{1}{2h}\sum_{k=1}^{3N}\omega_k \le \frac{Z_N(X)+3N\eta}{2h} \le \frac{(C_Z+3)N}{2h}.
+\]
+Applying Lemma~\ref{lem:gaussian-general} to the shifted Gaussian $\phi_X(x):=\phi(x-X)$ and noting that $P_N(X)=U_{\Lambda_N}(X)$ while $\tau^{3/2}=h^{6/5}$ and $\tau^3 h^{-1/2} = h^{12/5-1/2} = h^{19/10}\le h^{6/5}$ (as $h<1$), we obtain
+\begin{align*}
+ h^2 T(\phi_X) + \int_{(\Rthree)^N} P_N(x)\phi_X(x)^2\dd x
+ &\le U_{\Lambda_N}(X) + h Z_N(X) + C_5(a)\,N h^{6/5}\\
+ &\le F_N^{(a)}(h) + \bigl(C_5(a)+1\bigr)N h^{6/5},
+\end{align*}
+where we used $N h^2\le N h^{6/5}$.
+
+To pass to compact support, fix a smooth cutoff $\chi_0\in C_c^\infty((\Rthree)^N)$ with $0\le\chi_0\le 1$ and $\chi_0\equiv 1$ on the unit ball, and define $\psi_L(x) := \chi_0((x-X)/L)\phi_X(x) / \norm{\chi_0((\cdot-X)/L)\phi_X}_{L^2}$ for $L\ge1$. Because $\phi_X$ and $\nabla\phi_X$ lie in $L^2$ while $P_N\phi_X^2\in L^1$, dominated convergence implies that the energy of $\psi_L$ with respect to $P_N$ converges to that of $\phi_X$ as $L\to\infty$. Choosing $L$ sufficiently large yields a normalized function $\psi_0\in C_c^\infty((\Rthree)^N)$ with
+\[
+ h^2 T(\psi_0) + \int_{(\Rthree)^N} P_N(x)\abs{\psi_0(x)}^2\dd x \le F_N^{(a)}(h) + \bigl(C_5(a)+2\bigr)N h^{6/5}.
+\]
+
+\emph{Step 2: Moving all particles into the ball $\Omega_N$.}
+Apply Lemma~\ref{lem:localize} to $\psi_0$ with potential $W=P_N$ and cube diameter $b := 10^{-3}$. This produces closed cubes $Q_1,\dots,Q_N$ of diameter $b$ centered at $c_1,\dots,c_N$ and a normalized function $\widetilde{\psi}\in C_c^\infty((\Rthree)^N)$ vanishing outside $\prod_{i=1}^N Q_i$, with $P_N$-energy increased by at most $C_{\mathrm{loc}} N h^2/b^2 = 10^6 C_{\mathrm{loc}} N h^2 \le 10^6 C_{\mathrm{loc}} N h^{6/5}$.
+
+Let $J\subset\{1,\dots,N\}$ be a maximal subset whose centers satisfy $\abs{c_i-c_j}\ge 1/20$ for all distinct $i$ and $j$ in $J$. Define the boundary subset
+\[
+ L := \{j\in J : \abs{c_j} \ge R_N - 2b\}, \qquad K := J\setminus L.
+\]
+For every $j\in K$ and every $x\in Q_j$, we have $\abs{x}\le \abs{c_j}+b/2 < R_N - 3b/2 < R_N$, so $Q_j\subset\Omega_N$. In addition, the cubes $Q_j$ ($j\in K$) are compact, convex, of diameter $b$, and mutually separated by at least $1/20 - b \ge 0.049 > 1/25$.
+
+Apply Lemma~\ref{lem:slicing} with $W=P_N$ and subset $K$ (note that $K$ may be empty) to obtain pairwise distinct points $x_i\in Q_i$ ($i\notin K$) and, if $K\neq\emptyset$, a normalized slice $\chi\in C_c^\infty(\Omega_N^K)$ vanishing outside $\prod_{j\in K} Q_j$. By the wall penalty \eqref{eq:wall-penalty} from Lemma~\ref{lem:ball-potential}, replacing $P_N$ by $U_{\Lambda_N}$ in the resulting partial product state drops the energy by at least $\kappa\sum_{i\notin K}(\abs{x_i}-R_N)_+^2$:
+\[
+ \cE(\text{slice with } U_{\Lambda_N})
+ \le \cE(\text{slice with } P_N) - \kappa\sum_{i\notin K}(\abs{x_i}-R_N)_+^2.
+\]
+We now apply Lemma~\ref{lem:replace} with $S=\Lambda_N$, packet radius $s=h^{1/2}$ (note $s\le s_0 = b/2$ by \eqref{eq:small-h}), and kept sets $K_j = Q_j$ ($j\in K$). We order the remaining indices so that all indices $i\notin J$ are replaced first, followed by all indices $i\in L$. For every $i\notin J$, maximality of $J$ gives some $j\in J$ with $\abs{c_i-c_j}<1/20$; when $i$ is replaced, index $j$ is either kept in $K$ or is still a point $x_j\in Q_j$, so its law is supported in $Q_j\subset\clball(x_i, 1/20+b)\subset\clball(x_i,0.06)$. Thus $\gamma_i=13$ for all $i\notin J$. Because $s^2+h^2/s^2=2h$, the energy of the resulting normalized function $\psi\in C_c^\infty(\Omega_N^N)$ (with respect to $U_{\Lambda_N}$) is at most
+\[
+ \cE(\text{slice with } P_N)
+ + \sum_{i\notin J}(2C_2 h - 13)
+ + \sum_{i\in L}\bigl(2C_2 h - \kappa(\abs{x_i}-R_N)_+^2\bigr).
+\]
+By \eqref{eq:small-h}, every term in the first sum is negative. In the second sum, any index $i\in L$ with $\abs{x_i}-R_N > \sqrt{2C_2 h/\kappa}$ contributes a negative amount and may be dropped. For every surviving index $i\in L$, using $\sqrt{2C_2 h/\kappa}\le 1/2$ from \eqref{eq:small-h} and $\abs{x_i-c_i}\le b/2$, we have
+\[
+ R_N - 1 < R_N - 2b \le \abs{c_i} \le \abs{x_i} + \frac{b}{2} \le R_N + \frac{1}{2} + \frac{b}{2} < R_N + 1.
+\]
+Since the centers $c_i$ ($i\in L$) are pairwise separated by at least $1/20$, Lemma~\ref{lem:packing-elem}(b) implies that at most $C_{\mathrm{sh}} N^{2/3}$ indices survive in the second sum. Hence the second sum is bounded above by $2C_2 C_{\mathrm{sh}} N^{2/3} h$.
+
+Finally, $\psi\in C_c^\infty(\Omega_N^N)$ is supported in a product of $N$ pairwise disjoint compact subsets of $\Omega_N$ (mutually separated by at least $1/25$). Applying Lemma~\ref{lem:antisymm} gives an admissible trial state for $E_{N,q}(h)$ with the same energy, proving \eqref{eq:upper-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Combine Lemma~\ref{lem:scaling}, Proposition~\ref{prop:lower}, and Proposition~\ref{prop:upper}, recalling the definition $C_{\mathrm{fin}}(a) = \max(C_L, C_5(a)+2+10^6 C_{\mathrm{loc}}, 2C_2 C_{\mathrm{sh}})$. Dividing \eqref{eq:finite} by $N$ and writing $\rho=h^6$ gives
+\[
+ \Bigabs{\frac{E_N^q(\rho)}{\rho^{1/3} N} - \frac{F_N^{(a)}(\rho^{1/6})}{N}}
+ \le C_{\mathrm{fin}}(a)\bigl(\rho^{1/5} + N^{-1/3}\rho^{1/6}\bigr),
+\]
+and multiplying by $\rho^{1/3}$ expresses the error in original energy units per electron as $C_{\mathrm{fin}}(a)(\rho^{8/15}+N^{-1/3}\rho^{1/2})$.
+\end{proof}

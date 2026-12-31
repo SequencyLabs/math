@@ -1,0 +1,384 @@
+\section{Introduction and main results}\label{sec:intro}
+
+In nonrelativistic quantum mechanics, a molecule with $N$ electrons and $M$ clamped (fixed) nuclei at positions
+$\bR_1,\dots,\bR_M \in \R^3$ carrying positive integer charges $Z_1,\dots,Z_M \in \N$ is described on the
+antisymmetric $N$-electron Hilbert space
+\[
+ \cH_N := \Antisym \cong L^2_{\mathrm{a}}\bigl((\R^3\times\{\pm\tfrac12\})^N\bigr).
+\]
+Here $L^2(\R^3;\C^2)$ is the one-electron Hilbert space of square-integrable spinors $\varphi = (\varphi_\uparrow,
+\varphi_\downarrow)$, where each electron has a spatial coordinate $x \in \R^3$ and a discrete spin label
+$s \in \{\pm\tfrac12\}$. An element $\Psi \in \cH_N$ is a square-integrable function of
+$((x_1,s_1),\dots,(x_N,s_N)) \in (\R^3\times\{\pm\tfrac12\})^N$ that is antisymmetric under every permutation $\pi$ of
+the $N$ particle indices:
+\[
+ \Psi\bigl((x_{\pi(1)},s_{\pi(1)}),\dots,(x_{\pi(N)},s_{\pi(N)})\bigr)
+ = \operatorname{sgn}(\pi)\,\Psi\bigl((x_1,s_1),\dots,(x_N,s_N)\bigr).
+\]
+Working in Hartree atomic units (so that $\hbar = m_e = e = 1$), we write $\nu := \sum_{k=1}^M Z_k \delta_{\bR_k}$ for
+the nuclear charge measure and $G(x) := \abs{x}^{-1}$ for the three-dimensional Coulomb kernel. The molecular Coulomb
+Hamiltonian is the differential operator
+\begin{equation}\label{eq:hamiltonian}
+ H_N := -\frac12 \sum_{i=1}^N \Delta_{x_i}
+ + \sum_{1 \le i < l \le N} \frac{1}{\abs{x_i - x_l}}
+ - \sum_{i=1}^N (G * \nu)(x_i)
+ + \sum_{1 \le k < l \le M} \frac{Z_k Z_l}{\abs{\bR_k - \bR_l}},
+\end{equation}
+where $(G*\nu)(x) = \sum_{k=1}^M Z_k\abs{x - \bR_k}^{-1}$. By Kato's theorem \cite{Kato}, the Coulomb potential is
+infinitesimally operator-bounded with respect to the Laplacian $-\tfrac12\sum_{i=1}^N \Delta_{x_i}$, so $H_N$ is
+self-adjoint on the antisymmetric Sobolev space $H^2_{\mathrm{a}}((\R^3\times\{\pm\tfrac12\})^N)$, bounded from below,
+and uniquely characterized as the self-adjoint operator with domain contained in the form domain
+$H^1_{\mathrm{a}}((\R^3\times\{\pm\tfrac12\})^N)$ that acts as \eqref{eq:hamiltonian} on smooth compactly supported
+antisymmetric functions. Its ground-state energy is the bottom of the spectrum,
+\[
+ E_N := \inf\spec(H_N) = \inf\bigl\{\ip{\Psi}{H_N\Psi} : \Psi \in H^1_{\mathrm{a}},\,\norm{\Psi}_{L^2} = 1\bigr\}.
+\]
+We write $X := H_N - E_N \ge 0$ for the excess energy operator above the ground-state energy.
+
+The simplest antisymmetric $N$-electron wave functions are \emph{Slater determinants}. Given $N$ one-electron orbitals
+$\varphi_1,\dots,\varphi_N \in L^2(\R^3;\C^2)$, their Slater determinant is the antisymmetrized product
+\begin{equation}\label{eq:slater}
+ (\varphi_1 \wedge \cdots \wedge \varphi_N)(x_1,s_1,\dots,x_N,s_N)
+ := \frac{1}{\sqrt{N!}}\det\bigl[\varphi_i(x_j,s_j)\bigr]_{1\le i,j\le N}.
+\end{equation}
+When $\varphi_1,\dots,\varphi_N$ are orthonormal in $L^2(\R^3;\C^2)$, the determinant $\varphi_1 \wedge \cdots \wedge
+\varphi_N$ has unit norm in $\cH_N$, and it depends (up to a scalar phase of modulus~$1$) only on the $N$-dimensional
+subspace $\cP = \cspan\{\varphi_1,\dots,\varphi_N\} \subset L^2(\R^3;\C^2)$. Minimizing the energy over all single
+Slater determinants yields the generalized (unrestricted-spin) Hartree--Fock energy
+\[
+ \EHF_N := \inf\bigl\{\ip{\Phi}{H_N\Phi} : \Phi = \varphi_1\wedge\cdots\wedge\varphi_N \in H^1_{\mathrm{a}},\;
+ (\varphi_i)_{i=1}^N \text{ orthonormal in } L^2(\R^3;\C^2)\bigr\}.
+\]
+Because a single Slater determinant omits electron--electron correlation beyond antisymmetry, many approximation methods
+in quantum chemistry combine multiple determinants or allow a bounded number of electrons to leave a reference orbital
+subspace. Given an $N$-dimensional subspace $\cP \subset L^2(\R^3;\C^2)$ and an integer $r \ge 0$ (the \emph{excitation
+rank}), let $\cL(\cP, r) \subset \cH_N$ denote the closed linear span of all Slater determinants
+$\varphi_1\wedge\cdots\wedge\varphi_N$ in which at least $N - r$ of the orbitals $\varphi_i$ belong to $\cP$, while the
+remaining at most $r$ orbitals range freely over $L^2(\R^3;\C^2)$. In second-quantized notation (recalled in
+Section~\ref{sec:prelim}), if $P$ is the orthogonal projection onto $\cP$, then $\cL(\cP, r)$ is the range of the
+spectral projection $\one{[0,r]}(\dd\Gamma(1 - P))$ onto states with at most $r$ electrons outside $\cP$. When $r = 0$,
+the space $\cL(\cP, 0)$ is simply the one-dimensional line spanned by the single Slater determinant of $\cP$.
+
+A natural question is how many Slater determinants, or how many excited subspaces $\cL(\cP_i, r_i)$, are required to
+capture the low-energy physics of a large molecule. To make this question uniform over molecules of arbitrarily large
+size $N$, we must rule out degenerate geometries---such as infinitely heavy nuclei, colliding nuclei, macroscopic net
+charge imbalances, or isolated hydrogen atoms pulled arbitrarily far apart. Notice why the last condition matters: for
+$N$ neutral hydrogen atoms separated by distances tending to infinity, a single Slater determinant built from the
+localized $1s$ orbitals already has energy $-N/2 + o(1)$, matching the exact ground-state energy up to $o(1)$. To
+exclude such completely dissociated configurations, we require the nuclei to be joined by a connected graph (or,
+equivalently, a spanning tree) of total edge length proportional to $N$.
+
+\begin{definition}[Admissible molecular class]\label{def:class}
+Fix integers $\zmax \ge 1$ and $Q \ge 0$, together with real numbers $\delta_0 > 0$ and $L > 0$. A molecule with $N$
+electrons and nuclei at $\bR_1,\dots,\bR_M \in \R^3$ with charges $Z_1,\dots,Z_M$ belongs to the class
+$\cM(\zmax, Q, \delta_0, L)$ if the following four conditions hold:
+\begin{enumerate}[label=(\roman*)]
+\item Each nuclear charge is an integer satisfying $1 \le Z_k \le \zmax$.
+\item Distinct nuclei satisfy $\abs{\bR_k - \bR_l} \ge \delta_0$ for all $k \neq l$.
+\item The total net charge satisfies $\bigabs{\sum_{k=1}^M Z_k - N} \le Q$.
+\item There exists a connected simple graph $\Gamma$ on the vertex set $\{1,\dots,M\}$, realized by straight line
+segments between nuclei, whose total edge length satisfies
+\[
+ \sum_{\{k,l\} \in E(\Gamma)} \abs{\bR_k - \bR_l} \le L N.
+\]
+\end{enumerate}
+\end{definition}
+
+Note that any connected graph contains a spanning tree of no greater total length, and every spanning tree is a
+connected graph, so condition~(iv) is equivalent to the existence of a spanning tree of length at most $LN$. Note also
+that condition~(ii) automatically implies a uniform local packing bound: every ball of radius~$1$ in $\R^3$ contains at
+most $(1 + 2/\delta_0)^3$ nuclei. Finally, the class is nonempty for every $N \ge 1$ as soon as $L \ge 1$ and
+$\delta_0 \le 1$: for instance, the neutral hydrogen chain with unit spacing (where $M = N$ with charges $Z_k = 1$ and
+positions $\bR_k = (k, 0, 0)$) belongs to $\cM(1, 0, 1, 1)$ for every $N \ge 1$.
+
+Our main theorem bounds the operator norm between the low-energy spectral subspace of $H_N$ and the closed span of
+exponentially many arbitrarily chosen excitation spaces $\cL(\cP_i, r_i)$. Recall that for any $\Lambda \ge 0$, the
+spectral projection $\one{[0,\Lambda]}(H_N - E_N)$ projects onto the closed subspace of vectors $\Psi \in \cH_N$ lying
+in the domain of all powers of $H_N$ for which $\norm{(H_N - E_N)^m \Psi} \le C \Lambda^m$ for all $m \ge 0$ and some
+finite constant $C$ depending on $\Psi$. (To see this, write $\mu_\Psi$ for the spectral measure of $H_N - E_N$ at $\Psi$;
+then $\norm{(H_N - E_N)^m\Psi}^2 = \int_{[0,\infty)} \lambda^{2m}\dd\mu_\Psi(\lambda)$, which grows at most like
+$C^2\Lambda^{2m}$ if and only if $\mu_\Psi$ is supported in $[0,\Lambda]$.)
+
+\begin{theorem}[Exponential Slater-determinant barrier]\label{thm:main}
+Fix class parameters $\zmax \ge 1$ and $Q \ge 0$ together with $\delta_0 > 0$ and $L > 0$. There exist constants $b, c, d > 0$ and an
+integer $N_0 \ge 1$, depending only on $(\zmax, Q, \delta_0, L)$, such that for every $N \ge N_0$ and every molecule
+in $\cM(\zmax, Q, \delta_0, L)$ the following holds. For any integer $K$ with $K \le \ee^{cN}$, any choice of $K$
+arbitrary $N$-dimensional subspaces $\cP_1,\dots,\cP_K \subset L^2(\R^3;\C^2)$, and any integers
+$0 \le r_1,\dots,r_K \le cN$, let $Z$ be the orthogonal projection onto the closed linear span
+\[
+ \cZ := \overline{\cspan}\Biggl(\bigcup_{i=1}^K \cL(\cP_i, r_i)\Biggr) \subset \cH_N.
+\]
+Then the spectral projection $P_b := \one{[0, bN]}(H_N - E_N)$ satisfies
+\begin{equation}\label{eq:main}
+ \norm{P_b Z} \le \ee^{-dN}.
+\end{equation}
+Equivalently, every $\Psi \in \Ran P_b$ and every $\Phi \in \cZ$ satisfy
+$\abs{\ip{\Psi}{\Phi}} \le \ee^{-dN}\norm{\Psi}\norm{\Phi}$.
+\end{theorem}
+
+Notice that Theorem~\ref{thm:main} places no restriction whatsoever on the relationship among the subspaces
+$\cP_1,\dots,\cP_K$: their orbitals need not come from a common basis, they need not be orthogonal or well-conditioned,
+and no bound is assumed on the coefficients of linear combinations in $\cZ$. In addition, the bound applies to the full
+continuum Hamiltonian $H_N$ without any finite-basis truncation and without assuming a spectral gap above $E_N$.
+
+From Theorem~\ref{thm:main}, we obtain four concrete consequences for energies and overlaps.
+
+\begin{corollary}[Energy and overlap consequences]\label{cor:consequences}
+Fix class parameters $(\zmax, Q, \delta_0, L)$ as in Definition~\ref{def:class}. The following statements hold with
+constants depending only on the class:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Extensive Hartree--Fock correlation energy.} There exist $\kappa > 0$ and $N_0 \ge 1$ such that for every
+$N \ge N_0$ and every molecule in $\cM(\zmax, Q, \delta_0, L)$,
+\[
+ \EHF_N - E_N \ge \kappa N.
+\]
+\item \emph{Linear combinations of exponentially many determinants.} There exist $c > 0$ and $N_0 \ge 1$ such that for
+every $N \ge N_0$, every molecule in the class, every $K \le \ee^{cN}$, every choice of $K$ tuples of orbitals
+$\varphi^{(k)} = (\varphi^{(k)}_1,\dots,\varphi^{(k)}_N)$ in $L^2(\R^3;\C^2)$ for $1 \le k \le K$, and every
+normalized wave function $\Phi \in H^1_{\mathrm{a}}$ lying in the linear span of the $K$ Slater determinants
+$\varphi^{(k)}_1 \wedge \cdots \wedge \varphi^{(k)}_N$,
+\[
+ \ip{\Phi}{H_N\Phi} \ge E_N + cN.
+\]
+\item \emph{Exponentially small overlap with any ground state.} There exist $d > 0$ and $N_0 \ge 1$ such that for every
+$N \ge N_0$ and every molecule in the class, if $\Psi \in H^2_{\mathrm{a}}$ is a normalized eigenfunction satisfying
+$H_N \Psi = E_N \Psi$, then every Slater determinant $\Phi$ built from $N$ orthonormal orbitals satisfies
+\[
+ \abs{\ip{\Psi}{\Phi}} \le \ee^{-dN}.
+\]
+\item \emph{Multireference configuration interaction with fixed excitation rank.} There exists $\kappa > 0$ such that
+for every integer $r_0 \ge 0$, there is a threshold $N_0 = N_0(\zmax, Q, \delta_0, L, r_0)$ with the following
+property: for every $N \ge N_0$, every molecule in the class, every $K \le \ee^{\kappa N}$, every choice of $K$
+arbitrary $N$-dimensional subspaces $\cP_1,\dots,\cP_K \subset L^2(\R^3;\C^2)$, and every normalized wave function
+$\Phi \in H^1_{\mathrm{a}}$ belonging to the closed span of $\bigcup_{i=1}^K \cL(\cP_i, r_0)$,
+\[
+ \ip{\Phi}{H_N\Phi} \ge E_N + \kappa N.
+\]
+\end{enumerate}
+\end{corollary}
+
+In addition, applying Theorem~\ref{thm:main} with $K = 1$ and $r_1 = 0$ shows that any normalized state $\Psi$ with
+$\ip{\Psi}{(H_N - E_N)\Psi} \le \tfrac12 bN$ written as a finite linear combination $\Psi = \sum_i c_i \Phi_i$ of
+normalized Slater determinants must have exponentially large $\ell^1$ coefficient norm:
+$\sum_i \abs{c_i} \ge \tfrac12 \ee^{dN}$ (see Remark~\ref{rem:l1-and-mean}).
+
+\begin{remark}[Spectral band versus mean energy]\label{rem:mean-energy}
+It is essential in Theorem~\ref{thm:main} that $\Psi$ lies in the spectral band $\Ran\one{[0,bN]}(H_N - E_N)$ rather
+than merely having small \emph{mean} energy $\ip{\Psi}{H_N\Psi} - E_N$. For example, given any normalized Slater
+determinant $\Phi_0$ of energy at most $E_N + CN^2$ and an almost-minimizing state $\Psi_0$ orthogonal to $\Phi_0$, the
+mixture $\Psi = \sqrt{1 - \eps^2}\,\Psi_0 + \eps\Phi_0$ with $\eps = c N^{-1}$ has excess mean energy at most $\eta$
+(for any fixed $\eta > 0$), yet its overlap with $\Phi_0$ is $\eps = c N^{-1}$, which is only polynomially small rather
+than exponentially small. We record a rigorous proof of this counterexample on the neutral hydrogen chain in
+Proposition~\ref{prop:mean-energy-counterexample}.
+\end{remark}
+
+\begin{remark}[Scope, constants, and limitations]\label{rem:limitations}
+Several limitations of Theorem~\ref{thm:main} should be stated plainly.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Non-constructive constants.} Our proof of the key pair-entanglement lower bound (Theorem~\ref{thm:pair})
+proceeds by contradiction and compactness. As a result, the constants $b, c, d, N_0$ are strictly positive and uniform
+over each molecular class, but our proof yields no explicit numerical values for them, and nothing follows for any
+specific small or medium-sized molecule.
+\item \emph{Unrestricted spin.} The ground-state energy $E_N$ is taken over all antisymmetric $N$-electron wave
+functions without fixing the total spin quantum numbers $(S, S_z)$. Extending the proof to prescribed spin sectors
+remains open, because both our electron-insertion lemma (Lemma~\ref{lem:insertion}) and our local pair filters act
+without restricting spin populations.
+\item \emph{Methods not excluded.} Theorem~\ref{thm:main} concerns linear combinations of Slater determinants and
+truncated excitation spaces around them. It does not rule out nonlinear wave-function parameterizations such as coupled
+cluster, explicit Jastrow or correlation factors, tensor networks, separate treatment of weakly interacting fragments,
+or density functional theory. Likewise, single heavy atoms (where nuclear charge $Z = N$ grows unboundedly) fall
+outside Definition~\ref{def:class}. Even for determinant-based methods, the theorem does not preclude practical utility,
+since systematic errors can cancel when computing energy differences.
+\end{enumerate}
+\end{remark}
+
+\subsection{Prior work and context}\label{sec:literature}
+
+The expectation that single-reference and truncated determinant expansions incur errors proportional to system size
+dates back to the early quantum chemistry literature on size inconsistency of truncated configuration interaction
+\cite{PopleBinkleySeeger,DavidsonSilver}; see also Hirata and Grabowski \cite{HirataGrabowski} on the tension between
+variationality and size consistency. In his Nobel lecture, Kohn \cite{Kohn} highlighted the exponential decay of
+overlaps $(1 - \eps)^N$ for $N$ separated identical fragments and remarked that the situation for fully interacting
+systems is even more severe, referring broadly to an ``exponential wall'' for wave-function methods (a broader concept
+than linear combinations of determinants alone). Heuristic and product-state overlap arguments have also been discussed
+in \cite{LeeEtAl,LouvetAyralWaintal,SimonEtAl}.
+
+At fixed particle number $N$, it is known that no finite linear combination of Slater determinants can be an exact
+eigenfunction of a molecular Coulomb Hamiltonian \cite{Friesecke} (and that Hartree--Fock theory strictly overestimates
+the exact energy), whereas in the opposite direction, Bach \cite{Bach} and Graf--Solovej \cite{GrafSolovej} proved
+asymptotic \emph{upper} bounds showing that the Hartree--Fock error is subleading for large atoms and jellium in the
+appropriate scaling limits. Passing from qualitative strictness at fixed $N$ to a uniform lower bound proportional to
+$N$ across all molecules in a class requires scale-independent estimates that do not depend on the specific molecule or
+on any spectral gap.
+
+Outside continuum molecules, theorems of the same general form as Theorem~\ref{thm:main} and
+Corollary~\ref{cor:consequences} already exist in several settings. We highlight the closest results and how they differ
+from the present work:
+\begin{itemize}
+\item \emph{Random fermion models (SYK).} The closest theorem in form is due to Hastings \cite{Hastings23}, who proved
+for the random $4$-local Sachdev--Ye--Kitaev (SYK) Hamiltonian on $n$ Majorana modes that every fermionic Gaussian
+state (the analog of a Slater determinant without fixed particle number) has weight at most $\ee^{-c n^{1/4}}$ in the
+extreme spectral band, and that linear combinations of $\exp(o(n^{1/4}))$ Gaussian states fail to reach a constant
+fraction of the extreme energy provided the states are mutually orthogonal or their coefficient $\ell^1$ norm is
+controlled. Hastings conjectured that this orthogonality or coefficient-norm restriction is unnecessary for SYK (our
+proof for continuum molecules does not decide that SYK conjecture). An extension to sparse SYK was given by Ding, King,
+Kiani, and Anschuetz \cite{DingEtAl}, while the failure of single Gaussian states in SYK was established earlier by
+Haldar, Tavakol, and Scaffidi \cite{HaldarTavakolScaffidi} and Hastings--O'Donnell \cite{HastingsODonnell}. Our proof
+differs in mechanism as well as setting: whereas \cite{Hastings23} uses moment bounds on a random tensor and a triangle
+inequality over the list of states, our proof counts subspace dimensions after conditioning on external occupation
+numbers, which is why no orthogonality or coefficient-norm assumption appears in Theorem~\ref{thm:main}.
+\item \emph{Extensive correlation energy in jellium and lattice models.} For the high-density homogeneous electron gas
+(jellium), combining the correlation energy asymptotics \cite{ChenMaZhao,Nakata} with the exponentially small gap
+between the Hartree--Fock energy and the free Fermi sea \cite{GontierHainzlLewin,ChristiansenHainzlNam} yields an
+extensive Hartree--Fock error per particle in the thermodynamic limit at small Wigner--Seitz radius. For the repulsive
+Hubbard lattice model, explicit comparisons between Hartree--Fock theory \cite{BachLiebSolovej,BachLiebTravaglia} and
+known exact or correlated bounds \cite{LiebWu,Giuliani} likewise yield an extensive Hartree--Fock error at low density
+or half filling. For bounded-degree qubit Hamiltonians, Anshu, Gosset, Morenz Korol, and Soleimanifar
+\cite{AnshuEtAl21} proved that any product state with extensive energy variance can be improved by an extensive amount
+via a shallow circuit of local rotations (see also \cite{MorenzKorolEtAl} for finite-basis molecular Hartree--Fock
+states). In fact, for a single determinant alone (Corollary~\ref{cor:consequences}(a)), a local-rotation argument is
+substantially easier than the multi-determinant problem; the main difficulty of Theorem~\ref{thm:main} lies in
+controlling arbitrary non-orthogonal exponential lists and spectral-band overlaps for molecules at bonding distance,
+where nothing factorizes and no spectral gap is available.
+\item \emph{Energy concentration, Gaussian rank, and constructed Hamiltonians.} On bounded-interaction fermion lattices,
+energy concentration bounds for product and Gaussian states \cite{Anshu15,CruzCiracWild} can be combined with an
+extensive Hartree--Fock error to obtain stretched-exponential overlap bounds for orthogonal lists, though these rely on
+bounded local interactions and finite local dimension. Separately, exponential lower bounds on fermionic Gaussian rank
+or determinant counts have been proved for constructed wave functions without a Hamiltonian \cite{ZweigBruna}, for tensor powers and high-magic states (see the recent preprints arXiv:2607.05343, arXiv:2610.02172, and
+arXiv:2610.03699), and for
+constructed local Hamiltonians with no low-energy trivial or Gaussian states
+\cite{HerasymenkoEtAl,Anand,AnschuetzEtAl,CobleEtAl}. For a Coulomb Hamiltonian in a finite basis, a recent report
+\cite{PCR3004} considers far-apart helium atoms and gives a quasi-polynomial determinant lower bound at fixed total
+error $10^{-3}$ hartree (a regime outside Definition~\ref{def:class} because the atoms are separated well beyond linear
+tree length). We also note Carleo and Rossi \cite{CarleoRossi}, who study compact neural or variational representations
+rather than linear combinations of Slater determinants.
+\end{itemize}
+
+In summary, the kind of statement proved in Theorem~\ref{thm:main} is not new, and the single-determinant energy lower
+bound is the easier part. However, we are not aware of an earlier proof, for molecules in continuous space, that every
+Slater determinant misses the ground-state energy by an amount proportional to $N$, or that exponentially many
+determinants are necessary to achieve an error smaller than $c'N$.
+
+\begin{remark}[Formal verification]\label{rem:lean}
+Theorem~\ref{thm:main}, all four parts of Corollary~\ref{cor:consequences}, and the mean-energy counterexample of
+Proposition~\ref{prop:mean-energy-counterexample} have been formally verified in Lean~4 \cite{Lean} on top of Mathlib
+\cite{Mathlib}. The Lean proof uses only the three standard axioms of Lean (\texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}), passes Lean's kernel and the \texttt{lake comparator --paranoid}
+check against standalone statement files, and is available at
+\url{https://github.com/SequencyLabs/math/tree/main/lean/results}. Appendix~\ref{app:lean} records the verified
+statements and maps every major step of the proof below to its Lean counterpart.
+\end{remark}
+
+\subsection{Proof outline}\label{sec:overview}
+
+The argument splits cleanly into two halves: first, constructing a single molecule-dependent sum of disjoint local
+two-electron entanglement observables $M = \sum_j M_j$ that is strictly positive (of order $N$) on all low-energy
+states (Theorem~\ref{thm:pair}); second, proving opposite exponential tail bounds for $M$ on the low-energy spectral
+band $\Ran P_b$ and on the multi-determinant space $\cZ$. We outline each mechanism below.
+
+\paragraph{Stability, confinement, and cell counting.}
+In Section~\ref{sec:prelim}, we split the Coulomb kernel $G(x) = \abs{x}^{-1}$ into a smooth positive-definite long-range
+part $g = G * s$ and a nonnegative short-range part $\Gshort = G - g$ supported in a small ball $\abs{x} < \eta$, where
+$s = \varsigma * \varsigma$ is a radial probability density. Writing the electrostatic energy of the smeared charge
+density $\mathsf{q}(z) = \sum_i \varsigma(z - x_i) - (\varsigma*\nu)(z)$ as a nonnegative Coulomb form $\sD$ yields
+standard stability estimates: $\abs{E_N} \le CN$, and the total kinetic energy, short-range pair repulsion, and smeared
+Coulomb energy are all controlled by $Y := X + N$, as is $\sum_q n_q^2$ over any fixed cubic grid. Using a logarithmic
+cutoff centered on the connected nuclear graph $\Gamma$ together with Coulomb duality, we show that in any state with
+$\expval{X}{\sigma} \le N$, almost all electrons stay within a fixed distance $R_0$ of $\Gamma$. Because $\Gamma$ has
+total length at most $LN$, the neighborhood $\{d(\cdot,\Gamma) \le R_0 + 1\}$ is covered by at most $C(LN/s_0 + 1)$
+cubes (``cells'') of side $s_0$. Choosing $s_0$ large enough forces at least $c_1 N$ of these cells to hold at least
+two electrons in expectation (Lemma~\ref{lem:many-cells}). We also prove a uniform rotation bound
+(Lemma~\ref{lem:rotation}): applying a product $U = \prod_j U_j$ of disjoint local number-preserving unitaries increases
+$Y$ by at most a constant factor $C'$, independently of the number of sites, because the local charge perturbations
+have mean zero and are controlled by Poincar\'e's inequality on each enlarged window without any sum over pairs of
+windows.
+
+\paragraph{Local pair-entanglement filters and the minimax pair theorem.}
+In Section~\ref{sec:filters}, we place inside every cell $K_j$ a small ball $J_j = B(p_j, 4\rho)$ whose enlargement
+$B(p_j, 10\rho) \subset K_j$ contains no nuclei, so distinct windows $J_j$ are separated by at least $12\rho$. A
+\emph{pair test} in $J_j$ consists of $16$ smooth orthonormal spinors $f_1,\dots,f_8, g_1,\dots,g_8$ supported in $J_j$
+and a finite-dimensional orthogonal guard space $\cG \subset C_c^\infty(J_j;\C^2)$. With $A = \cspan\{f_i\}$ and
+$B = \cspan\{g_i\}$, we let $S$ project onto states having one electron in $A$, one in $B$, and none in $\cG$, and we
+let $T \le S$ project onto states where those two electrons form the maximally entangled pair
+$\tau = 8^{-1/2}\sum_{i=1}^8 f_i \wedge g_i$. The filter observable is $\sM = (\log 2) T - (\log \tfrac{3}{2}) S$. Why
+this observable? For any state with few excitations outside a small number of orbital spaces, projecting onto $A \oplus
+B$ limits the Schmidt rank of the two-electron component, forcing $\expval{T}{} \le \tfrac{1}{2} \expval{S}{}$ up to
+combinatorial factors and hence keeping $\ee^{\sM} = 2^T (3/2)^{-S}$ small. On the other hand, we prove in
+Theorem~\ref{thm:pair} that for a fixed finite list of tests $\sM_0 = 0, \sM_1, \dots, \sM_k$, the minimax value
+\[
+ V_k := \inf_\sigma\biggl(\expval{X}{\sigma}
+ + \frac{1}{k}\sum_{j=1}^{\ns}\max_{0\le\alpha\le k}\expval{\sM_{j\alpha}}{\sigma}\biggr)
+\]
+satisfies $V_k \ge N/k^2$ for all large $N$. By the Kneser--Fan minimax theorem, this immediately produces a single
+molecule-dependent convex combination $M = \sum_j M_j$ of commuting local site filters satisfying the operator
+inequality $X + \gamma M \ge \gamma a N$.
+
+\paragraph{Analytic motions, harmonicity, and two isolated electrons.}
+To prove Theorem~\ref{thm:pair}, we argue by contradiction: if it failed, then for every $k \ge 4$ we could find a
+large molecule, a perturbed Hamiltonian $H' = H_N + \gamma M$ with $\gamma = 1/k$, a purified almost-ground state
+$\psi_k \in \Ran\one{[0,\xi_k]}(X')$ ($\xi_k \le N_k^{-10}$), and a single site $j_0$ (translated to the origin) where
+the cell $K$ holds at least two electrons in expectation yet every filter $\sM_{j_0,\alpha}$ ($\alpha \le k$) has
+expectation at most $3/(c_1 k) \to 0$. In Section~\ref{sec:local}, we establish uniform local bounds for $H'$ and for
+a class of modified Hamiltonians via a one-electron insertion lemma (Lemma~\ref{lem:insertion}): using the
+subharmonicity of the chemical-potential test function $Q_{w'}(z)$ and cutting a small hole around a low-density ball,
+inserting a localized electron costs at most a class constant $C$. This yields uniform coercivity both for $X'$ and for
+the reduced operator $B(x)$ governing the center of mass $c = (x_1+x_2)/2$ and spectators $\by = (y_1,\dots,y_{N-2})$
+when two electrons are exposed at relative separation $x = x_1 - x_2$.
+
+A central analytic tool in Section~\ref{sec:local} is a harmonicity trick for diffeomorphisms $y \mapsto y + w(y)\tau$
+supported in $K$ and vanishing at the nuclei (Lemma~\ref{lem:motions}). Because each Coulomb term
+$\abs{(y_i - y_l) + (w(y_i) - w(y_l))\tau}^{-1}$ is a harmonic function of $\tau \in \R^3$ with no pole for
+$\abs{\tau} < 1$, and because the variational principle $\ip{T_{(\tau)}^* v}{X' T_{(\tau)}^* v} \ge 0$ bounds the moved
+potential from below by $-C(X' + C_2)$, Harnack's inequality controls every Taylor coefficient of the moved potential
+simultaneously---including all long-range interactions with arbitrarily distant charges. Solving the resulting
+holomorphic differential equation gives an analytic approximation $\varphi_t$ to $T_t \psi_k$ up to $O(\gamma + \xi_k)$
+on a uniform disk $\abs{t} < r_1$. In Section~\ref{sec:carleman}, we combine this with trace-norm compactness of the
+reduced states on $\Fock(K)$ and polygonal path connectedness of $K$ minus finitely many points: moving electrons along
+segments one by one and applying the identity theorem for holomorphic functions shows that in the limit $k \to \infty$,
+the event $\cE$ of finding exactly two isolated electrons inside $B(0, 6\rho)$ at small separation $d_1 < \abs{x} < d_2$
+has strictly positive probability $p > 0$ (Lemma~\ref{lem:isolated}).
+
+\paragraph{A Carleman estimate and the pair-cusp contradiction.}
+Once the isolated-pair event $\cE$ has probability at least $p > 0$, we need a lower bound on how fast the pair
+amplitude $u(x, c, \by) = \sqrt{N(N-1)}\,\psi_k(c + x/2, c - x/2, \by)$ can vanish as $x \to 0$. In
+Section~\ref{sec:carleman}, we construct a smooth weight $\ell(c, \by) = 1 - \chi_0(c) - \sum_a \chi(y_a)$ that equals
+$1$ on $\cE$ and forces $\abs{c} < 2\rho$ and all spectators outside $B(0, 5\rho)$ whenever $\ell > 0$. Passing to
+logarithmic polar coordinates $r = \abs{x}$ and $t = \log r$ together with $q = r/\ell$, we prove a Carleman inequality with weight
+$\phi = -\log q + q$ (Lemma~\ref{lem:carleman}). The derivatives of the spectator potential along $\nabla \ell$ and
+$\partial_r$ are again bounded by the quadratic form $Q_x$ via the harmonicity-plus-Harnack trick
+(Lemma~\ref{lem:deriv-B}). A Caccioppoli estimate on the inner and outer cutoff shells then proves a polynomial lower
+bound $\int_{\ell > 0,\, s/2 \le \abs{x} \le 4s} \abs{u}^2 \ge c_* s^{A_0} - C_* \eps_k^2$ for all small $s$
+(Proposition~\ref{prop:pair-lower}).
+
+In Section~\ref{sec:contradiction}, we obtain the opposite bound---faster-than-polynomial vanishing as $h \to 0$---from the
+absence of a working filter at site $j_0$. Extracting a limiting Hilbert-space-valued pair amplitude
+$\widehat{u} \in L^2(J^2; \cK)$, we observe that if $\widehat{u}(f, g)$ were large for a pair of unit spinors on a
+small cube $\sQ$ of side $h$ with $f$ orthogonal to all polynomials of degree $< m$, then shifting $(f, g)$ rigidly by
+$8$ small steps would produce $8$ nearly identical copies of $\widehat{u}(f, g)$ (by analyticity of joint translations
+and Markov's inequality for polynomials) while all cross terms $\widehat{u}(f_i, g_l)$ ($i \neq l$) would be tiny (by
+analyticity of single-electron translations and Sobolev's inequality). Those $16$ orbitals would then violate the
+no-filter bound $\expval{\sM}{\omega} \le 0$. Summing over Neumann eigenfunctions of $\sQ$ upgrades this to a strong
+local polynomial approximation of $\widehat{u}$ to any order $m$ (Lemma~\ref{lem:poly-approx}). Yet in the pair PDE
+$-\Delta_x u + \abs{x}^{-1} u + B(x) u = f + C_1 u$, the Coulomb singularity $\abs{x}^{-1}$ multiplying a polynomial
+cannot remain polynomial! Pairing the PDE with smooth dual test functions $\theta_\beta$ supported in $b_h \setminus
+\{0\}$ that are orthogonal to polynomials of degree $< 2m$ and biorthogonal to $\abs{x}^{-1} e_{\beta'}$, applying the
+resolvent $R = (1 + h^3 B_0)^{-1}$, and exploiting the evenness of $W(x) - W(0) = O(\abs{x}^2)$ (Lemma~\ref{lem:deriv-B}(iii))
+gains a factor of $h^{1/2}$ at every iteration (Lemma~\ref{lem:smooth-step}). Iterating $I > A_0$ times contradicts
+Proposition~\ref{prop:pair-lower}, establishing Theorem~\ref{thm:pair}.
+
+\paragraph{Exponential bounds on both sides and completion of the proof.}
+In Section~\ref{sec:barrier}, we combine the operator inequality $X + \gamma M \ge \gamma a N$ of Theorem~\ref{thm:pair}
+with opposite exponential moment bounds for $M$. On the low-energy band $P_b = \one{[0,bN]}(X)$, we apply
+Lemma~\ref{lem:rotation} and Bernstein's inequality (Lemma~\ref{lem:bernstein}) to the band-limited function
+$\theta \mapsto Y[\ee^{\ii\theta M} v]$ with $v = \ee^{-tM}\psi$, showing that
+$\norm{\one{M \le aN/4} P_b} \le C \ee^{-taN/4}$ for small $t$ and $b$ (Lemma~\ref{lem:low-band}). On the
+multi-determinant space $\cZ$, we bound $\ip{w}{\exp(t \sum_j \sM_{j,\alpha(j)}) w}$ for any unit vector $w \in \cZ$
+(Lemma~\ref{lem:list-bound}): expanding $\ee^{\sM_j} = (1 + T_j)(3/2)^{-S_j}$ and conditioning on the occupation
+numbers of an orthonormal basis outside the active windows $\cD = \bigoplus_{j\in\sJ}(A_j \oplus B_j)$ leaves a vector
+$w_{\sF} \in \bigwedge^{2\hat{q}} \cD$ that is a linear combination of at most $K \cR$ determinants, where
+$\cR = (r + 1)(9\ee\ns/r)^{4r}$. Each determinant has Schmidt rank at most $4^{\hat{q}}$ across the $A$--$B$ split,
+whereas the target tensor product $\bigotimes_{j\in\sJ}\tau_j$ has $8^{\hat{q}}$ equal squared Schmidt coefficients
+$8^{-\hat{q}}$, yielding an exponential factor $4^{\hat{q}} 8^{-\hat{q}} = 2^{-\hat{q}}$ that beats $(3/2)^{\hat{q}}$
+with room to spare. Averaging the site exponentials over the convex weights $\lambda_{j\alpha}$ incurs only a quadratic
+error $\ee^{C_4 \ns t^2}$. Choosing $t$ small, then $b$, then $c$, and finally $d$ yields $\norm{P_b Z} \le \ee^{-dN}$,
+and Corollary~\ref{cor:consequences} follows directly.

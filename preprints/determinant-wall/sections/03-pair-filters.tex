@@ -1,0 +1,210 @@
+\section{Pair-entanglement filters and reduction to almost-ground states}\label{sec:filters}
+
+We now construct the local two-electron observables that detect pair correlation inside nucleus-free windows, state the
+minimax pair theorem (Theorem~\ref{thm:pair}), and set up the contradiction argument that will occupy
+Sections~\ref{sec:local}--\ref{sec:contradiction}.
+
+\subsection{Cells, nucleus-free windows, and sites}
+
+Apply Lemma~\ref{lem:many-cells} (which used the initial smearing radius $\eta_1 = \min(\delta_0, 1)/16$) to fix the
+class constants $R_0 \ge 2$ and $s_0 \ge R_0 + 1$, together with $c_1 > 0$ and $N_1 \ge 1$. Tile $\R^3$ by open cubes (``cells'') of
+side $s_0$. Because distinct nuclei lie at distance at least $\delta_0$, every cell $K$ contains at most a class
+constant $C_{\mathrm{nuc}}$ of nuclei. Choose a class constant $\rho \in (0, 1/20)$ and a finite set of candidate
+positions inside the reference cube $(0, s_0)^3$ such that the open balls of radius $10\rho$ around these positions
+lie strictly inside $(0, s_0)^3$, are pairwise disjoint, and outnumber $C_{\mathrm{nuc}}$. Then for every molecule and
+every cell $K_j$, at least one translated candidate position $p_j \in K_j$ has the property that the ball
+$B(p_j, 10\rho) \subset K_j$ contains no nuclei.
+
+We choose one such point $p_j$ in each cell $K_j$ and define the \emph{window} at cell $K_j$ to be the concentric ball
+\[
+ J_j := B(p_j, 4\rho).
+\]
+Because $B(p_j, 10\rho) \subset K_j$ and distinct cells are disjoint, distinct windows $J_i$ and $J_j$ ($i \neq j$) are
+separated by at least $12\rho$ (their centers satisfy $\abs{p_i - p_j} \ge 20\rho$), and every window lies at distance
+at least $6\rho$ from every nucleus. We define the \emph{sites} of the molecule to be the cells $K_1, \dots, K_{\ns}$
+that intersect $\{d(\cdot, \Gamma) \le R_0 + 1\}$. By the cell count in the proof of Lemma~\ref{lem:many-cells} (and
+applying Lemma~\ref{lem:many-cells} to an almost-minimizing state for the lower bound), the number of sites $\ns$
+satisfies
+\begin{equation}\label{eq:ns-bounds}
+ c_1 N \le \ns \le C_0 N \qquad \text{for all } N \ge N_1,
+\end{equation}
+where $C_0 \ge 1$ is a class constant.
+
+From this point forward, we fix once and for all a new smearing radius $\eta$ satisfying
+\[
+ 0 < \eta \le \frac{\min(\rho, \delta_0)}{16},
+\]
+which is a class constant. All subsequent uses of \eqref{eq:smear-props}, \eqref{eq:H-split}, Lemma~\ref{lem:stability},
+and Lemma~\ref{lem:rotation} refer to this fixed $\eta$. Note that the $\eta$-neighborhoods $J_j^+$ of distinct
+windows remain widely disjoint, and there is no circularity because Lemma~\ref{lem:many-cells} was already established
+independently of $\eta$.
+
+\subsection{Pair-entanglement filters}
+
+Write $J := B(0, 4\rho)$ for the reference window centered at the origin. We define a family of bounded self-adjoint
+observables on $\Fock(J)$ designed to witness two-electron entanglement inside $J$.
+
+\begin{definition}[Pair test and filter]\label{def:filter}
+A \emph{pair test} in $J = B(0, 4\rho)$ consists of $16$ orthonormal smooth spinors
+$f_1,\dots,f_8, g_1,\dots,g_8 \in C_c^\infty(J; \C^2)$ together with a finite-dimensional subspace
+$\cG \subset C_c^\infty(J; \C^2)$ orthogonal to all $16$ spinors. Setting $A := \cspan\{f_1,\dots,f_8\}$ and
+$B := \cspan\{g_1,\dots,g_8\}$, define the two commuting orthogonal projections on $\Fock(J)$:
+\begin{align*}
+ S &:= \text{projection onto } \{\text{exactly one electron in } A,\ \text{one in } B,\ \text{and none in } \cG\}, \\
+ T &:= \text{projection onto } \{\text{two electrons in } A \oplus B \text{ in the state } \tau,\ \text{and none in } \cG\},
+\end{align*}
+where $\tau \in \bigwedge^2(A \oplus B)$ is the maximally entangled two-electron unit vector
+\[
+ \tau := \frac{1}{\sqrt{8}} \sum_{i=1}^8 f_i \wedge g_i.
+\]
+The associated \emph{filter} is the bounded self-adjoint operator on $\Fock(J)$ given by
+\begin{equation}\label{eq:filter}
+ \sM := (\log 2)\, T - \biggl(\log \frac{3}{2}\biggr) S.
+\end{equation}
+We also include the \emph{trivial test}, for which $\sM = 0$.
+\end{definition}
+
+Let us verify the basic algebraic properties of $\sM$. Since $T \le S$ and the two projections commute, the spectrum of
+$\sM$ consists of at most three points: $\log(4/3)$ on $\Ran T$, the negative value $-\log(3/2)$ on $\Ran(S - T)$, and $0$ on $\Ran(1 - S)$.
+Because $\max(\log(4/3), \log(3/2)) < 1$, we have $\norm{\sM} \le 1$. In addition, both $S$ and $T$ are finite polynomials
+in the smeared creation and annihilation operators of an orthonormal basis of $A \oplus B \oplus \cG$, so $\sM$ acts on
+$\Fock(J)$ and preserves the number of electrons in $J$.
+
+Next, we fix a single countable dense sequence of pair tests $\sM_0 = 0, \sM_1, \sM_2, \dots$ in $J$ as follows. Choose
+a countable subset of $C_c^\infty(J; \C^2)$ that is dense in $L^2(J; \C^2)$, enumerate all finite linearly independent
+tuples of length at least $16$ drawn from this set, and apply the Gram--Schmidt process to each tuple. The first $16$
+orthonormal spinors give $f_1,\dots,f_8, g_1,\dots,g_8$, and the remaining vectors span the guard space $\cG$. This
+family has the following strong-density property: for any $16$ orthonormal spinors $f_1,\dots,f_8, g_1,\dots,g_8$ in
+$L^2(J; \C^2)$, there is a subsequence of tests in the family whose projections $S$ and $T$ converge strongly on
+$\Fock(J)$ to the projections defined by $(f_i, g_i)_{i=1}^8$ with the guard space $\cG$ replaced by the entire
+orthogonal complement $L^2(J; \C^2) \ominus (A \oplus B)$ (that is, ``no other electron in $J$''). To see this, pick
+tuples whose first $16$ entries converge in $L^2$ to $(f_i, g_i)$ and whose total spans increase to a dense subspace of
+$L^2(J; \C^2)$; on each fixed particle-number sector of $\Fock(J)$, the number projections for $A$ and $B$ and the
+vacuum projection $\Gamma(1 - P_{\cG})$ converge strongly.
+
+For each site $j \in \{1,\dots,\ns\}$ and index $\alpha \ge 0$, let $\sM_{j\alpha}$ denote the translate of $\sM_\alpha$
+to the window $J_j = p_j + J$. For any integer $k \ge 2$, set $\gamma := 1/k$ and define the minimax energy functional
+of a molecule by
+\begin{equation}\label{eq:Vk}
+ V_k := \inf_{\sigma} \biggl(\expval{X}{\sigma}
+ + \gamma \sum_{j=1}^{\ns} \max_{0 \le \alpha \le k} \expval{\sM_{j\alpha}}{\sigma}\biggr),
+\end{equation}
+where the infimum runs over all states (density matrices) $\sigma$ on $\cH_N$ of finite energy. Since $X \ge 0$ and
+$\sM_{j0} = 0$, every term in \eqref{eq:Vk} is nonnegative and $V_k \ge 0$.
+
+\subsection{The minimax pair theorem}
+
+The central analytic step of our proof is the following uniform lower bound on $V_k$.
+
+\begin{theorem}[Minimax pair theorem]\label{thm:pair}
+For every molecular class $\cM(\zmax, Q, \delta_0, L)$, there exist integers $k \ge 2$ and $N_0 \ge 1$, depending only on
+the class, such that for every $N \ge N_0$ and every molecule in the class,
+\begin{equation}\label{eq:pair-thm}
+ V_k \ge \frac{N}{k^2}.
+\end{equation}
+\end{theorem}
+
+Before turning to the proof of Theorem~\ref{thm:pair}, let us derive its immediate operator-theoretic consequence via
+minimax duality. Fixing $k \ge 2$ with $\gamma = a = 1/k$, we see that Theorem~\ref{thm:pair} produces a single
+molecule-dependent observable $M = \sum_{j=1}^{\ns} M_j$ that separates all low-energy states from the unentangled
+regime.
+
+\begin{corollary}[Molecule-dependent pair observable]\label{cor:pair-op}
+Assume Theorem~\ref{thm:pair} holds with class constants $k \ge 2$ and $N_0 \ge 1$, and set $\gamma = a = 1/k$. Then
+for every $N \ge N_0$ and every molecule in $\cM(\zmax, Q, \delta_0, L)$, there exist convex weights
+$\lambda_{j\alpha} \ge 0$ with $\sum_{\alpha=0}^k \lambda_{j\alpha} = 1$ (depending only on the molecule) such that the
+operators
+\[
+ M_j := \sum_{\alpha=0}^k \lambda_{j\alpha} \sM_{j\alpha} \qquad (1 \le j \le \ns),
+ \qquad M := \sum_{j=1}^{\ns} M_j
+\]
+satisfy $\norm{M_j} \le 1$ and the operator inequality
+\begin{equation}\label{eq:pair-op}
+ X + \gamma M \ge \gamma a N.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $\cS$ denote the product over $j \in \{1,\dots,\ns\}$ of the finite-dimensional probability simplices
+$\{\lambda_{j\alpha} \ge 0 : \sum_{\alpha=0}^k \lambda_{j\alpha} = 1\}$, and for $\lambda \in \cS$ write
+$M_\lambda := \sum_{j=1}^{\ns} \sum_{\alpha=0}^k \lambda_{j\alpha} \sM_{j\alpha}$. Then $\cS$ is compact and convex, the
+set of finite-energy states $\sigma$ on $\cH_N$ is convex, and the map
+$(\sigma, \lambda) \mapsto \expval{X + \gamma M_\lambda}{\sigma}$ is affine in each variable separately and continuous
+in $\lambda \in \cS$. Applying the Kneser--Fan minimax theorem \cite{Kneser,Fan} yields
+\begin{equation}\label{eq:minimax}
+ V_k = \inf_{\sigma} \max_{\lambda \in \cS} \expval{X + \gamma M_\lambda}{\sigma}
+ = \max_{\lambda \in \cS} \inf_{\sigma} \expval{X + \gamma M_\lambda}{\sigma}.
+\end{equation}
+Choosing a maximizer $\lambda^* \in \cS$ and setting $M := M_{\lambda^*}$ gives
+$\inf_\sigma \expval{X + \gamma M}{\sigma} = V_k \ge N/k^2 = \gamma a N$, which is \eqref{eq:pair-op}. The norm bound
+$\norm{M_j} \le 1$ follows by convexity from $\norm{\sM_{j\alpha}} \le 1$.
+\end{proof}
+
+Notice that Theorem~\ref{thm:pair} also yields a single-state ``pair lemma'': any state $\sigma$ with
+$\expval{X}{\sigma} \le N/(2k^2)$ satisfies $\sum_{j=1}^{\ns} \max_{0 \le \alpha \le k} \expval{\sM_{j\alpha}}{\sigma} \ge N/(2k)$.
+However, the stronger operator inequality \eqref{eq:pair-op} produced by Corollary~\ref{cor:pair-op} is what makes
+Section~\ref{sec:barrier} work seamlessly.
+
+\subsection{Setup of the proof by contradiction}\label{sec:contradiction-setup}
+
+Sections~\ref{sec:local}--\ref{sec:contradiction} are devoted to proving Theorem~\ref{thm:pair} by contradiction. Suppose
+that Theorem~\ref{thm:pair} is false for a given molecular class. Then for every integer $k \ge 4$, there exist
+molecules in the class with arbitrarily large electron number $N$ satisfying $V_k < N/k^2$. For each $k \ge 4$, pick
+one such molecule with
+\[
+ N = N_k \ge \max(k^2, N_1),
+\]
+and set $\gamma = \gamma_k := 1/k \le 1/4$. From now until the end of Section~\ref{sec:contradiction}, every molecule and
+state depends on $k$, while class constants $C$ and $c$ are completely independent of $k$.
+
+For each $k \ge 4$, let $\lambda^* \in \cS$ be a maximizer in \eqref{eq:minimax}, write $M = M_{\lambda^*} = \sum_j M_j$,
+and define the perturbed Hamiltonian
+\[
+ H' := H_N + \gamma M, \qquad E' := \inf\spec(H') = E_N + V_k, \qquad X' := H' - E' \ge 0.
+\]
+Let us extract a purified almost-ground state of $H'$ that simultaneously has small excess energy $X$ and small filter
+scores across all sites. For any $\eps > 0$, choose a finite-energy state $\sigma_0$ on $\cH_N$ such that
+$\max_{\lambda \in \cS} \expval{X + \gamma M_\lambda}{\sigma_0} \le V_k + \eps$. Since
+$X' = X + \gamma M_{\lambda^*} - V_k$, we have $\expval{X'}{\sigma_0} \le \eps$. Since $X \ge 0$ and
+$\max_{0 \le \alpha \le k} \expval{\sM_{j\alpha}}{\sigma_0} \ge 0$ (because $\sM_{j0} = 0$), we also have
+\[
+ \expval{X}{\sigma_0} \le V_k + \eps \qquad \text{and} \qquad
+ \gamma \sum_{j=1}^{\ns} \max_{0 \le \alpha \le k} \expval{\sM_{j\alpha}}{\sigma_0} \le V_k + \eps.
+\]
+Now project $\sigma_0$ onto the tiny spectral band $P := \one{[0, \sqrt{\eps}]}(X')$ by setting
+$\sigma := P \sigma_0 P / \Tr(P \sigma_0)$. By Markov's inequality, $\Tr((1 - P)\sigma_0) \le \sqrt{\eps}$, which
+implies $\norm{\sigma - \sigma_0}_1 \le C \eps^{1/4}$ in trace norm. Using the identity
+$\expval{X}{\sigma} = \expval{X'}{\sigma} + V_k - \gamma \expval{M}{\sigma}$ (and the same identity for $\sigma_0$),
+together with the boundedness of $M$ and $\sM_{j\alpha}$ at fixed $N$, we see that all expectations converge to those
+of $\sigma_0$ as $\eps \to 0$. Choosing $\eps$ sufficiently small (depending on $N_k$ and $k$) and purifying $\sigma$
+to a unit vector $\psi = \psi_k \in \cH_N \otimes \cH_{\mathrm{mem}}$ (where $\cH_{\mathrm{mem}}$ is an auxiliary
+separable Hilbert space on which all operators act as the identity), we obtain
+\begin{gather}
+ \psi \in \Ran\one{[0, \xi]}(X'), \qquad \xi = \xi_k \le N^{-10}, \label{eq:psi-band}\\
+ \expval{X}{\psi} \le \frac{N}{k^2} + 2 \le N, \qquad
+ \sum_{j=1}^{\ns} \max_{0 \le \alpha \le k} \expval{\sM_{j\alpha}}{\psi} \le \frac{N}{k} + 2k \le \frac{3N}{k}, \label{eq:psi-scores}
+\end{gather}
+where the last inequality uses $N \ge k^2$ and $k \ge 4$.
+
+Now we locate a single good site. Because $\expval{X}{\psi} \le N$ and $N \ge N_1$, Lemma~\ref{lem:many-cells} tells us
+that at least $c_1 N$ sites $K_j$ satisfy $\expval{n_{K_j}}{\psi} \ge 2$. Since every term in the sum in
+\eqref{eq:psi-scores} is nonnegative, averaging over those at least $c_1 N$ sites yields at least one site $j_0$ such
+that
+\begin{equation}\label{eq:good-site}
+ \expval{n_{K_{j_0}}}{\psi} \ge 2 \qquad \text{and} \qquad
+ 0 \le \max_{0 \le \alpha \le k} \expval{\sM_{j_0,\alpha}}{\psi} \le \frac{3}{c_1 k} \longrightarrow 0
+ \quad (k \to \infty).
+\end{equation}
+
+Translate the coordinate origin of $\R^3$ to the window center $p_{j_0}$. Recall that $p_{j_0}$ was chosen from a fixed
+finite set of candidate positions inside the reference cell of side $s_0$. Passing to a subsequence in $k$, the
+translated open cube $K := K_{j_0} - p_{j_0}$ is independent of $k$, and the nuclei inside any fixed ball around $K$
+(bounded in number and integer charge) converge in position with constant charges. We write $J := B(0, 4\rho)$ for the
+central window and $M_0 := M_{j_0}$ for its filter operator. The remaining operators $M_j$ ($j \neq j_0$), which we
+call \emph{remote filters}, act on $\Fock(J_j)$ with $J_j \subset \R^3 \setminus K$. We suppress the auxiliary memory
+space $\cH_{\mathrm{mem}}$ and the sequence index $k$ whenever no confusion can arise.
+
+One structural observation will be crucial throughout Sections~\ref{sec:local}--\ref{sec:contradiction}: the only
+properties of the operators $M_j$ that we will use to derive a contradiction are that each $M_j$ is self-adjoint,
+satisfies $\norm{M_j} \le 1$, acts on $\Fock(J_j)$, and preserves the number of electrons in $J_j$. In particular, no
+constant in Sections~\ref{sec:local}--\ref{sec:carleman} will ever depend on $k$ or on the list of pair tests.

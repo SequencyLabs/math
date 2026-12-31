@@ -1,0 +1,374 @@
+\section{Exponential bounds on both sides and proof of the main results}\label{sec:barrier}
+
+With Theorem~\ref{thm:pair} and Corollary~\ref{cor:pair-op} established, we now fix the class constants $k \ge 2$,
+$\gamma = a = 1/k$, and $N_0 \ge N_1$ once and for all. For every $N \ge N_0$ and every molecule in
+$\cM(\zmax, Q, \delta_0, L)$, Corollary~\ref{cor:pair-op} provides a molecule-dependent sum of commuting local site
+operators
+\[
+ M = \sum_{j=1}^{\ns} M_j, \qquad M_j = \sum_{\alpha=0}^k \lambda_{j\alpha} \sM_{j\alpha},
+ \qquad \norm{M_j} \le 1,
+\]
+satisfying the operator inequality $X + \gamma M \ge \gamma a N$ (equation \eqref{eq:pair-op}), with
+$c_1 N \le \ns \le C_0 N$. Notice that the smooth spinors appearing in the finite list of pair tests
+$\sM_0,\dots,\sM_k$ form a single fixed finite set $\cF_0 \subset C_c^\infty(J; \C^2)$ depending only on the class.
+Because the $\eta$-neighborhoods of the windows $J_j = B(p_j, 4\rho)$ are pairwise disjoint, Lemma~\ref{lem:rotation}
+applies to the unitaries $\ee^{\ii\theta M}$ with a class constant $C'$.
+
+We now prove opposite exponential tail bounds for $M$ on the low-energy spectral band $P_b = \one{[0, bN]}(X)$ and on
+the multi-determinant space $\cZ$, combine them to prove Theorem~\ref{thm:main}, and derive
+Corollary~\ref{cor:consequences} together with the mean-energy counterexample.
+
+\subsection{The low-energy spectral band has large \texorpdfstring{$M$}{M}}
+
+Using Lemma~\ref{lem:rotation} and Lemma~\ref{lem:bernstein}, we first show that vectors in the low-energy band
+$\Ran P_b$ have exponentially small weight in the region $\{M \le aN/4\}$.
+
+\begin{lemma}[Lower tail of $M$ on the low-energy band]\label{lem:low-band}
+There exist class constants $C$ and $C'$ such that for every $0 < t \le 1$ and $b > 0$ satisfying $C' t^2 \le 1/2$ and
+$2b + 2C' t^2 \le \gamma a / 4$, and every $N \ge N_0$ and molecule in the class, the spectral projection
+$P_b := \one{[0, bN]}(X)$ satisfies
+\begin{equation}\label{eq:low-band}
+ \bignorm{\one{\{M \le aN/4\}} P_b} \le C \ee^{-taN/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\psi \in \Ran P_b$ be a unit vector, set $v := \ee^{-tM}\psi$, and define $Z_t := \norm{\ee^{-tM} P_b}$. As
+explained at the end of Section~\ref{sec:rotations}, the function $F(\theta) := Y[\ee^{\ii\theta M} v]$ is a finite
+exponential sum with frequencies in $[-8, 8]$ satisfying $0 \le F(\theta) \le C_1' Y[v]$ for all $\theta \in \R$ by
+Lemma~\ref{lem:rotation}. Notice that
+\[
+ \frac12\bigl(F(\ii t) + F(-\ii t)\bigr) = \re Y(\ee^{tM} v, \ee^{-tM} v) = \re Y(\psi, \ee^{-tM} v).
+\]
+Applying Lemma~\ref{lem:bernstein} with $\omega = 8$ and $\tau = t \in (0, 1]$ (noting that $\cosh(8t) - 1 \le C_2' t^2$
+for $0 \le t \le 1$) yields
+\[
+ Y[v] \le \re Y(\psi, \ee^{-tM} v) + C' t^2 Y[v],
+\]
+where $C' := C_1' C_2'$. The constant term $N$ inside $Y = X + N$ contributes $N\norm{v}^2$ to $Y[v]$ and
+$N\re\ip{\psi}{\ee^{-tM} v} = N\re\ip{\ee^{tM} v}{\ee^{-tM} v} = N\norm{v}^2$ to $\re Y(\psi, \ee^{-tM} v)$, so the
+two $N\norm{v}^2$ terms cancel on both sides:
+\[
+ X[v] \le \re\ip{\ee^{-tM} X\psi}{v} + C' t^2\bigl(X[v] + N\norm{v}^2\bigr).
+\]
+Because $\psi \in \Ran P_b$ lies in the domain of $X$, we have $X\psi \in \Ran P_b$ and $\norm{X\psi} \le bN$. Hence
+$\norm{\ee^{-tM} X\psi} \le Z_t \norm{X\psi} \le bN Z_t$, while $\norm{v} \le Z_t$. Using $C' t^2 \le 1/2$, we obtain
+\[
+ X[v] \le bN Z_t^2 + C' t^2 (X[v] + N Z_t^2)
+ \quad \Longrightarrow \quad
+ X[v] \le (2b + 2C' t^2) N Z_t^2.
+\]
+
+Now apply the operator inequality \eqref{eq:pair-op} to $v$:
+\[
+ \gamma a N \norm{v}^2 \le X[v] + \gamma \ip{v}{M v}.
+\]
+Split $\ip{v}{M v}$ at the spectral threshold $M = aN/2$. On $\{M \le aN/2\}$, we bound $M \le aN/2$. On
+$\{M > aN/2\}$, we use $M \le \ns \le C_0 N$ together with $\norm{\one{\{M > aN/2\}} \ee^{-tM}\psi}^2 \le \ee^{-taN}$
+(since $\norm{\psi} = 1$). Therefore
+\[
+ \gamma a N \norm{v}^2 \le (2b + 2C' t^2) N Z_t^2 + \frac{\gamma a}{2} N \norm{v}^2 + \gamma C_0 N \ee^{-taN}.
+\]
+Subtracting $\tfrac12 \gamma a N \norm{v}^2$, taking the supremum over unit vectors $\psi \in \Ran P_b$, and using
+$2b + 2C' t^2 \le \gamma a / 4$ gives
+\[
+ \frac{\gamma a}{2} Z_t^2 \le \frac{\gamma a}{4} Z_t^2 + \gamma C_0 \ee^{-taN},
+\]
+so $Z_t^2 \le (4 C_0 / a) \ee^{-taN}$. Finally, because $\one{\{M \le aN/4\}} \le \ee^{taN/4} \ee^{-tM}$, we conclude
+that $\norm{\one{\{M \le aN/4\}} P_b} \le \ee^{taN/4} Z_t \le (4 C_0 / a)^{1/2} \ee^{-taN/4}$, proving
+\eqref{eq:low-band}.
+\end{proof}
+
+\subsection{Arbitrary multi-determinant spaces have small \texorpdfstring{$M$}{M}}
+
+We now prove the opposite exponential bound on the closed span $\cZ$ of $K$ arbitrary excitation spaces
+$\cL(\cP_i, r_i)$. Notice that the argument counts only subspace dimensions and Schmidt ranks---no assumption on
+orthogonality, condition numbers, or linear combination coefficients is ever used.
+
+\begin{lemma}[Exponential moment bound on multi-determinant spaces]\label{lem:list-bound}
+Let $\cP_1,\dots,\cP_K \subset \SpinL$ be arbitrary $N$-dimensional orbital subspaces, let $0 \le r_i \le r$ where
+$r$ is an integer satisfying $1 \le r \le \ns$, and let $w$ be a unit vector in the closed linear span
+$\cZ = \overline{\cspan}\bigcup_{i=1}^K \cL(\cP_i, r_i)$. Then for every choice $\alpha : \{1,\dots,\ns\} \to \{0,\dots,k\}$
+of one pair test per site and every $0 \le t \le 1$,
+\begin{equation}\label{eq:list-bound}
+ \Bigip{w}{\exp\biggl(t \sum_{j=1}^{\ns} \sM_{j,\alpha(j)}\biggr) w} \le K \cR,
+ \qquad \cR := (r + 1)\biggl(\frac{9\ee \ns}{r}\biggr)^{4r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Omit any site $j$ where $\alpha(j) = 0$ (the trivial test $\sM_{j0} = 0$), and write $S_j, T_j, A_j, B_j, \cG_j$ for
+the projections and orbital spaces of the chosen test at site $j$. Because the windows $J_j$ are pairwise disjoint and
+$T_j \le S_j$ commute at each site, all projections $\{S_j, T_j\}$ commute pairwise. For $0 < t \le 1$, Jensen's
+inequality applied to the joint spectral measure of $\sum_j \sM_{j,\alpha(j)}$ in $w$ gives
+$\expval{\ee^{t\sum_j \sM_{j,\alpha(j)}}}{w} \le \expval{\ee^{\sum_j \sM_{j,\alpha(j)}}}{w}^t$, and since $K\cR \ge 1$
+it suffices to prove \eqref{eq:list-bound} for $t = 1$.
+
+At $t = 1$, equation \eqref{eq:filter} gives $\ee^{\sM_{j,\alpha(j)}} = 2^{T_j} (3/2)^{-S_j} = (1 + T_j)(3/2)^{-S_j}$
+(using $T_j^2 = T_j$). Expanding the product $\prod_j (1 + T_j)$ over subsets $\sJ$ of active sites and conditioning
+on the exact set $\sI := \{j : S_j = 1\}$, notice that $T_j \le S_j$ forces $\sJ \subset \sI$ for every nonzero term.
+Because
+\[
+ \sum_{\sJ \subset \sI} 2^{-\abs{\sJ}} \biggl(\frac32\biggr)^{-\abs{\sI}}
+ = \biggl(1 + \frac12\biggr)^{\abs{\sI}} \biggl(\frac32\biggr)^{-\abs{\sI}} = 1
+\]
+for every set $\sI$ of sites, summing over $\sI$ reduces \eqref{eq:list-bound} at $t = 1$ to proving that for every
+pair of subsets $\sJ \subset \sI$ of sites,
+\begin{equation}\label{eq:prob-J-I}
+ \mathbb{P}_w\bigl(T_j = 1 \text{ for all } j \in \sJ,\text{ and } \{j : S_j = 1\} = \sI\bigr)
+ \le K \cR \cdot 2^{-\abs{\sJ}}\,\mathbb{P}_w\bigl(\{j : S_j = 1\} = \sI\bigr).
+\end{equation}
+
+Fix $\sJ \subset \sI$, set $\hat{q} := \abs{\sJ}$, and define the active orbital space
+\[
+ \cD := \bigoplus_{j \in \sJ} (A_j \oplus B_j), \qquad \dim \cD = 16\hat{q}.
+\]
+Choose an orthonormal basis of $\cD^\perp \subset \SpinL$ that contains orthonormal bases of $A_j$ and $B_j$ for every
+$j \notin \sJ$ as well as orthonormal bases of every guard space $\cG_j$ (all of which are mutually orthogonal because
+the windows $J_j$ are disjoint and $\cG_j \perp (A_j \oplus B_j)$). Resolve the electrons in $\cD^\perp$ according to
+the occupation numbers of this orthonormal basis. Each occupation-number outcome $\sF$ completely determines the events
+$S_j$ for $j \notin \sJ$ and the events ``$\cG_j$ is empty'' for all $j$. On the event in \eqref{eq:prob-J-I}, the
+outcome $\sF$ has exactly $N - 2\hat{q}$ electrons in $\cD^\perp$, leaving a contracted state
+$w_{\sF} := \ip{\sF}{w} \in \bigwedge^{2\hat{q}} \cD$. Let $\Pi$ be the orthogonal projection on
+$\bigwedge^{2\hat{q}} \cD$ onto states having exactly one electron in each $A_j$ and one in each $B_j$ for all
+$j \in \sJ$. Summing over all admissible outcomes $\sF$, equation \eqref{eq:prob-J-I} follows once we prove for every
+fixed $\sF$ that
+\begin{equation}\label{eq:schmidt-goal}
+ \Bigabs{\Bigip{\bigotimes_{j \in \sJ} \tau_j}{\Pi w_{\sF}}}^2
+ \le K \cR \cdot 2^{-\hat{q}}\,\norm{\Pi w_{\sF}}^2.
+\end{equation}
+
+\emph{Step 1: Determinant rank of $w_{\sF}$.} Let $F_0 \subset \cD^\perp$ be the $(N - 2\hat{q})$-dimensional span of
+the occupied basis orbitals of the outcome $\sF$. Consider a single Slater determinant $u_1 \wedge \cdots \wedge u_N$
+belonging to the generating set of $\cL(\cP_i, r_i)$, so at least $N - r_i$ of the orbitals $u_l$ lie in $\cP := \cP_i$.
+Let $\mathfrak{h} \le N - 2\hat{q}$ be the rank of the orthogonal projection from $\cP$ to $F_0$, and let
+$\cP_0 := \cP \cap F_0^\perp$, which has dimension $N - \mathfrak{h}$. Expand each of the at least $N - r_i$ factors
+from $\cP$ in a basis consisting of a basis of $\cP_0$ together with $\mathfrak{h}$ additional vectors of $\cP$.
+Because an exterior product vanishes if any basis vector is repeated, every nonzero term in the expansion contains at
+least $N - r_i - \mathfrak{h}$ factors from $\cP_0$. Since $\cP_0 \perp F_0$, none of these factors can be contracted
+against $F_0$ when taking $\ip{\sF}{\cdot}$; they must all survive in $\cD$ and get projected onto
+$\cD_0 := P_{\cD} \cP_0$.
+
+If $N - \mathfrak{h} - r_i > 2\hat{q}$, then the contraction with $\sF$ is identically zero. Otherwise, we have
+$\dim \cD_0 \le N - \mathfrak{h} \le 2\hat{q} + r_i$, and since $\mathfrak{h} \le N - 2\hat{q}$, at least
+$N - \mathfrak{h} - r_i \ge 2\hat{q} - r_i$ of the $2\hat{q}$ surviving factors in $\cD$ belong to $\cD_0$. Choosing an
+orthonormal basis of $\cD$ adapted to $\cD_0$, the contraction of $u_1 \wedge \cdots \wedge u_N$ with $\sF$ lies in the
+span of those basis determinants in $\bigwedge^{2\hat{q}} \cD$ having at most $l \le \min(r_i, 2\hat{q})$ factors
+outside $\cD_0$ and $2\hat{q} - l$ factors inside $\cD_0$. The number of such basis determinants is
+\[
+ \sum_{l = 0}^{\min(r_i, 2\hat{q})} \binom{16\hat{q}}{l} \binom{\dim \cD_0}{2\hat{q} - l}
+ \le \sum_{l = 0}^{\min(r_i, 2\hat{q})} \binom{16\hat{q}}{l} \binom{2\hat{q} + r_i}{r_i + l}.
+\]
+Note that $l \le 2r$ and $r_i + l \le 2r$, while both upper entries $16\hat{q}$ and $2\hat{q} + r_i$ are at most
+$n_0 := 18\ns \ge 2r$ (since $\hat{q} \le \ns$ and $r_i \le r \le \ns$). Since $\binom{n_0}{j} \le (\ee n_0/j)^j$ and
+$j \mapsto (\ee n_0 / j)^j$ is increasing for $1 \le j \le n_0$, each binomial coefficient is at most
+$(\ee n_0 / (2r))^{2r} = (9\ee\ns/r)^{2r}$. Hence the total number of basis determinants is at most
+$(r + 1)(9\ee\ns/r)^{4r} = \cR$, and this basis depends only on $(\sF, i)$. Since $\bigwedge^{2\hat{q}} \cD$ is
+finite-dimensional, taking linear combinations over $i = 1,\dots,K$ and passing to the closure shows that $w_{\sF}$ is
+a linear combination of at most $K\cR$ single determinants in $\bigwedge^{2\hat{q}} \cD$.
+
+\emph{Step 2: Schmidt rank across the $A$--$B$ split.} Identify $\Pi(\bigwedge^{2\hat{q}} \cD)$ with a subspace of the
+bipartite tensor product $(\bigotimes_{j \in \sJ} A_j) \otimes (\bigotimes_{j \in \sJ} B_j)$ (ordering all $A$-modes
+before all $B$-modes). For any single determinant $v_1 \wedge \cdots \wedge v_{2\hat{q}} \in \bigwedge^{2\hat{q}} \cD$,
+applying $\Pi$ expands it as a sum over all $\binom{2\hat{q}}{\hat{q}}$ choices of which $\hat{q}$ factors are
+projected onto the $A$-side and which $\hat{q}$ factors go to the $B$-side; each choice produces a pure product vector
+across the $A$--$B$ bipartition. Thus each determinant has Schmidt rank at most $\binom{2\hat{q}}{\hat{q}} \le 4^{\hat{q}}$,
+and therefore $\Pi w_{\sF}$ has Schmidt rank at most $R_1 := K\cR \cdot 4^{\hat{q}}$.
+
+On the other hand, the target vector $\bigotimes_{j \in \sJ} \tau_j = 8^{-\hat{q}/2} \sum_{i_1,\dots,i_{\hat{q}} = 1}^8
+(f_{1, i_1} \otimes \cdots \otimes f_{\hat{q}, i_{\hat{q}}}) \otimes (g_{1, i_1} \otimes \cdots \otimes g_{\hat{q}, i_{\hat{q}}})$
+is maximally entangled across the $A$--$B$ bipartition, with all $8^{\hat{q}}$ squared Schmidt coefficients equal to
+$8^{-\hat{q}}$. By the Cauchy--Schwarz inequality in the Schmidt basis of $\Pi w_{\sF}$, any vector of Schmidt rank
+at most $R_1$ has squared overlap at most $R_1 \cdot 8^{-\hat{q}}$ times its squared norm with a maximally entangled
+state of Schmidt coefficient $8^{-\hat{q}}$. Since $4^{\hat{q}} 8^{-\hat{q}} = 2^{-\hat{q}}$, we obtain
+\[
+ \Bigabs{\Bigip{\bigotimes_{j \in \sJ} \tau_j}{\Pi w_{\sF}}}^2
+ \le K\cR \cdot 4^{\hat{q}} \cdot 8^{-\hat{q}}\,\norm{\Pi w_{\sF}}^2
+ = K\cR \cdot 2^{-\hat{q}}\,\norm{\Pi w_{\sF}}^2,
+\]
+which is \eqref{eq:schmidt-goal} and completes the proof.
+\end{proof}
+
+Now we pass from a single test $\sM_{j,\alpha(j)}$ per site to the convex average $M_j = \sum_{\alpha=0}^k \lambda_{j\alpha} \sM_{j\alpha}$
+appearing in Corollary~\ref{cor:pair-op}. Because the individual tests $\sM_{j\alpha}$ at a single site $j$ need not
+commute, we incur a harmless quadratic factor $\ee^{C_4 t^2}$ per site.
+
+\begin{lemma}[Upper tail of $M$ on $\cZ$]\label{lem:list-average}
+There exists a universal constant $C_4 > 0$ such that under the hypotheses of Lemma~\ref{lem:list-bound}, for every
+$0 \le t \le 1$,
+\begin{equation}\label{eq:list-average}
+ \ip{w}{\ee^{tM} w} \le \ee^{C_4 \ns t^2} K\cR,
+ \qquad
+ \norm{\one{\{M > aN/4\}} w}^2 \le \ee^{-taN/4 + C_4 \ns t^2} K\cR.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each site $j$, the operators $M_j$ and $\sM_{j\alpha}$ are self-adjoint contractions ($\norm{\cdot} \le 1$). For
+$0 \le t \le 1$, expanding the power series of $\ee^{t M_j}$ and $\sum_{\alpha=0}^k \lambda_{j\alpha} \ee^{t \sM_{j\alpha}}$
+shows that their terms of order $0$ and $1$ agree identically, so
+\[
+ \Bignorm{\ee^{t M_j} - \sum_{\alpha=0}^k \lambda_{j\alpha} \ee^{t \sM_{j\alpha}}} \le C_3 t^2
+\]
+for a universal constant $C_3$. Because $\sum_{\alpha=0}^k \lambda_{j\alpha} \ee^{t \sM_{j\alpha}} \ge \ee^{-1}$,
+setting $C_4 := \ee C_3$ gives the operator inequality
+\[
+ \ee^{t M_j} \le (1 + C_4 t^2) \sum_{\alpha=0}^k \lambda_{j\alpha} \ee^{t \sM_{j\alpha}}
+ \le \ee^{C_4 t^2} \sum_{\alpha=0}^k \lambda_{j\alpha} \ee^{t \sM_{j\alpha}}.
+\]
+Operators belonging to distinct sites $j$ commute pairwise and are strictly positive, so multiplying these operator
+inequalities over $j = 1,\dots,\ns$ preserves the ordering:
+\[
+ \ee^{t M} = \prod_{j=1}^{\ns} \ee^{t M_j}
+ \le \ee^{C_4 \ns t^2} \sum_{\alpha : \{1,\dots,\ns\} \to \{0,\dots,k\}}
+ \Biggl(\prod_{j=1}^{\ns} \lambda_{j,\alpha(j)}\Biggr) \exp\biggl(t \sum_{j=1}^{\ns} \sM_{j,\alpha(j)}\biggr).
+\]
+The right-hand side is $\ee^{C_4 \ns t^2}$ times a convex combination of exponentials covered by
+Lemma~\ref{lem:list-bound}. Taking the expectation in $w$ yields the first inequality in \eqref{eq:list-average}, and
+Markov's inequality $\one{\{M > aN/4\}} \le \ee^{-taN/4} \ee^{tM}$ yields the second.
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{thm:main}}
+
+We now assemble Lemma~\ref{lem:low-band} and Lemma~\ref{lem:list-average} to prove Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $t \in (0, 1]$ small enough that $C' t^2 \le \gamma a / 16$ (which automatically implies $C' t^2 \le 1/2$, since
+$\gamma, a \le 1$) and $C_4 C_0 t^2 \le ta / 16$, where $C'$ is from Lemma~\ref{lem:low-band}, $C_4$ is from
+Lemma~\ref{lem:list-average}, and $C_0$ is from \eqref{eq:ns-bounds}. Next, set $b := \gamma a / 16$. Then
+$2b + 2C' t^2 \le \gamma a / 4$, so Lemma~\ref{lem:low-band} applies and gives
+\[
+ \norm{P_b \one{\{M \le aN/4\}}} = \norm{\one{\{M \le aN/4\}} P_b} \le C \ee^{-taN/4}
+\]
+for all $N \ge N_0$.
+
+Now choose $c \in (0, c_1/2]$ small (to be fixed shortly), and for $N \ge N_0$ set $r := \lceil cN \rceil$. For large
+$N$, \eqref{eq:ns-bounds} gives $1 \le r \le \ns \le C_0 N$ and $\ns / r \le C_0 / c$. Thus for $K \le \ee^{cN}$ and
+$\cR = (r + 1)(9\ee\ns/r)^{4r}$,
+\[
+ \log(K \cR) \le cN + \log(r + 1) + 4r \log\biggl(\frac{9\ee C_0}{c}\biggr).
+\]
+Because $c \log(9\ee C_0 / c) \to 0$ as $c \to 0^+$, we may fix a class constant $c \in (0, c_1/2]$ small enough that
+$\log(K\cR) \le taN/16$ for all $N$ above a class threshold $N_0' \ge N_0$. Applying Lemma~\ref{lem:list-average} with
+$\ns \le C_0 N$ and $C_4 C_0 t^2 \le ta/16$, every unit vector $w \in \cZ$ satisfies
+\[
+ \norm{\one{\{M > aN/4\}} w}^2 \le \exp\biggl(-\frac{taN}{4} + \frac{taN}{16} + \frac{taN}{16}\biggr)
+ = \ee^{-taN/8}.
+\]
+Taking the supremum over unit vectors $w \in \cZ$ gives $\norm{\one{\{M > aN/4\}} Z} \le \ee^{-taN/16}$.
+
+Splitting the identity as $1 = \one{\{M \le aN/4\}} + \one{\{M > aN/4\}}$ and applying the triangle inequality gives
+\[
+ \norm{P_b Z}
+ \le \norm{P_b \one{\{M \le aN/4\}}}\,\norm{Z} + \norm{P_b}\,\norm{\one{\{M > aN/4\}} Z}
+ \le C \ee^{-taN/4} + \ee^{-taN/16}.
+\]
+Fixing any $d \in (0, ta/16)$ (for example, $d := ta/32$) and increasing $N_0'$ so that
+$C \ee^{-taN/4} + \ee^{-taN/16} \le \ee^{-dN}$ for all $N \ge N_0'$ establishes \eqref{eq:main}. Notice that all
+constants $b, c, d, N_0'$ were fixed before $K$, the subspaces $\cP_1,\dots,\cP_K$, and the ranks $r_1,\dots,r_K$ were chosen.
+\end{proof}
+
+To confirm that no circularity occurred anywhere in the proof, we summarize the exact order in which the constants were
+chosen:
+\begin{align*}
+ \text{Class } (\zmax, Q, \delta_0, L)
+ &\to (R_0, s_0, c_1, N_1) \to \rho \to (\eta, \kappa, D) \\
+ &\to C \text{ (Section~\ref{sec:local})} \to (\delta, \tau_0) \to d_2 = \frac{\delta}{100}.
+\end{align*}
+Inside the contradiction proof of Theorem~\ref{thm:pair}: subsequence and $p \to (\tau, A_0, c_*) \to I \to m \to h(I, m)$.
+After Theorem~\ref{thm:pair}: $k$ (hence $\gamma, a$, and the finite test list) $\to (C_3, C_4, C') \to t \to b \to c \to d \to N_0$.
+
+\subsection{Proof of the consequences and the mean-energy counterexample}
+
+We now derive all four statements of Corollary~\ref{cor:consequences}, record the $\ell^1$ coefficient bound, and prove
+the counterexample mentioned in Remark~\ref{rem:mean-energy}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:consequences}]
+Let $b, c, d > 0$ and $N_0$ be the constants from Theorem~\ref{thm:main}. First observe a general energy consequence of
+\eqref{eq:main}: for any normalized wave function $\Phi \in H^1_{\mathrm{a}} \cap \cZ$, spectral decomposition of
+$X = H_N - E_N \ge 0$ gives
+\begin{equation}\label{eq:energy-from-band}
+ \ip{\Phi}{X\Phi} \ge bN \norm{(1 - P_b)\Phi}^2
+ = bN\bigl(1 - \norm{P_b Z \Phi}^2\bigr)
+ \ge bN\bigl(1 - \ee^{-2dN}\bigr).
+\end{equation}
+Choose $N_1' \ge N_0$ large enough that $1 - \ee^{-2dN} \ge 1/2$ for all $N \ge N_1'$, and set
+$\kappa := \min(c, b/2) > 0$.
+
+\emph{Part~(b) (span of exponentially many determinants).} Given $K \le \ee^{\kappa N} \le \ee^{cN}$ tuples of orbitals
+$\varphi^{(k)} = (\varphi^{(k)}_1,\dots,\varphi^{(k)}_N)$ in $\SpinL$, for each $k$ such that the Slater determinant
+$\varphi^{(k)}_1 \wedge \cdots \wedge \varphi^{(k)}_N$ is nonzero, its orbitals are linearly independent and span an
+$N$-dimensional subspace $\cP_k \subset \SpinL$ (after Gram--Schmidt orthonormalization, the determinant is a scalar
+multiple of the orthonormal determinant of $\cP_k$). Taking $r_k = 0$, every normalized $\Phi \in H^1_{\mathrm{a}}$ in
+the linear span of the $K$ determinants lies in $\cZ$, so \eqref{eq:energy-from-band} gives
+$\ip{\Phi}{H_N\Phi} \ge E_N + \tfrac12 b N \ge E_N + \kappa N$. Renaming $\kappa$ to $c$ proves~(b).
+
+\emph{Part~(a) (Hartree--Fock correlation energy).} Applying part~(b) with $K = 1$ shows that every single Slater
+determinant $\Phi \in H^1_{\mathrm{a}}$ of $N$ orthonormal orbitals satisfies $\ip{\Phi}{H_N\Phi} \ge E_N + \kappa N$.
+Because the set of $H^1_{\mathrm{a}}$ Slater determinants is nonempty (for instance, taking smooth compactly supported
+orthonormal spinors), taking the infimum yields $\EHF_N - E_N \ge \kappa N$.
+
+\emph{Part~(c) (ground-state overlap).} If $\Psi \in H^2_{\mathrm{a}}$ is a normalized eigenfunction with
+$H_N \Psi = E_N \Psi$, then $(H_N - E_N)^m \Psi = 0$ for all $m \ge 1$, so $\Psi \in \Ran P_b$. For any Slater
+determinant $\Phi$ of $N$ orthonormal orbitals, taking $K = 1$ with $\cP_1 = \cspan\{\varphi_1,\dots,\varphi_N\}$ and
+$r_1 = 0$ in Theorem~\ref{thm:main} gives $\abs{\ip{\Psi}{\Phi}} \le \norm{P_b Z} \le \ee^{-dN}$.
+
+\emph{Part~(d) (multireference configuration interaction with fixed excitation rank).} Keep $\kappa = \min(c, b/2) > 0$
+independent of $r_0$. Given any integer $r_0 \ge 0$, choose $N_0(r_0) := \max(N_1', \lceil r_0 / c \rceil)$. Then for
+all $N \ge N_0(r_0)$ we have $r_0 \le cN$ and $K \le \ee^{\kappa N} \le \ee^{cN}$, so Theorem~\ref{thm:main} and
+\eqref{eq:energy-from-band} apply directly to $\cZ = \overline{\cspan}\bigcup_{i=1}^K \cL(\cP_i, r_0)$ and give
+$\ip{\Phi}{H_N\Phi} \ge E_N + \tfrac12 bN \ge E_N + \kappa N$.
+\end{proof}
+
+\begin{remark}[$\ell^1$ coefficient lower bound]\label{rem:l1-and-mean}
+If a unit vector $\Psi \in H^1_{\mathrm{a}}$ satisfies $\ip{\Psi}{X\Psi} \le \tfrac12 bN$ and is expressed as a finite
+linear combination $\Psi = \sum_{i} c_i \Phi_i$ of normalized Slater determinants $\Phi_i$ (with arbitrary orbitals),
+then Markov's inequality on the spectral measure of $X$ gives $\norm{(1 - P_b)\Psi}^2 \le 1/2$, hence
+$\norm{P_b \Psi}^2 \ge 1/2$. On the other hand, applying Theorem~\ref{thm:main} with $K = 1$ and $r_1 = 0$ to each
+$\Phi_i$ gives
+\[
+ \frac12 \le \norm{P_b \Psi}^2 = \ip{P_b \Psi}{\Psi} = \sum_i c_i \ip{P_b \Psi}{\Phi_i}
+ \le \sum_i \abs{c_i}\,\norm{P_b \Psi}\,\ee^{-dN},
+\]
+and dividing by $\norm{P_b \Psi} \le 1$ yields $\sum_i \abs{c_i} \ge \tfrac12 \ee^{dN}$.
+\end{remark}
+
+We conclude this section by proving the counterexample promised in Remark~\ref{rem:mean-energy}, confirming that the
+spectral-band condition in Theorem~\ref{thm:main} cannot be weakened to a mean-energy condition.
+
+\begin{proposition}[Failure of exponential overlap decay under a mean-energy hypothesis]\label{prop:mean-energy-counterexample}
+Let $\mathrm{chain}(N)$ denote the neutral hydrogen chain in $\cM(1, 0, 1, 1)$ with $M = N$ nuclei of charge $Z_k = 1$ at
+$\bR_k = (k, 0, 0)$ for $1 \le k \le N$. There do not exist constants $\eta > 0$ and $d > 0$ together with $N_0 \ge 1$ such that
+for every $N \ge N_0$, every normalized wave function $\Phi \in H^1_{\mathrm{a}}$ with
+$\ip{\Phi}{H_N \Phi} \le E_N + \eta$ satisfies $\abs{\ip{\Phi}{\Phi_{\det}}} \le \ee^{-dN}$ for every normalized
+Slater determinant $\Phi_{\det}$.
+\end{proposition}
+
+\begin{proof}
+Suppose such constants $\eta > 0$ and $d > 0$ with threshold $N_0 \ge 1$ existed. For each $N \ge 1$, construct a normalized Slater
+determinant $\Phi_0 \in H^1_{\mathrm{a}}$ from $N$ disjointly supported smooth unit bumps placed well away from the
+chain, so that its energy satisfies $\ip{\Phi_0}{H_N \Phi_0} \le E_N + C_1 N^2$ (for instance, the nuclear repulsion
+of $\mathrm{chain}(N)$ is at most $N^2$, the kinetic energy is $O(N)$, and the ground-state energy is bounded below by
+$-C N$). Pick a normalized almost-minimizer $\Psi_0 \in H^1_{\mathrm{a}}$ with
+$\ip{\Psi_0}{H_N \Psi_0} \le E_N + \eta/4$. If $\abs{\ip{\Psi_0}{\Phi_0}} > 1/2$, then $\Psi_0$ itself already
+violates $\abs{\ip{\Psi_0}{\Phi_0}} \le \ee^{-dN}$ for all large $N$. Assume therefore that
+$\abs{\ip{\Psi_0}{\Phi_0}} \le 1/2$, and multiply $\Phi_0$ by a phase of modulus~$1$ so that
+$\ip{\Psi_0}{\Phi_0} \ge 0$.
+
+For $t \in (0, 1/2)$, form the normalized superposition $\Phi_t := \norm{\Psi_0 + t \Phi_0}^{-1}(\Psi_0 + t \Phi_0)$.
+Notice that $\norm{\Psi_0 + t\Phi_0}^2 = 1 + 2t\ip{\Psi_0}{\Phi_0} + t^2 \ge 1$ and
+$\norm{\Psi_0 + t\Phi_0} \le 1 + t \le 2$. Applying the triangle inequality to the Hilbert norm $\norm{X^{1/2}\cdot}$
+for $X = H_N - E_N \ge 0$ yields
+\[
+ \ip{\Phi_t}{X \Phi_t}
+ \le \norm{X^{1/2}(\Psi_0 + t\Phi_0)}^2
+ \le \bigl(\ip{\Psi_0}{X \Psi_0}^{1/2} + t \ip{\Phi_0}{X \Phi_0}^{1/2}\bigr)^2
+ \le \biggl(\frac{\sqrt{\eta}}{2} + t \sqrt{C_1}\,N\biggr)^2.
+\]
+Choosing $t := \min\bigl(1/4,\, \sqrt{\eta}/(2\sqrt{C_1}\,N)\bigr)$ ensures $\ip{\Phi_t}{X \Phi_t} \le \eta$, while
+\[
+ \abs{\ip{\Phi_t}{\Phi_0}} = \frac{\ip{\Psi_0}{\Phi_0} + t}{\norm{\Psi_0 + t \Phi_0}} \ge \frac{t}{2}.
+\]
+Because $t/2$ decays only like $N^{-1}$, for sufficiently large $N$ we have $t/2 > \ee^{-dN}$, contradicting the
+assumed exponential overlap bound.
+\end{proof}

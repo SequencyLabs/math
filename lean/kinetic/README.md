@@ -29,15 +29,14 @@ lake exe cache get
 lake build
 ```
 
-To check that the headline theorems depend only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+To check axioms (`propext`, `Classical.choice`, `Quot.sound`), run `#print axioms` on `Kinetic.{lowerHeadline,upperHeadline,twoSidedHeadline}` and `Kinetic.Textbook.mainTheorem` via `lake env lean --stdin`.
+
+## Comparison with the challenge file
+
+[`Kinetic/Challenge.lean`](Kinetic/Challenge.lean) states the main theorems without proofs (`comparator.json` configures `lake comparator`). On Linux with `bubblewrap` as a non-root user:
 
 ```sh
-lake env lean --stdin <<'EOF'
-import Kinetic.TwoSided
-import Kinetic.Textbook.Main
-#print axioms Kinetic.lowerHeadline
-#print axioms Kinetic.upperHeadline
-#print axioms Kinetic.twoSidedHeadline
-#print axioms Kinetic.Textbook.mainTheorem
-EOF
+lake exe cache get && rm -rf .lake/build && lake comparator --paranoid
 ```
+
+Downloaded Mathlib `.olean` files are not rebuilt inside the sandbox and are trusted here.

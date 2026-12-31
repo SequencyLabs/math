@@ -1,0 +1,238 @@
+\section{Parameters and one-variable building blocks}\label{sec:one-var}
+
+This section collects the parameters of the proof and the explicit one-variable functions from which both the main
+asymptotic profile $\Phi=U\ee^h$ and the multi-channel supersolutions $Y$ are built.
+
+\subsection{Parameters and choice of constants}\label{sec:params}
+
+For a given large separation $a>0$, we define the scale parameters
+\begin{equation}\label{eq:params}
+ \Lam := a^{1/100},\qquad
+ m := \Lam^4 = a^{1/25},\qquad
+ \Rs := \frac{1}{60}\log a,\qquad
+ \Rzero := 3\log a,\qquad
+ \Azero := a^{-7/6}.
+\end{equation}
+We also fix the four absolute numerical constants
+\[
+ \czero := \frac{1}{40000},\qquad
+ R_1' := 20000\,n,\qquad
+ C_3' := 1000,\qquad
+ M_{\mathrm{l}} := 500.
+\]
+The remaining positive constants are chosen in the strict dependency order
+\[
+ C\text{ (absolute)} \to C_3 \to C_1 \to c_*
+ \to C_8 \to C_4 \to C_5 \to C'
+ \to K \to a\ge a_0(K).
+\]
+Each constant depends only on the earlier ones and on $n$, never on $a$. Here $C_5$ depends only on the constant
+$C_B$ of Proposition~\ref{prop:main-res-h}.
+
+We fix two $C^2$ scalar helper functions. First, let $\sigma:\R\to[0,1]$ be the smooth quintic step given by
+$\sigma(t):=0$ for $t\le0$ and $\sigma(t):=t^3(10-15t+6t^2)$ for $t\in[0,1]$ and $\sigma(t):=1$ for $t\ge1$. It is $C^2$
+on $\R$ and satisfies $0\le\sigma'\le 15/8$ and $\abs{\sigma''}\le 6$. Set $b(t):=\sigma(t-1)$, so $b=0$ for $t\le1$
+and $b=1$ for $t\ge2$. Second, define the cusp-smoothing function $\vartheta:[0,\infty)\to[0,1/2]$ by
+$\vartheta(t):=t-t^3+t^4/2$ for $t\le1$ and $\vartheta(t):=1/2$ for $t\ge1$. It is $C^2$ on $[0,\infty)$, satisfies
+$\vartheta(0)=0$ and $\vartheta'(0)=1$, and obeys
+\begin{equation}\label{eq:cusp-bounds}
+ 0 \le \vartheta'(t) \le 1,\qquad
+ -\frac{3}{2} \le \vartheta''(t) \le 0,\qquad
+ 0 \le \frac{1-\vartheta'(t)}{t} \le \frac{9}{8} \quad (0<t\le 1).
+\end{equation}
+
+\subsection{The drift--diffusion operator and regularity}\label{sec:Lc}
+
+Because $U(x)=\pi^{-n/2}\exp(-\sum_{i=1}^n r_i)$ satisfies $\nabla_i U = -n_i U$ and
+$(-\frac{1}{2}\Delta_i - r_i^{-1}+\frac{1}{2})u(y_i)=0$, conjugating $H-E$ by $U$ yields a convenient formula. For
+any sufficiently smooth function $G$ of $x\in\R^{3n}$, define the operator
+\begin{equation}\label{eq:Lc-def}
+ \Lc G := \sum_{i=1}^n n_i\cdot\nabla_i G - \frac{1}{2}\Delta G - \frac{1}{2}\abs{\nabla G}^2.
+\end{equation}
+Then a direct computation gives
+\begin{equation}\label{eq:conj-H}
+ \frac{(H-E)(U\ee^G)}{U\ee^G} = W - \delta + \Lc G,
+ \qquad
+ W := \frac{n(n-1)}{2a} - \sum_{i\ne j}\frac{1}{R_{ij}} + \sum_{1\le i<j\le n}\frac{1}{\abs{x_i-x_j}}.
+\end{equation}
+Notice the additivity rule $\Lc(G+G')=\Lc G+\Lc G'-\nabla G\cdot\nabla G'$. In addition, if $r_i\le\rho\le a/8$ for all
+$i$, then $W$ is a sum over pairs $i<j$ of the double difference
+$a^{-1}-R_{ij}^{-1}-R_{ji}^{-1}+\abs{x_i-x_j}^{-1}$, which satisfies $\abs{W}\le C\rho^2/a^3$.
+
+All explicit comparison functions constructed in Sections~\ref{sec:main-func}--\ref{sec:comparison} are locally
+Lipschitz on $\R^{3n}$, and they are $C^1$ with locally bounded second derivatives away from the collision set
+$\{x_i=C_j\}\cup\{x_i=x_j\}$, which is a finite union of codimension-$3$ affine subspaces. Removing small tubes of
+radius $\rho$ about these subspaces produces boundary integrals of order $O(\rho^2)\to0$. As a result, a pointwise
+differential inequality $(H_1-E)S\ge0$ (or $\le0$)
+almost everywhere immediately implies the corresponding weak inequality in $H^1(\R^{3n})$.
+
+To eliminate logarithmic singularities at the nuclei, we also introduce the smoothed electron positions
+\[
+ x_i^* := C_i + b(r_i/\Rzero)\,y_i,
+\]
+and write a star on any function to indicate evaluation at $x^*$. Since $b(t)=0$ for $t\le1$, the point $x_i^*$ is
+identically equal to $C_i$ for $r_i\le\Rzero$, and $\abs{x_i^*-C_i}=r_i b(r_i/\Rzero)$ is $C^2$ on $\R^3$.
+
+\subsection{The residence function and gain lemma}\label{sec:residence}
+
+To produce a strictly positive residual everywhere without changing the decay at infinity, we solve a radial
+transport--diffusion equation driven by a smooth cutoff $w_R(r):=\min(1,\ee^{r-R})$.
+
+\begin{lemma}[Residence function and gain lemma]\label{lem:gain}
+For $R\ge5$, define the constant $c_R:=4\int_0^\infty w_R(r)r^2\ee^{-2r}\dd r$ and the radial function $\tau_R$ by
+$\tau_R(0):=0$ and
+\begin{equation}\label{eq:tau-def}
+ \tau_R'(r) := 2r^{-2}\ee^{2r}\int_r^\infty q^2\ee^{-2q}\bigl(w_R(q)-c_R\bigr)\dd q \qquad (r>0).
+\end{equation}
+Then $\tau_R$ satisfies $n\cdot\nabla\tau_R-\frac{1}{2}\Delta\tau_R = w_R-c_R$ on $\R^3\setminus\{0\}$, together with
+the bounds:
+\begin{enumerate}[label=(\alph*)]
+\item we have $0<c_R\le 8\ee^{-R}$ and $0\le\tau_R'(r)\le 40 w_R(r)$ for all $r>0$;
+\item for $r\ge R$, we have $\tau_R'(r)=(1-c_R)(1+r^{-1}+\frac{1}{2}r^{-2})\le 2$, and $\abs{\tau_R(r)-(r-R)_+}\le C+\log_+(r/R)$
+for all $r\ge0$;
+\item for $r\le R$, we have $\tau_R(r)\le 40\ee^{r-R}$.
+\end{enumerate}
+In addition, if a $C^2$ function $k:[0,\infty)\to\R$ satisfies
+$0\le k'\le 1/6400$ and $\abs{k''}\le k'/6400$, then
+\begin{equation}\label{eq:gain-ineq}
+ \Lc\bigl(k(\tau_R)\bigr) \ge \frac{3}{4}k'(\tau_R)w_R - k'(\tau_R)c_R
+ \qquad\text{and}\qquad
+ \Lc\bigl(-k(\tau_R)\bigr) \le -\frac{3}{4}k'(\tau_R)w_R + k'(\tau_R)c_R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying the equation $-\frac{1}{2}\tau_R''+(\,1-r^{-1})\tau_R'=w_R-c_R$ by the integrating factor $2r^2\ee^{-2r}$
+gives $-(r^2\ee^{-2r}\tau_R')'=2r^2\ee^{-2r}(w_R-c_R)$, which integrates to \eqref{eq:tau-def}. The choice of $c_R$
+ensures that $\int_0^\infty q^2\ee^{-2q}(w_R(q)-c_R)\dd q=0$, because $4\int_0^\infty q^2\ee^{-2q}\dd q=1$.
+
+For (a), $w_R(q)\le\ee^{q-R}$ gives $c_R\le 4\ee^{-R}\int_0^\infty q^2\ee^{-q}\dd q=8\ee^{-R}$. Since $w_R-c_R$
+changes sign once (from negative to positive) and has total integral zero against $q^2\ee^{-2q}$, the integral in
+\eqref{eq:tau-def} is nonnegative for every $r>0$, so $\tau_R'(r)\ge0$. For the upper bound when $r\ge1$, use
+$w_R(q)\le w_R(r)\ee^{q-r}$ to get
+\[
+ \tau_R'(r) \le 2r^{-2}\ee^{r}w_R(r)\int_r^\infty q^2\ee^{-q}\dd q
+ = 2\Bigl(1+\frac{2}{r}+\frac{2}{r^2}\Bigr)w_R(r) \le 10 w_R(r).
+\]
+When $0<r\le1$, rewrite the integral using its zero total mass:
+\[
+ \tau_R'(r) = 2r^{-2}\ee^{2r}\int_0^r q^2\ee^{-2q}\bigl(c_R-w_R(q)\bigr)\dd q
+ \le \frac{2}{3}\ee^2 c_R \le 5 c_R \le 40\ee^{-R} \le 40 w_R(r).
+\]
+For (b), when $r\ge R$ we have $w_R(q)=1$ for all $q\ge r$, so evaluating the elementary integral yields
+$\tau_R'(r)=(1-c_R)(1+r^{-1}+\frac{1}{2}r^{-2})$; integrating over $[0,r]$ and comparing with $(r-R)_+$ gives
+$\abs{\tau_R(r)-(r-R)_+}\le C+\log_+(r/R)$. For (c), integrating $\tau_R'(q)\le 40\ee^{q-R}$ from $0$ to $r\le R$
+gives $\tau_R(r)\le 40\ee^{r-R}$.
+
+Finally, by the chain rule,
+\[
+ \Lc\bigl(\pm k(\tau_R)\bigr) = \pm k'(\tau_R)(w_R-c_R) - \frac{1}{2}\bigl(\pm k''(\tau_R)+k'(\tau_R)^2\bigr)\tau_R'^2.
+\]
+Using $\tau_R'^2\le 1600 w_R^2\le 1600 w_R$ and $\abs{k''}+k'^2\le \frac{2}{6400}k'$, the quadratic error is bounded in
+magnitude by $\frac{1}{4}k'w_R$, which gives \eqref{eq:gain-ineq}.
+\end{proof}
+
+We adopt the shorthand $\tau_i:=\tau_{\Rzero}(r_i)$ and $w_i:=w_{\Rzero}(r_i)$ as well as
+$\tau_i^{\mathrm{s}}:=\tau_{\Rs}(r_i)$ and $w_i^{\mathrm{s}}:=w_{\Rs}(r_i)$. Note that $c_{\Rzero}\le 8a^{-3}$ and $c_{\Rs}\le 8a^{-1/60}\le 1/100$ for large
+$a$.
+
+\subsection{The repulsion function}\label{sec:repulsion}
+
+To cancel the electron--electron repulsion $\abs{x_2-x_1}^{-1}$ along the internuclear axis, we use the confluent
+hypergeometric function $f(\xi):={}_1F_1(-1/2;1;-\xi)$, defined directly via an elementary integral.
+
+\begin{lemma}[Repulsion function]\label{lem:repulsion}
+For $\xi\ge0$, define $f(\xi):=1+\int_0^\xi f'(t)\dd t$, where
+\begin{equation}\label{eq:frep-def}
+ f'(\xi) := \frac{1}{\pi}\int_0^\pi \ee^{-\xi\sin^2(t/2)}\cos^2(t/2)\dd t.
+\end{equation}
+Then $f$ is smooth, satisfies the ordinary differential equation $\xi f''(\xi)+(1+\xi)f'(\xi)-\frac{1}{2}f(\xi)=0$ with
+$f(0)=1$ and $f'(0)=1/2$, and obeys:
+\begin{enumerate}[label=(\alph*)]
+\item the bounds $0<f'(\xi)/f(\xi)\le \frac{5}{8(1+\xi)}$ and $c\sqrt{1+\xi}\le f(\xi)\le C\sqrt{1+\xi}$ hold for all $\xi\ge0$;
+\item as $\xi\to\infty$, we have $f(\xi)/\sqrt{\xi}\to 2/\sqrt{\pi}$, and $\abs{f'(\xi)/f(\xi)-1/(2\xi)}\le C\xi^{-2}$ for
+$\xi\ge1$;
+\item for any unit vector $e\in\R^3$ and $d\in\R^3\setminus\{0\}$, setting $\xi:=\abs{d}+d\cdot e$ yields the exact
+identity $-\Delta_d f(\xi)-2e\cdot\nabla_d f(\xi)+\abs{d}^{-1}f(\xi)=0$, and the gradient bound
+\begin{equation}\label{eq:grad-log-f}
+ \abs{\nabla_d\log f(\xi)} \le 2M,
+ \qquad M := \min\bigl(1,\bigl(\abs{d}(1+\xi)\bigr)^{-1/2}\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Substituting $\theta=t/2$ and using standard modified Bessel function identities
+$I_0(u)=\frac{1}{\pi}\int_0^\pi\ee^{u\cos\phi}\dd\phi$ and $I_1(u)=\frac{1}{\pi}\int_0^\pi\ee^{u\cos\phi}\cos\phi\dd\phi$
+gives $f'(\xi)=\frac{1}{2}\ee^{-\xi/2}[I_0(\xi/2)+I_1(\xi/2)]$. Differentiating
+$g(\xi):=\ee^{-\xi/2}[(1+\xi)I_0(\xi/2)+\xi I_1(\xi/2)]$ using $I_0'=I_1$ and $I_1'=I_0-I_1/u$ shows that
+$g'(\xi)=f'(\xi)$ and $g(0)=1$, so $f(\xi)=g(\xi)$. In addition, $f$ satisfies the Kummer differential equation
+$\xi f''+(1+\xi)f'-f/2=0$.
+
+For (a), observe from the power series of $I_0$ and $I_1$ that $I_1(u)\le\frac{u}{2}I_0(u)$ for all $u\ge0$. Therefore
+\[
+ (1+\xi)\frac{f'(\xi)}{f(\xi)}
+ = \frac{1}{2}\frac{(1+\xi)(I_0+I_1)}{(1+\xi)I_0+\xi I_1}
+ \le \frac{1}{2}\Bigl(1+\frac{I_1}{(1+\xi)I_0}\Bigr)
+ \le \frac{1}{2}\Bigl(1+\frac{\xi}{4(1+\xi)}\Bigr)
+ \le \frac{5}{8}.
+\]
+From \eqref{eq:frep-def}, setting $u=\sqrt{\xi}\sin(t/2)$ yields $c(1+\xi)^{-1/2}\le f'(\xi)\le C(1+\xi)^{-1/2}$, and
+integrating gives $c\sqrt{1+\xi}\le f(\xi)\le C\sqrt{1+\xi}$. For (b), Laplace's method applied to \eqref{eq:frep-def}
+gives $\sqrt{\pi\xi}\,f'(\xi)\to1$ as $\xi\to\infty$, and integrating gives $f(\xi)/\sqrt{\xi}\to 2/\sqrt{\pi}$.
+Rewriting the differential equation gives $\frac{1}{2\xi}-\frac{f'}{f}=\frac{\xi f''+f'}{\xi f}$; since
+$\abs{\xi f''(\xi)}+f'(\xi)\le C\xi^{-1/2}$ for $\xi\ge1$ by differentiating \eqref{eq:frep-def}, this yields
+$\abs{f'/f-1/(2\xi)}\le C\xi^{-2}$.
+
+For (c), put $v:=\nabla_d\xi = d/\abs{d}+e$. Then $\abs{v}^2=2\xi/\abs{d}$ and $v\cdot e=\xi/\abs{d}\ge0$, while
+$\Delta_d\xi=2/\abs{d}$. By the chain rule,
+\[
+ -\Delta_d f(\xi) - 2e\cdot\nabla_d f(\xi) + \frac{f(\xi)}{\abs{d}}
+ = -\frac{2}{\abs{d}}\Bigl(\xi f''(\xi) + (1+\xi)f'(\xi) - \frac{1}{2}f(\xi)\Bigr) = 0.
+\]
+Finally, combining $f'/f\le\frac{5}{8(1+\xi)}$ with $\abs{v}=\sqrt{2\xi/\abs{d}}\le\sqrt{2\min(2,\xi/\abs{d})}$ gives
+$\abs{\nabla_d\log f(\xi)}=(f'/f)\abs{v}\le 2M$.
+\end{proof}
+
+\subsection{Attraction coordinates and the lateral function}\label{sec:attraction}
+
+Consider one electron at $x\in\R^3$ with assigned nucleus at distance $r=\abs{x-C_i}$ and another nucleus $C_j$
+($j\ne i$) at distance $R=R_{ij}=\abs{x-C_j}$. Let $E=E_{ij}=r+R-a\ge0$ be the excess distance, let
+$\xi_j:=R-r+a\in[0,2a]$, set $X_j:=(1+\xi_j)^{-1}$, and let $\gamma_j$ denote the angle between $n=\nabla r$ and
+$\nabla R$. By the law of cosines applied to the triangle $(x,C_i,C_j)$,
+\begin{align*}
+ 1-\cos\gamma_j &= \frac{\xi_j}{R}\Bigl(1-\frac{E}{2r}\Bigr),
+ &
+ 1+\cos\gamma_j &= \frac{E(2a+E)}{2rR},
+ &
+ n\cdot\nabla\xi_j &= -(1-\cos\gamma_j),
+ \\
+ \abs{\nabla\xi_j}^2 &= 2(1-\cos\gamma_j),
+ &
+ \Delta\xi_j &= \frac{2}{R}-\frac{2}{r},
+ &
+ \abs{\nabla E}^2 &= 2(1+\cos\gamma_j),
+\end{align*}
+together with $\nabla E\cdot\nabla\xi_j=0$ and $0\le E/(2r)\le1$ and $\xi_j=2R-E$. A direct substitution into
+\eqref{eq:Lc-def} gives the exact identity
+\begin{equation}\label{eq:attr-id}
+ \Lc\bigl(-\log(1+\xi_j)\bigr) - \frac{1}{R} = -D_j,
+ \qquad
+ D_j := \frac{1-X_j}{R}\Bigl[2X_j + \frac{E}{2r}(1-2X_j)\Bigr] + \frac{X_j}{r}.
+\end{equation}
+We record several immediate bounds valid for $r\ge2$ and large $a$. Since $E\le 2\min(r,R)$ and $\max(r,R)\ge a/2$,
+we always have $E/(2rR)\le 2/a$. If $r\le a$, then $\xi_j\ge R\ge a-r$ and hence $D_j\le 2/R^2+3/a$; if $r\ge a$, then
+$R\ge r-a$ and $D_j\le 3/R+1/a$. In all cases, $D_j\le (2X_j+E/(2r))/R+X_j/r$ and
+$X_j(1-\cos\gamma_j)\le\min(2X_j,1/R)$.
+
+When $n=3$, there are two other nuclei $C_j$ and $C_k$ with $j,k\ne i$ and $j\ne k$. Writing $\alpha_j$ for the angle
+between $n$ and $C_j-C_i$, the triangle inequality gives $R_{ij}\ge r-a\cos\alpha_j$, so
+$\xi_j\ge a(1-\cos\alpha_j)$. Because $\angle C_jC_iC_k=60^\circ$, we have $\alpha_j+\alpha_k\ge 60^\circ$, whence
+$\max(\alpha_j,\alpha_k)\ge 30^\circ$ and $\max(\xi_j,\xi_k)\ge a(1-\sqrt{3}/2)\ge a/8$. Therefore
+\begin{equation}\label{eq:two-attr-cross}
+ \abs{X_j X_k\,\nabla\xi_j\cdot\nabla\xi_k} \le 4X_j X_k \le \frac{32}{a}.
+\end{equation}
+Finally, for any constant $c\in\R$, substituting $E=r+R-a$ into \eqref{eq:Lc-def} gives the lateral-function identity
+\begin{equation}\label{eq:lateral-id}
+ \Lc(cE) = c(1-c)(1+\cos\gamma_j) - c\Bigl(\frac{1}{r}+\frac{1}{R}\Bigr).
+\end{equation}

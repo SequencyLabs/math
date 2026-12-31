@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Determinant.Challenge",
+  "solution_module": "Determinant",
+  "theorem_names": [
+    "Determinant.toleranceHeadline",
+    "Determinant.sharpHeadline",
+    "Determinant.PC5584.statement_holds",
+    "Determinant.PC5584.sharpStatement_holds",
+    "Determinant.leadingOrder",
+    "Determinant.leadingOrder_dilate",
+    "Determinant.abs_slaterInf_sub_le",
+    "Determinant.leadingOrder_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

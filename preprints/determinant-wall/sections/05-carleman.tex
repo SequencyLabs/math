@@ -1,0 +1,411 @@
+\section{Isolated pairs and the Carleman lower bound}\label{sec:carleman}
+
+Continuing the contradiction setup of Section~\ref{sec:contradiction-setup}, we now establish a quantitative lower bound
+on the probability of finding two electrons in the central window $J = B(0, 4\rho)$ at arbitrarily small separation
+$\abs{x_1 - x_2} \sim s$. The argument has two steps: first, we use compactness and the analytic-motion lemma
+(Lemma~\ref{lem:motions}) to find two isolated electrons in $B(0, 6\rho)$ at a small fixed scale $d_1 < \abs{x_1 - x_2} < d_2$
+with strictly positive probability $p > 0$ (Lemma~\ref{lem:isolated}); second, we propagate this mass inward to every
+smaller scale $s \ll d_1$ via a Carleman inequality (Lemma~\ref{lem:carleman} and Proposition~\ref{prop:pair-lower}).
+
+\subsection{Two isolated electrons in the central window}
+
+Recall from \eqref{eq:good-site} that the cell $K$ holds at least two electrons on average in $\psi_k$. Our first lemma
+shows that, after passing to a subsequence in $k$, the event of having \emph{exact} occupancy $2$ inside the ball
+$B(0, 6\rho) \subset K$ at a prescribed small pair separation has uniformly positive probability.
+
+\begin{lemma}[Two isolated electrons]\label{lem:isolated}
+Let $0 < d_2 < \rho/2$ and set $d_1 := d_2 / 2$. After passing to a subsequence in $k$, there exists $p > 0$ (depending
+on $d_2$ and the subsequence) such that for all $k$ along the subsequence, the event
+\[
+ \cE := \Bigl\{\text{exactly two electrons } x_1, x_2 \text{ lie in } B(0, 6\rho),\ \frac{\abs{x_1 + x_2}}{2} < \rho,\
+ \text{and } d_1 < \abs{x_1 - x_2} < d_2\Bigr\}
+\]
+has probability at least $p$ in $\psi_k$.
+\end{lemma}
+
+\begin{proof}
+Let $\omega_k$ be the reduced density matrix of $\psi_k$ on $\Fock(K)$ (obtained by tracing out all electrons outside
+$K$ and the auxiliary memory space). By \eqref{eq:Xprime-coercive} and \eqref{eq:psi-band}, the sequence $\{\omega_k\}$
+satisfies the uniform energy and particle-number bound $\expval{n_K^2 + \sT_K}{\omega_k} \le C$. On $\Fock(K)$, the
+second-quantized Neumann operator $\dd\Gamma(1 - \Delta_K^{\mathrm{N}})$ has compact resolvent (every spectral
+subspace below a given threshold is finite-dimensional), so the set of states with bounded
+$\expval{\dd\Gamma(1 - \Delta_K^{\mathrm{N}})}{\omega}$ is precompact in trace norm. Passing to a subsequence, we obtain
+a limiting state $\omega$ on $\Fock(K)$ with $\omega_k \to \omega$ in trace norm.
+
+By \eqref{eq:good-site} and the uniform bound $\expval{n_K^2}{\omega_k} \le C$, we have $\expval{n_K}{\omega} \ge 2$ and
+$\expval{n_K^2}{\omega} \le C$. Separating the sectors $n_K \le 1$ and $n_K \ge 2$ gives
+\[
+ 1 \le \expval{n_K}{\omega} - 1 \le \expval{n_K \one{\{n_K \ge 2\}}}{\omega}
+ \le \expval{n_K^2}{\omega}^{1/2}\,\mathbb{P}_\omega(n_K \ge 2)^{1/2},
+\]
+so $\mathbb{P}_\omega(n_K \ge 2) \ge c > 0$. For each $n \ge 2$, let $\mathfrak{r}_n \in L^1(K^n)$ denote the symmetric,
+spin-summed $n$-particle probability density of $\omega$ in the sector $\{n_K = n\}$. Since
+$\mathbb{P}_\omega(n_K \ge 2) > 0$, at least one density $\mathfrak{r}_n$ ($n \ge 2$) is not identically zero.
+
+To prove the lemma, it suffices to show that $\mathbb{P}_\omega(\cE) > 0$; once this is known, trace-norm convergence
+$\omega_k \to \omega$ ensures that $p := \tfrac12 \mathbb{P}_\omega(\cE) > 0$ works for all sufficiently large $k$ along
+the subsequence. Suppose for contradiction that $\mathbb{P}_\omega(\cE) = 0$. Then for every $n \ge 2$, the density
+$\mathfrak{r}_n$ vanishes almost everywhere on the open set $\cT_n \subset K^n$ consisting of tuples
+$(x_1,\dots,x_n) \in K^n$ such that $\abs{x_1 + x_2}/2 < \rho$ with separation $d_1 < \abs{x_1 - x_2} < d_2$ and
+$x_3,\dots,x_n \in K \setminus \overline{B(0, 6\rho)}$. Note that $\cT_n$ is nonempty because $B(0, 10\rho) \subset K$.
+We will show that $\mathfrak{r}_n = 0$ almost everywhere on $K^n$ for every $n \ge 2$, yielding the desired
+contradiction.
+
+Let $\bx^0 \in K^n$ be any $n$-tuple with pairwise distinct coordinates, none of which coincides with a limiting nucleus
+in $K$; almost every point of $K^n$ has this property. Choose a target tuple $\bx^1 \in \cT_n$ whose coordinates are
+pairwise distinct, distinct from every coordinate of $\bx^0$, and disjoint from the limiting nuclei. Because $K$ minus
+finitely many points is polygonally connected in $\R^3$, we can move the $n$ coordinates one after another from $\bx^0$
+to $\bx^1$ along polygonal paths in $K$ that avoid all resting coordinates and all limiting nuclei. By compactness of
+this finite polygonal path, there exists $r > 0$ such that at every point along the path, all pairwise distances between
+coordinates, all distances from coordinates to limiting nuclei, and all distances to $\partial K$ exceed $5r$, and the
+product ball $\prod_{i=1}^n B(x^1_i, 2r)$ lies inside $\cT_n$. In particular, closed balls of radius $2r$ around the
+coordinates always maintain a gap strictly larger than $r$ from one another, from the limiting nuclei, and from
+$\partial K$.
+
+For any tuple $\bx = (x_1,\dots,x_n) \in K^n$ with pairwise disjoint $r$-balls in $K$, set
+\[
+ \mathsf{p}(\bx, r) := \int_{\prod_{i=1}^n B(x_i, r)} \mathfrak{r}_n(y_1,\dots,y_n)\dd y_1\cdots\dd y_n.
+\]
+Up to the combinatorial factor $n!$, we have $\mathsf{p}(\bx, r) = \expval{O_{\bx}}{\omega}$, where $O_{\bx}$ is the
+orthogonal projection on $\Fock(K)$ onto states having exactly one electron in each ball $B(x_i, r)$ ($1 \le i \le n$)
+and no other electron in $K$.
+
+We claim that along any straight line segment $\bx(\theta)$ ($\theta \in [0, \theta_1]$) of our path where one
+coordinate moves at unit speed in a fixed unit direction $e$ while the other $n - 1$ coordinates remain fixed,
+$\mathsf{p}(\bx(\theta_1), 2r) = 0$ implies $\mathsf{p}(\bx(0), 2r) = 0$. To see this, fix any shift vector
+$\boldsymbol{\eta} = (\eta_1,\dots,\eta_n)$ with $\abs{\eta_i} < r$ for all $i$, and define
+$F_{\boldsymbol{\eta}}(\theta) := \mathsf{p}(\bx(\theta) + \boldsymbol{\eta}, r)$. For $\theta$ close to $\theta_1$,
+each ball $B(x_i(\theta) + \eta_i, r)$ lies inside $B(x_i(\theta_1), 2r)$, so $F_{\boldsymbol{\eta}}(\theta) = 0$ in a
+neighborhood of $\theta_1$. On the other hand, we show that $F_{\boldsymbol{\eta}}$ is real analytic on $[0, \theta_1]$:
+near any $\theta' \in [0, \theta_1]$, choose a smooth cutoff $w \in C_c^\infty(K; \R)$ of the form $\eps_1 \tilde{w}$,
+where $\tilde{w} = 1$ on the moving ball $B(x_{i_0}(\theta') + \eta_{i_0}, r)$ and $\tilde{w} = 0$ in a neighborhood of
+the other $n - 1$ balls, the limiting nuclei, and $\partial K$, and $\eps_1 > 0$ depends only on $r$ so that
+$\norm{w}_{C^2} \le 1$. Because $m_t(y) = y + t w(y) e$ maps $K$ onto $K$ and acts as a rigid translation by
+$\eps_1 t e$ on the moving ball while fixing all other balls, the pullback satisfies
+$T_t^* O_{\bx(\theta') + \boldsymbol{\eta}} T_t = O_{\bx(\theta' + \eps_1 t) + \boldsymbol{\eta}}$ for small real $t$.
+By Corollary~\ref{cor:motions} and trace-norm convergence $\omega_k \to \omega$, the function
+$t \mapsto F_{\boldsymbol{\eta}}(\theta' + \eps_1 t)$ extends holomorphically to the disk $\{\abs{t} < r_1\}$, with a
+radius $\eps_1 r_1$ that is uniform along the segment. By the identity theorem for holomorphic functions,
+$F_{\boldsymbol{\eta}}(\theta) = 0$ for all $\theta \in [0, \theta_1]$. Setting $\theta = 0$ shows that
+$\mathsf{p}(\bx(0) + \boldsymbol{\eta}, r) = 0$ for all $\abs{\eta_i} < r$. Since countably many such product balls
+cover $\prod_{i=1}^n B(x_i(0), 2r)$, we conclude that $\mathsf{p}(\bx(0), 2r) = 0$, proving the claim.
+
+Starting at $\bx^1 \in \cT_n$, where $\mathsf{p}(\bx^1, 2r) = 0$, and stepping backward segment by segment along the
+polygonal path yields $\mathsf{p}(\bx^0, 2r) = 0$. Hence $\mathfrak{r}_n = 0$ in a neighborhood of almost every
+$\bx^0 \in K^n$, so $\mathfrak{r}_n = 0$ almost everywhere, a contradiction.
+\end{proof}
+
+Notice that no limiting molecule and no limiting Hamiltonian are ever formed in Lemma~\ref{lem:isolated}. Notice also
+that the probability $p$ depends on $d_2$ and on the chosen subsequence, which is completely harmless because our final
+contradiction in Section~\ref{sec:contradiction} will be obtained along this very subsequence.
+
+\subsection{The pair amplitude and its differential equation}
+
+We now expose two electrons inside $J = B(0, 4\rho)$ and write out the partial differential equation satisfied by their
+pair amplitude. Define
+\[
+ u(x, c, \by) := \sqrt{N(N - 1)}\,\psi\Bigl(c + \frac{x}{2},\, c - \frac{x}{2},\, \by\Bigr),
+\]
+carrying the spin labels and memory index implicitly. Because the coordinate change $(x_1, x_2) \mapsto (x, c) =
+(x_1 - x_2, (x_1 + x_2)/2)$ has Jacobian~$1$, integrating $\abs{u}^2$ over a set of $(x_1, x_2)$ counts ordered pairs
+of electrons in that set. Whenever $x_1, x_2 \in J$, every remote filter $M_j$ ($j \neq j_0$) acts purely on the
+spectator coordinates $\by$, and the kinetic energy of the two exposed electrons separates cleanly as
+$-\tfrac12 \Delta_{x_1} - \tfrac12 \Delta_{x_2} = -\Delta_x - \tfrac14 \Delta_c$. Therefore, using the operator $B(x)$
+defined in \eqref{eq:B-def}, the pair amplitude $u$ satisfies
+\begin{equation}\label{eq:pair-pde}
+ -\Delta_x u + \frac{1}{\abs{x}} u + B(x) u = f + C_1 u,
+ \qquad f(x, c, \by) := \sqrt{N(N - 1)}\,(X'\psi - \gamma M_0 \psi)\Bigl(c + \frac{x}{2},\, c - \frac{x}{2},\, \by\Bigr)
+\end{equation}
+almost everywhere on $\{x_1, x_2 \in J\}$. (At fixed $N$, the operator $H'$ is $H_N$ plus a bounded operator, so
+$\psi \in H^2_{\mathrm{a}}$.)
+
+Let us record the $L^2$ bounds on $u$ and $f$ over $J \times J$. Because $X'\psi \in \Ran\one{[0, \xi]}(X')$ has norm
+at most $\xi$, because $M_0$ commutes with $n_J$ and has norm at most $1$, and because $n_J \le n_D$ is bounded by
+\eqref{eq:Xprime-coercive}, we obtain
+\begin{equation}\label{eq:uf-L2}
+ \int_{x_1, x_2 \in J} \abs{f}^2 \le 2\expval{n_J^2}{X'\psi} + 2\gamma^2 \expval{n_J^2}{M_0\psi}
+ \le C(\xi^2 + \gamma^2) =: C \eps_k^2,
+ \qquad \int_{x_1, x_2 \in J} \abs{u}^2 \le \expval{n_J^2}{\psi} \le C,
+\end{equation}
+where $\eps_k := (\xi_k^2 + \gamma_k^2)^{1/2} \to 0$ as $k \to \infty$. Testing \eqref{eq:pair-pde} against a smooth
+squared cutoff supported in $\{\abs{x} < 2\rho\} \times \{\abs{c} \le 2.9\rho\}$ (so $x_1, x_2 \in B(0, 3.9\rho) \subset J$)
+multiplied by $u$, and choosing a fixed smooth cutoff $\zeta(c)$ equal to $1$ on $\{\abs{c} \le 2.7\rho\}$ and
+supported in $\{\abs{c} \le 2.9\rho\}$, we obtain the basic local energy bound
+\begin{equation}\label{eq:u-H1}
+ \int_{\abs{x} \le \rho} \int_{\abs{c} \le 2.7\rho} \biggl(\abs{\nabla_x u}^2 + \frac{\abs{u}^2}{\abs{x}}\biggr)
+ \dd\by\dd c\dd x
+ + \int_{\abs{x} \le \rho} Q_x(\zeta u)\dd x \le C.
+\end{equation}
+
+\subsection{The spectator cutoff weight and the Carleman inequality}
+
+To enforce localization of the center of mass $c$ and the spectators $\by$ without imposing artificial boundary
+conditions on the spectators at the boundary of $J$, we introduce the smooth cutoff weight $\ell(c, \by)$ already
+mentioned in Lemma~\ref{lem:deriv-B}. Let $\chi_0 \in C^\infty(\R^3; [0, 1])$ satisfy $\chi_0(c) = 0$ for
+$\abs{c} \le \rho$ and $\chi_0(c) = 1$ for $\abs{c} \ge 2\rho$, and let $\chi \in C^\infty(\R^3; [0, 1])$ satisfy
+$\chi(y) = 1$ on $B(0, 5\rho)$ and $\chi(y) = 0$ outside $B(0, 6\rho)$. Define
+\begin{equation}\label{eq:ell-def}
+ \ell(c, \by) := 1 - \chi_0(c) - \sum_{a=1}^{N-2} \chi(y_a).
+\end{equation}
+Observe what the condition $\ell(c, \by) > 0$ enforces: we automatically have $\abs{c} < 2\rho$, no spectator $y_a$
+lies in $B(0, 5\rho)$, we have $0 < \ell \le 1$, and $\sum_{a=1}^{N-2} \chi(y_a) < 1$. On the isolated-pair event $\cE$ of
+Lemma~\ref{lem:isolated}, we have $\abs{c} < \rho$ and every spectator lies outside $B(0, 6\rho)$, so $\ell = 1$ on
+$\cE$.
+
+Throughout the rest of this section and Section~\ref{sec:contradiction}, write $z := (c, \by)$ and let $\nabla$ and
+$\Delta$ (without subscripts) denote the weighted gradient and Laplacian in $z$ with metric weights $1/4$ on $c$ and
+$1/2$ on each $y_a$, so that
+\[
+ -\Delta = -\frac14 \Delta_c - \frac12 \sum_{a=1}^{N-2} \Delta_{y_a}
+\]
+is precisely the kinetic part of $B(x)$, and $\nabla f \cdot \nabla g := \tfrac14 \nabla_c f \cdot \nabla_c g +
+\tfrac12 \sum_a \nabla_{y_a} f \cdot \nabla_{y_a} g$ (with $\abs{\nabla f}^2 := \nabla f \cdot \nabla f$). Write
+$\nabla_D$ for the restriction of $\nabla$ to $c$ and those $y_a$ lying in $D$. For any smooth nonnegative function
+$\chi$, the elementary bound $\abs{\nabla \chi}^2 \le C \chi$ holds. Because $\sum_a \chi(y_a) < 1$ on $\{\ell > 0\}$,
+because $\supp \chi \subset B(0, 6\rho) \subset D$ contains at most $\mathsf{n}(\by)$ spectators, and because the
+Hessian $\nabla^2 \ell$ is block diagonal across $c$ and each $y_a$, we have on $\{\ell > 0\}$ the uniform derivative
+bounds
+\begin{equation}\label{eq:ell-derivs}
+ \abs{\nabla \ell} + \norm{\nabla^2 \ell}_{\mathrm{op}} \le C, \qquad
+ \abs{\Delta \ell} + \abs{\Delta^2 \ell} \le C\mathsf{n}, \qquad
+ \norm{\nabla^2 \ell}_{\mathrm{HS}}^2 + \abs{\nabla \Delta \ell}^2 \le C\mathsf{n}.
+\end{equation}
+
+We now pass to logarithmic polar coordinates in the pair separation $x$: set $r := \abs{x}$ and $t := \log r$,
+together with $\omega := x / r \in S^2$ and $v := r^{1/2} u$. Then $\dd x = r^3 \dd t \dd\omega$, so
+$\int \abs{v}^2 \dd t \dd\omega \dd z = \int \abs{u}^2 r^{-2} \dd x \dd z$. Using the identity
+$(\partial_t^2 + \partial_t)(\ee^{-t/2} v) = \ee^{-t/2}(\partial_t^2 - \tfrac14) v$, the pair PDE \eqref{eq:pair-pde}
+takes the form
+\begin{equation}\label{eq:P1-pde}
+ P_1 v = r^{5/2} f + C_1 r^2 v, \qquad
+ P_1 := -\partial_t^2 - \Delta_\omega + \frac14 + r + r^2 B(x),
+\end{equation}
+where $\Delta_\omega$ is the Laplace--Beltrami operator on $S^2$. On $\{\ell > 0\}$, define the combined radial
+coordinate $q := r / \ell \ge r$ and the Carleman weight
+\[
+ \phi := -\log q + q.
+\]
+Direct differentiation gives $\phi_t = -(1 - q)$ and $\phi_{tt} = q$, along with $\nabla q = -q \nabla\ell / \ell$ and
+$\nabla \phi = (1 - q)\nabla\ell / \ell$.
+
+We are ready to prove the Carleman inequality for $P_1$.
+
+\begin{lemma}[Carleman inequality]\label{lem:carleman}
+There exist class constants $\delta \in (0, \rho/4)$ and $\tau_0 \ge 1$ together with $c_2 > 0$ such that for all $\tau \ge \tau_0$,
+any $s > 0$, any smooth cutoffs $\theta_1, \theta_2$ with $\theta_1$ vanishing near $0$ and
+$\supp \theta_2 \subset [0, \delta)$, the function $U := \theta_1(r/s)\theta_2(q) v$ (extended by $0$ outside
+$\{\ell > 0\}$) and $w := \ee^{\tau \phi} U$ satisfy
+\begin{equation}\label{eq:carleman}
+ \norm{\ee^{\tau\phi} P_1 U}^2
+ \ge c_2 \tau \int \bigl(q\abs{w_t}^2 + \tau^2 q\abs{w}^2\bigr)\dd t\dd\omega\dd z
+ + c_2 \tau \int r^2 Q_x(w)\dd t\dd\omega.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First check the domain. On $\supp U$, we have $r \ge c' s$ (with $c' > 0$ from $\theta_1$), $r \le q < \delta$, and
+hence $\ell = r/q > c's/\delta > 0$. All weights and cutoffs are smooth with bounded derivatives on $\supp U$ (with
+bounds depending on $s$ and $\tau$ as well as $N$). Because $u \in H^2$ at fixed $N$, we have $w \in H^2$ with compact support
+in $(t, c)$.
+
+Conjugate $P_1$ by $\ee^{\tau\phi}$. Introduce the metric weights $\mathsf{g}_t := 1$ and $\mathsf{g}_\omega := 1$ on
+$S^2$, and $\mathsf{g}_z := r^2$ times the metric weights $1/4$ (for $c$) and $1/2$ (for each $y_a$). Define the
+weighted gradient field $\mathfrak{X} := \mathsf{g}\partial \phi$, so that $\mathfrak{X}_t = \phi_t$,
+$\mathfrak{X}_\omega = 0$, and $\mathfrak{X}_z = r^2 \nabla\phi$, together with the eikonal quantity
+$\mathsf{e} := \phi_t^2 + r^2 \abs{\nabla\phi}^2$. Expanding the conjugation splits $\ee^{\tau\phi} P_1 \ee^{-\tau\phi}
+= \mathfrak{S} + \mathfrak{A}$ into a symmetric part $\mathfrak{S} := P_1 - \tau^2 \mathsf{e}$ and a skew-symmetric
+part $\mathfrak{A} := \tau(2\mathfrak{X} \cdot \partial + \dv \mathfrak{X})$. Since $\mathfrak{S} : H^2 \to L^2$ and
+$\mathfrak{A} : H^1 \to L^2$ are bounded on functions with this support, we have
+\[
+ \norm{\ee^{\tau\phi} P_1 U}^2 = \norm{(\mathfrak{S} + \mathfrak{A}) w}^2
+ \ge 2\re\ip{\mathfrak{S} w}{\mathfrak{A} w} = \ip{w}{[\mathfrak{S}, \mathfrak{A}] w}.
+\]
+We compute $\ip{w}{[\mathfrak{S}, \mathfrak{A}] w}$ for smooth $w$ and extend to $H^2$ by continuity (derivatives of
+Coulomb singularities are bounded by $C/\dist^2$, which is controlled in $H^1$ by Hardy's inequality at fixed $N$).
+Write $\mathfrak{D} := \gamma \sum_{j \neq j_0} M_j$ for the remote filter sum. All weights depend on $r$ and $c$ and
+on the spectators $y_a$ only through functions supported in $B(0, 6\rho) \subset K$, whereas every remote window $J_j$
+($j \neq j_0$) lies outside $K$. Therefore $\mathfrak{D}$ commutes with $\phi$ and $\ell$ as well as the $z$-part of
+$\mathfrak{A}$; only the radial factor $r^2$ in $r^2 \mathfrak{D}$ fails to commute with $\mathfrak{A}$. Also
+$\Delta_\omega$ commutes with $\mathfrak{A}$. Letting $\cV$ denote the potential in $B(x)$ (as in
+Lemma~\ref{lem:deriv-B}(ii)), a direct integration by parts shows that $\tau^{-1}\ip{w}{[\mathfrak{S}, \mathfrak{A}] w}$
+equals the integral over $(t, \omega, z)$ of
+\begin{align}
+ & 4\re\sum_{i, l} \mathsf{g}_i (\partial_i \conj{w})(\partial_i \mathfrak{X}_l)(\partial_l w)
+ - 2\sum_i (\mathfrak{X} \cdot \partial \mathsf{g}_i)\abs{\partial_i w}^2
+ - \dv(\mathsf{g}\partial \dv \mathfrak{X})\abs{w}^2 \nonumber\\
+ &\qquad - 2\mathfrak{X} \cdot \partial\bigl(r + r^2(\cV + C_1)\bigr)\abs{w}^2
+ - 4 r^2 \phi_t \re(\conj{w}\mathfrak{D}w)
+ + 2\tau^2 (\mathfrak{X} \cdot \partial \mathsf{e})\abs{w}^2. \label{eq:comm-expand}
+\end{align}
+We estimate each group of terms in \eqref{eq:comm-expand} in turn, assuming $\delta \in (0, \rho/4)$ is chosen
+sufficiently small.
+
+\emph{Term 1 (gradient commutator).} The $(t, t)$ component is $4\phi_{tt}\abs{w_t}^2 = 4q\abs{w_t}^2$. The mixed
+$(t, z)$ and $(z, t)$ terms have coefficient $\partial_t(r^2 \nabla\phi) + r^2 \nabla\phi_t = r^2(2 - 4q)\nabla\ell/\ell$,
+whose magnitude is bounded by $C r^2 \ell^{-1} = C r q$ by \eqref{eq:ell-derivs}. The $(z, z)$ part is
+$4 r^4 \nabla^2 \phi(\nabla\conj{w}, \nabla w)$; since $\norm{\nabla^2 \phi}_{\mathrm{op}} \le C \ell^{-2}$, its
+magnitude is at most $C r^4 \ell^{-2}\abs{\nabla_D w}^2 = C r^2 q^2 \abs{\nabla_D w}^2$ (because $\nabla\ell$ and
+$\nabla^2\ell$ involve only $c$ and $y_a \in D$). Applying Young's inequality to the cross term yields
+\[
+ \text{Term 1} \ge 4q\abs{w_t}^2 - C r q \abs{w_t}\abs{\nabla_D w} - C r^2 q^2 \abs{\nabla_D w}^2
+ \ge 3q\abs{w_t}^2 - C q r^2 \abs{\nabla_D w}^2.
+\]
+Integrating in $z$ and applying \eqref{eq:Qx-coercive}, the negative term costs at most $C\delta r^2 Q_x(w)$.
+
+\emph{Main potential and $Q_x$ terms.} Notice that $-2\mathfrak{X} \cdot \partial \mathsf{g}_z = -2\phi_t (2\mathsf{g}_z)
+= 4(1 - q)\mathsf{g}_z$. Grouping this together with the $t$-derivative of $r + r^2(\cV + C_1)$, the remote filter term
+$-4 r^2 \phi_t \re(\conj{w}\mathfrak{D} w) = 4(1 - q)r^2 \re(\conj{w}\mathfrak{D} w)$, and the $z$-derivative of
+$r^2 \cV$ gives
+\begin{align*}
+ & 4r^2(1 - q)\bigl[\abs{\nabla w}^2 + (\cV + C_1)\abs{w}^2 + \re(\conj{w}\mathfrak{D} w)\bigr] \\
+ &\qquad + 2(1 - q) r^3 (\partial_r \cV)\abs{w}^2 + 2(1 - q) r \abs{w}^2 - 2r^4 (\nabla\phi \cdot \nabla\cV)\abs{w}^2.
+\end{align*}
+Drop the nonnegative third term $2(1 - q) r \abs{w}^2$. For the first bracket, fix $r$ and set $h(z) := \sqrt{1 - q} \ge 3/4$
+(for $\delta \le 7/16$). Integrating by parts in $z$ gives $\int h^2 \abs{\nabla w}^2 = \int \abs{\nabla(hw)}^2 + \int (h \Delta h)\abs{w}^2$.
+A direct calculation gives
+\[
+ h\Delta h = \frac{q\Delta\ell}{2\ell} - \frac{q\abs{\nabla\ell}^2}{\ell^2} - \frac{q^2\abs{\nabla\ell}^2}{4(1 - q)\ell^2},
+\]
+so \eqref{eq:ell-derivs} implies $r^2 \abs{h \Delta h} \le C(q^3 + q^2 r \mathsf{n})$. Thus the first bracket
+integrates in $z$ to at least $4 r^2 Q_x(hw) - C\int(q^3 + q^2 r \mathsf{n})\abs{w}^2 \dd z$. To relate $Q_x(hw)$ back
+to $Q_x(w)$, apply the IMS localization formula \eqref{eq:ims} to the vector $2hw$ with $h_1 := 1/(2h) \in [1/2, 2/3]$
+and $h_2 := \sqrt{1 - h_1^2}$. Since $Q_x \ge 0$ and $\abs{\nabla h_1}^2 + \abs{\nabla h_2}^2 \le C q^2 \ell^{-2}$, we
+obtain $Q_x(w) \le 4 Q_x(hw) + C\int q^2 \ell^{-2}\abs{w}^2 \dd z$, which rearranges to
+\[
+ 4 r^2 Q_x(hw) \ge r^2 Q_x(w) - C\int q^4 \abs{w}^2 \dd z.
+\]
+
+Next, estimate the $\partial_r \cV$ term. Because $\partial_r \cV = \omega \cdot \nabla_x W(x)$ and $hw$ is supported
+in $\{\ell > 0\} \subset \{\abs{c} < 2\rho,\ \text{no } y_a \in J\}$, Lemma~\ref{lem:deriv-B}(i) yields
+\[
+ \Bigabs{2(1 - q) r^3 \int (\partial_r \cV)\abs{w}^2 \dd z}
+ = 2 r^3 \abs{\ip{hw}{(\omega \cdot \nabla_x W(x)) hw}}
+ \le C r^3 Q_x(hw) \le C \delta r^2 Q_x(hw).
+\]
+
+For the last term $-2 r^4 (\nabla\phi \cdot \nabla\cV)\abs{w}^2$, set $h_3 := r^2 \sqrt{(1 - q)/\ell}$. Then
+$-2 r^4 (\nabla\phi \cdot \nabla\cV)\abs{w}^2 = -2(\nabla\ell \cdot \nabla\cV)\abs{h_3 w}^2$, so
+Lemma~\ref{lem:deriv-B}(ii) bounds its integral in $z$ in modulus by $C Q_x(h_3 w)$. At fixed $r$ on $\{q < \delta\}$,
+we have $h_3^2 = r^3 q(1 - q) \le \delta r^3$ and $\abs{\nabla h_3}^2 \le C r^4 \ell^{-3} = C r q^3$. Applying the IMS
+formula \eqref{eq:ims} on $\supp w$ with $h_1 := h_3 / (2\sup_{\{q < \delta\}} h_3) \le 1/2$ and
+$h_2 := \sqrt{1 - h_1^2}$ yields
+\[
+ Q_x(h_3 w) \le 4\delta r^3 Q_x(w) + C \int r q^3 \abs{w}^2 \dd z.
+\]
+
+\emph{Term 3 (fourth-order weight term).} We have $\dv \mathfrak{X} = \phi_{tt} + r^2 \Delta\phi = q + r^2 \Delta\phi$,
+where $\Delta\phi = (1 - q)\Delta\ell/\ell - (1 - 2q)\abs{\nabla\ell}^2/\ell^2$, and the operator
+$\dv(\mathsf{g}\partial)$ acts as $\partial_t^2 + r^2 \Delta$. Expanding $\partial_t^2(q + r^2 \Delta\phi) + r^2 \Delta(q + r^2 \Delta\phi)$
+and using \eqref{eq:ell-derivs} (including $\abs{\Delta(\abs{\nabla\ell}^2)} \le C\mathsf{n}$), we bound each piece:
+\begin{itemize}
+\item For the first term, $\abs{\partial_t^2 q} = q$.
+\item For the second term, $\abs{r^2 \Delta q} = r^2 q\bigabs{2\abs{\nabla\ell}^2/\ell^2 - \Delta\ell/\ell} \le C(q^3 + q^2 r \mathsf{n})$.
+\item For the third term, $\abs{\partial_t^2(r^2 \Delta\phi)} \le C(q r \mathsf{n} + q^2)$.
+\item Expanding $r^4 \Delta^2\phi$ yields five types of terms, of orders $r^4\ell^{-4} = q^4$ and
+$r^4 \mathsf{n} \ell^{-3} = r q^3 \mathsf{n}$, together with $r^4 \mathsf{n}^2 \ell^{-2} = r^2 q^2 \mathsf{n}^2$,
+$r^4 \mathsf{n} \ell^{-2} = r^2 q^2 \mathsf{n}$, and $r^4 \mathsf{n} \ell^{-1} = r^3 q \mathsf{n}$.
+\end{itemize}
+Since $r \le q \le \delta < 1$ and $\mathsf{n} \ge 1$, every term is bounded by $C(q + q r \mathsf{n} + q^2 r^2 \mathsf{n}^2)$,
+so $\abs{\text{Term 3}} \le C(q + q r \mathsf{n} + q^2 r^2 \mathsf{n}^2)\abs{w}^2$.
+
+\emph{The $\tau^2$ term.} Write $\mathsf{L} := \abs{\nabla\ell}^2 \le C$. Then $\mathsf{e} = (1 - q)^2(1 + q^2 \mathsf{L})$,
+so its $t$-derivative piece is
+\[
+ \phi_t \partial_t \mathsf{e} = 2q(1 - q)^2(1 + q^2 \mathsf{L}) - 2q^2 \mathsf{L}(1 - q)^3,
+\]
+while its $z$-derivative piece is $r^2 \nabla\phi \cdot \nabla \mathsf{e} = O(r^2 \ell^{-2} q + r^2 \ell^{-1} q^2 \abs{\nabla\mathsf{L}}) = O(q^3)$.
+Hence, for sufficiently small $\delta$, we have $\mathfrak{X} \cdot \partial \mathsf{e} \ge q$ everywhere on $\{q < \delta\}$.
+
+\emph{Collecting all terms.} Using Young's inequality $q r \mathsf{n} \le \eps r^2 \mathsf{n}^2 + q^2/(4\eps)$, the bound
+$q^2 r^2 \mathsf{n}^2 \le \delta^2 r^2 \mathsf{n}^2$, and the coercivity estimate
+$r^2 \int \mathsf{n}^2 \abs{w}^2 \dd z \le C r^2 Q_x(w)$ from \eqref{eq:Qx-coercive}, we conclude that
+$\tau^{-1}\ip{w}{[\mathfrak{S}, \mathfrak{A}] w}$ is at least
+\[
+ \int 3q\abs{w_t}^2 \dd t\dd\omega\dd z
+ + \biggl(\frac12 - C\eps - C\delta\biggr) \int r^2 Q_x(w)\dd t\dd\omega
+ + \int (2\tau^2 - C_\eps) q \abs{w}^2 \dd t\dd\omega\dd z.
+\]
+Choosing $\eps$ small, then $\delta \in (0, \rho/4)$ small, and finally $\tau_0$ large yields \eqref{eq:carleman}.
+\end{proof}
+
+Notice that no boundary condition for the spectators at the edge of $J$ was needed---the weight $\ell$ takes care of
+localization automatically---and no bound on $\norm{\mathfrak{D}}$ ever entered the proof.
+
+\subsection{Polynomial lower bound at small pair separation}
+
+We now combine Lemma~\ref{lem:carleman} with Lemma~\ref{lem:isolated} and a Caccioppoli estimate to obtain a polynomial
+lower bound on the pair mass in every small shell $s/2 \le \abs{x} \le 4s$.
+
+\begin{proposition}[Small-separation lower bound]\label{prop:pair-lower}
+Let $\delta \in (0, \rho/4)$ be the class constant from Lemma~\ref{lem:carleman}, set $d_2 := \delta / 100$ and
+$d_1 := d_2 / 2$, and pass to the subsequence with probability $p > 0$ from Lemma~\ref{lem:isolated}. Then there exist
+constants $c_*, C_*, s_*, A_0 > 0$, depending only on the molecular class and $p$, such that for all $0 < s \le s_*$
+and all $k$ along the subsequence,
+\begin{equation}\label{eq:pair-lower}
+ \int_{\{\ell > 0,\; s/2 \le \abs{x} \le 4s\}} \abs{u}^2 \dd x\dd c\dd\by \ge c_* s^{A_0} - C_* \eps_k^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $\delta$ is fixed by Lemma~\ref{lem:carleman} before Lemma~\ref{lem:isolated} is applied with
+$d_2 = \delta/100$, there is no circularity in the choice of constants. Fix smooth cutoffs $\theta_1, \theta_2 : [0, \infty) \to [0, 1]$
+such that $\theta_1 = 0$ on $[0, 1]$ and $\theta_1 = 1$ on $[2, \infty)$, while $\theta_2 = 1$ on $[0, \delta/2]$ and
+$\theta_2 = 0$ on $[3\delta/4, \infty)$. For $0 < s < d_1 / 2$, set $\theta := \theta_1(r/s)\theta_2(q)$ and $U := \theta v$,
+and $w := \ee^{\tau\phi} U$. By \eqref{eq:P1-pde},
+\[
+ P_1 U = \theta(r^{5/2} f + C_1 r^2 v) + [P_1, \theta] v,
+ \qquad
+ [P_1, \theta] v = -2\theta_t v_t - \theta_{tt} v - 2r^2 \nabla\theta \cdot \nabla v - r^2(\Delta\theta) v.
+\]
+We bound the three pieces of $\norm{\ee^{\tau\phi} P_1 U}^2$:
+\begin{enumerate}[label=(\roman*)]
+\item Since $r \le q \le 1$, we have $\norm{C_1 r^2 w}^2 \le C \int q\abs{w}^2 \dd t\dd\omega\dd z$, which is absorbed
+into the right-hand side of \eqref{eq:carleman} for $\tau$ large.
+\item Because $\ee^{\phi} = \ee^q / q$ is strictly decreasing on $(0, 1)$, we have $\ee^{\phi} \le \ee/s$ wherever
+$q \ge r \ge s$. Thus, by \eqref{eq:uf-L2},
+\[
+ \norm{\ee^{\tau\phi} r^{5/2} \theta f}^2
+ \le \biggl(\frac{\ee}{s}\biggr)^{2\tau} \int_{\abs{x} \le \delta,\; \abs{c} \le 2\rho} r^2 \abs{f}^2 \dd x\dd z
+ \le C \biggl(\frac{\ee}{s}\biggr)^{2\tau} \eps_k^2.
+\]
+\item By \eqref{eq:ell-derivs}, the cutoff $\theta$ satisfies $\abs{\theta_t} + \abs{\theta_{tt}} + r\abs{\nabla\theta} \le C$
+and $r^2 \abs{\Delta\theta} \le C(1 + r\mathsf{n})$. Its derivatives $[P_1, \theta] v$ are supported in the union of
+the \emph{inner} region $\{s \le r \le 2s,\; q \le 3\delta/4\}$ and the \emph{outer} region
+$\{r \ge s,\; \delta/2 \le q \le 3\delta/4\}$. For each of these two regions, pick a smooth cutoff $\varpi$ equal to $1$
+on the region, of the same product form, supported in $\{s/2 \le r \le 4s,\; q \le 2\delta\}$ (for the inner region)
+and $\{r \ge s/2,\; \delta/4 \le q \le 2\delta\}$ (for the outer region), noting that $r \le 2\delta < \rho/2$ on both
+supports. Pairing \eqref{eq:P1-pde} with $\varpi^2 v$ and integrating by parts yields the Caccioppoli estimate
+\begin{align*}
+ &\int \abs{\partial_t(\varpi v)}^2 \dd t\dd\omega\dd z + \int r^2 Q_x(\varpi v)\dd t\dd\omega \\
+ &\qquad \le \int \bigl(\varpi_t^2 + r^2 \abs{\nabla\varpi}^2\bigr)\abs{v}^2
+ + \re\int \varpi^2 \conj{v}(r^{5/2} f + C_1 r^2 v) \\
+ &\qquad \le C \int_{\supp\varpi} \bigl(\abs{v}^2 + r^5 \abs{f}^2\bigr).
+\end{align*}
+By \eqref{eq:Qx-coercive}, the left-hand side controls $\abs{v_t}^2 + r^2\abs{\nabla_D v}^2 + r^2 \mathsf{n}^2 \abs{v}^2$
+on the region up to $C\int_{\supp\varpi} \abs{v}^2$. Thus
+\[
+ \int_{\text{region}} \abs{[P_1, \theta] v}^2 \dd t\dd\omega\dd z
+ \le C \int_{\supp\varpi} \bigl(\abs{v}^2 + r^5 \abs{f}^2\bigr)\dd t\dd\omega\dd z.
+\]
+\item On the outer region, $q \ge \delta/2$ implies $\ee^\phi \le \ee^{\phi(\delta/2)}$. In addition, by Hardy's
+inequality in $x$ combined with \eqref{eq:u-H1}, we have
+$\int_{\{r \le 2\delta,\; \abs{c} \le 2\rho\}} \abs{v}^2 \dd t\dd\omega\dd z
+= \int \abs{u}^2 r^{-2} \dd x\dd z \le C$.
+\end{enumerate}
+
+Now apply Lemma~\ref{lem:carleman}, keeping on the right-hand side of \eqref{eq:carleman} only the $\tau^2 q\abs{w}^2$
+term restricted to the isolated-pair event $\cE$ of Lemma~\ref{lem:isolated}. On $\cE$, we have $\ell = 1$,
+$q = r \in (d_1, d_2)$ and $\theta = 1$ (since $2s < d_1$ and $d_2 = \delta/100 < \delta/2$), while
+$\int_{\cE} \abs{v}^2 \dd t\dd\omega\dd z = \int_{\cE} \abs{u}^2 r^{-2} \dd x\dd z \ge \int_{\cE} \abs{u}^2 \dd x\dd z \ge p$.
+Setting $\mathcal{M}(s) := \int_{\{\ell > 0,\; s/2 \le r \le 4s\}} \abs{v}^2 \dd t\dd\omega\dd z$, we obtain
+\[
+ c \tau^3 d_1 p\,\ee^{2\tau\phi(d_2)}
+ \le C \ee^{2\tau\phi(\delta/2)} + C \biggl(\frac{\ee}{s}\biggr)^{2\tau} \bigl(\eps_k^2 + \mathcal{M}(s)\bigr),
+\]
+where $C$ and $c$ do not depend on $\tau$ or $s$ or $k$. Since $d_2 = \delta/100 < \delta/2$ and $\phi$ is strictly
+decreasing on $(0, 1)$, we have $\phi(d_2) > \phi(\delta/2)$. Therefore we can fix a large constant $\tau \ge \tau_0$,
+depending only on the class and $p$, so that $C\ee^{2\tau\phi(\delta/2)} \le \tfrac12 c\tau^3 d_1 p\,\ee^{2\tau\phi(d_2)}$.
+Rearranging gives $\mathcal{M}(s) \ge c s^{2\tau} - C \eps_k^2$ for all $0 < s \le s_* := d_1 / 3$. Finally, because
+$\abs{u}^2 \dd x = r^2 \abs{v}^2 \dd t\dd\omega \ge (s/2)^2 \abs{v}^2 \dd t\dd\omega$ on the shell $s/2 \le r \le 4s$,
+we obtain \eqref{eq:pair-lower} with $A_0 := 2\tau + 2$.
+\end{proof}

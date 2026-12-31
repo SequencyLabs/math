@@ -1,0 +1,393 @@
+\section{Multi-channel supersolutions}\label{sec:channels}
+
+To control the ground state $\phi$ outside the main tube $\Df$, we construct explicit global supersolutions
+$Y=\sum_\alpha Y_\alpha$ by summing over all $n^n$ assignments $\alpha:\{1,\dots,n\}\to\{1,\dots,n\}$ of electrons
+to nuclei. Every channel $Y_\alpha$ is a product of one-electron factors, which reduces the entire analysis to
+elementary estimates in $\R^3$ together with a covering lemma when some electron approaches a nucleus to which it is
+not assigned.
+
+\subsection{Definition of the channels and slope bookkeeping}\label{sec:chan-def}
+
+Fix an electron index $i\in\{1,\dots,n\}$ and a point $x\in\R^3$, and abbreviate $r:=\abs{x-C_i}$,
+$R_j:=\abs{x-C_j}$ for $j\ne i$ along with $\tau:=\tau_{\Rzero}(r)$ and $\tilde{r}:=\tau+\Rzero$. Define the saturated growth
+factor
+\begin{equation}\label{eq:P-def}
+ T_a(t) := \frac{t}{1+t/a^2},\qquad
+ P(t) := 1 + \frac{T_a(t)}{R_1'},\qquad
+ 1 \le P(t) \le 1 + \frac{a^2}{R_1'},
+\end{equation}
+where $R_1'=20000n$. The key feature of $P(t)$ is that it grows linearly for $t\ll a^2$ yet stays uniformly bounded
+by $1+a^2/R_1'\le a^2$ on all of $\R^3$. Also define
+\[
+ \ell_j := \log\Bigl(1+\frac{8m}{1+\xi_j}\Bigr),\qquad
+ \be(r) := \sigma\Bigl(\frac{r-a+2m}{m}\Bigr),
+\]
+so $\be(r)=0$ for $r\le a-2m$ and $\be(r)=1$ for $r\ge a-m$, and define $\ke:[0,\infty)\to[0,\infty)$ by $\ke(0):=0$
+and
+\begin{equation}\label{eq:ke1-def}
+ \ke'(\tau) := \frac{C_1}{a} + \frac{C_3}{m^2+(a-\tilde{r})^2}
+ + \frac{C_3\,\sigma\bigl((\tilde{r}-a+3m)/m\bigr)}{\sqrt{m^2+(\tilde{r}-a)_+^2}}.
+\end{equation}
+For each integer $p\in\{0,\dots,n\}$, we introduce the ``own'' one-electron factor
+\[
+ O_i^p(x) := \exp\Bigl(-r + \sum_{j\ne i}\Bigl[-\log\frac{1+\xi_j^*}{1+2a} + \be(r)\ell_j - \vartheta(R_j)\Bigr]
+ + \ke(\tau) + \Azero\tau^{\mathrm{s}} + \beta + p\log P(\tau)\Bigr),
+\]
+and, for each wrong nucleus $j\ne i$, the ``wrong'' one-electron factor
+\[
+ Q_{ij}^p(x) := \exp\Bigl(-a - R_j - \sum_{l\ne j}\vartheta(\abs{x-C_l})
+ + \frac{C_1}{a}\tau_{\Rzero}(R_j) + \beta_j' + p\log P\bigl(\tau_{\Rzero}(R_j)\bigr)\Bigr).
+\]
+Given an assignment $\alpha:\{1,\dots,n\}\to\{1,\dots,n\}$, let $p=p(\alpha):=\#\{i:\alpha(i)\ne i\}$ be the number
+of wrongly assigned electrons, set $D_i:=\abs{x_i-C_{\alpha(i)}}$, and define
+\begin{equation}\label{eq:Y-def}
+ Y_\alpha(x) := A^p B^{p(p-1)/2}\prod_{\alpha(i)=i}O_i^p(x_i)\prod_{\alpha(i)=j\ne i}Q_{ij}^p(x_i),
+ \qquad Y(x) := \sum_{\alpha:\{1,\dots,n\}\to\{1,\dots,n\}} Y_\alpha(x),
+\end{equation}
+where $A:=C_8 a m\log a$ and $B:=a$. Notice that the factor $P(\tau_{\Rzero}(D_i))^p$ is carried by every electron,
+whereas the exponential growth $\ee^{C_1\tau/a}$ appears once per electron and is not raised to the power $p$.
+
+Each electron $i$ may independently carry one of three choices of $(\beta,\beta')$:
+\begin{itemize}
+\item \emph{plain:} $\beta:=0$ and $\beta_j':=0$;
+\item \emph{front:} $\beta:=\czero\tau$ and $\beta_j':=\czero(\tau_{\Rzero}(R_j)+a+\Rzero+2\log a)$;
+\item \emph{lateral} (with a fixed partner nucleus $j_0\ne i$): setting $E:=E_{ij_0}$,
+\[
+ \beta := \czero E\,b(r/\Rzero) + \kapl(\tau),\qquad
+ \beta_j' := \czero\bigl(a\,\one{j\ne j_0} + 2\tau_{\Rzero}(R_j) + 2\Rzero\bigr) + 4M_{\mathrm{l}}\czero\log a,
+\]
+where $\kapl(0):=0$ and $\kapl'(\tau):=M_{\mathrm{l}}\czero\bigl(\tilde{r}^{-1}+(m^2+(\tilde{r}-a)^2)^{-1/2}\bigr)$.
+\end{itemize}
+
+For an own electron, let $\kappa(\tau)$ denote the sum of $\ke(\tau)$ and $p\log P(\tau)$ and the $\tau$-dependent
+part of $\beta$; for a wrong electron assigned to $j$, let $\kappa(\tau_{\Rzero}(R_j))$ denote the sum of
+$\frac{C_1}{a}\tau_{\Rzero}(R_j)$ and $p\log P(\tau_{\Rzero}(R_j))$ and the $\tau$-dependent part of $\beta_j'$. For
+$a\ge a_0(C_1,C_3)$, one checks term by term that
+\begin{equation}\label{eq:slope-book}
+ 0 < \frac{C_1}{a} \le \kappa' \le \frac{1}{6400}
+ \qquad\text{and}\qquad
+ \abs{\kappa''} \le \frac{\kappa'}{6400}.
+\end{equation}
+To verify \eqref{eq:slope-book}, note that $p(\log P)'\le n/R_1'=1/20000$,
+$\abs{(\log P)''}\le(1/R_1'+2/a^2)(\log P)'$, the linear terms have slope at most $2\czero=1/20000$,
+$\kapl'\le 2M_{\mathrm{l}}\czero/\Rzero\to0$, and $\abs{\kapl''}\le(\Rzero^{-1}+m^{-1})\kapl'$. For the third term of
+$\ke'$ in \eqref{eq:ke1-def}, set $t:=(\tilde{r}-a+3m)/m\in[0,1]$: the derivative of the step produces
+$\sigma'(t)/m^2\le 30t^2/m^2$, which is bounded by $30t^{-1}m^{-1}\sigma(t)/m\le 30m^{-2/3}\sigma(t)/m$ when
+$t\ge m^{-1/3}$ and by $300 m^{-2/3}/(m^2+(a-\tilde{r})^2)$ when $t\le m^{-1/3}$ (since $\sigma(t)\ge t^3$ on
+$[0,1]$). Thus $\abs{\ke''}\le C m^{-2/3}\ke'$. Integrating \eqref{eq:ke1-def} and $\kapl'$ also yields the size
+estimates
+\begin{equation}\label{eq:ke-size}
+ \ke(\tau) \le \frac{C_1}{a}\tau + C_3\Bigl(\frac{4}{m}+3\Bigr) + C_3\int_0^{(\tilde{r}-a)_+}\frac{\dd u}{\sqrt{m^2+u^2}},
+\end{equation}
+so in particular $\ke(\tau)\le 2C_1+5C_3$ for $r\le a+m$ and $\kapl(\tau)\le 4M_{\mathrm{l}}\czero\log a$ for
+$r\le 2a$.
+
+\subsection{One-electron residual bounds}\label{sec:one-electron}
+
+For any positive function $G$ on $\R^3$, define its one-electron residual
+\[
+ \rho[G](x) := \frac{1}{2} - \frac{\Delta G(x)}{2G(x)} - \sum_{l=1}^n\frac{1}{\abs{x-C_l}}.
+\]
+Then, for every channel $\alpha$,
+\begin{equation}\label{eq:Y-factor-res}
+ \frac{(H_1-E)Y_\alpha}{Y_\alpha}
+ = \sum_{i=1}^n \rho[G_i](x_i) + \frac{n(n-1)}{2a} + \sum_{1\le i<j\le n}\frac{1}{\abs{x_i-x_j}}
+ + \frac{1}{4}\one{\bigcup_{q\ne 1}N_q} - \delta,
+\end{equation}
+where $G_i$ is the factor ($O_i^p$ or $Q_{i,\alpha(i)}^p$) of electron $i$.
+
+We call an own electron $i$ \emph{bad} if there exists $j\ne i$ with $R_j\le m$ and $\xi_j\le C_3'=1000$. We call a
+wrong electron $i$ assigned to $j$ \emph{bad} if there exists $l\ne j$ with $\abs{x_i-C_l}<a/4$. In either case, the
+offending nucleus is unique for large $a$. Otherwise, the electron is called \emph{good}.
+
+\begin{lemma}[Own electron, sitting]\label{lem:own-sit}
+If $r\le\Rzero$ and $a\ge a_0(C_1,C_3)$, then for all three versions,
+\[
+ \rho[O_i^p] \ge -\sum_{j\ne i}\frac{1}{R_j} - \frac{1}{100a} + \Azero\Bigl(\frac{3}{4}w_i^{\mathrm{s}} - c_{\Rs}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $r\le\Rzero$, the quantities $\xi_j^*=2a$ and $\be=0$ as well as $E\,b(r/\Rzero)=0$ and $\vartheta(R_j)=1/2$ are all
+constant. Only $\kappa(\tau)+\Azero\tau^{\mathrm{s}}$ remains. By \eqref{eq:slope-book}, the sum of the slopes
+$\kappa'+\Azero$ is strictly below $1/6400$. Applying Lemma~\ref{lem:gain} (the cross term between $\kappa$ and
+$\Azero\tau^{\mathrm{s}}$ is bounded by $1600\kappa'\Azero w_i^{\mathrm{s}}$) and using $\kappa'c_{\Rzero}\le a^{-3}$
+yields the claim.
+\end{proof}
+
+\begin{lemma}[Own electron, moving]\label{lem:own-move}
+There exist absolute constants $C_a,C_b>0$ such that if $C_3\ge 32C_b$ and $C_1\ge 16C_a+64n^2$ and
+$a\ge a_0(C_1,C_3)$, then for all three versions and every $x$ with $r\ge\Rzero$:
+\[
+ \rho[O_i^p] \ge \frac{1}{2}\kappa'(\tau) \quad\text{if electron $i$ is good,}
+ \qquad\text{and}\qquad
+ \rho[O_i^p] \ge -C_b \quad\text{if electron $i$ is bad.}
+\]
+\end{lemma}
+
+\begin{proof}
+We first treat the plain and front versions for $r\ge 2\Rzero$, where the stars vanish and $w_i=1$. Set
+$\psi_j:=-\log(1+\xi_j)+\be(r)\ell_j$, whose derivative in $\xi_j$ is $-s_j X_j$ with
+$s_j:=1+\be(r)\frac{8m}{1+\xi_j+8m}\in[1,2)$. Then
+$\rho[O_i^p]=\Lc(\sum_{j\ne i}(\psi_j-\vartheta(R_j))+\kappa+\Azero\tau^{\mathrm{s}})-\sum_{j\ne i}R_j^{-1}$.
+
+\emph{Step 1: Individual terms $L_j:=\Lc(\psi_j)-R_j^{-1}$.}
+If $r\le a-2m$, then $\be=0$ and $R_j\ge 2m$, so \eqref{eq:attr-id} gives
+$L_j=-D_j\ge -3/a-2/R_j^2\ge -3/a-4/(m^2+(a-r)^2)$. If $a-2m\le r\le a-m$, then $R_j\ge m$ and $X_j\le 1/m$;
+compared with the case $\be=0$, the new drift term $\be'\ell_j$ is nonnegative, while the cutoff-derivative and
+quadratic terms satisfy $-(\frac{1}{2}\ell_j(\be''+2\be'/r))\ge -4\ell_j/m^2-\ell_j\be'/r$, and the terms
+$-\frac{1}{2}\be'^2\ell_j^2$ and $-\be'\ell_j s_j X_j n\cdot\nabla\xi_j$ are absorbed by $\frac{1}{8}\be'\ell_j$
+since $\be'\ell_j\le 2\log(1+8m)/m$. Hence $L_j\ge -3/a-C(\log a)/m^2$. If $r\ge a-m$ and $R_j\ge m$, then $\be=1$
+and $\psi_j=-2\log(1+\xi_j)+\log(1+\xi_j+8m)$, which satisfies $\psi_j''+\psi_j'^2\le 6X_j^2$ and therefore
+\begin{equation}\label{eq:Lc-psi-bound}
+ \Lc(\psi_j) \ge (1-\cos\gamma_j)(s_j X_j - 6X_j^2) + s_j X_j\Bigl(\frac{1}{R_j}-\frac{1}{r}\Bigr).
+\end{equation}
+Since $X_j^2(1-\cos\gamma_j)\le 1/R_j$, this yields $L_j\ge -7/R_j-2/r\ge -14/(m+(r-a)_+)-3/a$. Finally, if
+$R_j\le m$, then $\abs{r-a}\le m$ with $\be=1$ and $\xi_j=2R_j-E_{ij}\le 2m$, so $s_j\ge 1+8/11$ and $E_{ij}/(2r)\le 2m/a$.
+When the electron is good, $\xi_j>1000$ implies $X_j\le 1/1000$ and $R_j\ge 500$, so substituting
+$1-\cos\gamma_j=(\xi_j/R_j)(1-E_{ij}/(2r))$ into \eqref{eq:Lc-psi-bound} yields
+$L_j\ge \frac{1}{R_j}[(1-X_j)(1-2m/a)(s_j-6X_j)-1]-\frac{2}{r}\ge \frac{1}{2R_j}-\frac{3}{a}$.
+
+\emph{Step 2: Cross terms and good case ($r\ge 2\Rzero$).}
+For $j\ne k$, the cross term between the $\xi_j$- and $\xi_k$-parts of $\psi_j$ and $\psi_k$ is at most $128/a$ by
+\eqref{eq:two-attr-cross}; if $\be'\ne0$, then $r\le a$ and $X_j\le 1/m$, so the cross terms involving $\be'\ell_j n$
+are absorbed by $\be'\ell_j$ plus $O((\log a)^2/m^2)$. For a good electron, $\abs{\kappa'\tau' s_j X_j(1-\cos\gamma_j)}
+\le 4\kappa'\min(2X_j,1/R_j)\le\kappa'/100$ (since either $R_j\ge m$ or $X_j\le 1/1000$), and $\vartheta(R_j)=1/2$ is
+constant (because $R_j\ge 500>1$). In addition, $\Lc(\Azero\tau^{\mathrm{s}})\ge\Azero(\frac{3}{4}-\frac{1}{100})\ge0$
+with cross terms $O(\Azero)\le 1/a$, and Lemma~\ref{lem:gain} gives $\Lc(\kappa)\ge\frac{3}{4}\kappa'-a^{-3}$. Summing
+everything gives
+\[
+ \rho[O_i^p] \ge \Bigl(\frac{3}{4}-\frac{1}{50}\Bigr)\kappa'
+ - \frac{C_a}{a} - \frac{C_b}{m^2+(a-r)^2} - \frac{C_b\,\one{r\ge a-2m}}{m+(r-a)_+},
+\]
+where the error $C(\log a)/m^2$ from Step~1 is absorbed into the last term. Because $\abs{\tilde{r}-r}\le C+\log(1+r/\Rzero)$
+is tiny compared to $m+(r-a)_+$, we have $\sigma((\tilde{r}-a+3m)/m)\ge 1/2$ for $r\ge a-2m$, so $\ke'$ bounds the
+three negative terms by $\frac{3}{16}\ke'\le\frac{3}{16}\kappa'$ once $C_3\ge 32C_b$ and $C_1\ge 16C_a$. Hence
+$\rho[O_i^p]\ge(\frac{3}{4}-\frac{1}{50}-\frac{3}{16})\kappa'\ge\frac{1}{2}\kappa'$.
+
+\emph{Step 3: Bad case ($r\ge 2\Rzero$).}
+Suppose $R_j\le m$ and $\xi_j\le 1000$. Any other nucleus $k\ne j$ has $R_k\ge a-m$ and contributes at least $-C/a$
+as in Step~1. Near $C_j$, combining
+$\Lc(-\vartheta(R_j))=-\vartheta'\cos\gamma_j+\frac{1}{2}\vartheta''+\vartheta'/R_j-\frac{1}{2}\vartheta'^2$ with
+\eqref{eq:Lc-psi-bound} yields
+\begin{equation}\label{eq:bad-pole}
+ \rho[O_i^p] \ge -\frac{1-\vartheta'(R_j)}{R_j} + \frac{s_j X_j}{R_j} - C \ge -C_b,
+\end{equation}
+using \eqref{eq:cusp-bounds} and the boundedness of $\abs{\nabla\xi_j}$ and $X_j$ and $\vartheta'$.
+
+\emph{Step 4: Transition annulus $\Rzero\le r\le 2\Rzero$.}
+Here $\abs{y^*}=r b(r/\Rzero)$ and $x^*$ have first derivatives bounded by $5$ and second derivatives bounded by
+$C/\Rzero$, while $\xi_j^*\ge 2a-4\Rzero$. Hence all derivatives of $\log(1+\xi_j^*)$ are $O(1/a)$ and $1/R_j\le 2/a$,
+giving a total loss at most $C_a/a$, which is absorbed by $C_1/a$.
+
+\emph{Step 5: Lateral version.}
+Write $E:=E_{ij_0}$ and $\gamma:=\gamma_{j_0}$. For $r\ge 2\Rzero$, identity \eqref{eq:lateral-id} adds
+$\czero(1-\czero)(1+\cos\gamma)-\czero(r^{-1}+R_{j_0}^{-1})$. The cross term with $\psi_{j_0}$ vanishes since
+$\nabla E\cdot\nabla\xi_{j_0}=0$. For $n=3$ and the other nucleus $k\ne j_0$, Young's inequality gives
+\begin{equation}\label{eq:lat-young}
+ 2\czero X_k\abs{\nabla E}\abs{\nabla\xi_k}
+ \le \frac{\czero}{8}\abs{\nabla E}^2 + 8\czero X_k^2\abs{\nabla\xi_k}^2
+ \le \frac{\czero}{4}(1+\cos\gamma) + \frac{16\czero X_k}{R_k}.
+\end{equation}
+All cross terms of $\czero E$ with $\kappa$ and $\Azero\tau^{\mathrm{s}}$ and $\be'\ell n$ total at most
+$(o(1)+2/6400)\czero(1+\cos\gamma)$, so the net coefficient of $1+\cos\gamma$ is at least $\czero/2\ge0$. The loss
+$\czero/r$ is paid by $\kapl'\ge M_{\mathrm{l}}\czero/\tilde{r}$ (since $\tilde{r}\le 2r$). The loss
+$\czero/R_{j_0}$ is paid by the second term of $\kapl'$ if $R_{j_0}\ge m$ (as $R_{j_0}\ge\abs{r-a}$), and by
+$1/(2R_{j_0})$ from Step~1 if $R_{j_0}\le m$ and the electron is good. The loss $16\czero X_k/R_k$ is similarly
+absorbed (if $R_k\le m$ and good, it is at most $1/(1000R_k)\le 1/(2R_k)$). In the bad case at $j_0$, the extra pole
+$-\czero/R_{j_0}$ is dominated for $R_{j_0}\le 1$ by $s_{j_0}X_{j_0}/R_{j_0}\ge 1/(3R_{j_0})$ in \eqref{eq:bad-pole}.
+Finally, for $\Rzero\le r\le 2\Rzero$, we have $E\le 2r\le 4\Rzero$, and the cutoff $b(r/\Rzero)$ produces
+$\abs{\Delta(Eb)}\le 50/\Rzero$, a loss of $25\czero/\Rzero$ that is at most $\kapl'/8$ since
+$\kapl'\ge 500\czero/(2.1\Rzero)$. Combining all terms leaves $\rho[O_i^p]\ge\frac{1}{2}\kappa'$.
+\end{proof}
+
+\begin{lemma}[Wrong electron]\label{lem:wrong}
+There exists an absolute constant $C_b'>0$ such that for a wrong electron assigned to nucleus $j\ne i$ with
+$R:=R_j$ and $w:=w_{\Rzero}(R)$, and for all $a\ge a_0(C_1,C_3)$ and all three versions,
+\[
+ \rho[Q_{ij}^p] \ge -\sum_{l\ne j}\frac{1}{\abs{x-C_l}} + \frac{3}{4}\kappa'w - \kappa'c_{\Rzero}
+ \qquad\text{if $\abs{x-C_l}\ge 1$ for all $l\ne j$,}
+\]
+and $\rho[Q_{ij}^p]\ge -C_b'$ everywhere on $\R^3$.
+\end{lemma}
+
+\begin{proof}
+Set $\nu:=\nabla R$ and $\nu_l:=\nabla\abs{x-C_l}$. The Coulomb pole at $C_j$ cancels identically against
+$\frac{1}{2}\Delta R=1/R$, leaving
+\begin{align*}
+ \rho[Q_{ij}^p] &= -\sum_{l\ne j}\frac{1-\vartheta'(\abs{x-C_l})}{\abs{x-C_l}}
+ + \frac{1}{2}\sum_{l\ne j}\vartheta''(\abs{x-C_l}) + \mathcal{L}_{C_j}(\kappa)\\
+ &\quad - \sum_{l\ne j}\vartheta'\nu\cdot\nu_l - \frac{1}{2}\Bigabs{\sum_{l\ne j}\vartheta'\nu_l}^2
+ + \kappa'\tau'\sum_{l\ne j}\vartheta'\nu\cdot\nu_l.
+\end{align*}
+If $\abs{x-C_l}\ge 1$ for all $l\ne j$, then $\vartheta'=0$ and $\vartheta''=0$ for every $l\ne j$, and
+Lemma~\ref{lem:gain} gives the first bound. Everywhere on $\R^3$, \eqref{eq:cusp-bounds} and the boundedness of
+$\vartheta'$ and $\kappa'\tau'$ give $\rho[Q_{ij}^p]\ge -C_b'$.
+\end{proof}
+
+We call a channel $\alpha$ \emph{good at $x$} if no electron is bad for $\alpha$ at $x$, and \emph{bad at $x$}
+otherwise. Combining Lemmas~\ref{lem:own-sit}, \ref{lem:own-move}, and \ref{lem:wrong} yields a strict positive
+residual for every good channel outside $\Ks$.
+
+\begin{lemma}[Good channels]\label{lem:good-channels}
+Assume $C_3\ge 32C_b$ and $C_1\ge 16C_a+64n^2$. For $a\ge a_0(C_1,C_3)$, every $x\notin\Ks$, and every channel
+$\alpha$ that is good at $x$, we have $(H_1-E)Y_\alpha\ge g_\alpha Y_\alpha$, where
+\[
+ g_\alpha := \begin{cases}
+  \frac{1}{4}\sum_{D_i\ge\Rzero}\kappa_i' & \text{if some }D_i\ge\Rzero,\\
+  \frac{1}{4\Rzero} & \text{if all }D_i<\Rzero\text{ and }\alpha\ne 1,\\
+  \frac{1}{2}\Azero & \text{if all }r_i<\Rzero\text{ and }\alpha=1.
+ \end{cases}
+\]
+We also have $\frac{1}{2}\Azero\le g_\alpha\le 1$, and for every channel $\alpha$ (good or bad) and every $x\in\R^{3n}$,
+\begin{equation}\label{eq:bad-lower}
+ (H_1-E)Y_\alpha \ge -C_n Y_\alpha,
+\end{equation}
+where $C_n:=n(C_b+C_b')+1$ is an absolute constant (depending only on $n$).
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\alpha$ is good at $x\notin\Ks$. If some $D_i\ge\Rzero$, then every electron with $D_i\ge\Rzero$
+satisfies $\rho\ge\frac{1}{2}\kappa_i'$ (own, Lemma~\ref{lem:own-move}) or $\rho\ge -4(n-1)/a+\frac{3}{4}\kappa_i'-a^{-3}$
+(wrong and good, Lemma~\ref{lem:wrong}, since all other nuclei lie at distance $\ge a/4$). Every electron with
+$D_i<\Rzero$ satisfies $\rho\ge -2(n-1)/a-1/(100a)-\Azero/100$ (Lemmas~\ref{lem:own-sit} and \ref{lem:wrong}).
+Since the repulsion and penalty terms in \eqref{eq:Y-factor-res} are nonnegative and $C_1\ge 64n^2$, the total loss
+(including $\delta$) is at most $8n^2/a\le C_1/(8a)\le\frac{1}{8}\sum_{D_i\ge\Rzero}\kappa_i'$, leaving at least
+$\frac{1}{4}\sum_{D_i\ge\Rzero}\kappa_i'$.
+
+If all $D_i<\Rzero$ and $\alpha\ne 1$, then either $\alpha$ is not injective (so two electrons lie within distance
+$2\Rzero$ of each other, contributing repulsion at least $1/(2\Rzero)$) or $\alpha$ is a bijection (so $x\in N_\alpha$,
+contributing the penalty $1/4$). The losses are $O(1/a)+O(\Azero)$, leaving at least $1/(4\Rzero)$.
+
+If all $r_i<\Rzero$ and $\alpha=1$, then $W=O((\log a)^2/a^3)$ and $\abs{\delta}\le C a^{-4/3}$, and some $r_i>2\Rs$
+(since $x\notin\Ks$) where $w_i^{\mathrm{s}}=1$, so the $\Azero$-terms contribute at least
+$\Azero(\frac{3}{4}-\frac{n}{100})$, leaving at least $\frac{1}{2}\Azero$. Finally, \eqref{eq:bad-lower} follows
+directly from the global lower bounds in Lemmas~\ref{lem:own-sit}--\ref{lem:wrong}.
+\end{proof}
+
+\subsection{The covering lemma and global supersolution property}\label{sec:covering}
+
+For any channel $\alpha$ that is bad at $x$, define a reassigned channel $\hat\alpha$ by making one round of moves:
+every bad own electron $i$ (with offending nucleus $j\ne i$) is reassigned to $j$ (move T1), and every bad wrong
+electron $i$ (with offending nucleus $l\ne\alpha(i)$ satisfying $\abs{x_i-C_l}<a/4$) is reassigned to $l$ (move T2
+if $l\ne i$, move T3 if $l=i$). All good electrons keep their assignment. Observe that $\hat\alpha$ is always good
+at $x$: after T1, all other nuclei lie at distance at least $a-m>a/4$; after T2 or T3, they lie at distance at least
+$3a/4>m$.
+
+\begin{lemma}[Covering ratio]\label{lem:covering}
+There exists $c_*>0$ (depending only on $C_1$ and $C_3$ and $n$) such that if $C_8 c_*\ge 1$ and
+$a\ge a_0(C_1,C_3,C_8)$, then for all three versions and every channel $\alpha$ that is bad at $x$:
+\begin{enumerate}[label=(\alph*)]
+\item if at least one move is of type T2 or T3, then $Y_{\hat\alpha}(x)/Y_\alpha(x)\ge\ee^{a/4}$;
+\item if all moves are of type T1, then
+\[
+ \frac{Y_{\hat\alpha}(x)}{Y_\alpha(x)}
+ \ge C_8 c_*\log a\prod_{i=1}^n P\bigl(\tau_{\Rzero}(\hat{D}_i)\bigr),
+ \qquad \hat{D}_i := \abs{x_i-C_{\hat\alpha(i)}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider first a T1 move sending electron $i$ from $C_i$ to $C_j$. We have $\xi_j\le 1000$ with $R_j\le m$ and
+$r\le a+m$. For any third nucleus $k\notin\{i,j\}$ (when $n=3$), we have $\xi_k=a+R_k-r\ge a-2m$. Hence
+\[
+ \frac{1+2a}{1+\xi_j}\Bigl(1+\frac{8m}{1+\xi_j}\Bigr) \le 27am,
+\]
+while the corresponding factor for $k$ is at most $4$ (so only one large factor $am$ occurs for both $n=2$ and
+$n=3$). Using \eqref{eq:ke-size} and $\vartheta\ge0$, omitting the $P$-factors gives
+\[
+ O_i \le 108am\,\ee^{-r+2C_1+5C_3+1+\beta}
+ \qquad\text{and}\qquad
+ Q_{ij} \ge \ee^{-a-R_j-1+\beta_j'}.
+\]
+Because $r-a-R_j=-\xi_j\ge -1000$, it remains to verify that $\beta\le\beta_j'+C$ for all three versions. This is
+trivial for the plain version. For the front version,
+$\tau(r)\le r-\Rzero+C+\log a\le a+R_j-\Rzero+C+\log a$ and $\tau(R_j)\ge R_j-\Rzero-C$, so
+$\beta_j'-\beta\ge\czero(\Rzero+\log a-2C)\ge0$. For the lateral version with partner $j_0$, if $j=j_0$ then
+$E=2R_j-\xi_j\le 2R_j$, whereas if $j\ne j_0$ then $E=r+R_{ij_0}-a\le (a+R_j)+(a+R_j)-a=a+2R_j$; combined with
+$\kapl(\tau)\le 4M_{\mathrm{l}}\czero\log a$ and $\tau(R_j)\ge R_j-\Rzero-C$, this again gives $\beta\le\beta_j'+C$
+(note how the term $\czero a$ in $\beta_j'$ for $j\ne j_0$ is essential when $n=3$). Thus each T1 move multiplies the
+non-$P$ part by at least $c_*/(am)$.
+
+Now suppose all moves are of type T1, and let $J$ be the set of moved electrons with $q:=\abs{J}\ge1$. Then
+$p(\hat\alpha)=p+q$. Since $P\ge1$ everywhere and $P(\tau(r_i))\le 1+(a+m+C)/R_1'\le a$ for $i\in J$, the change in
+the $P$-factors satisfies
+\begin{align*}
+ \frac{\prod_{i=1}^n P(\tau_{\Rzero}(\hat{D}_i))^{p+q}}{\prod_{i=1}^n P(\tau_{\Rzero}(D_i))^p}
+ &= \prod_{i\notin J}P(\tau_{\Rzero}(D_i))^q
+    \prod_{i\in J}P(\tau_{\Rzero}(\hat{D}_i))^{p+q}P(\tau_{\Rzero}(r_i))^{-p}\\
+ &\ge a^{-pq}\prod_{i=1}^n P(\tau_{\Rzero}(\hat{D}_i)),
+\end{align*}
+The change in $B^{p(p-1)/2}=a^{p(p-1)/2}$ supplies $a^{pq+q(q-1)/2}\ge a^{pq}$, canceling $a^{-pq}$. The change in
+$A^p=(C_8 am\log a)^p$ combined with $(c_*/(am))^q$ gives $(C_8 c_*\log a)^q\ge C_8 c_*\log a$. Multiplying these
+bounds proves (b).
+
+Finally, suppose at least one move is of type T2 or T3. For a T3 move ($\abs{x_i-C_i}=r<a/4$ and $R_j\le 5a/4$),
+we have $Q_{ij}\le\ee^{-a-R_j+1.3C_1+\beta_j'}$ and $O_i\ge\ee^{-r-1}$, so $R_j-r\ge a/2$ gives
+$O_i/Q_{ij}\ge\ee^{3a/2-C-\beta_j'}$. For a T2 move ($R_j-\abs{x_i-C_l}\ge a/2$), we similarly obtain
+$Q_{il}/Q_{ij}\ge\ee^{a/2-C-\beta_j'}$. In both cases $\beta_j'\le 4\czero a+C\log a\le a/1000$. Because $P$ is
+uniformly bounded by $1+a^2/R_1'\le a^2$ on all of $\R^3$, all other factors (any T1 ratios and powers of $A$ and $B$ and $P$) are bounded below by $a^{-C}$, giving $Y_{\hat\alpha}/Y_\alpha\ge\ee^{a/4}$ for large $a$.
+\end{proof}
+
+\begin{lemma}[Dominance of good channels]\label{lem:dominance}
+Under the hypotheses of Lemma~\ref{lem:covering}, there exists an absolute constant $c>0$ such that for every bad
+channel $\alpha$ at $x\notin\Ks$ and all $a\ge a_0(C_1,C_3,C_8)$,
+\[
+ g_{\hat\alpha} Y_{\hat\alpha}(x) \ge c\,c_* C_8\, Y_\alpha(x).
+\]
+\end{lemma}
+
+\begin{proof}
+If some move is of type T2 or T3, then $g_{\hat\alpha}\ge\Azero/2$ and Lemma~\ref{lem:covering}(a) gives a huge
+factor $\frac{1}{2}\Azero\ee^{a/4}$. Suppose all moves are of type T1; then $\hat\alpha\ne 1$. If all
+$\hat{D}_i<\Rzero$, then $g_{\hat\alpha}=1/(4\Rzero)=1/(12\log a)$, so Lemma~\ref{lem:covering}(b) gives
+$g_{\hat\alpha}Y_{\hat\alpha}/Y_\alpha\ge C_8 c_*/12$. Otherwise, let $t:=\max_i\tau_{\Rzero}(\hat{D}_i)$, attained
+at some electron $i$ with $\hat{D}_i\ge\Rzero$. If $t\le a^2$, then
+\[
+ \kappa_i' \ge (\log P)'(t) = \frac{T_a'(t)}{R_1'+T_a(t)} \ge \frac{1}{4(R_1'+t)},
+ \qquad
+ P(t) \ge 1+\frac{t}{2R_1'} \ge \frac{R_1'+t}{2R_1'},
+\]
+so $g_{\hat\alpha}\prod_j P(\tau_{\Rzero}(\hat{D}_j))\ge\frac{1}{32R_1'}$. Multiplying by $C_8 c_*\log a$ gives at
+least $C_8 c_*$ once $\log a\ge 32R_1'$. If $t\ge a^2$, then $P(t)\ge a^2/(2R_1')$ and $\kappa_i'\ge C_1/a$, so
+$g_{\hat\alpha}\prod_j P(\tau_{\Rzero}(\hat{D}_j))\ge C_1 a/(8R_1')\ge 1$, completing the proof.
+\end{proof}
+
+Summing over all $n^n$ channels yields the global supersolution property.
+
+\begin{proposition}[Global supersolutions]\label{prop:channels}
+Choose $C_3\ge 32C_b$ and $C_1\ge 16C_a+64n^2$, and choose $C_8$ sufficiently large (depending only on $C_1$ and $C_3$ and $n$).
+Then for all $a\ge a_0(C_1,C_3,C_8)$ and any choice of version (plain, front, or lateral) on each electron, the
+function $Y$ lies in $H^1(\R^{3n})$ and satisfies, weakly outside $\Ks$,
+\begin{equation}\label{eq:Y-super}
+ (H_1-E)Y \ge \frac{3}{4}\sum_{\alpha\text{ good at }x} g_\alpha Y_\alpha \ge \frac{\Azero}{4}\,Y.
+\end{equation}
+In particular, wherever the identity channel $\alpha=1$ is good at $x$, we have $(H_1-E)Y\ge\frac{3}{4}g_1 Y_1$; if
+in addition some $r_i\ge a-m$ with $R_{ij}\le m$, then $g_1\ge C_3/(20m)$.
+\end{proposition}
+
+\begin{proof}
+Each one-electron factor decays like $\ee^{-c\abs{x_i}}$ (times polynomial factors) together with its gradient, so
+$Y\in H^1(\R^{3n})$. By \eqref{eq:bad-lower} and Lemma~\ref{lem:dominance}, letting $M:=c c_* C_8$, each bad channel
+$\alpha$ maps to a good channel $\hat\alpha$ with $C_n Y_\alpha\le (C_n/M)g_{\hat\alpha}Y_{\hat\alpha}$. Because
+there are at most $n^n$ bad channels, choosing $C_8$ so that $n^n C_n/M\le 1/4$ and $n^n/M\le 1/2$ gives
+\[
+ \sum_{\alpha\text{ bad}} C_n Y_\alpha \le \frac{1}{4}\sum_{\alpha\text{ good}} g_\alpha Y_\alpha
+ \qquad\text{and}\qquad
+ \sum_{\alpha\text{ bad}} Y_\alpha \le \frac{1}{2}\sum_{\alpha\text{ good}} Y_\alpha.
+\]
+The first inequality combines with Lemma~\ref{lem:good-channels} to give the first bound in \eqref{eq:Y-super}; the
+second implies $\sum_{\text{good}}Y_\alpha\ge\frac{2}{3}Y$, which with $g_\alpha\ge\Azero/2$ gives
+$\frac{3}{4}\cdot\frac{\Azero}{2}\cdot\frac{2}{3}Y=\frac{\Azero}{4}Y$. The final remark follows directly from
+\eqref{eq:ke1-def}, since $\abs{\tilde{r}-a}\le 2m$ and $\sigma((\tilde{r}-a+3m)/m)\ge 1/2$ when $r_i\ge a-m$ and
+$R_{ij}\le m$.
+\end{proof}
+
+We also record the pointwise upper bounds on the channel factors that follow from \eqref{eq:P-def} and
+\eqref{eq:ke-size}:
+\begin{equation}\label{eq:factor-upper}
+ O_i^p \le C a^{2(n-1)}\ee^{-r_i+C_1 r_i/a+\beta}\Bigl(1+\frac{(r_i-a)_+}{m}\Bigr)^{2C_3}P^p\ee^{\Azero(r_i+C)},
+ \qquad
+ Q_{ij}^p \le \ee^{-a-R_{ij}+C_1 R_{ij}/a+\beta'}P^p.
+\end{equation}

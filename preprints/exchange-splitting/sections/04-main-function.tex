@@ -1,0 +1,265 @@
+\section{The main asymptotic profile and its residual}\label{sec:main-func}
+
+In this section we assemble the main asymptotic profile $\Phi=U\ee^h$ for moving electrons $1$ and $2$ along the axis
+$e:=(C_2-C_1)/a$, and we construct an explicit small corrector $\cK$ such that $U\ee^{h+\cK}$ is a strict
+supersolution and $U\ee^{h-\cK}$ is a strict subsolution on the main exchange region $\Df\setminus\Ks$. Throughout
+this section we abbreviate $R_1:=R_{12}$ and $R_2:=R_{21}$ along with $E_1:=E_{12}$ and $E_2:=E_{21}$.
+
+\subsection{Definition of \texorpdfstring{$h$}{h} and geometry of \texorpdfstring{$\Df$}{Df}}\label{sec:Df}
+
+Set
+\[
+ \xi := \abs{x_2-x_1} + (x_2-x_1)\cdot e,\qquad
+ \xi_1 := R_1 - r_1 + a,\qquad
+ \xi_2 := R_2 - r_2 + a,
+\]
+and define the $C^2$ function $G(q):=\frac{\abs{q}}{2a}+\frac{1}{2}\log(1-\abs{q}/a)$ for $\abs{q}<a$. Notice that
+$G(0)=G'(0)=0$ with $G''(q)=-\frac{1}{2(a-\abs{q})^2}<0$, and hence $G\le0$. Putting
+\[
+ F(\tau_1,\tau_2) := -\frac{\tau_1+\tau_2}{2a} + G(\tau_1-\tau_2),
+\]
+we have $F\le0$. In addition, if $q:=\tau_1-\tau_2\ge0$, the partial derivatives $F_i:=\partial_{\tau_i}F$ satisfy
+\begin{equation}\label{eq:F-derivs}
+ F_1 = -\frac{1}{2(a-q)},\qquad
+ F_2 = -\frac{1}{a} + \frac{1}{2(a-q)},\qquad
+ F_1+F_2 = -\frac{1}{a},\qquad
+ \abs{F_i} \le \frac{1}{a-\abs{q}}.
+\end{equation}
+The same identities with indices swapped hold when $q<0$. We now define the main exponent
+\begin{equation}\label{eq:h-def}
+ h := \log\frac{f(\xi^*)}{f(2a)} - \log\frac{1+\xi_1^*}{1+2a} - \log\frac{1+\xi_2^*}{1+2a} + F(\tau_1,\tau_2),
+\end{equation}
+where the star indicates evaluation at the smoothed configuration $x^*$ introduced in Section~\ref{sec:Lc}, and we
+set $\Phi:=U\ee^h$. Notice that when $r_1,r_2\le\Rzero$, the smoothed positions satisfy $x_1^*=C_1$ and $x_2^*=C_2$,
+so $\xi^*=\xi_1^*=\xi_2^*=2a$ and all three logarithms vanish, leaving $h=F(\tau_1,\tau_2)$. In particular, on the
+core $\Ks$, Lemma~\ref{lem:gain}(c) gives $\tau_i\le 40\ee^{2\Rs-\Rzero}\le C a^{-2}$, so $\abs{h}\le C a^{-3}$ on
+$\Ks$ (note that $h$ is tiny on $\Ks$, though not identically zero).
+
+For $K\ge1$, define the main tube domain
+\[
+ \Df := \bigl\{x\in\R^{3n} : r_1+r_2\le a+10K\log a,\; E_1\le\Lam,\; E_2\le\Lam,\;
+ R_1\ge m/2,\; R_2\ge m/2\bigr\}\setminus\Ks,
+\]
+with the additional condition $r_3\le 10K\log a$ when $n=3$.
+
+To estimate $\Lc h$ on $\Df$, we first record several geometric inequalities. Let $\ell_1:=y_1\cdot e$ and
+$\ell_2':=-y_2\cdot e$, so that $s=(x_2-x_1)\cdot e = a-\ell_1-\ell_2'$. Using $R_1\ge a-\ell_1$ and
+$R_2\ge a-\ell_2'$, every point $x\in\Df$ satisfies (for large $a$):
+\begin{align}
+ &0\le r_1-\ell_1\le\Lam,\qquad \abs{R_1-(a-\ell_1)}\le\Lam\qquad\text{(and similarly for $2$)},\nonumber\\
+ &s \ge a - r_1 - r_2 \ge -10K\log a,\qquad r_1+s \ge a-\ell_2' \ge R_2-\Lam \ge m/2-\Lam,\nonumber\\
+ &r_2+s \ge R_1-\Lam \ge m/2-\Lam,\qquad
+ \abs{n_1-e}\le\theta_1,\qquad \abs{n_2+e}\le\theta_2,\label{eq:Df-geom}\\
+ &R_i\ge a-r_i,\qquad r_i\le a,\qquad \xi_i = 2R_i - E_i \ge R_i,\qquad
+ a-\abs{\tau_1-\tau_2}\ge \frac{1}{3}\min(R_1,R_2),\nonumber
+\end{align}
+where $\theta_i:=\min\bigl(2,\sqrt{2\Lam/r_i}\bigr)$. To check the angle bound $\abs{n_1-e}\le\theta_1$, note that
+$\abs{n_1-e}^2=2(1-\ell_1/r_1)\le 2\Lam/r_1$; the same holds for $\abs{n_2+e}$. To check the last inequality in
+\eqref{eq:Df-geom}, recall from Lemma~\ref{lem:gain}(b) that $\tau_1\le r_1-\Rzero+C+\log(1+r_1)$ for $r_1\ge\Rzero$,
+which gives $a-\tau_1\ge R_1-2\Lam\ge R_1/3$ (and similarly for $\tau_2$).
+
+\subsection{Residual of \texorpdfstring{$h$}{h} and the explicit corrector}\label{sec:corrector}
+
+The next proposition bounds the residual $W-\delta+\Lc h$ on $\Df$ for $n=2$ in terms of an explicit positive
+function $B$.
+
+\begin{proposition}[Residual of $h$]\label{prop:main-res-h}
+For $n=2$, there exists an absolute constant $C_B\ge1$ such that for all $K\ge1$, all sufficiently large $a\ge a_0(K)$,
+and almost every $x\in\Df$,
+\begin{equation}\label{eq:res-h}
+ \abs{W - \delta + \Lc h} \le C_B B + \abs{\delta} + a^{-2},
+\end{equation}
+where $B$ is the sum of the three terms
+\begin{enumerate}[label=(\roman*)]
+\item the attraction term $\sum_{i=1}^2 \bigl(w_i\min(1,\Lam/r_i)/R_i + w_i\Lam/R_i^2\bigr)$;
+\item the near-nucleus term $\sum_{i=1}^2 (w_i/m)\one{r_i\le 2\Rzero\text{ or }r_i\le 4\Lam}$;
+\item the repulsion term $(\theta_1+\theta_2+1/m)M\,\one{r_1\ge 2\Rzero\text{ and }r_2\ge 2\Rzero}$, with
+$M=\min\bigl(1,(\abs{x_2-x_1}(1+\xi))^{-1/2}\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We split $\Df$ into three regimes depending on whether $r_1$ and $r_2$ lie below or above $2\Rzero$.
+
+\emph{Case 1: both electrons moving ($r_1,r_2\ge 2\Rzero$).}
+Here the smoothing stars disappear, $w_1=w_2=1$, and $\tau_i'\le 2$ by Lemma~\ref{lem:gain}(b).
+First, for the repulsion term, observe that on any function of $d:=x_2-x_1$ we have
+$\frac{1}{2}(\abs{\nabla_1}^2+\abs{\nabla_2}^2)=\abs{\nabla_d}^2$ and $\frac{1}{2}(\Delta_1+\Delta_2)=\Delta_d$.
+Applying Lemma~\ref{lem:repulsion}(c) cancels $\abs{x_2-x_1}^{-1}$ identically and leaves only the angular error
+$(n_2-n_1+2e)\cdot\nabla_d\log f(\xi)$, whose magnitude is at most $2(\theta_1+\theta_2)M$ by \eqref{eq:grad-log-f}
+and \eqref{eq:Df-geom}.
+
+Second, for each attraction term $-\log((1+\xi_i)/(1+2a))$, identity \eqref{eq:attr-id} cancels $-1/R_i$ and leaves
+$-D_i$. Since $\xi_i\ge R_i$ and $E_i\le\Lam$, we obtain
+\[
+ D_i \le \frac{2}{R_i^2} + \frac{E_i}{2r_i R_i} + \frac{1}{r_i R_i}
+ \le C\Bigl(\frac{\min(1,\Lam/r_i)}{R_i} + \frac{\Lam}{R_i^2}\Bigr),
+\]
+which is bounded by $C$ times term (i) (using $r_i\ge 2\Rzero\ge 1$).
+
+Third, for $F(\tau_1,\tau_2)$, identity \eqref{eq:F-derivs} gives
+$\sum_{i=1}^2 F_i(1-c_{\Rzero})=-(1-c_{\Rzero})/a$, which cancels the constant $1/a$ in $W$ up to
+$c_{\Rzero}/a\le 8a^{-4}$. The remaining second-order and gradient-squared terms of $F$ are bounded by
+$C(a-\abs{\tau_1-\tau_2})^{-2}+C a^{-4}\le C(R_1^{-2}+R_2^{-2})+C a^{-4}$ using \eqref{eq:Df-geom}.
+
+Fourth, consider all cross terms in $\Lc h$. We have $\abs{\nabla\log f(\xi)}\le 2M$,
+$\abs{\nabla_i\log(1+\xi_i)}\le 2/R_i$ (since $X_i\abs{\nabla\xi_i}\le 2X_i\le 2/R_i$), and
+$\abs{\nabla_i F}\le C/\min(R_1,R_2)\le C/m$. Their pairwise products are therefore bounded by
+$C M/m + C(R_1^{-2}+R_2^{-2})$, which is controlled by terms (i) and (iii).
+
+\emph{Case 2: one electron sitting and one moving (say $r_2\le 2\Rzero\le r_1$).}
+Here $R_1=\abs{x_1-C_2}$ satisfies $R_1\ge m/2$, and $W=(a^{-1}-R_2^{-1})+(\abs{x_1-x_2}^{-1}-R_1^{-1})=O(\Rzero/R_1^2)$.
+In the variable $y_2$, all derivatives of the starred terms vanish for $r_2<\Rzero$ and are $O(1/R_1)$ for
+$\Rzero\le r_2\le 2\Rzero$ (where $w_2=O(1)$); the derivatives of $F$ in $y_2$ are bounded by $C w_2/R_1$ plus a
+loss $C c_{\Rzero}$. Since $1/R_1\le 2/m$, all contributions from $y_2$ are absorbed by $C$ times term (ii) plus
+$a^{-2}$.
+
+For electron $1$, the displaced difference $d^*:=x_2^*-x_1$ satisfies $\abs{d^*}=R_1+O(\Rzero)$ and
+$d^*\cdot e=R_1+O(\Lam)$, so $\xi^*=2R_1+O(\Lam)$. By Lemma~\ref{lem:repulsion}(b),
+$f'(\xi^*)/f(\xi^*)=\frac{1}{4R_1}+O(\Lam/R_1^2)$. Writing $p:=d^*/\abs{d^*}$ and using
+$1-n_1\cdot p=\frac{1}{2}\abs{n_1-p}^2\le \abs{n_1-e}^2+\abs{e-p}^2$, we obtain
+$n_1\cdot(p+e)=2+O(\min(1,\Lam/r_1)+\Lam/R_1)$. Therefore the three drift derivatives in $y_1$ are
+\begin{align*}
+ \text{repulsion:}&\quad -\frac{f'(\xi^*)}{f(\xi^*)}\,n_1\cdot(p+e) = -\frac{1}{2R_1} + O(\mathcal{E}_1),\\
+ \text{attraction:}&\quad X_1(1-\cos\gamma_1) = \frac{1-X_1}{R_1}\Bigl(1-\frac{E_1}{2r_1}\Bigr) = \frac{1}{R_1} + O(\mathcal{E}_1),\\
+ \text{$F$:}&\quad F_1\tau_1' = -\frac{1}{2R_1} + O(\mathcal{E}_1),
+\end{align*}
+where $\mathcal{E}_1:=\Lam/R_1^2+\min(1,\Lam/r_1)/R_1$. Their leading terms sum to
+$-\frac{1}{2R_1}+\frac{1}{R_1}-\frac{1}{2R_1}=0$. (To verify the estimate for $F_1$: if $\tau_1\ge\tau_2$, then
+$a-\tau_1+\tau_2=R_1+O(\Lam)$, giving $F_1=-\frac{1}{2R_1}+O(\Lam/R_1^2)$; if $\tau_1<\tau_2$, then
+$0<\tau_2-\tau_1\le C$, so $r_1\le 3\Rzero$ with $R_1=a+O(\Rzero)$ and $F_1=-\frac{1}{2a}+O(a^{-2})$.) All second-order
+and cross terms in $y_1$ are $O(R_1^{-2}+(r_1R_1)^{-1})$, which is again bounded by $C\mathcal{E}_1$.
+
+\emph{Case 3: both electrons sitting ($r_1,r_2\le 2\Rzero$).}
+All derivatives of $h$ are $O((w_1+w_2)/a)$ plus a loss $O(c_{\Rzero}/a)$, while $W=O((\log a)^2/a^3)$. Since
+$1/a\le 1/m$, every term is absorbed by $C$ times term (ii) plus $a^{-2}$.
+\end{proof}
+
+When $n=3$, we decompose the potential residual as $W=W_{\mathrm{pair}}+W_3$, where $W_{\mathrm{pair}}$ is the
+two-electron potential for $(x_1,x_2,C_1,C_2)$ and $W_3$ collects all terms involving $x_3$ or $C_3$. On $\Df$, we
+have $W_3=0$ when $x_3=C_3$, and electrons $1$ and $2$ stay within distance $C\sqrt{a\Lam}$ of the segment $C_1C_2$,
+which lies at distance $\frac{\sqrt{3}}{2}a$ from $C_3$. As a result, every distance entering $W_3$ except $r_3$ is
+at least $a/4$, so
+\begin{equation}\label{eq:W3-bound}
+ \abs{W_3} \le C\frac{r_3}{a^2} \le C K\frac{\log a}{a^2} \le \frac{\Azero}{100}
+ \qquad\text{for }a\ge a_0(K).
+\end{equation}
+
+We now define the explicit corrector $\cK$. Put $D(r):=\sqrt{m^2+(a-r)^2}$, and for $\tau\ge0$ write
+$r:=\tau+\Rzero$. Define $k:[0,\infty)\to[0,\infty)$ by $k(0):=0$ and
+\begin{equation}\label{eq:kc1-def}
+ k'(\tau) := C_5\Bigl[\frac{\Lam}{(\Lam+r)D(r)} + \frac{\Lam}{D(r)^2}
+ + \frac{1/m}{1+(r/(8\Lam))^4} + \Lam^{-1/2}(1+r)^{-5/4}\Bigr].
+\end{equation}
+Define $\ks:\R\to\R$ via its derivative
+\begin{equation}\label{eq:ks1-def}
+ \ks'(s) := C_5\Bigl[\bigl(\Lam^{-3/2}+m^{-1}\bigr)p(s) + \Lam^{-1/2}(m+s_+)^{-5/4}\Bigr],
+\end{equation}
+where $p(s):=(10+\abs{s})^{-1/2}$ for $s<0$ and $p(s):=\sqrt{10}/(10+s)$ for $s\ge0$ (in the formalization, $s_+$ is
+replaced by the smooth approximation $\frac{1}{2}(s+\sqrt{1+s^2})$ and $p$ by the matching smooth profile so that
+$\ks$ is $C^2$ everywhere). Setting $s^*:=(x_2^*-x_1^*)\cdot e$, we define the corrector by
+\begin{equation}\label{eq:Kcor-def}
+ \cK := k(\tau_1) + k(\tau_2) + \int_{s^*}^{a}\ks'(u)\dd u + \Azero\sum_{i=1}^n \tau_i^{\mathrm{s}}.
+\end{equation}
+
+We note four basic properties of $\cK$ for large $a$:
+\begin{enumerate}[label=(\alph*)]
+\item the derivatives $k'$ and $k''$ satisfy Lemma~\ref{lem:gain}, since
+$k'\le C C_5\Lam^{-1/2}(\log a)^{-5/4}\to0$
+and $\abs{k''}\le C(m^{-1}+\Lam^{-1}+\Rzero^{-1})k'$;
+\item the bounds $\ks'=O(\Lam^{-3/2})$ and $\abs{\ks''}\le\ks'/8$ hold;
+\item on $\Df$ we have $\sup_{\Df}\abs{\cK}=o(1)$: integrating the four terms of $k'$ yields $O(\Lam(\log a)/a)$ and
+$O(\Lam/m)$ twice and $O(\Lam^{-1/2})$; integrating $\ks'$ over $[-10K\log a,a]$ yields
+$O((\Lam^{-3/2}+m^{-1})\log a+\Lam^{-1/2}m^{-1/4})$; and $\Azero\sum_i\tau_i^{\mathrm{s}}=O(\Azero a)=O(a^{-1/6})$;
+\item on $\Ks$, we have $s^*=a$, so the $\ks$-integral vanishes and $\cK\ge0$.
+\end{enumerate}
+In addition, because $\abs{\tau_i+\Rzero-r_i}\le C+\log a$ for $\Rzero\le r_i\le a$ (which is negligible compared to
+$m$ and $\Lam$) and $\tau_i\le C$ for $r_i\le\Rzero$, using $R_i\ge a-r_i$ and $R_i\ge m/2$ gives the lower bound
+\begin{equation}\label{eq:kc1-low}
+ k'(\tau_i) \ge c C_5\Bigl[\frac{\min(1,\Lam/r_i)}{R_i} + \frac{\Lam}{R_i^2}
+ + \frac{1}{m}\one{r_i\le 8\Lam} + \Lam^{-1/2}(1+r_i)^{-5/4}\one{r_i\ge\Rzero}\Bigr].
+\end{equation}
+
+\begin{proposition}[Strict sub- and supersolutions on $\Df$]\label{prop:main-res}
+For $n\in\{2,3\}$, there exists a constant $C_5\ge1$ (depending only on $C_B$ and $n$) such that for every $K\ge1$,
+all sufficiently large $a\ge a_0(K)$, and almost every $x\in\Df$,
+\begin{equation}\label{eq:main-res-signs}
+ W - \delta + \Lc(h+\cK) \ge \frac{\Azero}{4}
+ \qquad\text{and}\qquad
+ W - \delta + \Lc(h-\cK) \le -\frac{\Azero}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\tilde{k}_i:=k'(\tau_i)\tau_i'+\Azero(\tau_i^{\mathrm{s}})'$ for the radial derivative of $\cK$ excluding
+the $\ks$-part. By Lemma~\ref{lem:gain}(a), $\tilde{k}_i\le 40(k'(\tau_i)w_i+\Azero w_i^{\mathrm{s}})$. We expand
+$\Lc(h\pm\cK)=\Lc h + \Lc(\pm\cK) \mp \nabla h\cdot\nabla\cK$.
+
+\emph{Step 1: Positive gains from $\Lc(\cK)$.}
+By Lemma~\ref{lem:gain}, we have $\sum_{i=1}^2\Lc(k(\tau_i))\ge\sum_{i=1}^2(\frac{3}{4}k'(\tau_i)w_i-Ca^{-3})$, and
+\[
+ \Azero\sum_{i=1}^n\Lc(\tau_i^{\mathrm{s}})
+ \ge \Azero\Bigl(\frac{3}{4}\sum_{i=1}^n w_i^{\mathrm{s}} - \sum_{i=1}^n c_{\Rs}\Bigr)
+ \ge \Azero\Bigl(\frac{3}{4}-\frac{n}{100}\Bigr),
+\]
+because every point $x\in\Df$ lies outside $\Ks$ and hence has some $r_i>2\Rs$, where $w_i^{\mathrm{s}}=1$.
+
+For the $\ks$-term, when both electrons satisfy $r_1,r_2\ge 2\Rzero$ we have $s^*=s$ and
+\[
+ \Lc\Bigl(\int_s^a\ks'(u)\dd u\Bigr) = \ks'(s)(n_1\cdot e - n_2\cdot e) + \ks''(s) - \ks'(s)^2.
+\]
+If $r_1,r_2\ge 8\Lam$, then \eqref{eq:Df-geom} implies
+$n_1\cdot e - n_2\cdot e = 2-\frac{1}{2}\abs{n_1-e}^2-\frac{1}{2}\abs{n_2+e}^2\ge 7/4$, so using
+$\abs{\ks''}\le\ks'/8$ and $\ks'=O(\Lam^{-3/2})$ gives at least $\frac{3}{2}\ks'(s)$. If instead both electrons
+move and some $r_i\le 8\Lam$, then \eqref{eq:Df-geom} gives $s\ge m/2-\Lam-8\Lam\ge m/4$, so
+\[
+ \ks'(s) \le C C_5\Bigl(\frac{\Lam^{-3/2}+m^{-1}}{m} + \Lam^{-1/2}m^{-5/4}\Bigr) \le C C_5\Lam^{-5.5},
+\]
+whereas \eqref{eq:kc1-low} gives $k'(\tau_i)w_i\ge c C_5 m^{-1}=c C_5\Lam^{-4}$. Thus all $\ks$-terms are absorbed
+into a small fraction of $k'(\tau_i)w_i$. If one electron sits, say $r_2\le 2\Rzero\le r_1$, then
+$s^*\ge R_1-\Lam-2\Rzero\ge m/4$ satisfies the same bound: derivatives in $y_2$ vanish for $r_2<\Rzero$ and are
+$O(\ks')$ for $\Rzero\le r_2\le 2\Rzero$ (absorbed by $k'(\tau_2)w_2\ge c C_5/m$), while in $y_1$ the drift term
+$\ks'(s^*)n_1\cdot e$ is at least $\frac{7}{8}\ks'(s^*)$ for $r_1\ge 8\Lam$ and absorbed by $k'(\tau_1)$ otherwise.
+The case $r_1,r_2\le 2\Rzero$ is handled identically, since then $s^*\ge a-4\Rzero$.
+
+\emph{Step 2: Domination of $B$.}
+Terms (i) and (ii) of Proposition~\ref{prop:main-res-h} are immediately dominated by $\sum_{i=1}^2 k'(\tau_i)w_i$
+via \eqref{eq:kc1-low} once $C_5$ is chosen sufficiently large relative to $C_B$. For term (iii), consider two
+subcases. If $s<m/4$, then \eqref{eq:Df-geom} forces $r_i\ge m/2-\Lam-m/4\ge m/5$ for both $i=1,2$, so
+$\theta_i\le\sqrt{10}\Lam^{-3/2}$; meanwhile $\abs{x_2-x_1}\ge\abs{s}$ and $\xi\ge 2s_+$ give $M\le C p(s)$, so
+$(\theta_1+\theta_2+m^{-1})M$ is absorbed by $\ks'(s)$. If $s\ge m/4$, then $M\le 1/s$ and Young's inequality with
+conjugate exponents $5/2$ and $5/3$ yields
+\[
+ \frac{\theta_i}{s} \le C\Lam^{1/2}r_i^{-1/2}s^{-3/4}m^{-1/4}
+ = C\Lam^{-1/2}r_i^{-1/2}s^{-3/4}
+ \le C\Lam^{-1/2}\bigl(r_i^{-5/4} + s^{-5/4}\bigr).
+\]
+The first term is absorbed by $k'(\tau_i)$ via \eqref{eq:kc1-low}; the second is absorbed by $\ks'(s)$ (since
+$m+s\le 5s$) or, if some $r_i\le 8\Lam$, by $k'(\tau_i)$ (since $\Lam^{-1/2}m^{-5/4}=\Lam^{-5.5}\ll m^{-1}$). The
+term $M/m\le C p(s)/m$ is absorbed in the same way.
+
+\emph{Step 3: Cross terms.}
+For the cross term between $\log f(\xi)$ and $\cK$ when both electrons move, we have
+$\nabla_1\log f = -(f'/f)v$ and $\nabla_2\log f = (f'/f)v$, where $v=\nabla_d\xi$ satisfies $v\cdot e\ge0$. Therefore
+\[
+ -\nabla\log f\cdot\nabla\cK
+ = \frac{f'}{f}\,v\cdot\bigl(\tilde{k}_1 n_1 - \tilde{k}_2 n_2 + 2\ks'(s)e\bigr)
+ \ge -2M(\theta_1\tilde{k}_1 + \theta_2\tilde{k}_2),
+\]
+using $v\cdot e\ge0$ and decomposing $n_1=(n_1-e)+e$ and $n_2=(n_2+e)-e$.
+In both subcases of Step~2, we have $M\theta_i\le C(\Lam^{-3/2}+m^{-1})\ll 1$, so this negative term is an
+$o(1)$ fraction of the gains $\sum_i k'(\tau_i)w_i + \Azero\sum_i w_i^{\mathrm{s}}$. For $h-\cK$, the cross term is
+the negative of the left-hand side and hence has the favorable sign up to the same $o(1)$ error. All remaining
+gradients of $h$ (and all of them when an electron sits) are $O(1/m)$, so their inner products with $\nabla\cK$ are
+$O(m^{-1}(\tilde{k}_1+\tilde{k}_2+\ks'))$, again an $o(1)$ fraction of the gains. Cross terms inside $\cK$ itself
+are likewise $o(1)$ times the gains.
+
+\emph{Step 4: Collecting the remainders.}
+The remaining errors $\abs{\delta}\le C a^{-4/3}$ together with $a^{-2}$ and $C a^{-3}$ and $\abs{W_3}\le\Azero/100$ (from
+\eqref{eq:W3-bound} when $n=3$) sum to at most $\Azero/20$ for $a\ge a_0(K)$. Combining Steps~1--4 gives
+\[
+ W - \delta + \Lc(h+\cK) \ge \frac{\Azero}{2} - \frac{\Azero}{20} - o(\Azero) \ge \frac{\Azero}{4}.
+\]
+Reversing signs (and noting that $-\frac{1}{2}\abs{\nabla\cK}^2\le0$ acts in the favorable direction for $h-\cK$)
+yields $W-\delta+\Lc(h-\cK)\le-\Azero/4$.
+\end{proof}

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Results.DiluteGas.Challenge",
+  "solution_module": "Results.DiluteGas.Main",
+  "theorem_names": ["Results.DiluteGas.target", "Results.DiluteGas.finiteTarget"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,183 @@
+\section{Existence of the thermodynamic limit}\label{sec:thermodynamic}
+
+In this section we prove Theorem~\ref{thm:main}(c): for every fixed $h>0$ and every integer $q\ge1$, the ground-state energy per particle $E_{N,q}(h)/N$ converges to a finite limit as $N\to\infty$. Our argument is completely self-contained and proceeds by four elementary steps: classical stability, a filler state on roomy punctured balls, energy-nonincreasing addition of neutral balls via rotation averaging, and a multiscale sphere packing.
+
+\subsection{Stability and filler states}
+
+We first show that the classical jellium energy is bounded below linearly in $N$, with a constant independent of the configuration.
+
+\begin{lemma}[Classical stability]\label{lem:stability}
+For every $N\ge1$ and every configuration $x=(x_1,\dots,x_N)\in(\Rthree)^N$ of distinct points, we have $U_{\Lambda_N}(x)\ge -4N$. It follows that $u_N\ge -4N$ and $E_{N,q}(h)\ge -4N$ for all $N,q\ge1$ and $h>0$.
+\end{lemma}
+
+\begin{proof}
+We use the standard ball-intersection representation of the Coulomb kernel: for all distinct $x$ and $y$ in $\Rthree$,
+\begin{equation}\label{eq:ball-int-rep}
+ G(x-y) = \frac{1}{\pi}\int_0^\infty \frac{\abs{B(x,r)\cap B(y,r)}}{r^5}\dd r.
+\end{equation}
+To verify \eqref{eq:ball-int-rep}, by scaling and translation we may assume $\abs{x-y}=1$. For $r\le 1/2$, the two balls are disjoint; for $r>1/2$, the intersection is the union of two identical spherical caps of height $r-1/2$, whose total volume is $2\cdot\frac{\pi}{3}(r-\frac{1}{2})^2(3r - (r-\frac{1}{2})) = \frac{\pi}{12}(4r+1)(2r-1)^2$. Thus
+\[
+ \frac{1}{\pi}\int_{1/2}^\infty \frac{(4r+1)(2r-1)^2}{12 r^5}\dd r
+ = \frac{1}{12}\int_{1/2}^\infty \bigl(16r^{-2} - 12r^{-3} + r^{-5}\bigr)\dd r
+ = \frac{32 - 24 + 4}{12} = 1.
+\]
+Writing $\abs{B(x,r)\cap B(y,r)} = \int_{\Rthree}\one{B(z,r)}(x)\one{B(z,r)}(y)\dd z$, let $n(z,r) := \sum_{i=1}^N \one{B(z,r)}(x_i)$ be the number of electrons in $B(z,r)$, and let $v(z,r) := \abs{\Lambda_N\cap B(z,r)}$. Substituting \eqref{eq:ball-int-rep} into the three terms of $2U_{\Lambda_N}(x)$ and applying Tonelli's theorem (all three terms are separately integrable because $x_i$ are distinct and $\Lambda_N$ is bounded) gives
+\[
+ 2U_{\Lambda_N}(x) = \frac{1}{\pi}\int_0^\infty r^{-5}\int_{\Rthree}\bigl(n^2 - n - 2nv + v^2\bigr)\dd z\dd r.
+\]
+Notice also that $\int_{\Rthree} n(z,r)\dd z = \frac{4\pi}{3}r^3 N$. We split the $r$-integral at $r=1$:
+\begin{itemize}
+\item For $r\ge1$, we write $n^2-n-2nv+v^2 = (n-v)^2 - n \ge -n$. Integrating over $z$ and $r\ge1$ contributes at least
+\[
+ -\frac{1}{\pi}\int_1^\infty r^{-5}\cdot\frac{4\pi}{3}r^3 N\dd r = -\frac{4}{3}N\int_1^\infty r^{-2}\dd r = -\frac{4}{3}N.
+\]
+\item For $0<r<1$, since $n$ is a nonnegative integer we have $n^2-n\ge 0$, and $v^2\ge 0$. Using $v(z,r)\le\abs{B(z,r)} = \frac{4\pi}{3}r^3$, we get $n^2-n-2nv+v^2 \ge -2nv \ge -\frac{8\pi}{3}r^3 n$. Integrating over $z$ and $0<r<1$ contributes at least
+\[
+ -\frac{1}{\pi}\int_0^1 r^{-5}\cdot\frac{8\pi}{3}r^3\cdot\frac{4\pi}{3}r^3 N\dd r = -\frac{32\pi}{9}N\int_0^1 r\dd r = -\frac{16\pi}{9}N.
+\]
+\end{itemize}
+Dividing by $2$ yields $U_{\Lambda_N}(x) \ge -(\frac{2}{3}+\frac{8\pi}{9})N > -3.46 N > -4N$.
+\end{proof}
+
+Next, we construct a cheap trial state on any roomy region of integer volume $M\ge1$, with a constant independent of the shape of the region or the number of holes.
+
+\begin{lemma}[Filler state on roomy regions]\label{lem:filler}
+Let $S\subset\Rthree$ be a bounded roomy set of integer volume $M\ge1$. Then there exist $M$ distinct points in $S$ with $U_S\le 0$. In addition, for every integer $q\ge1$ and every $h>0$, there exists a normalized antisymmetric wavefunction $\Psi\in C_c^\infty((\intset S)^M;\C^{q^M})$ such that
+\begin{equation}\label{eq:filler-bound}
+ \sum_s \Bigl(h^2 T(\Psi(s,\cdot)) + \int_{(\Rthree)^M} U_S(x)\abs{\Psi(s,x)}^2\dd x\Bigr) \le C_f(1+h^2)M,
+\end{equation}
+where $C_f = C_2/s_0^2$. In particular, $u_N\le 0$ and $E_{N,q}(h)\le C_f(1+h^2)N$ for all $N,q\ge1$ and $h>0$.
+\end{lemma}
+
+\begin{proof}
+Because $S$ is bounded and has positive volume $M$, the self-energy $D_S = \frac{1}{2}\iint_{S\times S} G(x-y)\dd x\dd y$ is finite and strictly positive. Sample $x=(x_1,\dots,x_M)$ uniformly and independently from $S$. Almost surely, all coordinates are distinct. Since $\bE[G(x_i-x_j)] = 2D_S/M^2$ for $i<j$ and $\bE[\Phi_S(x_i)] = 2D_S/M$, taking expectations gives
+\[
+ \bE[U_S(x)] = \frac{M(M-1)}{2}\cdot\frac{2D_S}{M^2} - M\cdot\frac{2D_S}{M} + D_S = -\frac{D_S}{M} < 0.
+\]
+Hence there exists a configuration $x\in S^M$ of $M$ distinct points with $U_S(x)\le 0$.
+
+Now apply Lemma~\ref{lem:replace} to this configuration $x$ on the roomy set $S$, with $K=\emptyset$ and parameters $b=10^{-3}$ and $s=s_0=b/2$. This yields a product state $\psi\in C_c^\infty((\intset S)^M)$ supported on a product of $M$ pairwise disjoint closed balls in $\intset S$ (mutually separated by at least $1/25$), with energy at most
+\[
+ U_S(x) + C_2\Bigl(s_0^2 + \frac{h^2}{s_0^2}\Bigr)M \le \frac{C_2}{s_0^2}(1+h^2)M = C_f(1+h^2)M,
+\]
+since $s_0<1$ implies $s_0^2 < s_0^{-2}$. Antisymmetrizing $\psi$ into a single spin component exactly as in Lemma~\ref{lem:antisymm} produces $\Psi$ satisfying \eqref{eq:filler-bound}. Taking $S=\Lambda_N$ gives $u_N\le 0$ and $E_{N,q}(h)\le C_f(1+h^2)N$.
+\end{proof}
+
+\subsection{Gluing neutral balls and multiscale packing}
+
+Newton's theorem states that a spherically symmetric charge distribution of total charge zero generates zero electric field outside its supporting ball. Averaging over rotations lets us glue a ball state onto any disjoint region without paying any cross-interaction energy.
+
+\begin{lemma}[Adding a neutral ball]\label{lem:addball}
+Let $q\ge1$ and $h>0$. Let $B=\clball(c,r)$ be a closed ball of integer volume $n\ge1$, and let $S'\subset\Rthree$ be a bounded measurable set of integer volume $M'\ge1$ disjoint from $B$. Let $\Psi_1$ be an admissible $n$-particle trial state supported in a compact subset of $\intset(B)^n$, and let $\Psi_2$ be an admissible $M'$-particle trial state supported in $T_2^{M'}$ for some compact set $T_2\subset\Rthree$ disjoint from $B$. For each orthogonal transformation $O\in O(3)$, let $O\Psi_1$ be $\Psi_1$ rotated about $c$, and let $O\Psi_1\wedge\Psi_2$ be the normalized antisymmetrized product of $O\Psi_1$ and $\Psi_2$ (with $n+M'$ particles and $q$ spin states). Then there exists $O\in O(3)$ such that
+\begin{equation}\label{eq:addball}
+ \cE_{S'\cup B, h}(O\Psi_1\wedge\Psi_2) \le \cE_{B,h}(\Psi_1) + \cE_{S',h}(\Psi_2),
+\end{equation}
+where $\cE_{S,h}(\Psi) := \sum_s \bigl(h^2 T(\Psi(s,\cdot)) + \int U_S\abs{\Psi(s,\cdot)}^2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Because $O\Psi_1$ is supported in $\intset(B)^n$ and $\Psi_2$ is supported in $T_2^{M'}$ with $B\cap T_2=\emptyset$, the $\binom{n+M'}{n}$ shuffles defining the antisymmetrized product
+\[
+ (O\Psi_1\wedge\Psi_2)(s,x) := \binom{n+M'}{n}^{-1/2}\sum_{\pi} \sgn(\pi)\,(O\Psi_1)\bigl((s\circ\pi)_1,(x\circ\pi)_1\bigr)\Psi_2\bigl((s\circ\pi)_2,(x\circ\pi)_2\bigr)
+\]
+(where $\pi$ runs over all $(n,M')$-shuffles) have pairwise disjoint supports. As a result, $O\Psi_1\wedge\Psi_2$ is normalized, smooth, compactly supported in $(\intset(B)\cup T_2)^{n+M'}$, jointly antisymmetric, and has the exact same kinetic and potential energy as the plain product $(O\Psi_1)\otimes\Psi_2$.
+
+Let $\rho_1$ and $\rho_2$ denote the one-particle densities of $\Psi_1$ and $\Psi_2$, respectively, so that $\rho_1$ vanishes outside $B$ with $\int_B\rho_1=n$, and $\rho_2$ vanishes outside $T_2$ with $\int_{T_2}\rho_2=M'$. Expanding the potential $U_{S'\cup B}(x,y)$ for $x\in(\Rthree)^n$ and $y\in(\Rthree)^{M'}$ gives
+\[
+ U_{S'\cup B}(x,y) = U_B(x) + U_{S'}(y) + \sum_{i=1}^n\sum_{j=1}^{M'} G(x_i-y_j) - \sum_{i=1}^n \Phi_{S'}(x_i) - \sum_{j=1}^{M'}\Phi_B(y_j) + \int_B \Phi_{S'}.
+\]
+Setting $\sigma_1 := \rho_1 - \one{B}$ (supported in $B$ with $\int_B\sigma_1 = 0$) and $V := G*(\rho_2 - \one{S'})$, taking expectations against the plain product $(O\Psi_1)\otimes\Psi_2$ yields
+\[
+ \cE_{S'\cup B, h}(O\Psi_1\wedge\Psi_2) = \cE_{B,h}(\Psi_1) + \cE_{S',h}(\Psi_2) + \int_B V\bigl(c + O(x-c)\bigr)\sigma_1(x)\dd x.
+\]
+It remains to show that the average of the cross term over the Haar probability measure $m$ on $O(3)$ is zero, for then some $O\in O(3)$ makes the cross term nonpositive.
+
+Because $\rho_2 - \one{S'}$ is bounded, compactly supported, and vanishes on $B$, the potential $V$ is continuous on $\Rthree$, and for every $\rho\in(0,r]$ we have $\clball(c,\rho)\subset B$. By \eqref{eq:ball-pot} (case $\abs{y-c}\ge\rho$), the ball average satisfies $A_\rho V(c) = V(c)$ for all $\rho\in(0,r]$. Now define the rotationally averaged function
+\[
+ F(x) := \int_{O(3)} V\bigl(c + O(x-c)\bigr)\dd m(O).
+\]
+Then $F$ is continuous on $\Rthree$ and depends only on the radius $\abs{x-c}$, so we may write $F(x)=f(\abs{x-c})$ for a continuous function $f\colon[0,\infty)\to\R$. By Fubini's theorem and rotational invariance of $B(c,\rho)$, the average of $F$ over $B(c,\rho)$ equals $A_\rho V(c) = V(c)$ for every $\rho\in(0,r]$. In spherical coordinates, this reads
+\[
+ \int_0^\rho f(t)\,t^2\dd t = \frac{V(c)\rho^3}{3} \qquad \text{for all } \rho\in(0,r].
+\]
+Differentiating with respect to $\rho$ gives $f(\rho)=V(c)$ for all $\rho\in(0,r]$, and hence $F(x)=V(c)$ everywhere on $B$. By Fubini's theorem, the Haar average of the cross term equals
+\[
+ \int_B F(x)\sigma_1(x)\dd x = V(c)\int_B \sigma_1(x)\dd x = 0.
+\]
+Therefore some $O\in O(3)$ satisfies \eqref{eq:addball}.
+\end{proof}
+
+To exhaust almost all of the large ball $\Lambda_N$ by balls of prescribed sizes drawn from a good subsequence, we use a simple greedy multiscale packing.
+
+\begin{lemma}[Multiscale ball packing]\label{lem:packing}
+Let $m\ge1$ be an integer, let $n_1<\dots<n_m$ be positive integers, and let $r_k := (3n_k/(4\pi))^{1/3}$ be the radius of a ball of volume $n_k$. Suppose $r_1\ge 20$ and $D\ge 2$, with $r_{k+1}\ge D r_k$ for all $1\le k<m$. Then for every integer $N$ such that $R_N\ge D r_m$, the ball $\Lambda_N$ contains finitely many closed balls whose volumes lie in $\{n_1,\dots,n_m\}$, whose mutual distances and distances to $\partial\Lambda_N$ are all at least $1$, and whose uncovered set $S := \Lambda_N\setminus\bigcup B_j$ has volume
+\begin{equation}\label{eq:packing-vol}
+ \abs{S} \le \Bigl(\Bigl(\frac{8}{9}\Bigr)^m + \frac{11}{D}\Bigr)N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We insert balls iteratively in decreasing order of scale, $k = m, m-1, \dots, 1$. At stage $k$, let $O\subset\Lambda_N$ be the complement in $\Lambda_N$ of all balls chosen at earlier stages, set $t := r_k + 1$, and define the inner region
+\[
+ O_t := \{x\in O : \dist(x, \Rthree\setminus O) \ge t\}.
+\]
+Choose a maximal finite set of points in $O_t$ whose mutual distances are at least $2r_k + 1$, and add the closed balls of radius $r_k$ centered at these points. (Finiteness follows because the open balls of radius $r_k$ are pairwise disjoint and contained in $\Lambda_N$.) By definition of $O_t$ and the separation $2r_k+1$, each newly added ball lies in $\Lambda_N$ at distance at least $1$ from $\partial\Lambda_N$, from every earlier ball, and from every other new ball.
+
+By maximality, the closed balls of radius $2r_k+1$ around the chosen centers cover $O_t$. Since $r_k\ge r_1\ge 20$, we have $2r_k+1 \le 2.05\,r_k$, and $(2.05)^3 = 8.615125 < 9$. Hence the total volume of the newly added balls is at least $\abs{O_t}/9$.
+
+To bound the thin boundary strip $O\setminus O_t$, observe that every point of $O\setminus O_t$ lies either within distance $t$ of $\partial\Lambda_N$ or within distance $t$ of some earlier ball $B_j$ (which has radius $r_j\ge D r_k$). Setting $\xi := 1.05/D$, note that $r_k\ge 20$ and $D\ge 2$ imply $t\le 1.05\,r_k$, along with $t/R_N\le \xi$ and $t/r_j\le \xi$ as well as $\xi\le 0.525$. Therefore,
+\[
+ \abs{O\setminus O_t}
+ \le N\bigl(1 - (1 - t/R_N)^3\bigr) + \sum_{\text{earlier } B_j}\abs{B_j}\bigl((1+t/r_j)^3 - 1\bigr).
+\]
+Using $1-(1-u)^3 \le 3u$ for $u\in[0,1]$ and $(1+\xi)^3-1 = \xi(3+3\xi+\xi^2) \le 4.86\,\xi$ for $\xi\le 0.525$, together with $\sum\abs{B_j}\le N$, we obtain
+\[
+ \abs{O\setminus O_t} \le (3 + 4.86)\xi N = 7.86\cdot 1.05\,\frac{N}{D} < \frac{10.5\,N}{D}.
+\]
+Write $f_k := \abs{O_{\mathrm{new}}}/N$ for the uncovered volume fraction after stage $k$ (with $f_{m+1}:=1$). Since $\abs{O_{\mathrm{new}}}\le \abs{O} - \abs{O_t}/9 = \frac{8}{9}\abs{O} + \frac{1}{9}\abs{O\setminus O_t}$, we get the recurrence
+\[
+ f_k \le \frac{8}{9}f_{k+1} + \frac{10.5}{9D}.
+\]
+Notice that $\frac{10.5}{D}$ is the fixed point of $f\mapsto \frac{8}{9}f + \frac{10.5}{9D}$. Iterating $m$ times from $f_{m+1}=1$ yields
+\[
+ f_1 \le \Bigl(\frac{8}{9}\Bigr)^m + \frac{10.5}{D} \le \Bigl(\frac{8}{9}\Bigr)^m + \frac{11}{D},
+\]
+which gives \eqref{eq:packing-vol}.
+\end{proof}
+
+\subsection{Proof of the thermodynamic limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+By Lemma~\ref{lem:scaling}, it suffices to prove that for every fixed $h>0$ and every integer $q\ge1$, the limit $\lim_{N\to\infty} E_{N,q}(h)/N$ exists and is finite. Set
+\[
+ \ell := \liminf_{N\to\infty} \frac{E_{N,q}(h)}{N}.
+\]
+By Lemmas~\ref{lem:stability} and \ref{lem:filler}, we have $-4\le\ell\le C_f(1+h^2)$, so $\ell$ is finite.
+
+Fix any $\eps\in(0,1]$. By definition of $\ell$, the set $\mathcal{I} := \{n\ge1 : E_{n,q}(h) \le (\ell+\eps)n\}$ is infinite. First choose an integer $m\ge1$ such that $(8/9)^m\le \eps/2$, and set $D := 22/\eps \ge 22 > 2$. Next choose integers $n_1<\dots<n_m$ in $\mathcal{I}$ such that $r_1 := (3n_1/(4\pi))^{1/3}\ge 20$ (i.e., $n_1\ge 33\,511$) and $r_{k+1}\ge D r_k$ for $1\le k<m$.
+
+Now let $N$ be any integer large enough that $R_N\ge D r_m$. Apply Lemma~\ref{lem:packing} to pack $\Lambda_N$ with finitely many closed balls $B_1,\dots,B_p$ having volumes $m_j\in\{n_1,\dots,n_m\}$, all mutually separated and separated from $\partial\Lambda_N$ by at least $1$, leaving an uncovered set $S := \Lambda_N\setminus\bigcup_{j=1}^p B_j$ of volume
+\[
+ M := \abs{S} = N - \sum_{j=1}^p m_j \le \Bigl(\frac{\eps}{2} + \frac{11\eps}{22}\Bigr)N = \eps N.
+\]
+Clearly $M$ is an integer; also, $S$ contains the entire shell $\{x\in\Lambda_N : R_N-1 < \abs{x}\le R_N\}$, so $M>0$ and hence $M\ge1$. By Lemma~\ref{lem:roomy-examples}(b), $S$ is roomy.
+
+Start with the filler state $\Psi_0$ on $S$ given by Lemma~\ref{lem:filler}, which is supported in a compact subset of $\intset(S)^M$ and satisfies $\cE_{S,h}(\Psi_0) \le C_f(1+h^2)M$. For each ball $B_j$ (of volume $m_j\in\mathcal{I}$), choose an admissible $m_j$-particle trial state $\Phi_j$ on $\intset(B_j)^{m_j}$ with energy $\cE_{B_j,h}(\Phi_j) \le E_{m_j,q}(h) + \eps \le (\ell+2\eps)m_j$. Attach the balls $B_1,\dots,B_p$ one at a time using Lemma~\ref{lem:addball}: at step $j$, the current region is $S_j' := S\cup\bigcup_{r<j} B_r$ (disjoint from $B_j$, with integer volume equal to the current number of particles), and all particles in the current state lie in a compact subset of $\intset(S_j')$ disjoint from $B_j$. After all $p$ balls are attached, we obtain an admissible $N$-particle trial state on $\Omega_N^N$ with energy at most
+\[
+ \cE_{S,h}(\Psi_0) + \sum_{j=1}^p \cE_{B_j,h}(\Phi_j)
+ \le C_f(1+h^2)M + (\ell+2\eps)(N-M).
+\]
+Dividing by $N$ and using $0<M\le\eps N$ gives
+\[
+ \frac{E_{N,q}(h)}{N}
+ \le \ell + 2\eps + \frac{M}{N}\bigl(C_f(1+h^2) - \ell - 2\eps\bigr)
+ \le \ell + \eps\bigl(2 + \abs{\ell} + C_f(1+h^2)\bigr).
+\]
+Taking $\limsup_{N\to\infty}$ and then letting $\eps\downarrow 0$ yields
+\[
+ \limsup_{N\to\infty}\frac{E_{N,q}(h)}{N} \le \ell = \liminf_{N\to\infty}\frac{E_{N,q}(h)}{N}.
+\]
+Hence the limit exists and is finite.
+\end{proof}
+
+Notice that the convergence $E_{N,q}(h)/N \to e_{q}(h^6)/h^2$ is proved for each fixed $q\ge1$ and $h>0$; uniformity in $q$ is not needed for this limit and enters only in the low-density expansion of Section~\ref{sec:expansion}.

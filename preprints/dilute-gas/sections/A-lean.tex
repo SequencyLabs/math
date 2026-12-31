@@ -1,0 +1,72 @@
+\section{Formal verification in Lean~4}\label{app:lean}
+
+Theorems~\ref{thm:main} and \ref{thm:finite} have been formally verified in Lean~4 \cite{Lean} on top of Mathlib \cite{Mathlib}. This appendix documents what has been verified, notes the limits of formal verification, and maps each component of the proof in this paper to its corresponding Lean declaration.
+
+\subsection{Verified statements}
+
+The definitions and headline theorem statements are placed in the proof-free file \texttt{Results/\allowbreak DiluteGas/\allowbreak Definitions.lean}, and the two target theorems are re-stated without proofs in \texttt{Results/\allowbreak DiluteGas/\allowbreak Challenge.lean}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \texttt{Results.DiluteGas.Target} corresponds to Theorem~\ref{thm:main}, using the identifiers \texttt{eCl} and $\sigma$ in place of $A$ and $B$. It asserts $\sqrt{2\pi}\le\sigma$, convergence of $u_N/N\to\mathtt{eCl}$, the existence of $a_0>0$ such that $\sigma$ is the least element of $\cL(a)$ for every $a\in(0,a_0]$, convergence of $E_N^q(\rho)/(N/\rho)\to e_q(\rho)$ for all $q\ge1$ and $\rho>0$, and the uniform expansion \eqref{eq:expansion}.
+\item \texttt{Results.DiluteGas.FiniteTarget} corresponds to Theorem~\ref{thm:finite}, asserting \eqref{eq:finite} for all $a\in(0,a_0]$, all $q\ge1$ and $N\ge1$, and all $h\in(0,h_0]$, with constants depending only on $a$.
+\end{enumerate}
+Both theorems are proved in \texttt{Results/\allowbreak DiluteGas/\allowbreak Main.lean} (as \texttt{Results.\allowbreak DiluteGas.\allowbreak target} and \texttt{Results.\allowbreak DiluteGas.\allowbreak finiteTarget}) using only Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The auxiliary file \texttt{Results/\allowbreak DiluteGas/\allowbreak Statement.lean} proves consistency checks for the definitions, including the neutrality identity $\abs{\Omega_{N,\rho}}=N/\rho$ (\texttt{volume\_droplet}), the equivalence of $U_{N,1}$ and $W_N$ up to a constant on $\Lambda_N^N$ (\texttt{potential\_eq\_confined}), symmetry of the Hessian (\texttt{hessian\_isHermitian}), the single-particle check $Z_1(x)=3\sqrt{2\pi/3}$ (\texttt{zeroPoint\_one}), absolute convergence of the Coulomb potential integral for every trial state (\texttt{Trial.\allowbreak integrable\_potential}), and the fact that both $E_N^q(\rho)$ and $u_N$ are genuine greatest lower bounds of nonempty sets bounded below (\texttt{isGLB\_groundEnergy} and \texttt{isGLB\_classicalEnergy}). The formal development is available at \url{https://github.com/SequencyLabs/math/tree/main/lean/results}.
+
+\subsection{Scope of verification}
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Fidelity of formal definitions.} Lean checks logical validity inside its kernel, not whether a formal definition captures the intended physical or analytic model. In particular, the identification of the infimum over the smooth compactly supported core $C_c^\infty(\Omega_{N,\rho}^N)$ with the bottom of the spectrum of the Friedrichs extension of the Dirichlet operator is standard and is not formalized in Lean. Likewise, the Lean formalization uses the convention $1/0=0$ at coincident points, which affects only a null set in quantum integrals and is excluded by injectivity in classical configurations. No human expert has reviewed the statements or the proofs.
+\item \emph{Alignment with the prose.} The exposition in this paper follows the architecture of the Lean proof, with occasional minor simplifications in explicit constants (for example, Lemma~\ref{lem:gaussian-general} uses the Jensen bound $27^{3/4}\le 12$ on the third Gaussian moment, whereas the Lean proof uses Young's inequality between the second and fourth moments with constant \texttt{Gauss.Cnear}). In the event of any discrepancy between a constant here and the formalization, the Lean declaration listed below is authoritative.
+\item \emph{Remarks outside the formal target.} Remarks~\ref{rem:range-h} and \ref{rem:fixed-N} (the large-$h$ behavior, the interior location of exact fixed-$N$ minimizers, and the upper bound $B\le\sqrt{6\pi}$) are not part of \texttt{Target} or \texttt{FiniteTarget} and are not formalized in Lean.
+\end{enumerate}
+
+\subsection{Proof-to-Lean mapping}
+
+All declarations below reside in the \texttt{Results.DiluteGas} namespace (omitted for brevity) inside \texttt{Results/DiluteGas/}.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright}p{0.31\textwidth}>{\raggedright}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+In this paper & Lean declaration & File\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:main} & \texttt{target} & \texttt{Main.lean}\\
+Theorem~\ref{thm:finite} & \texttt{finiteTarget} & \texttt{Main.lean}\\
+Definitions of $U_{N,\rho}, E_N^q(\rho), u_N, W_N, Z_N$ & \texttt{potential}, \texttt{groundEnergy}, \texttt{classicalEnergy}, \texttt{confined}, \texttt{zeroPoint} & \texttt{Definitions.lean}\\
+Consistency checks for definitions & \texttt{volume\_droplet}, \texttt{potential\_eq\_confined}, \texttt{hessian\_isHermitian}, \texttt{zeroPoint\_one} & \texttt{Statement.lean}\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Sections~\ref{sec:preliminaries}--\ref{sec:packets} (preliminaries and packet replacement)}}\\*
+Lemma~\ref{lem:ball-potential}, ball potential & \texttt{integral\_inv\_dist} & \texttt{Statement.lean}\\
+Lemma~\ref{lem:scaling}, density-one rescaling & \texttt{groundEnergy\_scale} & \texttt{Scaling.lean}\\
+Lemma~\ref{lem:taylor}, Coulomb Taylor remainder & \texttt{abs\_pairRem\_le} & \texttt{Taylor.lean}\\
+Lemma~\ref{lem:onebody}, one-body potential & \texttt{exists\_isMinPt}, \texttt{IsMinPt.far}, \texttt{IsMinPt.gain}, \texttt{IsMinPt.packet} & \texttt{OneBody.lean}\\
+Lemma~\ref{lem:roomy-examples}, roomy sets & \texttt{roomy\_droplet}, \texttt{roomy\_holes} & \texttt{Regions.lean}\\
+Lemma~\ref{lem:replace}, packet replacement & \texttt{exists\_replace} & \texttt{Replace.lean}\\
+Lemma~\ref{lem:localize}, cubic localization & \texttt{exists\_cubes} & \texttt{Cubes.lean}\\
+Lemma~\ref{lem:slicing}, slicing & \texttt{exists\_select} & \texttt{Replace.lean}\\
+Lemma~\ref{lem:antisymm}, antisymmetrization & \texttt{exists\_qstate} & \texttt{Spins.lean}\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:finite-bounds} (uniform finite-volume bounds)}}\\*
+Lemma~\ref{lem:convex-lower}, convex-cell lower bound & \texttt{convex\_lower} & \texttt{Lower/Convex.lean}\\
+Proposition~\ref{prop:lower}, lower bound & \texttt{lower\_bound} & \texttt{Lower.lean}\\
+Lemma~\ref{lem:freq-bound}, envelope bound & \texttt{sepConf\_nonempty}, \texttt{envelope\_le\_classical} & \texttt{Points.lean}\\
+Lemma~\ref{lem:gaussian-general}, Gaussian bound & \texttt{exists\_gaussian\_state} & \texttt{Gaussian.lean}\\
+Wall penalty and shell count & \texttt{quarter\_le\_wall}, \texttt{card\_near\_le} & \texttt{Upper/Place.lean}\\
+Proposition~\ref{prop:upper}, upper bound & \texttt{upper\_bound} & \texttt{Upper.lean}\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:thermodynamic} (thermodynamic limit)}}\\*
+Lemma~\ref{lem:stability}, classical stability & \texttt{stability} & \texttt{Stability.lean}\\
+Lemma~\ref{lem:filler}, filler state & \texttt{exists\_filler} & \texttt{Stability.lean}\\
+Lemma~\ref{lem:addball}, adding a neutral ball & \texttt{add\_ball} & \texttt{AddBall.lean}\\
+Lemma~\ref{lem:packing}, multiscale packing & \texttt{exists\_packing} & \texttt{Packing.lean}\\
+Theorem~\ref{thm:main}(c), limit exists & \texttt{exists\_limit} & \texttt{Limit.lean}\\\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:expansion} (low-density expansion and positivity)}}\\*
+Hessian block identities & \texttt{hessian\_symm}, \texttt{sum\_hessian}, \texttt{trace\_hessian} & \texttt{Taylor.lean}\\
+Concavity and slope of envelope & \texttt{envelope\_concave}, \texttt{EnvData.exists\_slope} & \texttt{Main/Envelope.lean},\newline\texttt{Main/Slope.lean}\\
+Least limit of $\cL(a)$ & \texttt{EnvData.isLeast} & \texttt{Main/Minimizing.lean}\\
+Proposition~\ref{prop:expansion}, assembly & \texttt{target\_of} & \texttt{Main.lean}\\
+Lemma~\ref{lem:matrix-ineq}, matrix inequality & \texttt{Positive.\allowbreak sqrt\_sum\_\allowbreak eigenvalues\_ge},\newline\texttt{trace\_sqrt\_ge} & \texttt{Positive/Matrix.lean},\newline\texttt{Positive.lean}\\
+Lemma~\ref{lem:ext-ge-u}, global lower bound & \texttt{classicalEnergy\_le\_ext} & \texttt{Positive.lean}\\
+Proposition~\ref{prop:positivity}, $\sigma\ge\sqrt{2\pi}$ & \texttt{negative\_modes},\newline\texttt{le\_of\_mem\_\allowbreak zeroPointLimits} & \texttt{Positive.lean}\\
+\end{longtable}
+\endgroup

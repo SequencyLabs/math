@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Results.Wall.Challenge",
+  "solution_module": "Results.Wall.Main",
+  "theorem_names": ["Results.Wall.target"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,446 @@
+\section{Stability, spatial confinement, and local rotations}\label{sec:prelim}
+
+In this section, we set up our notation for $N$-electron wave functions and second-quantized operators, prove the
+basic electrostatic stability estimates for molecules in the class $\cM(\zmax, Q, \delta_0, L)$, show that low-energy
+electrons stay close to the nuclear graph $\Gamma$ (producing at least $c_1 N$ cells that hold at least two electrons
+on average), and establish a uniform energy bound under products of disjoint local unitary rotations.
+
+\subsection{Fock space, notation, and localization identities}
+
+Throughout the paper, we fix class parameters $(\zmax, Q, \delta_0, L)$ as in Definition~\ref{def:class}. A \emph{class
+constant} is a positive number depending only on $(\zmax, Q, \delta_0, L)$. We use $C$ and $c$ for class constants
+whose values may change from line to line unless another dependence is stated explicitly.
+
+To manipulate local observables cleanly across different numbers of particles, it is convenient to embed
+$\cH_N = \bigwedge^N \SpinL$ into the antisymmetric Fock space
+\[
+ \Fock := \bigoplus_{n=0}^\infty \cH_n = \bigoplus_{n=0}^\infty \bigwedge\nolimits^n \SpinL,
+\]
+where $\cH_0 = \C\Omega$ is spanned by the vacuum vector $\Omega$. For a spinor $f \in \SpinL$, the creation operator
+$a^*(f) : \cH_n \to \cH_{n+1}$ is defined by $a^*(f)\Psi := \sqrt{n+1}\, f \wedge \Psi$, and the annihilation operator
+$a(f) := (a^*(f))^* : \cH_{n+1} \to \cH_n$ is its adjoint. They satisfy the canonical anticommutation relations
+\[
+ \{a(f), a^*(g)\} = \ip{f}{g}, \qquad \{a(f), a(g)\} = \{a^*(f), a^*(g)\} = 0,
+\]
+where $\{A, B\} := AB + BA$ and our inner product $\ip{\cdot}{\cdot}$ is linear in the second argument and conjugate-linear
+in the first. We also use the operator-valued annihilation field $a(x)$ (with $x$ denoting a combined space-spin
+variable $(x, s) \in \R^3 \times \{\pm\tfrac12\}$ and $\int \dd x$ denoting integration over $\R^3$ together with
+summation over $s \in \{\pm\tfrac12\}$), characterized by $a(f) = \int \conj{f(x)} a(x)\dd x$ and
+\[
+ (a(x)\Psi)(x_2,\dots,x_n) = \sqrt{n}\,\Psi(x, x_2,\dots,x_n)
+\]
+for $\Psi \in \cH_n$. Notice that for two orthonormal spinors $f$ and $g$, the vector
+$f \wedge g = a^*(f) a^*(g) \Omega$ is a unit vector in $\cH_2$.
+
+For a one-body operator $A$ on $\SpinL$, its second quantization is $\dd\Gamma(A) := \sum_{i=1}^n A_i$ on $\cH_n$. In
+particular, for a measurable set $U \subset \R^3$, the particle-number operator in $U$ is
+$n_U := \dd\Gamma(\one{U}) = \int_U a^*(x) a(x)\dd x$. For a state (density matrix) $\sigma$ on $\cH_N$, we write
+$\expval{A}{\sigma} := \Tr(A\sigma)$ for expectations and $\rho_\sigma(x) := \sum_s \expval{a^*(x,s) a(x,s)}{\sigma}$
+for its spin-summed one-particle density, so that $\int_U \rho_\sigma(x)\dd x = \expval{n_U}{\sigma}$. For a vector
+$v \in \cH_N$, we write $A[v] := \ip{v}{Av}$ for the quadratic form and $\expval{A}{v} := A[v]$.
+
+Every decomposition $\SpinL = L^2(U;\C^2) \oplus L^2(U^c;\C^2)$ induces a unitary identification
+$\Fock \cong \Fock(U) \otimes \Fock(U^c)$ (keeping track of fermionic signs). An operator \emph{acting on $\Fock(U)$}
+is one built from fields $a^*(f)$ and $a(f)$ with $\supp f \subset U$; it acts trivially on all electrons outside $U$.
+An operator that preserves particle number is \emph{even}. Two even operators acting on $\Fock(U)$ and $\Fock(U')$ with
+disjoint $U$ and $U'$ commute, and an even operator on $\Fock(U)$ commutes with $a(x)$ whenever $x \notin U$.
+
+We denote the total kinetic energy and its restriction to $U \subset \R^3$ by
+\[
+ \sT := -\frac12 \sum_{i=1}^N \Delta_{x_i}, \qquad
+ \sT_U[v] := \sum_{i=1}^N \int_{x_i \in U} \abs{\nabla_{x_i} v}^2 \dd\bx.
+\]
+Note the factor of $1/2$ in $\sT$, whereas $\sT_U[v]$ omits the factor of $1/2$ for convenience in later estimates
+(so $\sT[v] = \tfrac12 \sT_{\R^3}[v]$). We also write $Y := X + N = H_N - E_N + N$ for the shifted Hamiltonian.
+
+We will repeatedly use the following standard IMS localization formula. For any quadratic form
+$A[v] = \int \alpha\abs{\nabla v}^2 + B[v]$ where $B$ is a symmetric operator commuting with multiplication by real
+functions $h_1$ and $h_2$ satisfying $h_1^2 + h_2^2 = 1$, we have
+\begin{equation}\label{eq:ims}
+ A[h_1 v] + A[h_2 v] = A[v] + \int \alpha\bigl(\abs{\nabla h_1}^2 + \abs{\nabla h_2}^2\bigr)\abs{v}^2.
+\end{equation}
+Similarly, for any bounded real Lipschitz function $f$ and self-adjoint operator $A$, the double-commutator identity
+\begin{equation}\label{eq:double-comm}
+ f A f = \frac12(f^2 A + A f^2) - \frac12 [f, [f, A]]
+\end{equation}
+holds in the quadratic-form sense, with $[f, [f, -\tfrac12 \nabla\cdot(\alpha\nabla)]] = -\alpha\abs{\nabla f}^2$.
+
+\subsection{Smearing and stability bounds}
+
+To separate the short-range Coulomb singularity from the long-range electrostatic repulsion, we introduce a smooth
+radial smearing kernel. Fix a smearing radius $\eta$ satisfying $0 < \eta \le \min(\delta_0, 1)/16$. Choose a smooth,
+nonnegative radial function $\varsigma \in C_c^\infty(\R^3)$ with $\int_{\R^3} \varsigma(x)\dd x = 1$ such that
+$\varsigma(x) > 0$ if and only if $\abs{x} < \eta/2$. Define
+\[
+ s := \varsigma * \varsigma, \qquad g := G * s, \qquad \Gshort := G - g,
+\]
+where $G(x) = \abs{x}^{-1}$. Then $s$ is a smooth radial probability density that is strictly positive precisely on the
+open ball $\abs{x} < \eta$. By Newton's theorem for radial charge distributions,
+\[
+ \Gshort(x) = \int_{\abs{y} > \abs{x}} s(y)\biggl(\frac{1}{\abs{x}} - \frac{1}{\abs{y}}\biggr)\dd y.
+\]
+Reading off the immediate pointwise properties of $\Gshort$ and $g$ from the integral formula
+above, we find that there is a positive constant $\kappa > 0$ (depending on $\eta$) such that
+\begin{equation}\label{eq:smear-props}
+ 0 \le \Gshort \le G, \quad
+ \Gshort(x) = 0 \text{ for } \abs{x} \ge \eta, \quad
+ \Gshort(x) \ge 2\kappa \text{ for } \abs{x} \le \eta/2, \quad
+ 0 \le g \le g(0) < \infty.
+\end{equation}
+In this subsection and in Subsection~\ref{sec:rotations}, constants may depend on the class and on $\eta$.
+
+Define the smeared total charge-density operator at $z \in \R^3$ by
+\[
+ \mathsf{q}(z) := \sum_{i=1}^N \varsigma(z - x_i) - (\varsigma * \nu)(z),
+\]
+and let $\sD$ be its electrostatic Coulomb self-energy, given as a quadratic form by
+\[
+ \sD[v] := \iint_{\R^3 \times \R^3} \frac{\ip{\mathsf{q}(z) v}{\mathsf{q}(z') v}}{\abs{z - z'}}\dd z\dd z' \ge 0.
+\]
+Here nonnegativity follows from the positivity of the Fourier transform of $\abs{z - z'}^{-1}$ (which is
+$4\pi\abs{k}^{-2}$). Expanding the square in $\sD$ and using $(\varsigma * \varsigma) * G = g$, we obtain
+\[
+ \frac12 \sD = \sum_{1 \le i < l \le N} g(x_i - x_l) + \frac12 N g(0) - \sum_{i=1}^N (g * \nu)(x_i)
+ + \sum_{1 \le k < l \le M} Z_k Z_l g(\bR_k - \bR_l) + \frac12 g(0) \sum_{k=1}^M Z_k^2.
+\]
+Because distinct nuclei are separated by at least $\delta_0 > \eta$, we have $g(\bR_k - \bR_l) = G(\bR_k - \bR_l)$ for
+all $k \neq l$. Writing $\Vshort := \sum_{1 \le i < l \le N} \Gshort(x_i - x_l)$ for the short-range electron--electron
+repulsion, we arrive at the exact identity
+\begin{equation}\label{eq:H-split}
+ H_N = \sT + \Vshort - \sum_{i=1}^N (\Gshort * \nu)(x_i) + \frac12 \sD - \frac12 g(0)\biggl(N + \sum_{k=1}^M Z_k^2\biggr).
+\end{equation}
+
+The next lemma collects the stability inequalities that follow from \eqref{eq:H-split}.
+
+\begin{lemma}[Stability and local particle-number bounds]\label{lem:stability}
+Fix $0 < \eta \le \min(\delta_0, 1)/16$. There exists a constant $C$ depending only on the molecular class and $\eta$
+such that for every molecule in $\cM(\zmax, Q, \delta_0, L)$:
+\begin{enumerate}[label=(\roman*)]
+\item The ground-state energy satisfies $\abs{E_N} \le C N$.
+\item As quadratic forms on $H^1_{\mathrm{a}}$, with $Y = X + N = H_N - E_N + N$,
+\begin{equation}\label{eq:stability-forms}
+ \sT + \Vshort + \sD \le C Y \qquad \text{and} \qquad Y \le C(N + \sT + \Vshort + \sD).
+\end{equation}
+\item For any tiling of $\R^3$ by cubes $q$ of a fixed side length $s_1 > 0$, there is a constant $C(s_1)$ depending
+only on the class, $\eta$, and $s_1$ such that
+\begin{equation}\label{eq:grid-sq}
+ \sum_q n_q^2 \le C(s_1)\, Y.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first prove the lower bound $H_N \ge \tfrac12 \sT + \Vshort + \tfrac12 \sD - C N$. Because $\Gshort$ vanishes outside
+radius $\eta < \delta_0/2$, the function $\Gshort * \nu$ is supported in the pairwise disjoint balls
+$\{\abs{x - \bR_k} < \eta\}$ around the nuclei, and on each such ball we have
+$(\Gshort * \nu)(x) \le \zmax \abs{x - \bR_k}^{-1}$. Fix a smooth cutoff $\theta_k$ equal to $1$ on
+$B(\bR_k, \eta)$ and supported in $B(\bR_k, 2\eta)$; these enlarged balls remain pairwise disjoint since
+$4\eta \le \delta_0/4$. For any $\eps > 0$, the elementary bound $\zmax / r \le \eps/(4r^2) + \zmax^2/\eps$ together
+with Hardy's inequality $\int \abs{x - \bR_k}^{-2}\abs{f}^2 \dd x \le 4 \int \abs{\nabla f}^2 \dd x$ applied to
+$\theta_k f$ gives
+\[
+ \sum_{i=1}^N (\Gshort * \nu)(x_i) \le \frac12 \sT + C N
+\]
+for a suitable choice of $\eps$. Since $1 \le Z_k \le \zmax$ and $\sum_k Z_k \le N + Q$, we also have
+$\sum_k Z_k^2 \le \zmax(N + Q)$. Substituting these bounds into \eqref{eq:H-split} gives
+$H_N \ge \tfrac12 \sT + \Vshort + \tfrac12 \sD - C N$, which implies $E_N \ge -C N$.
+
+Next, we prove the upper bound $E_N \le C N$ by constructing a simple Slater-determinant trial state. Around each
+nucleus $\bR_k$, place $Z_k$ electrons into orthonormal radial orbitals supported in pairwise disjoint concentric
+spherical shells inside the ball $B(\bR_k, \delta_0/4)$. Because the total charge inside each ball $B(\bR_k, \delta_0/4)$
+is zero and the shells are radially symmetric, Newton's theorem implies that the direct electrostatic interaction between
+distinct neutral balls vanishes identically, while the exchange interaction is nonpositive and only lowers the energy.
+The energy of each neutral ball is bounded by a constant depending only on $\zmax$ and $\delta_0$. If
+$N > \sum_k Z_k$, we place the remaining $N - \sum_k Z_k \le Q$ electrons far from all nuclei in very spread-out
+orthogonal orbitals at arbitrarily small energy cost. If $N < \sum_k Z_k$, we omit at most $Q$ electrons from the
+shells; then at most $Q$ balls carry a net positive charge at most $\zmax$, separated by distances at least
+$\delta_0/2$, contributing at most a constant depending on $(\zmax, Q, \delta_0)$. Since the number of nuclei satisfies
+$M \le \sum_k Z_k \le N + Q$, this trial state yields $E_N \le C N$, proving~(i).
+
+Combining $\abs{E_N} \le CN$ with \eqref{eq:H-split} and the lower bound
+$H_N \ge \tfrac12 \sT + \Vshort + \tfrac12 \sD - CN$ yields both inequalities in \eqref{eq:stability-forms} (dropping
+the negative term $-\sum_i (\Gshort * \nu)(x_i)$ for the upper bound on $Y$).
+
+Finally, to prove \eqref{eq:grid-sq}, consider first a tiling by small cubes $q'$ of diameter at most $\eta/2$. On each
+such cube, every pair of electrons lies within distance $\eta/2$, where $\Gshort \ge 2\kappa$ by \eqref{eq:smear-props}.
+Thus $\sum_{q'} n_{q'}(n_{q'} - 1) \le \kappa^{-1} \Vshort$. Adding $\sum_{q'} n_{q'} = N$ gives
+$\sum_{q'} n_{q'}^2 \le \kappa^{-1} \Vshort + N \le C Y$. Any cube $q$ of side $s_1$ is covered by a fixed finite
+number $m(s_1, \eta)$ of small cubes $q'$, so Cauchy--Schwarz gives $n_q^2 \le m(s_1, \eta) \sum_{q' \cap q \neq \emptyset} n_{q'}^2$,
+and summing over $q$ yields \eqref{eq:grid-sq}.
+\end{proof}
+
+\subsection{Confinement near the nuclear graph and many occupied cells}
+
+We now show that the spanning-tree hypothesis in Definition~\ref{def:class}(iv), together with the electrostatic
+stability bound $\sD \le CY$, forces almost all electrons of any low-energy state to stay within a uniform distance of
+the nuclear graph $\Gamma$. That confinement in turn forces many cubes of a fixed side length $s_0$ to hold at least
+two electrons on average.
+
+Let $d(z) := \dist(z, \Gamma)$ denote the Euclidean distance from $z \in \R^3$ to the union of the straight line
+segments forming $\Gamma$. Because $\Gamma$ is connected and has total edge length at most $L N$, a maximal
+$r$-separated subset of $\Gamma$ contains at most $2LN/r + 1$ points (each open ball of radius $r/2$ centered at a
+point of the subset captures length at least $r/2$ along $\Gamma$, except possibly when the entire graph fits inside
+one ball). Covering the $r$-neighborhood $\{d \le r\}$ by balls of radius $2r$ around this subset yields the volume
+bound
+\[
+ \abs{\{z \in \R^3 : d(z) \le r\}} \le C\biggl(\frac{N}{r} + 1\biggr) r^3 \le C N r^2
+ \qquad \text{for all } 1 \le r \le N.
+\]
+Using this volume growth, we construct a logarithmic test function $f$ supported in $\{d \le R\}$ and estimate its
+Dirichlet energy.
+
+\begin{lemma}[Spatial confinement near the nuclear graph]\label{lem:confinement}
+Fix $\eta = \min(\delta_0, 1)/16$. For every $\eps > 0$, there exist constants $R = R(\zmax, Q, \delta_0, L, \eps) \ge 2$
+and $N_\eps$ such that for every $N \ge N_\eps$, every molecule in $\cM(\zmax, Q, \delta_0, L)$, and every state
+$\sigma$ on $\cH_N$ with $\expval{X}{\sigma} \le N$, the mean number of electrons outside $\{d \le R + 1\}$ satisfies
+\begin{equation}\label{eq:confinement}
+ \expval{n_{\{d > R + 1\}}}{\sigma} \le \eps N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $R \ge 2$ (to be chosen large in terms of $\eps$) and let $N \ge R$. Define the Lipschitz function $f : \R^3 \to [0, 1]$ by
+\[
+ f(z) := \begin{cases}
+  1 & \text{if } d(z) \le 1, \\
+  \dfrac{\log(R / d(z))}{\log R} & \text{if } 1 < d(z) < R, \\
+  0 & \text{if } d(z) \ge R.
+ \end{cases}
+\]
+Because $\abs{\nabla d} \le 1$ almost everywhere, we have $\abs{\nabla f(z)}^2 \le d(z)^{-2} (\log R)^{-2}$ for
+$1 < d(z) < R$. Partitioning the region $\{1 < d < R\}$ into dyadic shells $\{2^i \le d < 2^{i+1}\}$ with
+$0 \le i \le \lceil \log_2 R \rceil$, on each shell we have $\abs{\nabla f}^2 \le 2^{-2i}(\log R)^{-2}$ and volume at
+most $C N (2^{i+1})^2$. Summing over the at most $C \log R$ shells gives
+\[
+ \int_{\R^3} \abs{\nabla f(z)}^2 \dd z \le \frac{C N}{\log R}.
+\]
+
+Now let $\sigma$ be a state with $\expval{X}{\sigma} \le N$, and set $\bar{q}(z) := \expval{\mathsf{q}(z)}{\sigma}
+= (\varsigma * \rho_\sigma)(z) - (\varsigma * \nu)(z)$. By positivity of the Coulomb kernel applied to the operator
+$\mathsf{q}(z) - \bar{q}(z)$ (that is, $\expval{\sD[\mathsf{q} - \bar{q}]}{\sigma} \ge 0$), the classical Coulomb
+energy of $\bar{q}$ is bounded by $\expval{\sD}{\sigma}$:
+\[
+ \iint_{\R^3 \times \R^3} \frac{\bar{q}(z)\,\bar{q}(z')}{\abs{z - z'}}\dd z\dd z'
+ \le \expval{\sD}{\sigma} \le C \expval{Y}{\sigma} \le C N,
+\]
+where we used Lemma~\ref{lem:stability}(ii) and $\expval{X}{\sigma} \le N$. Using the Fourier representation
+$\int f \bar{q} = (4\pi)^{-1} \int (4\pi \abs{k}^{-2})^{1/2}\widehat{\bar{q}}(k)\,\abs{k}\conj{\widehat{f}(k)}\dd k$
+and Cauchy--Schwarz (Coulomb duality), we obtain
+\[
+ \Bigabs{\int_{\R^3} f(z)\,\bar{q}(z)\dd z}
+ \le C \norm{\nabla f}_{L^2} (C N)^{1/2}
+ \le \frac{C N}{(\log R)^{1/2}}.
+\]
+Because $\eta \le 1$, the smeared nuclear charge $\varsigma * \nu$ is supported in $\{d \le \eta/2\} \subset \{d \le 1\}$,
+where $f = 1$. Therefore $\int f (\varsigma * \nu) = \sum_{k=1}^M Z_k \ge N - Q$. Writing
+$1 - f = 1 - f$ against $\varsigma * \rho_\sigma$ and using $\int (\varsigma * \rho_\sigma) = N$, we deduce that
+\[
+ \int_{\R^3} (1 - f(z))(\varsigma * \rho_\sigma)(z)\dd z
+ = N - \int_{\R^3} f(\varsigma * \nu) - \int_{\R^3} f\bar{q}
+ \le Q + \frac{C N}{(\log R)^{1/2}}.
+\]
+Since $\varsigma$ is supported in $B(0, \eta/2) \subset B(0, 1)$, we have $(\varsigma * f)(x) = 0$ whenever
+$d(x) > R + 1$. Thus $\one{\{d > R + 1\}} \le 1 - \varsigma * f$, which implies
+\[
+ \expval{n_{\{d > R + 1\}}}{\sigma}
+ \le \int_{\R^3} (1 - (\varsigma * f)(x))\,\rho_\sigma(x)\dd x
+ = \int_{\R^3} (1 - f(z))(\varsigma * \rho_\sigma)(z)\dd z
+ \le Q + \frac{C N}{(\log R)^{1/2}}.
+\]
+Choosing $R$ large enough so that $C (\log R)^{-1/2} \le \eps / 2$ and then $N_\eps \ge \max(R, 2Q/\eps)$ yields
+\eqref{eq:confinement}.
+\end{proof}
+
+From confinement and the quadratic cell bound \eqref{eq:grid-sq}, we deduce that every low-energy state must place at
+least two electrons on average into a constant fraction of the cubes near $\Gamma$.
+
+\begin{lemma}[Many cells hold two electrons]\label{lem:many-cells}
+There exist class constants $R_0 \ge 2$ and $s_0 \ge R_0 + 1$, along with $c_1 > 0$ and $N_1 \ge 1$, such that for every tiling of
+$\R^3$ by cubes (``cells'') of side $s_0$, every $N \ge N_1$, every molecule in $\cM(\zmax, Q, \delta_0, L)$, and every
+state $\sigma$ with $\expval{X}{\sigma} \le N$, at least $c_1 N$ of the cells $K$ intersecting $\{d \le R_0 + 1\}$
+satisfy $\expval{n_K}{\sigma} \ge 2$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:confinement} with $\eps = 1/4$ (using the fixed smearing radius $\eta_1 = \min(\delta_0, 1)/16$)
+to obtain $R_0 \ge 2$ and $N_{1/4}$. For any cell side $s_0 \ge R_0 + 1$, cover the graph $\Gamma$ by a maximal
+$s_0$-separated set of at most $2LN/s_0 + 1$ points. Each point's ball of radius $2s_0$ meets at most a universal
+constant number of cubes of side $s_0$, so the neighborhood $\{d \le R_0 + 1\}$ intersects at most
+$C_2 (LN/s_0 + 1)$ cells, where $C_2$ is a universal constant. Fix $s_0 \ge R_0 + 1$ large enough that
+$C_2 L / s_0 \le 1/8$; then the set $\cS$ of cells intersecting $\{d \le R_0 + 1\}$ has cardinality
+$\abs{\cS} \le N/8 + C_2$.
+
+Let $\cS_{\ge 2} := \{K \in \cS : \expval{n_K}{\sigma} \ge 2\}$. The cells in $\cS \setminus \cS_{\ge 2}$ hold strictly
+fewer than $2$ electrons each, hence at most $2\abs{\cS} \le N/4 + 2C_2$ electrons in total. By
+Lemma~\ref{lem:confinement}, the region outside $\bigcup_{K \in \cS} K \supset \{d \le R_0 + 1\}$ holds at most $N/4$
+electrons. Therefore, for $N \ge N_1 := \max(N_{1/4}, 12 C_2)$, the cells in $\cS_{\ge 2}$ hold at least
+$N - N/4 - (N/4 + 2C_2) = N/2 - 2C_2 \ge N/3$ electrons:
+\[
+ \frac{N}{3} \le \sum_{K \in \cS_{\ge 2}} \expval{n_K}{\sigma}.
+\]
+Applying Cauchy--Schwarz and Lemma~\ref{lem:stability}(iii) (with side $s_0$ and $\eta_1$) gives
+\[
+ \biggl(\frac{N}{3}\biggr)^2
+ \le \abs{\cS_{\ge 2}} \sum_{K \in \cS_{\ge 2}} \expval{n_K}{\sigma}^2
+ \le \abs{\cS_{\ge 2}} \sum_{K} \expval{n_K^2}{\sigma}
+ \le \abs{\cS_{\ge 2}}\, C_3 N,
+\]
+where $C_3$ is a class constant (since $s_0$ and $\eta_1$ are class constants). Setting $c_1 := (9 C_3)^{-1}$ completes
+the proof.
+\end{proof}
+
+Notice an important point about the constants in Lemma~\ref{lem:many-cells}: although the proof uses the initial
+smearing radius $\eta_1 = \min(\delta_0, 1)/16$, the statement of Lemma~\ref{lem:many-cells} makes no mention of
+$\eta_1$. In Section~\ref{sec:filters}, we will use $R_0$ and $s_0$ to define a smaller window radius $\rho$ and then
+choose a smaller smearing radius $\eta \le \min(\rho, \delta_0)/16$ without any circularity.
+
+\subsection{Local rotations and band-limited functions}\label{sec:rotations}
+
+The second half of our proof (Section~\ref{sec:barrier}) requires bounding how much the shifted Hamiltonian
+$Y = X + N$ can grow when we conjugate by a product $U = \prod_j U_j$ of disjoint local unitaries acting on fixed
+finite-dimensional spaces of smooth modes. Because the Coulomb interaction is long-ranged, a naive estimate would sum
+over all pairs of sites $(i, j)$ and blow up as $N^2$. The key observation in the next lemma is that each local unitary
+preserves particle number inside its window $K_j$, so its charge perturbation has mean zero on $K_j$ and is controlled
+by Poincar\'e's inequality on the disjoint enlarged windows---completely avoiding any double sum over pairs of sites.
+
+\begin{lemma}[Uniform local rotation bound]\label{lem:rotation}
+Fix a smearing radius $0 < \eta \le \min(\delta_0, 1)/16$, let $K^\circ \subset \R^3$ be a fixed ball or cube, and let
+$\cF_0 \subset C_c^\infty(K^\circ; \C^2)$ be a finite set of smooth spinors. Let $p_1,\dots,p_m \in \R^3$ be points such
+that the $\eta$-neighborhoods $K_j^+ := \{z : \dist(z, K_j) < \eta\}$ of the translated windows $K_j := p_j + K^\circ$
+are pairwise disjoint. For each $j$, let $U_j$ be a unitary operator in the algebra generated by the smeared fields
+$a(f(\cdot - p_j))$ and $a^*(f(\cdot - p_j))$ ($f \in \cF_0$) that preserves the number of electrons, and set
+$U := \prod_{j=1}^m U_j$. Then
+\begin{equation}\label{eq:rotation}
+ U^* Y U \le C' Y,
+\end{equation}
+where $C'$ depends only on the molecular class, the radius $\eta$, the reference region $K^\circ$, and the mode list $\cF_0$, and is completely independent of the
+number of windows $m$ and of the specific unitaries $U_j$.
+\end{lemma}
+
+\begin{proof}
+Orthonormalize the translates of $\cF_0$ at each site $j$ to obtain an orthonormal family $(e_i)_{i \in I_j}$ supported
+in $K_j$, with uniformly bounded $C^1$ norms and fixed cardinality $\abs{I_j} = d_0$. Define the local mode-number
+operator $\tilde{n}_j := \sum_{i \in I_j} a^*(e_i) a(e_i) \le n_{K_j}$. Since $U_j$ preserves particle number and belongs
+to the algebra generated by $(a(e_i), a^*(e_i))_{i \in I_j}$, it commutes with $\tilde{n}_j$.
+
+Decompose the annihilation field as $a(x) = a_\perp(x) + \sum_j \sum_{i \in I_j} e_i(x) a(e_i)$, where $a_\perp(x)$
+anticommutes with every $a^*(e_i)$ and $a(e_i)$. Since $U$ is even and built from the modes $e_i$, it commutes with
+$a_\perp(x)$, and on each $K_j$ only $U_j$ fails to commute with $a(e_i)$. Therefore
+\[
+ U^* a(x) U = a(x) + A(x),
+\]
+where $A(x) = \sum_{i \in I_j} e_i(x)\bigl(U_j^* a(e_i) U_j - a(e_i)\bigr)$ for $x \in K_j$, and $A(x) = 0$ outside
+$\bigcup_j K_j$. Because the modes $e_i$ have uniformly bounded $C^1$ norms and $\norm{a(e_i)} \le 1$, we have the
+uniform operator-norm bounds $\norm{A(x)} \le C'$ and $\norm{\nabla A(x)} \le C'$. Better yet, for any $v \in \cH_N$
+and $i \in I_j$, the commutation $[U_j, \tilde{n}_j] = 0$ gives
+\[
+ \norm{U_j^* a(e_i) U_j v} = \norm{a(e_i) U_j v} \le \norm{\tilde{n}_j^{1/2} U_j v} = \norm{\tilde{n}_j^{1/2} v}.
+\]
+Hence, for every $x \in K_j$,
+\[
+ \norm{A(x) v} + \norm{\nabla A(x) v} \le C' \norm{\tilde{n}_j^{1/2} v}.
+\]
+Since the sets $K_j$ are pairwise disjoint, summing over $j$ gives the basic estimate
+\begin{equation}\label{eq:nj-sum}
+ \sum_{j=1}^m \norm{\tilde{n}_j^{1/2} v}^2 \le \sum_{j=1}^m \expval{n_{K_j}}{v} \le N \norm{v}^2.
+\end{equation}
+
+We now bound the three pieces $\sT[Uv]$ (kinetic), $\Vshort[Uv]$ (short-range), and $\sD[Uv]$ (smeared Coulomb) in Lemma~\ref{lem:stability}(ii).
+
+First, for the kinetic energy, writing $2\sT[Uv] = \int \norm{\nabla a(x) U v}^2 \dd x = \int \norm{\nabla(a + A)(x) v}^2 \dd x$,
+we apply the elementary inequality $\norm{w_1 + w_2}^2 \le 2\norm{w_1}^2 + 2\norm{w_2}^2$ together with \eqref{eq:nj-sum}:
+\[
+ 2\sT[Uv] \le 4\sT[v] + 2\sum_{j=1}^m \int_{K_j} \norm{\nabla A(x) v}^2 \dd x
+ \le 4\sT[v] + C' N \norm{v}^2.
+\]
+
+Second, for the short-range pair repulsion $\Vshort[Uv] = \tfrac12 \iint \Gshort(x - y) \norm{a(x) a(y) Uv}^2 \dd x\dd y$,
+we expand
+\[
+ (a + A)(x)(a + A)(y) = a(x)a(y) + A(x)a(y) - A(y)a(x) + \{a(x), A(y)\} + A(x)A(y).
+\]
+By the uniform bound $\norm{A(x)} \le C'$ and $\int \Gshort(z)\dd z < \infty$, the terms $A(x)a(y)$ and $-A(y)a(x)$
+contribute at most $C' \norm{\Gshort}_{L^1} \int \norm{a(y)v}^2 \dd y = C' N \norm{v}^2$. For the anticommutator
+$\{a(x), A(y)\}$, notice that $a(x)$ anticommutes with every $a(e_i)$ ($i \in I_j$) whenever $x \notin K_j$, so
+$\{a(x), A(y)\}$ vanishes unless $x$ and $y$ lie in the same window $K_j$. When $x, y \in K_j$, observe that if $v$ lies in the kernel of $\tilde{n}_j$ (zero electrons in the modes
+$I_j$), then $a(e_i)v = 0$ and $U_j v$ is a scalar multiple of $v$, so $A(y)v = 0$; meanwhile $a(x)v$ also has zero
+electrons in $I_j$ (since $a(x)$ cannot increase $\tilde{n}_j$), so $A(y)a(x)v = 0$ as well, and hence
+$\{a(x), A(y)\}v = 0$. Because $\{a(x), A(y)\}$ lives on the finite-dimensional Fock space of $I_j$, commutes with
+$n_{K_j \setminus I_j}$, and vanishes on $\{\tilde{n}_j = 0\}$, it satisfies
+$\norm{\{a(x), A(y)\}v} \le C' \norm{\tilde{n}_j^{1/2} v}$ for all $x, y \in K_j$. Similarly, for the last term,
+$\norm{A(x) A(y) v} \le C' \norm{A(y) v} \le C' \norm{\tilde{n}_j^{1/2} v}$ for $y \in K_j$. Integrating against
+$\Gshort(x - y)$ and using \eqref{eq:nj-sum} gives $\Vshort[Uv] \le C'(\Vshort[v] + N \norm{v}^2)$.
+
+Third, for the smeared Coulomb energy $\sD[Uv]$, write $\mathsf{q}(z) = \dd\Gamma(\varsigma(z - \cdot)) - (\varsigma * \nu)(z)$.
+Splitting the multiplication operator $\varsigma(z - \cdot)$ into its restrictions to the disjoint sets $K_j$ and the
+complement $\R^3 \setminus \bigcup_j K_j$, we see that $U$ commutes with the complement piece while $U_j$ acts only on
+$K_j$. Thus
+\[
+ U^* \mathsf{q}(z) U = \mathsf{q}(z) + \sum_{j=1}^m \mathsf{q}_j(z),
+ \qquad
+ \mathsf{q}_j(z) := U_j^* \dd\Gamma\bigl(\one{K_j}\varsigma(z - \cdot)\bigr) U_j
+ - \dd\Gamma\bigl(\one{K_j}\varsigma(z - \cdot)\bigr).
+\]
+Because $\varsigma$ has support in $B(0, \eta/2)$, each perturbation $\mathsf{q}_j(z)$ is supported in the convex
+enlarged window $K_j^+$. Integrating over $z \in \R^3$ yields
+\[
+ \int_{K_j^+} \mathsf{q}_j(z)\dd z = U_j^* n_{K_j} U_j - n_{K_j} = 0,
+\]
+because $U_j$ acts only on modes inside $K_j$ and preserves particle number. In addition,
+since $U_j$ commutes with $n_{K_j}$ and $0 \le \varsigma \le \norm{\varsigma}_\infty$, we have the pointwise bound
+$\norm{\mathsf{q}_j(z) v} \le 2\norm{\varsigma}_\infty \norm{n_{K_j} v}$. Now test $\sum_j \mathsf{q}_j(z) v$ against
+any smooth vector-valued function $h : \R^3 \to \cH_N$ with $\nabla h \in L^2(\R^3; \cH_N^3)$. Writing $\bar{h}_j$ for
+the average of $h$ over the convex set $K_j^+$, using $\int_{K_j^+} \mathsf{q}_j(z)\dd z = 0$, and applying Poincar\'e's
+inequality on $K_j^+$ gives
+\begin{align*}
+ \Bigabs{\sum_{j=1}^m \int_{K_j^+} \ip{\mathsf{q}_j(z) v}{h(z)}\dd z}
+ &= \Bigabs{\sum_{j=1}^m \int_{K_j^+} \ip{\mathsf{q}_j(z) v}{h(z) - \bar{h}_j}\dd z} \\
+ &\le C' \sum_{j=1}^m \norm{n_{K_j} v}\,\norm{\nabla h}_{L^2(K_j^+)} \\
+ &\le C' \biggl(\sum_{j=1}^m \norm{n_{K_j} v}^2\biggr)^{1/2} \norm{\nabla h}_{L^2(\R^3)},
+\end{align*}
+where the last step uses Cauchy--Schwarz and the pairwise disjointness of the sets $K_j^+$. Because each $K_j$ is
+covered by a fixed number of cubes of a fixed side length, \eqref{eq:grid-sq} gives
+$\sum_{j=1}^m \norm{n_{K_j} v}^2 \le C' Y[v]$. By Coulomb duality, the electrostatic self-energy of
+$\sum_j \mathsf{q}_j v$ is at most $C' Y[v]$, so $\sD[Uv] \le 2\sD[v] + C' Y[v]$.
+
+Combining our bounds on $\sT[Uv]$ and $\Vshort[Uv]$ with the bound on $\sD[Uv]$ and applying Lemma~\ref{lem:stability}(ii) yields
+\eqref{eq:rotation}.
+\end{proof}
+
+Notice that the exact same calculation for $U = \exp(z \sum_{j=1}^m M_j)$ with any complex parameter $z \in \C$ (using
+$U^{-1} a(x) U$ in place of $U^* a(x) U$) shows that complex exponentials of commuting local site operators preserve the
+form domain $H^1_{\mathrm{a}}$ at fixed $N$.
+
+To turn the real-time rotation bound \eqref{eq:rotation} into an imaginary-time estimate for $\ee^{-tM}$ in
+Section~\ref{sec:barrier}, we record a short consequence of Bernstein's inequality for finite exponential sums.
+
+\begin{lemma}[Imaginary-time bound for band-limited functions]\label{lem:bernstein}
+Let $F(\theta) = \sum_{l} f_l \ee^{\ii\omega_l \theta}$ be a finite exponential sum with real frequencies satisfying
+$\abs{\omega_l} \le \omega$ and uniform bound $\abs{F(\theta)} \le A$ for all $\theta \in \R$. Then
+$\abs{F''(\theta)} \le \omega^2 A$ for all $\theta \in \R$, and for every real $\tau$,
+\begin{equation}\label{eq:bernstein-imag}
+ \Bigabs{\frac12\bigl(F(\ii\tau) + F(-\ii\tau)\bigr) - F(0)} \le \bigl(\cosh(\omega\tau) - 1\bigr) A.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Bernstein's inequality for bounded entire functions of exponential type $\omega$, we have
+$\sup_{\R} \abs{F'} \le \omega \sup_{\R} \abs{F} \le \omega A$. Iterating this bound $2m$ times gives
+$\abs{F^{(2m)}(0)} \le \omega^{2m} A$ for every integer $m \ge 1$. Expanding the even entire function
+$\tau \mapsto \tfrac12(F(\ii\tau) + F(-\ii\tau))$ in its Taylor series around $\tau = 0$ yields
+\[
+ \frac12\bigl(F(\ii\tau) + F(-\ii\tau)\bigr) - F(0)
+ = \sum_{m=1}^\infty (-1)^m \frac{F^{(2m)}(0)}{(2m)!}\,\tau^{2m},
+\]
+and taking absolute values gives \eqref{eq:bernstein-imag}.
+\end{proof}
+
+We will apply Lemma~\ref{lem:bernstein} as follows. Suppose $M = \sum_{j=1}^m M_j$, where the $M_j$ are commuting
+self-adjoint number-preserving operators with $\norm{M_j} \le 1$, each lying in the finite-dimensional algebra of
+Lemma~\ref{lem:rotation} at site $j$. Then $M$ has finite spectrum, so its spectral projections are polynomials in $M$
+and preserve the form domain $H^1_{\mathrm{a}}$. For any $v \in H^1_{\mathrm{a}}$, the function
+$F(\theta) := Y[\ee^{\ii\theta M} v]$ is therefore a finite exponential sum with finite coefficients. Because
+$\ee^{-\ii\theta M} a(x) \ee^{\ii\theta M}$ involves only the single operator $M_j$ of the window containing $x$ (which
+has spectrum in $[-1, 1]$), its frequencies lie in $[-2, 2]$. Since $Y$ is at most quartic in the field operators $a$
+and $a^*$, every frequency of $F$ lies in $[-8, 8]$, and Lemma~\ref{lem:rotation} gives $0 \le F(\theta) \le C' Y[v]$
+for all $\theta \in \R$.

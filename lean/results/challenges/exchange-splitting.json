@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Results.Exchange.Challenge",
+  "solution_module": "Results.Exchange.Main",
+  "theorem_names": ["Results.Exchange.target"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

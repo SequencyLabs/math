@@ -1,0 +1,142 @@
+\section{Packet replacement, localization, and antisymmetrization}\label{sec:packets}
+
+In this section we turn Lemma~\ref{lem:onebody} into a flexible surgical procedure for quantum states. Given a smooth wavefunction in which some electrons are already localized into small, well-separated convex sets and the remaining electrons sit at frozen point positions, we replace the point positions one by one with smooth wave packets inside a roomy region $S$, keeping full control over both the energy change and the pairwise separation of the supports. We also prepare the three standard tools that accompany this replacement: cubic IMS localization, Fubini slicing, and disjoint-support antisymmetrization.
+
+\subsection{Replacing point charges by separated wave packets}
+
+For $s>0$ and $c\in\Rthree$, define the normalized \emph{packet} of radius $s$ centered at $c$ by
+\[
+ p_{c,s}(x) := s^{-3/2}\theta\Bigl(\frac{x-c}{s}\Bigr).
+\]
+Then $p_{c,s}\in C_c^\infty(\Rthree)$ is supported in $\clball(c,s)$, satisfies $\int_{\Rthree} p_{c,s}^2 = 1$, has probability density bounded pointwise by $M_\theta s^{-3}\one{\clball(c,s)}$, and has kinetic energy $\int_{\Rthree}\abs{\nabla p_{c,s}}^2 = A_\theta s^{-2}$.
+
+To keep track of energy changes as we replace points one at a time, we introduce partial product states. Let $S\subset\Rthree$ be a bounded measurable set with integer volume $\abs{S}=M\ge1$. A \emph{partial product state} on $S$ consists of a subset $K\subset\{1,\dots,M\}$ of \emph{kept} indices, a normalized function $\chi\in C_c^\infty((\Rthree)^K)$ (omitted if $K=\emptyset$), and for each remaining index $i\notin K$ either a packet $p_i = p_{c_i,s}$ of radius $s$ or a point $x_i\in\Rthree$, such that all assigned points are pairwise distinct. Each index $j\in\{1,\dots,M\}$ carries a compactly supported Borel probability measure (its \emph{law}) $\mu_j$: for $j\in K$, the measure $\mu_j$ is the $j$-th one-particle marginal density of $\abs{\chi}^2$ (which is bounded, continuous, and compactly supported); for a packet index $j$, we take $\mu_j = p_j^2\dd x$; and for a point index $j$, we take $\mu_j = \delta_{x_j}$.
+
+Writing $I(\mu,\nu) := \iint G(x-y)\dd\mu(x)\dd\nu(y)$, the energy of a partial product state with respect to $U_S$ and parameter $h>0$ is defined by
+\begin{align}\label{eq:partial-energy}
+ \cE(\text{state}) &:= h^2 T(\chi)
+ + \sum_{\substack{i<j\\ i,j\in K}}\int G(x_i-x_j)\abs{\chi}^2
+ + \sum_{\substack{i<j\\ \{i,j\}\not\subset K}} I(\mu_i,\mu_j) \notag\\
+ &\quad + h^2 A_\theta s^{-2}\cdot(\text{number of packets})
+ - \sum_{i=1}^M \int \Phi_S\dd\mu_i + D_S.
+\end{align}
+Every term in \eqref{eq:partial-energy} is finite, because the point coordinates are distinct and all other laws have bounded compactly supported densities (so $I(\mu_i,\mu_j)<\infty$ whenever at least one of $\mu_i$ and $\mu_j$ is a density). When no point indices remain, Fubini's theorem shows that \eqref{eq:partial-energy} equals the exact quantum energy $h^2 T(\psi) + \int U_S\abs{\psi}^2$ of the product function $\psi = \chi \otimes \bigotimes_{i\notin K} p_i \in C_c^\infty((\Rthree)^M)$.
+
+Notice that replacing a single point $x_i$ by a packet $p$ of radius $s$ leaves all pairs not involving $i$ untouched—in particular, correlations inside $\chi$ do not enter at all—and changes the energy \eqref{eq:partial-energy} by exactly
+\begin{equation}\label{eq:single-replace}
+ \int_{\Rthree} V_i(z) p(z)^2\dd z - V_i(x_i) + \frac{h^2 A_\theta}{s^2},
+ \qquad\text{where } V_i := \sum_{j\neq i} G*\mu_j - \Phi_S.
+\end{equation}
+Because the points are distinct and all other laws are bounded with compact support, $V_i(x_i)$ is finite. Applying Lemma~\ref{lem:onebody} repeatedly yields the replacement lemma.
+
+\begin{lemma}[Replacing points by separated packets]\label{lem:replace}
+Let $S\subset\Rthree$ be a bounded roomy set of integer volume $M\ge1$. Let $0<b\le 10^{-3}$ and $0<s\le b/2$ (so $s\le s_0$), and let $h>0$. Consider a partial product state on $S$ without packets in which the kept sets $K_j\subset\overline{S}$ ($j\in K$) are compact, convex, of diameter at most $b$, and at mutual distances at least $1/25$, and suppose $\chi\in C_c^\infty((\intset S)^K)$ vanishes outside $\prod_{j\in K} K_j$. (The case $K=\emptyset$ is allowed, and the points $x_i$ for $i\notin K$ may lie anywhere in $\Rthree$, including outside $S$ or inside the sets $K_j$.)
+
+Given any ordering of $\{1,\dots,M\}\setminus K$, we can replace the points $x_i$ one by one with packets $p_{c_i,s}$ supported in closed balls $\clball_i := \clball(c_i,s)\subset\intset S$ such that the resulting family of sets $\{K_j : j\in K\}\cup\{\clball_i : i\notin K\}$ consists of compact convex subsets of $\overline{S}$ of diameter at most $b$ at mutual distances at least $1/25$, and the resulting product state $\psi\in C_c^\infty((\intset S)^M)$ satisfies
+\begin{equation}\label{eq:replace-bound}
+ h^2 T(\psi) + \int_{(\Rthree)^M} U_S(x)\abs{\psi(x)}^2\dd x
+ \le \cE(\text{initial}) + \sum_{i\notin K}\Bigl(C_2\Bigl(s^2 + \frac{h^2}{s^2}\Bigr) - \gamma_i\Bigr),
+\end{equation}
+where $\gamma_i := 13$ if at the moment $i$ is replaced some other index $j\neq i$ has a law satisfying $\mu_j(\clball(x_i,0.06))=1$, and $\gamma_i := 0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+We proceed along the prescribed ordering of $\{1,\dots,M\}\setminus K$. When it is the turn of index $i$, there are $M-1=\abs{S}-1$ other indices $j\neq i$, each carrying a compactly supported probability measure $\mu_j$. Thus Lemma~\ref{lem:onebody} applies to the potential $V_i = \sum_{j\neq i} G*\mu_j - \Phi_S$. By Lemma~\ref{lem:onebody}(b), $V_i$ attains a global minimum over $\Rthree$ at some point $y^*\in\overline{S}$. Because $S$ is roomy and $s\le s_0$, there exists $c_i\in\Rthree$ such that $\abs{c_i-y^*}\le 2s$ and $\clball_i := \clball(c_i,s)\subset\intset S$.
+
+By Lemma~\ref{lem:onebody}(e) applied to the density $p_{c_i,s}^2$, we have
+\[
+ \int_{\Rthree} V_i(z) p_{c_i,s}(z)^2\dd z \le V_i(y^*) + \frac{648\pi^2}{5}M_\theta\,s^2 \le V_i(y^*) + C_2 s^2.
+\]
+Also, $V_i(x_i)\ge V_i(y^*)$ by minimality of $y^*$, and if $\mu_j(\clball(x_i,0.06))=1$ for some $j\neq i$ then $V_i(x_i)\ge V_i(y^*)+13$ by Lemma~\ref{lem:onebody}(d). Substituting these estimates into \eqref{eq:single-replace} and recalling $A_\theta\le C_2$, the energy changes by at most
+\[
+ C_2 s^2 - \gamma_i + \frac{C_2 h^2}{s^2} = C_2\Bigl(s^2 + \frac{h^2}{s^2}\Bigr) - \gamma_i.
+\]
+
+For the separation claim, notice that each new ball $\clball_i$ is compact, convex, contained in $\intset S$, and has diameter $2s\le b$. Let $L$ be any set already present when $i$ is replaced—either a kept set $K_j$ ($j\in K$) or an earlier packet ball $\clball_j$. Then $L$ is compact of diameter at most $b$ and carries the measure $\mu_j$ with $\mu_j(L)=1$. By Lemma~\ref{lem:onebody}(c), every point $z\in L$ satisfies $\abs{z-y^*}\ge 0.36-b$. On the other hand, every point $w\in\clball_i$ satisfies $\abs{w-y^*}\le \abs{w-c_i}+\abs{c_i-y^*}\le 3s$. By the triangle inequality,
+\[
+ \abs{z-w} \ge 0.36 - b - 3s \ge 0.36 - 10^{-3} - 1.5\cdot 10^{-3} = 0.3575 > \frac{1}{25}.
+\]
+Pairs of kept sets are separated by at least $1/25$ by hypothesis, and every pair involving at least one new ball is checked when its later member is placed. After all indices $i\notin K$ are replaced, summing the single-step energy changes yields \eqref{eq:replace-bound}, and the resulting product function lies in $C_c^\infty((\intset S)^M)$.
+\end{proof}
+
+\subsection{Cubic localization, slicing, and antisymmetrization}
+
+We combine Lemma~\ref{lem:replace} with three elementary tools.
+
+\begin{lemma}[Cubic localization]\label{lem:localize}
+Let $b>0$ and $h>0$, and let $W$ be a real-valued potential such that $W\abs{\psi}^2$ is integrable for every $\psi\in C_c^\infty((\Rthree)^N)$ (for instance, $W=U_S$ or $W=P_N$). For every normalized function $\psi\in C_c^\infty((\Rthree)^N)$, there exist closed cubes $Q_1,\dots,Q_N\subset\Rthree$ of side length $b/\sqrt{3}$ and Euclidean diameter $b$, with centers $c_1,\dots,c_N$, and a normalized function $\widetilde{\psi}\in C_c^\infty((\Rthree)^N)$ vanishing outside $\prod_{i=1}^N Q_i$ such that $\supp\widetilde{\psi}\subset\supp\psi$ and
+\begin{equation}\label{eq:localize-bound}
+ h^2 T(\widetilde{\psi}) + \int_{(\Rthree)^N} W(x)\abs{\widetilde{\psi}(x)}^2\dd x
+ \le h^2 T(\psi) + \int_{(\Rthree)^N} W(x)\abs{\psi(x)}^2\dd x + \frac{C_{\mathrm{loc}}\,N h^2}{b^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using the bump function $\zeta$ fixed in Section~\ref{sec:preliminaries}, define for each lattice point $m=(m_1,m_2,m_3)\in\Z^3$ the cutoff
+\[
+ \eta_m(x) := \prod_{\alpha=1}^3 \zeta\Bigl(\frac{2\sqrt{3}\,x_\alpha}{b} - m_\alpha\Bigr).
+\]
+Then $\eta_m$ is smooth and vanishes outside the closed cube $Q_m$ centered at $b m/(2\sqrt{3})$ with side length $b/\sqrt{3}$ and diameter $b$. In addition,
+\[
+ \sum_{m\in\Z^3}\eta_m(x)^2 = \prod_{\alpha=1}^3 \sum_{r\in\Z}\zeta\Bigl(\frac{2\sqrt{3}\,x_\alpha}{b}-r\Bigr)^2 = 1
+\]
+and, by the chain rule,
+\[
+ \sum_{m\in\Z^3}\abs{\nabla\eta_m(x)}^2
+ = \sum_{\alpha=1}^3 \frac{12}{b^2}\sum_{r\in\Z}\zeta'\Bigl(\frac{2\sqrt{3}\,x_\alpha}{b}-r\Bigr)^2
+ \le \frac{36 A_\zeta}{b^2} = \frac{C_{\mathrm{loc}}}{b^2}.
+\]
+For multi-indices $\mathbf{m}=(m_1,\dots,m_N)\in(\Z^3)^N$, set $\eta_{\mathbf{m}}(x) := \prod_{i=1}^N \eta_{m_i}(x_i)$. Then $\sum_{\mathbf{m}}\eta_{\mathbf{m}}(x)^2 = 1$ and, summing out all factors $j\neq i$, we have $\sum_{\mathbf{m}}\abs{\nabla_i\eta_{\mathbf{m}}(x)}^2 \le C_{\mathrm{loc}}/b^2$ for each $i\in\{1,\dots,N\}$.
+
+Because $\psi$ has compact support, only finitely many functions $\eta_{\mathbf{m}}\psi$ are nonzero. Expanding $\abs{\nabla_i(\eta_{\mathbf{m}}\psi)}^2 = \eta_{\mathbf{m}}^2\abs{\nabla_i\psi}^2 + \abs{\nabla_i\eta_{\mathbf{m}}}^2\abs{\psi}^2 + \nabla_i(\eta_{\mathbf{m}}^2)\cdot\re(\conj{\psi}\nabla_i\psi)$ and summing over $\mathbf{m}$, the cross term vanishes because $\nabla_i\sum_{\mathbf{m}}\eta_{\mathbf{m}}^2 = 0$. Integrating and summing over $i=1,\dots,N$ yields
+\[
+ \sum_{\mathbf{m}}\Bigl(h^2 T(\eta_{\mathbf{m}}\psi) + \int W\abs{\eta_{\mathbf{m}}\psi}^2\Bigr)
+ \le h^2 T(\psi) + \int W\abs{\psi}^2 + \frac{C_{\mathrm{loc}}\,N h^2}{b^2}.
+\]
+Since $\sum_{\mathbf{m}}\norm{\eta_{\mathbf{m}}\psi}_{L^2}^2 = 1$, there must exist some $\mathbf{m}$ with $\eta_{\mathbf{m}}\psi\not\equiv 0$ whose Rayleigh quotient is at most the right-hand side. Setting $\widetilde{\psi} := \eta_{\mathbf{m}}\psi/\norm{\eta_{\mathbf{m}}\psi}_{L^2}$ and $Q_i := Q_{m_i}$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Slicing]\label{lem:slicing}
+Let $\psi\in C_c^\infty((\Rthree)^N)$ be normalized and vanish outside $\prod_{i=1}^N Q_i$, where $Q_1,\dots,Q_N\subset\Rthree$ are closed cubes. Let $W$ be a real-valued potential such that $W\abs{\psi}^2$ is integrable and $W(x)=+\infty$ on the coincidence set, and write $e := h^2 T(\psi) + \int W\abs{\psi}^2$. For any subset $K\subset\{1,\dots,N\}$ with complement $F := \{1,\dots,N\}\setminus K$, there exist pairwise distinct points $x_i\in Q_i$ ($i\in F$) such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $K\neq\emptyset$, the normalized slice $\chi(x_K) := \psi(x_K,x_F)/\norm{\psi(\cdot,x_F)}_{L^2((\Rthree)^K)}$ lies in $C_c^\infty((\Rthree)^K)$, vanishes outside $\prod_{j\in K} Q_j$, has $\supp\chi\subset\{x_K : (x_K,x_F)\in\supp\psi\}$, and satisfies
+\[
+ h^2 T_K(\chi) + \int_{(\Rthree)^K} W(x_K,x_F)\abs{\chi(x_K)}^2\dd x_K \le e;
+\]
+\item if $K=\emptyset$, then $W(x_F)\le e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), write $x=(x_K,x_F)$ and drop the nonnegative kinetic energy $h^2 T_F(\psi)\ge 0$. By Fubini's theorem,
+\[
+ \int_{(\Rthree)^F} \Bigl(h^2 T_K\bigl(\psi(\cdot,x_F)\bigr) + \int_{(\Rthree)^K} W(x_K,x_F)\abs{\psi(x_K,x_F)}^2\dd x_K - e\norm{\psi(\cdot,x_F)}_{L^2}^2\Bigr)\dd x_F \le 0.
+\]
+The integrand vanishes whenever $\psi(\cdot,x_F)\equiv 0$, and the set $A := \{x_F\in(\Rthree)^F : \psi(\cdot,x_F)\not\equiv 0\}$ has strictly positive Lebesgue measure (since $\norm{\psi}_{L^2}=1$). Note that $A\subset\prod_{i\in F} Q_i$, and the set of $x_F$ with two coinciding coordinates has Lebesgue measure zero. If the integrand were strictly positive for almost every $x_F\in A$, its integral would be strictly positive, a contradiction. Hence there exists $x_F\in A$ with pairwise distinct coordinates such that the integrand is nonpositive, which gives (a). For (b), $\int (W(x)-e)\abs{\psi(x)}^2\dd x \le 0$ implies that $W(x_F)\le e$ at some point $x_F\in\supp\psi\subset\prod_{i=1}^N Q_i$ with pairwise distinct coordinates.
+\end{proof}
+
+Finally, we record how to convert a scalar wavefunction supported on a product of pairwise disjoint sets into a valid fermionic trial state for any number of spin states $q\ge1$.
+
+\begin{lemma}[Disjoint-support antisymmetrization]\label{lem:antisymm}
+Let $q\ge1$ and $N\ge1$ be integers, and let $K_1,\dots,K_N\subset\Omega_N$ be pairwise disjoint compact sets. Suppose $\psi\in C_c^\infty(\Omega_N^N)$ is normalized and vanishes outside $\prod_{i=1}^N K_i$. Define $\Psi\colon\{1,\dots,q\}^N\times(\Rthree)^N\to\C$ by setting
+\[
+ \Psi(s,x) := \begin{cases}
+  (N!)^{-1/2}\sum_{\pi\in S_N}\sgn(\pi)\,\psi(x\circ\pi) & \text{if } s_1=\dots=s_N=1,\\
+  0 & \text{otherwise.}
+ \end{cases}
+\]
+Then $\Psi$ is an admissible trial state for $E_{N,q}(h)$, and for every $h>0$ we have
+\[
+ \cE_{N,q,h}(\Psi) = h^2 T(\psi) + \int_{(\Rthree)^N} U_{\Lambda_N}(x)\abs{\psi(x)}^2\dd x.
+\]
+\end{lemma}
+
+\begin{proof}
+Smoothness, compact support in $\Omega_N^N$, and joint antisymmetry follow immediately from the definition of $\Psi$ (since changing $s$ by a permutation fixes the constant tuple $(1,\dots,1)$, while permuting $x$ multiplies the sum by $\sgn(\pi)$). Because the sets $K_1,\dots,K_N$ are pairwise disjoint, the $N!$ terms $\psi(x\circ\pi)$ have pairwise disjoint supports. Thus
+\[
+ \abs{\Psi((1,\dots,1),x)}^2 = \frac{1}{N!}\sum_{\pi\in S_N}\abs{\psi(x\circ\pi)}^2,
+ \qquad
+ \abs{\nabla_j\Psi((1,\dots,1),x)}^2 = \frac{1}{N!}\sum_{\pi\in S_N}\abs{\nabla_j(\psi(\cdot\circ\pi))(x)}^2.
+\]
+Since Lebesgue measure and the potential $U_{\Lambda_N}$ are invariant under coordinate permutations, integrating over $(\Rthree)^N$ cancels the factor $1/N!$ and gives $\norm{\Psi}_{L^2}=1$ and $\cE_{N,q,h}(\Psi) = h^2 T(\psi) + \int U_{\Lambda_N}\abs{\psi}^2$.
+\end{proof}

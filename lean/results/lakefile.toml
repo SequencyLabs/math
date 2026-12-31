@@ -1,0 +1,22 @@
+name = "results"
+defaultTargets = ["Results"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[require]]
+name = "d69n"
+path = "../d69n"
+
+[[require]]
+name = "kinetic"
+path = "../kinetic"
+
+[[require]]
+name = "determinant"
+path = "../determinant"
+
+[[lean_lib]]
+name = "Results"
